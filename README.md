@@ -57,6 +57,8 @@ The OpenKubes runtime is versioned in its own repositories and referenced via `r
   academy.openkubes.org, see `RELEASE.md`); publishing is
   manual and gated, see `RELEASE.md`. Fonts are self-hosted; the site loads nothing from other origins.
 - **GPT Edition:** `dist/academy.<lang>.json` + `dist/academy.<lang>.md` + `editions/gpt/INSTRUCTIONS.md`.
+- **MCP Server:** `mcp/` serves the `dist/` JSON bundles read-only over MCP (Streamable HTTP, stateless) to
+  ChatGPT, Claude and other MCP clients; see `mcp/README.md`. Not deployed yet.
 
 ## Progress
 

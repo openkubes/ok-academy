@@ -1,0 +1,26 @@
+{
+  "name": "@openkubes/academy-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenKubes Academy MCP server: read-only, stateless access to the versioned curriculum bundles",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20251210.0",
+    "@types/node": "22.19.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "embed": "node scripts/embed.mjs",
+    "build": "npm run embed && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "start": "node build/src/node/server.js",
+    "test": "npm run build && node --test build/test/mcp.test.js"
+  }
+}

@@ -1,7 +1,7 @@
 # OpenKubes Academy – everyday commands. Production publication is manual and gated (see RELEASE.md).
 REPO ?= openkubes/ok-academy
 
-.PHONY: test build site serve release-dry-run release status
+.PHONY: test build site serve release-dry-run release status mcp-test mcp-serve
 
 test:            ## full acceptance run
 	sh tests/run.sh
@@ -26,3 +26,9 @@ release:         ## publish reviewed main: make release SHA=<full sha of reviewe
 status:          ## recent release runs and the release switch
 	gh run list --repo $(REPO) --workflow academy-pages-release.yml --limit 10
 	gh variable get ACADEMY_PAGES_RELEASE_ENABLED --repo $(REPO) || true
+
+mcp-test:        ## MCP server: build, embed dist/ bundles, run the MCP client tests
+	cd mcp && npm ci --ignore-scripts --no-audit --no-fund && npm test
+
+mcp-serve:       ## MCP server locally on http://127.0.0.1:8787/mcp (read-only, stateless)
+	cd mcp && npm run build && npm start
