@@ -1,5 +1,6 @@
 // Runtime privacy audit of the built site (site/) served locally: every route, both languages.
 // Fails on any request to another origin, any cookie, any service worker. Records counts only.
+// Also checks the address-change notice: shown only on a retired host, hidden on the canonical host and locally.
 const { chromium } = require('playwright');
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const root = path.resolve(__dirname, '..', 'site');
@@ -27,11 +28,37 @@ const server = http.createServer((req, res) => {
     }
     const cookies = (await ctx.cookies()).length;
     const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').length);
-    const ok = foreign.size === 0 && cookies === 0 && errors.length === 0 && fonts > 0;
+    const movedHidden = await page.evaluate(() => document.getElementById('moved').hidden);
+    const ok = foreign.size === 0 && cookies === 0 && errors.length === 0 && fonts > 0 && movedHidden;
     if (!ok) fail++;
-    console.log(`privacy audit ${lang}: ${ok ? 'ok' : 'FAIL'} – foreign hosts ${foreign.size ? [...foreign].join(',') : 'none'}, cookies ${cookies}, page errors ${errors.length}, self-hosted fonts loaded ${fonts}`);
+    console.log(`privacy audit ${lang}: ${ok ? 'ok' : 'FAIL'} – foreign hosts ${foreign.size ? [...foreign].join(',') : 'none'}, cookies ${cookies}, page errors ${errors.length}, self-hosted fonts loaded ${fonts}, address notice hidden ${movedHidden}`);
     await ctx.close();
   }
-  await browser.close(); server.close();
+  await browser.close();
+  // Address change: resolve the public host names to the local server so the app sees the real hostname.
+  const cfg = JSON.parse(fs.readFileSync(path.join(root, 'config.json'), 'utf8')).site;
+  const port = server.address().port;
+  const hosts = [cfg.canonicalHost, ...cfg.retiredHosts];
+  const b2 = await chromium.launch({ args: [`--host-resolver-rules=${hosts.map(h => `MAP ${h} 127.0.0.1`).join(', ')}`] });
+  for (const host of hosts) {
+    const retired = cfg.retiredHosts.includes(host);
+    const ctx = await b2.newContext({ serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    const foreign = new Set(); const errors = [];
+    page.on('request', r => { const u = new URL(r.url()); if (u.hostname !== host && u.protocol !== 'data:') foreign.add(u.hostname); });
+    page.on('pageerror', e => errors.push(e.name));
+    await page.goto(`http://${host}:${port}/#start`, { waitUntil: 'networkidle' });
+    const r = await page.evaluate(() => { const m = document.getElementById('moved'); return { hidden: m.hidden, links: [...m.querySelectorAll('a')].map(a => a.getAttribute('href')) }; });
+    let ok = foreign.size === 0 && errors.length === 0 && r.hidden === !retired;
+    if (retired) {
+      ok = ok && r.links[0] === '#fortschritt' && r.links[1] === `https://${cfg.canonicalHost}/`;
+      await page.click('#moved a[href="#fortschritt"]'); await page.waitForTimeout(250);
+      ok = ok && (await page.evaluate(() => location.hash)) === '#fortschritt' && (await page.locator('#ex').count()) === 1;
+    }
+    if (!ok) fail++;
+    console.log(`address notice on ${host}: ${ok ? 'ok' : 'FAIL'} – ${r.hidden ? 'hidden' : 'shown, links ' + r.links.join(' ')}, foreign hosts ${foreign.size ? [...foreign].join(',') : 'none'}, page errors ${errors.length}`);
+    await ctx.close();
+  }
+  await b2.close(); server.close();
   process.exit(fail ? 1 : 0);
 })();

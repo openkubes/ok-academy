@@ -88,6 +88,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - name: Publish to GitHub Pages (academy.openkubes.org)
+      - name: Publish to GitHub Pages (trainer.openkubes.org)
         id: deployment
         uses: actions/deploy-pages@v4

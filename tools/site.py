@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble and check the public static site for academy.openkubes.org.
+"""Assemble and check the public static site for trainer.openkubes.org (the OpenKubes Operator Trainer).
 
   python3 tools/site.py build   # tools/academy.py build, then site/ = editions/web + CNAME + .nojekyll
   python3 tools/site.py check   # privacy and integrity checks on site/ (run in CI and before release)
@@ -9,7 +9,10 @@ import pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
-DOMAIN = 'academy.openkubes.org'
+DOMAIN = 'trainer.openkubes.org'
+# Former public addresses. They must not be served by this site any more; config.json lists them so that a
+# visitor still on one of them during the switch is asked to export progress (local storage is per origin).
+RETIRED = ['academy.openkubes.org']
 # Hosts a page may LINK to (plain <a href>, opened by the visitor). Nothing external may be LOADED.
 LINK_ALLOW = {'openkubes.org', 'creativecommons.org'}
 BLOCKED = ['googletagmanager.com', 'google-analytics.com', 'doubleclick.net', 'googleadservices.com', 'googlesyndication.com',
@@ -34,6 +37,15 @@ def check():
         sys.exit('FAIL: site/ missing; run: python3 tools/site.py build')
     if (SITE / 'CNAME').read_text().strip() != DOMAIN:
         errors.append('CNAME is not ' + DOMAIN)
+    import json
+    site_cfg = json.loads((SITE / 'config.json').read_text()).get('site', {})
+    if site_cfg.get('canonicalHost') != DOMAIN:
+        errors.append(f'config.json site.canonicalHost is not {DOMAIN}')
+    if sorted(site_cfg.get('retiredHosts', [])) != sorted(RETIRED) or DOMAIN in RETIRED:
+        errors.append(f'config.json site.retiredHosts must be {RETIRED}')
+    idx_html = (SITE / 'index.html').read_text(encoding='utf-8')
+    if not re.search(r'<p class="note" id="moved"[^>]*\shidden>', idx_html):
+        errors.append('index.html: address-change notice #moved missing or not hidden by default')
     text_files = [p for p in SITE.rglob('*') if p.suffix in {'.html', '.css', '.js', '.json'}]
     for p in text_files:
         s = p.read_text(encoding='utf-8')
