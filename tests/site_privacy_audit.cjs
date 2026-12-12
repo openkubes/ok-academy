@@ -59,6 +59,24 @@ const server = http.createServer((req, res) => {
     console.log(`address notice on ${host}: ${ok ? 'ok' : 'FAIL'} – ${r.hidden ? 'hidden' : 'shown, links ' + r.links.join(' ')}, foreign hosts ${foreign.size ? [...foreign].join(',') : 'none'}, page errors ${errors.length}`);
     await ctx.close();
   }
-  await b2.close(); server.close();
+  await b2.close();
+  // Navigation: on narrow screens all eight entries must be fully visible without horizontal scrolling.
+  const b3 = await chromium.launch();
+  for (const width of [320, 390, 768]) for (const lang of ['en', 'de']) {
+    const ctx = await b3.newContext({ viewport: { width, height: 800 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage();
+    await page.goto(origin + '/#start', { waitUntil: 'networkidle' });
+    if (lang === 'de') { await page.click('#lang'); await page.waitForTimeout(300); }
+    const r = await page.evaluate(() => {
+      const links = [...document.querySelectorAll('.nav a')];
+      const hidden = links.filter(a => { const b = a.getBoundingClientRect(); return b.width === 0 || b.left < 0 || b.right > innerWidth + 0.5; }).map(a => a.dataset.v);
+      return { n: links.length, hidden, overflow: document.documentElement.scrollWidth > innerWidth };
+    });
+    const ok = r.n === 8 && r.hidden.length === 0 && !r.overflow;
+    if (!ok) fail++;
+    console.log(`navigation ${width}px ${lang}: ${ok ? 'ok' : 'FAIL'} – ${r.n} entries, not fully visible ${r.hidden.length ? r.hidden.join(',') : 'none'}, page overflow ${r.overflow}`);
+    await ctx.close();
+  }
+  await b3.close(); server.close();
   process.exit(fail ? 1 : 0);
 })();
