@@ -6,12 +6,16 @@ import { createServer, SERVER_NAME } from './tools.js';
 
 export const MCP_PATH = '/mcp';
 export const MAX_REQUEST_BYTES = 64 * 1024;
+/** Upper bound for the complete HTTP response body (JSON-RPC envelope, content and structuredContent). */
+export const MAX_RESPONSE_BYTES = 256 * 1024;
 
 export interface HttpOptions {
   /** Exact Origin values (scheme://host[:port]) that browsers may call from. Requests without Origin are allowed. */
   allowedOrigins?: readonly string[];
   /** Optional rate limit decided by the platform (edge rule, ingress, Worker binding). Return false to reject. */
   rateLimit?: (req: Request) => Promise<boolean>;
+  /** Response body limit in bytes; defaults to MAX_RESPONSE_BYTES (lower values are for tests). */
+  maxResponseBytes?: number;
 }
 
 const BASE_HEADERS = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
@@ -20,6 +24,14 @@ const BASE_HEADERS = { 'cache-control': 'no-store', 'x-content-type-options': 'n
 function rpcError(status: number, code: number, message: string, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify({ jsonrpc: '2.0', error: { code, message }, id: null }), {
     status, headers: { ...BASE_HEADERS, 'content-type': 'application/json', ...extra }
+  });
+}
+
+/** Replaces an oversized response with a JSON-RPC error for the same request id (batches: id null). */
+function tooLarge(request: unknown, limit: number): Response {
+  const id = request && typeof request === 'object' && !Array.isArray(request) && 'id' in request ? (request as { id: unknown }).id : null;
+  return new Response(JSON.stringify({ jsonrpc: '2.0', id: id ?? null, error: { code: -32000, message: `Response larger than ${limit} bytes; narrow the request` } }), {
+    status: 200, headers: { ...BASE_HEADERS, 'content-type': 'application/json' }
   });
 }
 
@@ -46,6 +58,7 @@ async function readLimited(req: Request, limit: number): Promise<string | null> 
 
 export function createHandler(curriculum: Curriculum, opts: HttpOptions = {}) {
   const origins = new Set(opts.allowedOrigins ?? []);
+  const maxResponse = opts.maxResponseBytes ?? MAX_RESPONSE_BYTES;
   return async function handle(req: Request): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/healthz' && req.method === 'GET') {
@@ -78,8 +91,9 @@ export function createHandler(curriculum: Curriculum, opts: HttpOptions = {}) {
       const res = await transport.handleRequest(req, { parsedBody: parsed });
       const headers = new Headers(res.headers);
       for (const [k, v] of Object.entries(BASE_HEADERS)) headers.set(k, v);
-      const text = await res.text();
-      return new Response(text, { status: res.status, statusText: res.statusText, headers });
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes.byteLength > maxResponse) return tooLarge(parsed, maxResponse);
+      return new Response(bytes, { status: res.status, statusText: res.statusText, headers });
     } catch {
       return rpcError(500, -32603, 'Internal error');
     } finally {

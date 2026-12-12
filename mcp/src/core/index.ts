@@ -4,8 +4,8 @@ import { loadCurriculum, type Curriculum } from './bundle.js';
 import { createHandler, type HttpOptions } from './http.js';
 
 export { IntegrityError, loadCurriculum } from './bundle.js';
-export { createHandler, MAX_REQUEST_BYTES, MCP_PATH } from './http.js';
-export { createServer, MAX_RESULT_BYTES, SERVER_NAME, SERVER_VERSION, TOOL_NAMES } from './tools.js';
+export { createHandler, MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, MCP_PATH } from './http.js';
+export { createServer, SERVER_NAME, SERVER_VERSION, TOOL_NAMES } from './tools.js';
 
 let cached: Promise<Curriculum> | undefined;
 /** The embedded curriculum, verified against the manifest on first use. A failed check is never cached as success. */

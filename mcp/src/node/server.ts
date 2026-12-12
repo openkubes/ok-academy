@@ -27,15 +27,40 @@ export async function writeWebResponse(res: Response, out: ServerResponse): Prom
   out.end(Buffer.from(await res.arrayBuffer()));
 }
 
+function plain(res: ServerResponse, req: IncomingMessage, status: number, extra: Record<string, string> = {}) {
+  if (!res.headersSent) {
+    res.statusCode = status;
+    for (const [k, v] of Object.entries({ 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...extra })) res.setHeader(k, v);
+  }
+  res.end();
+  req.resume();
+}
+
 export function nodeListener(handle: Handler, port: number) {
   return (req: IncomingMessage, res: ServerResponse) => {
-    // Reject oversized declared bodies before streaming them.
-    if (Number(req.headers['content-length'] ?? 0) > MAX_REQUEST_BYTES) { res.statusCode = 413; res.end(); req.resume(); return; }
-    handle(toWebRequest(req, `http://localhost:${port}`))
-      .then(r => writeWebResponse(r, res))
-      .catch(() => { if (!res.headersSent) res.statusCode = 500; res.end(); });
+    // Nothing in this listener may throw synchronously: the whole conversion is guarded, and every failure
+    // becomes an HTTP status on this request only, so the process keeps serving.
+    try {
+      // Reject oversized declared bodies before streaming them.
+      if (Number(req.headers['content-length'] ?? 0) > MAX_REQUEST_BYTES) return plain(res, req, 413);
+      let webReq: Request;
+      try {
+        webReq = toWebRequest(req, `http://localhost:${port}`);
+      } catch {
+        // e.g. TRACE/TRACK (forbidden by the Fetch Request constructor) or an unparsable request target
+        return KNOWN_METHODS.has(req.method ?? '') ? plain(res, req, 400) : plain(res, req, 405, { allow: 'POST' });
+      }
+      handle(webReq)
+        .then(r => writeWebResponse(r, res))
+        .catch(() => plain(res, req, 500));
+    } catch {
+      plain(res, req, 500);
+    }
   };
 }
+
+/** Methods the Fetch Request constructor accepts; anything else is answered 405 before conversion. */
+const KNOWN_METHODS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH']);
 
 export async function start(port = Number(process.env.PORT ?? 8787), host = process.env.HOST ?? '127.0.0.1') {
   const curriculum = await embeddedCurriculum(); // fails closed on a manifest mismatch

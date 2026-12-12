@@ -6,8 +6,6 @@ import type { Bundle, Curriculum } from './bundle.js';
 
 export const SERVER_NAME = 'openkubes-academy';
 export const SERVER_VERSION = '0.1.0';
-/** Upper bound for one serialized tool result (the largest real result is far below this). */
-export const MAX_RESULT_BYTES = 256 * 1024;
 
 export const TOOL_NAMES = [
   'get_curriculum_info', 'list_chapters', 'get_lesson', 'get_flashcards', 'get_quiz',
@@ -25,11 +23,9 @@ the answer: ask the learner first, reveal it afterwards. Learner progress is not
 type Json = Record<string, unknown>;
 type Result = { content: { type: 'text'; text: string }[]; structuredContent?: Json; isError?: boolean };
 
-const enc = new TextEncoder();
+// The size limit applies to the complete HTTP response and is enforced in http.ts.
 function ok(data: Json): Result {
-  const text = JSON.stringify(data);
-  if (enc.encode(text).length > MAX_RESULT_BYTES) return fail('Result exceeds the response size limit; narrow the request.');
-  return { content: [{ type: 'text', text }], structuredContent: data };
+  return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data };
 }
 function fail(message: string): Result {
   return { content: [{ type: 'text', text: message }], isError: true };

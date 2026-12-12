@@ -10,7 +10,8 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { start } from '../src/node/server.js';
 import worker from '../src/worker/index.js';
-import { loadCurriculum, IntegrityError, TOOL_NAMES, MAX_REQUEST_BYTES } from '../src/core/index.js';
+import { loadCurriculum, IntegrityError, TOOL_NAMES, MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, createHandler } from '../src/core/index.js';
+import { connect as netConnect } from 'node:net';
 
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'dist');
 const manifestText = readFileSync(join(DIST, 'manifest.json'), 'utf8');
@@ -274,4 +275,97 @@ describe('manifest integrity', () => {
       await assert.rejects(loadCurriculum(m, t), IntegrityError);
     });
   }
+});
+
+// --- MCP-F01: request conversion never crashes the Node.js process ---------------------------------
+/** Sends a raw HTTP/1.1 request line and returns the status code (0 if the connection closed without one). */
+function raw(port: number, requestLine: string): Promise<number> {
+  return new Promise(resolve => {
+    const sock = netConnect(port, '127.0.0.1');
+    let buf = '';
+    sock.on('data', d => { buf += d.toString('latin1'); });
+    sock.on('error', () => resolve(0));
+    sock.on('close', () => resolve(Number(/^HTTP\/1\.1 (\d{3})/.exec(buf)?.[1] ?? 0)));
+    sock.end(`${requestLine}\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n`);
+  });
+}
+
+describe('MCP-F01: unexpected methods and request targets', () => {
+  const port = () => Number(new URL(node.url).port);
+  const cases: [string, string, number][] = [
+    ['TRACE (forbidden by the Fetch Request constructor)', 'TRACE /mcp HTTP/1.1', 405],
+    ['TRACE on another path', 'TRACE /healthz HTTP/1.1', 405],
+    ['PROPFIND (unknown to MCP)', 'PROPFIND /mcp HTTP/1.1', 405],
+    ['protocol-relative target "//"', 'GET // HTTP/1.1', 400],
+    ['malformed absolute target', 'POST http://[::1/mcp HTTP/1.1', 400],
+    ['asterisk target', 'OPTIONS * HTTP/1.1', 404]
+  ];
+  for (const [name, line, status] of cases) {
+    test(`${name} -> ${status}, server keeps serving`, async () => {
+      assert.equal(await raw(port(), line), status);
+      const r = await fetch(`${node.url}/healthz`);
+      assert.equal(r.status, 200);
+      const c = await connect(`${node.url}/mcp`);
+      assert.equal(((await c.callTool({ name: 'get_lesson', arguments: { lessonId: '0.1' } })) as CallResult).isError, undefined);
+      await c.close();
+    });
+  }
+  test('a burst of bad requests does not stop the process', async () => {
+    const lines = ['TRACE /mcp HTTP/1.1', 'TRACK /mcp HTTP/1.1', 'GET // HTTP/1.1', 'POST http://[::1/mcp HTTP/1.1', 'CONNECT 127.0.0.1:1 HTTP/1.1'];
+    await Promise.all(Array.from({ length: 20 }, (_, i) => raw(port(), lines[i % lines.length])));
+    assert.equal((await fetch(`${node.url}/healthz`)).status, 200);
+  });
+});
+
+// --- MCP-F02: the size limit covers the complete HTTP response body --------------------------------
+describe('MCP-F02: response size limit', () => {
+  const body = (id: number, name: string, args: Record<string, unknown>) => JSON.stringify({ jsonrpc: '2.0', id, method: 'tools/call', params: { name, arguments: args } });
+  const req = (b: string) => new Request('https://mcp.example.test/mcp', {
+    method: 'POST', body: b, headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }
+  });
+  let cur: Awaited<ReturnType<typeof loadCurriculum>>;
+  before(async () => { cur = await loadCurriculum(manifestText, texts); });
+
+  test('every real tool response is within the documented limit', async () => {
+    const h = createHandler(cur);
+    let largest = 0;
+    for (const lang of LANGS) for (const name of TOOL_NAMES) {
+      const r = await h(req(body(1, name, name === 'get_lesson' ? { lang, lessonId: '1.9' } : { lang })));
+      const n = (await r.arrayBuffer()).byteLength;
+      largest = Math.max(largest, n);
+    }
+    assert.ok(largest <= MAX_RESPONSE_BYTES, `largest response ${largest} bytes`);
+    assert.ok(largest > 10_000, 'the check measured real payloads');
+  });
+
+  test('boundary: exactly at the limit passes, one byte over is replaced by a JSON-RPC error for the same id', async () => {
+    const b = body(7, 'get_quiz', { lang: 'de' });
+    const full = new Uint8Array(await (await createHandler(cur)(req(b))).arrayBuffer());
+    // the full response contains the data twice (content text and structuredContent)
+    const doc = JSON.parse(new TextDecoder().decode(full));
+    assert.ok(doc.result.content[0].text.length > 0 && doc.result.structuredContent.questions.length > 0);
+
+    const at = await createHandler(cur, { maxResponseBytes: full.byteLength })(req(b));
+    assert.deepEqual(new Uint8Array(await at.arrayBuffer()), full, 'at the limit: unchanged');
+
+    const over = await createHandler(cur, { maxResponseBytes: full.byteLength - 1 })(req(b));
+    const overText = await over.text();
+    const err = JSON.parse(overText);
+    assert.equal(err.id, 7);
+    assert.equal(err.error.code, -32000);
+    assert.match(err.error.message, new RegExp(`larger than ${full.byteLength - 1} bytes`));
+    assert.equal(err.result, undefined, 'no partial data');
+    assert.ok(new TextEncoder().encode(overText).byteLength < full.byteLength);
+    assert.equal(over.headers.get('cache-control'), 'no-store');
+  });
+
+  test('the payload limit counts both content and structuredContent', async () => {
+    const b = body(8, 'get_references', { lang: 'en' });
+    const full = new Uint8Array(await (await createHandler(cur)(req(b))).arrayBuffer());
+    const payload = new TextEncoder().encode(JSON.stringify((JSON.parse(new TextDecoder().decode(full))).result.structuredContent)).byteLength;
+    assert.ok(full.byteLength > 2 * payload, `response ${full.byteLength} bytes vs payload ${payload}`);
+    // a limit between payload size and full size must reject: the old per-payload check would have passed it
+    const r = await createHandler(cur, { maxResponseBytes: payload + 1 })(req(b));
+    assert.equal(JSON.parse(await r.text()).error.code, -32000);
+  });
 });
