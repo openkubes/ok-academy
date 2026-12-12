@@ -91,6 +91,14 @@ def check():
             svg = f.read_text(encoding='utf-8')
             if not svg.lstrip().startswith('<svg') or re.search(r'<(image|script|foreignObject)\b|(?:href|src)=["\']https?:', svg):
                 errors.append(f'{name}: must be a self-contained SVG (no images, scripts or external references)')
+    for f in SITE.rglob('*.svg'):
+        if f.name == 'favicon.svg':
+            continue
+        svg = f.read_text(encoding='utf-8')
+        if not svg.lstrip().startswith('<svg') or re.search(r'<(image|script|foreignObject)\b|(?:href|src)=["\']https?:', svg):
+            errors.append(f'{f.relative_to(SITE)}: must be a self-contained SVG (no images, scripts or external references)')
+    if not (SITE / 'assets/hero-cube.svg').exists():
+        errors.append('missing assets/hero-cube.svg')
     for n in ['academy/academy.en.json', 'academy/academy.de.json', 'academy/manifest.json', 'config.json', 'i18n/en.json', 'i18n/de.json']:
         if not (SITE / n).exists():
             errors.append(f'missing {n}')

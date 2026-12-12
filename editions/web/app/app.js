@@ -107,10 +107,27 @@ function go(v) { if (location.hash === '#' + v) route(); else location.hash = v;
 function ring(p) {
   const c = 2 * Math.PI * 40, f = Math.min(1, p);
   return `<svg class="ring" viewBox="0 0 96 96" role="img" aria-label="${te('ringAria', { n: Math.round(f * 100) })}">
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19a7f2"/><stop offset=".5" stop-color="#1947e5"/><stop offset="1" stop-color="#7950ed"/></linearGradient></defs>
     <circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" stroke-width="9"/>
-    <circle cx="48" cy="48" r="40" fill="none" stroke="var(--acc2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${f * c} ${c}" transform="rotate(-90 48 48)"/>
+    <circle cx="48" cy="48" r="40" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${f * c} ${c}" transform="rotate(-90 48 48)"/>
     <text x="48" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${Math.round(f * 100)}%</text></svg>`;
 }
+/* Decorative chapter icons (local inline SVG, stroke icons) and accent colours, by chapter number. */
+const CH_ICON = [
+  ['var(--blue)', '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/>'],
+  ['var(--violet)', '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>'],
+  ['var(--sky)', '<path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2.5h16V17"/>'],
+  ['var(--violet)', '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3M5.3 5.3l2.1 2.1m9.2 9.2 2.1 2.1m0-13.4-2.1 2.1m-9.2 9.2-2.1 2.1"/>'],
+  ['var(--teal)', '<rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01"/>'],
+  ['var(--teal)', '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m10.8 7.2-4.6 8.6m7-8.6 4.6 8.6M7.5 18h9"/>'],
+  ['var(--orange)', '<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>'],
+  ['var(--blue)', '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4m8-4v4"/>'],
+  ['var(--orange)', '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.3 7.5 9.5 4.3-1.2 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>'],
+  ['var(--violet)', '<path d="M12 3v3m0 12v3M3 12h3m12 0h3M6.6 6.6l2.1 2.1m6.6 6.6 2.1 2.1m0-10.8-2.1 2.1m-6.6 6.6-2.1 2.1"/><circle cx="12" cy="12" r="2"/>']
+];
+const chIcon = n => { const [c, d] = CH_ICON[n % CH_ICON.length]; return `<span class="ic" style="--c:${c}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`; };
+const ICON_STREAK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f47b16" d="M12 2.5c.6 3-1.9 4.6-3.2 6.6C7.4 11.2 7 12.6 7 14a5 5 0 0 0 10 0c0-2.3-1.2-4-2.2-5.2-.2 1.3-.8 2.3-1.8 2.8.4-3.3-.3-6.6-1-9.1z"/></svg>';
+const ICON_POINTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7950ed" d="m12 2.8 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
 function chapterProgress(ch) {
   const ls = ch.lessons || [];
   if (!ls.length) return null;
@@ -134,28 +151,39 @@ function start() {
   ];
   const p = ptsToday() / goal();
   const wd = new Date().toLocaleDateString(U.locale, { weekday: 'short', day: 'numeric', month: 'short' });
+  const heroTitle = te('heroTitle').replace('OpenKubes', '<span class="hl">OpenKubes</span>');
   main.innerHTML = `
-  <h1>${te('heroTitle')}</h1>
-  <p class="lead">${te('heroLead')}</p>
+  <section class="hero" aria-labelledby="h-hero">
+    <div>
+      <p class="eyebrow">OpenKubes Operator Trainer</p>
+      <h1 id="h-hero">${heroTitle}</h1>
+      <p class="lead">${te('heroLead')}</p>
+      <div class="row"><button class="pri" id="cont" type="button">${te('continueLearning')}</button><button id="explore" type="button">${te('exploreChapters')}</button></div>
+    </div>
+    <img class="ill" src="assets/hero-cube.svg" alt="" width="480" height="360">
+  </section>
   <div class="today">
     <section class="panel" aria-labelledby="h-today">
       <div class="dayhead">${ring(p)}
-        <div><h2 id="h-today" style="font-size:24px;margin:0">${te('today')} · ${esc(wd)}</h2>
-        <p class="muted" style="margin:4px 0 0">${ptsToday() >= goal() ? te('goalDone') : te('goalLeft', { n: goal() - ptsToday() })}</p></div>
-        <div class="stats"><div><b>${streak()}</b><span>${te('streak')}</span></div><div><b>${ptsToday()}</b><span>${te('ptsToday')}</span></div></div>
+        <div><h2 id="h-today" style="font-size:22px;margin:0">${te('today')} · ${esc(wd)}</h2>
+        <p class="muted" style="margin:4px 0 0">${ptsToday() >= goal() ? te('goalDone') : te('goalLeft', { n: goal() - ptsToday() })}</p>
+        <div class="stats"><div>${ICON_STREAK}<b>${streak()}</b><span>${te('streak')}</span></div><div>${ICON_POINTS}<b>${ptsToday()}</b><span>${te('ptsToday')}</span></div></div></div>
       </div>
       <ul class="tasks">${tasks.map((x, i) => `<li class="${x.done ? 'done' : ''}"><i class="dot" aria-hidden="true"></i><span>${esc(x.t)} <small class="muted">${x.m ? '· ' + esc(x.m) : ''}</small></span><button data-task="${i}">${esc(x.btn)}</button></li>`).join('')}</ul>
     </section>
     <section aria-labelledby="h-ch">
-      <h2 id="h-ch">${te('chapters')}</h2>
+      <h2 id="h-ch" class="sechead" tabindex="-1"><img src="favicon.svg" alt="" width="26" height="26">${te('chapters')}</h2>
       <div class="chaps">${D.chapters.map(c => { const pr = chapterProgress(c); return `
-        <a class="chap ${pr === null ? 'ph' : ''}" href="#lernen" data-ch="${c.n}">
-          <span class="muted" style="font-size:13px">${te('chapter')} ${c.n} · ${pr === null ? te('placeholder') : pr + ' %'}</span>
+        <a class="chap" href="#lernen" data-ch="${c.n}">
+          ${chIcon(c.n)}
+          <span class="meta">${te('chapter')} ${c.n} ${pr === null ? `<span class="st ph">${te('placeholder')}</span>` : `<span class="st av">${te('available')}</span> · ${pr} %`}</span>
           <h3>${esc(c.title)}</h3>
-          ${pr === null ? `<span class="muted" style="font-size:13px">${te('objectivesSet')}</span>` : `<div class="bar"><i style="width:${pr}%"></i></div>`}
+          ${pr === null ? `<span class="obj">${te('objectivesSet')}</span>` : `<div class="bar"><i style="width:${pr}%"></i></div>`}
         </a>`; }).join('')}</div>
     </section>
   </div>`;
+  document.getElementById('cont').onclick = () => main.querySelector('[data-task="0"]').click();
+  document.getElementById('explore').onclick = () => { const h = document.getElementById('h-ch'); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); };
   main.querySelectorAll('[data-task]').forEach(b => b.onclick = () => {
     const x = tasks[+b.dataset.task];
     if (x.les) { cur.l = x.les; cur.ch = +x.les.split('.')[0]; }

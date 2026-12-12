@@ -3,5 +3,5 @@ curriculum: 0.2.1        # content: lessons, practice, contracts texts, maturity
 bundleFormat: 1          # shape of dist/academy.<lang>.json
 progressSchema: 1        # schemas/progress.schema.json  (openkubes.academy/progress/v1)
 evidenceSchema: 0        # schemas/evidence.schema.json  (draft, not implemented)
-webEdition: 0.3.3        # editions/web: the static app (Claude Artifact = Web Edition)
+webEdition: 0.4.0        # editions/web: the static app (Claude Artifact = Web Edition)
 asOf: 2026-12-12         # content as-of date shown to learners
