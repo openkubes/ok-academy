@@ -45,7 +45,8 @@ Commands appear only where an action contract records a verified mapping (19 Mak
 | Run | Result |
 | --- | --- |
 | 48989488505 (dry run) | `build` success (gates, 93 + 52 tests, bundle stored); `deploy` skipped as intended |
-| 48991269657, attempt 1 | `build` success: release gate allowed the live deployment of `1c2c3c2`; CI gate found academy run 48987430232 with `validate` and `mcp` green; 93 + 52 tests passed. `deploy` failed in the step that reads the workers.dev URL ("no workers.dev URL in the deploy output"); see DM-03 |
+| 48991269657, attempt 1 | `build` success: release gate allowed the live deployment of `1c2c3c2`; CI gate found academy run 48987430232 with `validate` and `mcp` green; 93 + 52 tests passed. `deploy` (job 150686349930) failed: `CLOUDFLARE_API_TOKEN` was empty at runtime, and Wrangler reported "In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN environment variable". The step then stopped at the URL check ("no workers.dev URL in the deploy output") because the pipeline did not pass on Wrangler's exit code (DM-03). Nothing was deployed. Cause confirmed independently by GPT and in the job log |
+| Fix | both environment secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) set correctly in the GitHub environment `mcp-cloudflare`; no code change |
 | 48991269657, attempt 2 (deploy re-run) | `deploy` success: bundle checksum `eeec1972…08354ac` verified (`sha256sum -c` OK), uploaded without re-bundling, version `763645ea-e2bd-4bc5-aaa8-7a69bebf2ba4`, URL `https://openkubes-academy-mcp.ak-c3b.workers.dev` |
 
 **Public smoke test** (`scripts/smoke.mjs`, official MCP client, run 48991269657 attempt 2): the first
@@ -66,6 +67,10 @@ GPT tested the endpoint through the native ChatGPT integration: all nine tools r
 curriculum version 0.2.1 and the bundle checksums above confirmed, and eight content comparisons of selected
 answers against the versioned `dist/` files successful. Recorded as reported by the Product Owner; the
 detailed record is GPT's.
+
+**ChatGPT plugin 1.0.1:** installed successfully with the official OpenKubes logo; plugin identity and MCP
+endpoint unchanged; logo confirmed in the user interface. This was a cosmetic update. **A new MCP call after
+this update is still pending.**
 
 ## Claude native MCP qualification (Claude, 2026-12-12)
 
@@ -122,6 +127,6 @@ Separate, approved work package.
 | --- | --- | --- |
 | DM-01 | MCP core (editorial) | `get_curriculum_info` returns the bundle checksums under `integrity.bundles` without naming the algorithm (the manifest field is `sha256`); add `integrity.algorithm: "sha256"` with a test. |
 | DM-02 | Curriculum text (editorial) | The release-binding text ("… enthält v0.1 keine Live-Labs" / "… v0.1 …") and the status of lab level A ("In v0.1 enthalten") still name the first prototype; fix in curriculum 0.2.2 (EN and DE). |
-| DM-03 | Deployment workflow | The deploy step pipes `wrangler deploy` into `tee` without `pipefail`, so in attempt 1 of run 48991269657 a Wrangler failure surfaced only as "no workers.dev URL in the deploy output". Add `set -o pipefail` so Wrangler's own error and exit code are shown. |
+| DM-03 | Deployment workflow (hardening) | The deploy step pipes `wrangler deploy` into `tee` without `pipefail`. In attempt 1 of run 48991269657 Wrangler's error (missing `CLOUDFLARE_API_TOKEN`) was visible in the log, but its non-zero exit code was not passed on, so the step failed only later at the URL check. Add `set -o pipefail` (or check Wrangler's exit status) so the step fails at the Wrangler call itself. Separate workflow hardening; no functional impact on the successful deployment. |
 | DM-04 | Privacy | "Last updated" of the privacy notice after the open legal review. |
 | — | Repository | Earlier deferred items (second code owner and required approvals, Node.js 20 action deprecation, deleting merged branches) remain open. |
