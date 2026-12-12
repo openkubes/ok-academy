@@ -62,6 +62,23 @@ def check():
     for ref in re.findall(r'url\(\.\./([^)]+)\)', (SITE / 'app/fonts.css').read_text()):
         if not (SITE / ref).exists():
             errors.append(f'app/fonts.css: missing {ref}')
+    # favicons: referenced in the head, present, local, and of the expected type and size
+    icons = {'favicon.svg': ('icon', 'image/svg+xml', None), 'favicon-32.png': ('icon', 'image/png', (32, 32)),
+             'apple-touch-icon.png': ('apple-touch-icon', None, (180, 180))}
+    for name, (rel, mime, size) in icons.items():
+        if not re.search(rf'<link rel="{rel}" href="{re.escape(name)}"' + (rf' type="{re.escape(mime)}"' if mime else ''), idx):
+            errors.append(f'index.html: missing <link rel="{rel}" href="{name}">')
+        f = SITE / name
+        if not f.exists():
+            errors.append(f'missing {name}')
+        elif size:
+            b = f.read_bytes()
+            if b[:8] != b'\x89PNG\r\n\x1a\n' or (int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')) != size:
+                errors.append(f'{name}: not a {size[0]}x{size[1]} PNG')
+        else:
+            svg = f.read_text(encoding='utf-8')
+            if not svg.lstrip().startswith('<svg') or re.search(r'<(image|script|foreignObject)\b|(?:href|src)=["\']https?:', svg):
+                errors.append(f'{name}: must be a self-contained SVG (no images, scripts or external references)')
     for n in ['academy/academy.en.json', 'academy/academy.de.json', 'academy/manifest.json', 'config.json', 'i18n/en.json', 'i18n/de.json']:
         if not (SITE / n).exists():
             errors.append(f'missing {n}')
