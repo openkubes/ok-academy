@@ -163,13 +163,21 @@ actions:
   wl-bootstrap:
     title: Workload-Bereich vorbereiten
     prerequisites:
-    - Workload-Workspace
-    - Workload vom Administrator autorisiert; Digest in day0.yaml
+    - Workload-Workspace, gebunden an den abgeschlossenen Management-Nachweis
+    - Workload vom Management aus autorisiert; Administrator-Digest in day0.yaml eingetragen
+    - Management bereits gehärtet (globale BYOH-RBAC) und Guard bereit
+    - Workload-Namespace neu oder leer (keine Cluster, keine Host-Enrollments); Lifecycle-Sperre frei, wenn der
+      Namespace angelegt wird
     outcome:
-    - Workload-Bereich im Management (Namespace und eingeschränkte Rechte)
+    - Namespace für den Workload und seine eingeschränkten BYOH-Rechte für die Inventar-Hosts
+    - Bootstrap-Nachweis mit dem verifizierten Workload-Bereich
     invariants:
+    - Getippte Bestätigung von Namespace und eingeschränkten Rechten
+    - Geänderter Bereich oder geänderte Management-Identität führen zu STOP
+    - Der Namespace wird einmalig angelegt, über den Administrator-Anfrageweg unter der Lifecycle-Sperre
     - Eingaben ausschließlich aus Workspace-Dateien
     validation:
+    - Erneutes Ausführen auf einem fertigen Bereich meldet BOOTSTRAP PASS und ändert nichts
     - Vor make reserve erforderlich
   reserve:
     title: Reservieren

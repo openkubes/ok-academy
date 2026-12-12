@@ -1,8 +1,11 @@
 // Acceptance: no content of trainer v0.2.0 is lost. The web edition, fed only from the built bundles, presents
 // every v0.2.0 item under the same id. An item may differ from v0.2.0, and an item may be new, only if
-// tests/fixtures/content-changes.json lists it with its reason (review finding). Unlisted differences fail.
+// tests/fixtures/content-changes.json lists it with its finding, the fields allowed to change and the SHA-256 of the
+// approved new value per language. Any other or later edit of an approved id fails until the list is updated on purpose
+// (node tests/test_v020_roundtrip.mjs --record rewrites fields and hashes, keeping the findings).
 // Always expected: neutral maturity ids, adapter ids, app version, audience label, legal/storage texts.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { adapt } = require('../editions/web/app/adapt.js');
@@ -16,23 +19,42 @@ const CAP_IDS = ['cli-talos-kubevirt-up', 'byoh-lifecycle-make', 'byoh-standalon
 const allow = rd('tests/fixtures/content-changes.json');
 const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])])) : v;
 const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
-let ok = 0, changed = 0, added = 0, fail = 0;
+const RECORD = process.argv.includes('--record');
+const sha = v => crypto.createHash('sha256').update(JSON.stringify(canon(v))).digest('hex');
+const diffFields = (a, b) => (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a))
+  ? [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => !same(a[k], b[k])).sort() : ['value'];
+let ok = 0, changed = 0, added = 0, fail = 0, LANG = '';
 const usedChanged = new Set(), usedAdded = new Set();
+const rec = { changed: {}, added: {} };
 function item(key, now, before) {
   if (now === undefined) { fail++; console.error('LOST', key); return; }
   if (same(now, before)) { ok++; return; }
-  if (allow.changed[key]) { changed++; usedChanged.add(key); return; }
-  fail++; console.error('UNLISTED CHANGE', key);
+  const fields = diffFields(now, before), e = allow.changed[key];
+  if (RECORD) { const r = rec.changed[key] ||= { finding: e?.finding || 'UNSET', fields: [], sha256: {} };
+    r.fields = [...new Set([...r.fields, ...fields])].sort(); r.sha256[LANG] = sha(now); return; }
+  if (!e) { fail++; console.error('UNLISTED CHANGE', key); return; }
+  const bad = fields.filter(f => !e.fields.includes(f));
+  if (bad.length) { fail++; console.error('CHANGE OUTSIDE APPROVED FIELDS', key, bad.join(',')); return; }
+  if (e.sha256?.[LANG] !== sha(now)) { fail++; console.error('CHANGED AFTER APPROVAL (hash differs)', key, LANG); return; }
+  changed++; usedChanged.add(key);
 }
-function extra(key) { if (allow.added[key]) { added++; usedAdded.add(key); } else { fail++; console.error('UNLISTED ADDITION', key); } }
+let NOWITEM = null;
+function extra(key) {
+  const e = allow.added[key];
+  if (RECORD) { const r = rec.added[key] ||= { finding: e?.finding || 'UNSET', sha256: {} }; r.sha256[LANG] = sha(NOWITEM); return; }
+  if (!e) { fail++; console.error('UNLISTED ADDITION', key); return; }
+  if (e.sha256?.[LANG] !== sha(NOWITEM)) { fail++; console.error('ADDED ITEM CHANGED AFTER APPROVAL (hash differs)', key, LANG); return; }
+  added++; usedAdded.add(key);
+}
 function byId(list, fixture, kind, lang, idf = x => x.id) {
   const now = new Map(list.map(x => [idf(x), x]));
   for (const x of fixture) item(`${kind}.${idf(x)}`, now.get(idf(x)), x);
   const known = new Set(fixture.map(idf));
-  for (const x of list) if (!known.has(idf(x))) extra(`${kind}.${idf(x)}`);
+  for (const x of list) if (!known.has(idf(x))) { NOWITEM = x; extra(`${kind}.${idf(x)}`); }
 }
 const config = rd('editions/web/config.json');
 for (const lang of ['en', 'de']) {
+  LANG = lang;
   const fx = n => rd(`tests/fixtures/v0.2.0/${lang}/${n}.json`);
   const V = adapt(rd(`dist/academy.${lang}.json`), rd(`editions/web/i18n/${lang}.json`), config);
   const fm = fx('meta');
@@ -70,6 +92,26 @@ for (const lang of ['en', 'de']) {
   const flow0 = { management: ['init', 'bootstrap', 'status'], administrator: ['commission', 'authorize'],
     workload: ['init', 'reserve', 'enroll', 'provision', 'register-guard', 'protect', 'lifecycle-status'], day2: ['scale-out', 'upgrade', 'reset', 'destroy'] };
   for (const ln of V.flow) item(`flow.${ln.phase}`, ln.steps, flow0[ln.phase]);
+  // Explicit command-mapping assertions (not covered by the allowlist): the exact copyable Make commands,
+  // each verified against the pinned ok-lab commit, and no ok CLI mapping at all.
+  const MAKE = { 'mgmt-init': 'make init WORKSPACE=~/openkubes/mgmt', 'mgmt-bootstrap': 'make bootstrap', 'mgmt-status': 'make status',
+    'mgmt-destroy': 'make destroy', commission: 'make commission', authorize: 'make authorize WORKLOAD=<workspace>',
+    'wl-init': 'make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt', 'wl-bootstrap': 'make bootstrap',
+    reserve: 'make reserve', enroll: 'make enroll', provision: 'make provision', 'register-guard': 'make register-guard',
+    protect: 'make protect', 'lifecycle-status': 'make lifecycle-status', 'scale-out': 'make scale-out', upgrade: 'make upgrade',
+    reset: 'make reset', destroy: 'make destroy', 'scale-in': 'make scale-in' };
+  const verifiedMake = Object.fromEntries(V.actions.actions.map(a => [a.id, a.verified['make-oklab']]));
+  if (same(verifiedMake, MAKE)) ok++; else { fail++; console.error('MAKE MAPPINGS DIFFER', lang, JSON.stringify(verifiedMake)); }
+  const okMapped = V.actions.actions.filter(a => a.verified['ok-cli'] !== null).map(a => a.id);
+  if (okMapped.length === 0) ok++; else { fail++; console.error('OK CLI MAPPINGS PRESENT', lang, okMapped.join(',')); }
+  const make = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'make-oklab');
+  if (make.interface.ref === 'a651bf345744df148cfb7f6dc88de6dc4e3e4f59' && make.interface.qualifiedRelease === null) ok++;
+  else { fail++; console.error('MAKE INTERFACE REFERENCE DIFFERS', lang); }
+}
+if (RECORD) {
+  const out = { ...allow, changed: Object.fromEntries(Object.entries(rec.changed).sort()), added: Object.fromEntries(Object.entries(rec.added).sort()) };
+  fs.writeFileSync(R + 'tests/fixtures/content-changes.json', JSON.stringify(out, null, 1) + '\n');
+  console.log(`recorded ${Object.keys(rec.changed).length} changed and ${Object.keys(rec.added).length} added items`); process.exit(0);
 }
 for (const k of Object.keys(allow.changed)) if (!usedChanged.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not changed)', k); }
 for (const k of Object.keys(allow.added)) if (!usedAdded.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not added)', k); }

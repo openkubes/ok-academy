@@ -235,7 +235,7 @@ OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sicht
 - BYOH setzt voraus, dass Hosts bereits existieren. Wer sie anlegt, ist nicht Aufgabe des Kubernetes-Lebenszyklus.
 - Die Host-Vorbereitung soll anbieterneutral sein, damit dieselben Schritte bei Scaleway, Hetzner oder im eigenen Rechenzentrum funktionieren.
 - Die Stilllegung in OpenKubes betrifft nur Kubernetes. Workload- und Management-Abbau entfernen Cluster, Enrollments, Reservierungen und die Management-Laufzeit, nie die Hosts oder die Infrastruktur.
-- **Host-Wiederverwendung:** Ein Reset bereinigt und verifiziert die Hosts und gibt sie frei, sodass dieselben Hosts einen neuen Workload aufnehmen können.
+- **Host-Wiederverwendung:** Ein Reset (nativer Reset, gründliche Bereinigung, Prüfung auf saubere Hosts) hinterlässt die Hosts bereinigt und verifiziert, sodass sie einen neuen Workload aufnehmen können. Ein Reset gibt ihre Reservierungen nicht frei: Erfasste Reservierungen gibt erst der Workload-Abbau frei, nachdem Cluster und Enrollments entfernt sind.
 - **Stilllegung eines Enrollments:** beendet das BYOH-Enrollment eines Hosts. Sie gehört zum Workload-Abbau und verhindert nicht grundsätzlich, denselben Host später über eine neue Reservierung und ein neues Enrollment wieder aufzunehmen.
 - Ob die darunterliegende Infrastruktur entfernt wird, entscheidet und verantwortet ihr Betreiber getrennt. Eine vollständige Clean-State-Abnahme umfasst dann beide Ebenen, mit Nachweis.
 
@@ -841,16 +841,23 @@ Phase: workload · Rolle: Operator · Reife: Implementiert
 Befehle: make-oklab: `make bootstrap`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
-- Workload-Workspace
-- Workload vom Administrator autorisiert; Digest in day0.yaml
+- Workload-Workspace, gebunden an den abgeschlossenen Management-Nachweis
+- Workload vom Management aus autorisiert; Administrator-Digest in day0.yaml eingetragen
+- Management bereits gehärtet (globale BYOH-RBAC) und Guard bereit
+- Workload-Namespace neu oder leer (keine Cluster, keine Host-Enrollments); Lifecycle-Sperre frei, wenn der Namespace angelegt wird
 
 Ergebnis:
-- Workload-Bereich im Management (Namespace und eingeschränkte Rechte)
+- Namespace für den Workload und seine eingeschränkten BYOH-Rechte für die Inventar-Hosts
+- Bootstrap-Nachweis mit dem verifizierten Workload-Bereich
 
 Invarianten:
+- Getippte Bestätigung von Namespace und eingeschränkten Rechten
+- Geänderter Bereich oder geänderte Management-Identität führen zu STOP
+- Der Namespace wird einmalig angelegt, über den Administrator-Anfrageweg unter der Lifecycle-Sperre
 - Eingaben ausschließlich aus Workspace-Dateien
 
 Prüfvertrag:
+- Erneutes Ausführen auf einem fertigen Bereich meldet BOOTSTRAP PASS und ändert nichts
 - Vor make reserve erforderlich
 
 *Quellen: ok-lab-a651bf3*

@@ -235,7 +235,7 @@ OpenKubes separates infrastructure from Kubernetes. In the Scaleway lab this is 
 - BYOH assumes that hosts already exist. Who creates them is not the job of the Kubernetes lifecycle.
 - Host preparation is meant to be provider-neutral, so the same steps work at Scaleway, Hetzner or in your own data centre.
 - Decommissioning in OpenKubes covers Kubernetes only. Workload destroy and management destroy remove clusters, enrollments, reservations and the management runtime, never the hosts or the infrastructure.
-- **Host reuse:** a reset cleans and verifies the hosts and releases them, so the same hosts can serve a new workload.
+- **Host reuse:** a reset (native reset, hard clean, clean-host verification) leaves the hosts clean and verified, so they can serve a new workload. A reset does not release their reservations: recorded reservations are released only by workload destroy, after the Cluster and its enrollments are gone.
 - **Enrollment retirement:** ends a host's BYOH enrollment. It is part of workload destroy and does not in principle prevent enrolling the same host again later through a new reservation and enrollment.
 - Whether the underlying infrastructure is removed is a separate decision and responsibility of whoever operates it. A full clean-state acceptance then covers both layers, with evidence.
 
@@ -841,16 +841,23 @@ Phase: workload · Role: Operator · Maturity: Implemented
 Commands: make-oklab: `make bootstrap`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
 
 Prerequisites:
-- Workload workspace
-- Workload authorized by the administrator; its digest in day0.yaml
+- Workload workspace bound to the completed management receipt
+- Workload authorized from management; its administrator digest recorded in day0.yaml
+- Management already hardened (global BYOH RBAC) and Guard ready
+- Workload namespace new or empty (no Clusters, no host enrollments); lifecycle slot idle when the namespace is created
 
 Outcome:
-- Workload scope in management (namespace and scoped permissions)
+- Namespace for the workload and its scoped BYOH grants for the inventory hosts
+- Bootstrap receipt recording the verified workload scope
 
 Invariants:
+- Typed confirmation of the namespace and its scoped grants
+- A changed scope or management identity leads to STOP
+- The namespace is created once, through the administrator request path under the lifecycle slot
 - Inputs only from workspace files
 
 Validation:
+- Re-running on a ready scope prints BOOTSTRAP PASS and changes nothing
 - Required before make reserve
 
 *Sources: ok-lab-a651bf3*
