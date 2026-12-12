@@ -8,7 +8,8 @@
   "F-04": "Maturity aligned: BYOH CLI experimental, Universal Installer experimental, management reinstall implemented, multi-cluster experimental",
   "F-05": "Make mappings bound to ok-lab commit a651bf3 (interface reference, not a qualified release); workload bootstrap step verified at that commit",
   "F-06": "Workspace-specific destroy: workload destroy vs management destroy (mgmt-destroy)",
-  "F-07": "Reset (clean, verified, reusable hosts) distinguished from reservation release (only workload destroy)"
+  "F-07": "Reset (clean, verified, reusable hosts) distinguished from reservation release (only workload destroy)",
+  "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)"
  },
  "changed": {
   "action.destroy": {
@@ -484,6 +485,16 @@
    "sha256": {
     "en": "946724ff39185fbd82616b36ccde87dc805148f273c4e597f112721a0480eb9d",
     "de": "99b79ab87ad5020aa70e93f529c92034cd31b4e62e9f54c4cf1fe3d036896568"
+   }
+  },
+  "ui.heroTitle": {
+   "finding": "WE-0.4.1",
+   "fields": [
+    "value"
+   ],
+   "sha256": {
+    "en": "2b73c256dfcb4a8bcff73f17a7123f160fbc387dedb6b77e4c9179b2d57f67ec",
+    "de": "2b73c256dfcb4a8bcff73f17a7123f160fbc387dedb6b77e4c9179b2d57f67ec"
    }
   }
  },

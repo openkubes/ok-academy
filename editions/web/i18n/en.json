@@ -17,7 +17,7 @@
  "loading": "Loading content … {a}/{b}",
  "loadFail": "The content could not be loaded. To run locally, open it through a web server (e.g. python3 -m http.server), not by double-clicking.",
  "footer": "OpenKubes Academy – Learn. Practice. Operate. Validate. · Prototype v{v}, as of {d}. The trainer follows actual product maturity; commands for planned capabilities are not anticipated.",
- "heroTitle": "Become confident in the OpenKubes lifecycle.",
+ "heroTitle": "OpenKubes Operator Training",
  "heroLead": "Chapters 0 and 1 are complete. Chapters 2–9 show learning objectives and will be filled as the corresponding capabilities are qualified.",
  "today": "Today",
  "goalDone": "Daily goal reached.",

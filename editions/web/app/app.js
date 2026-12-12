@@ -155,7 +155,7 @@ function start() {
   main.innerHTML = `
   <section class="hero" aria-labelledby="h-hero">
     <div>
-      <p class="eyebrow">OpenKubes Operator Trainer</p>
+      <p class="eyebrow">OpenKubes Academy</p>
       <h1 id="h-hero">${heroTitle}</h1>
       <p class="lead">${te('heroLead')}</p>
       <div class="row"><button class="pri" id="cont" type="button">${te('continueLearning')}</button><button id="explore" type="button">${te('exploreChapters')}</button></div>
