@@ -1,5 +1,5 @@
 # Independent versions. Bump each one only when its own thing changes.
-curriculum: 0.2.0        # content: lessons, practice, contracts texts, maturity register
+curriculum: 0.2.1        # content: lessons, practice, contracts texts, maturity register
 bundleFormat: 1          # shape of dist/academy.<lang>.json
 progressSchema: 1        # schemas/progress.schema.json  (openkubes.academy/progress/v1)
 evidenceSchema: 0        # schemas/evidence.schema.json  (draft, not implemented)

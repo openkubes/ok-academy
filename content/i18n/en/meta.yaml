@@ -19,8 +19,8 @@ labLevels:
     status: Included in this version
   B:
     name: Local infrastructure
-    text: VMs on your own machine. For the full BYOH lifecycle currently conceivable only on AMD64 machines; ARM64
-      is not qualified.
+    text: VMs on your own machine. For the full BYOH lifecycle only on AMD64 machines (the supported host architecture);
+      ARM64 is not qualified.
     status: Not included
   C:
     name: Cloud or user-provided infrastructure

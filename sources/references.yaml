@@ -3,7 +3,7 @@ sources:
 - id: ok241-plan
   kind: internal-doc
   title: OK-241 Operator UX Plan (canonical Make interface, work packages)
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-07'
 - id: ok241-ux-contract
   kind: repository
@@ -14,42 +14,42 @@ sources:
 - id: ok241-wp1
   kind: internal-doc
   title: 'OK-241 WP-1 handoff: workspace kinds and receipt-derived pins'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-07'
 - id: ok241-wp2
   kind: internal-doc
   title: 'OK-241 WP-2 handoff: Guard UID checkpoints, nothing adopted'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-07'
 - id: ok241-wp3
   kind: internal-doc
   title: 'OK-241 WP-3 handoff: host key pinning, management host preparation'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-08'
 - id: ok241-wp4
   kind: internal-doc
   title: 'OK-241 WP-4 handoff: release locks, hash-locked venv, pinned tools'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-08'
 - id: ok241-wp5
   kind: internal-doc
   title: 'OK-241 WP-5 handoff: operator inputs from workspace files only'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-09'
 - id: ga-blocker-b1
   kind: internal-doc
   title: 'OK-241 GA blocker B-1: Workload Upgrade'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-10'
 - id: ga-blocker-s1
   kind: internal-doc
   title: 'OK-241 GA blocker S-1: scaled workload lifecycle'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-10'
 - id: scaleway-ops-gap
   kind: internal-doc
   title: 'Scaleway ops guide: inventory and gap analysis'
-  location: 'Internal engineering record (not public)'
+  location: Internal engineering record (not public)
   asOf: '2026-12-10'
 - id: po-2026-11-release
   kind: po-decision
@@ -69,5 +69,17 @@ sources:
 - id: po-academy-2026-12-12
   kind: po-decision
   title: 'Product Owner: OpenKubes Academy architecture decision and migration GO'
+  location: Product Owner decision record (not yet in a repository)
+  asOf: '2026-12-12'
+- id: ok-lab-a651bf3
+  kind: repository
+  title: OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md,
+    tests)
+  location: openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907)
+  asOf: '2026-12-12'
+  note: Verifiable Make interface reference. Not a qualified runtime release.
+- id: po-2026-12-12-content-review
+  kind: po-decision
+  title: 'Product Owner: content review findings F-01 to F-06 and maturity classification'
   location: Product Owner decision record (not yet in a repository)
   asOf: '2026-12-12'

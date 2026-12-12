@@ -17,15 +17,16 @@ def add(path, text):
 CASES = {
     'invented ok-cli command shown as executable': mutate('content/i18n/en/contracts.yaml', '    scale-out: not defined yet', '    scale-out: ok scale-out'),
     'command mapping on a planned adapter': mutate('contracts/adapters/ok-cli.yaml', 'commands: {}', "commands:\n  mgmt-init: {command: ok init, interface: x, sources: [po-2026-12-11], verifiedRelease: null}"),
-    'mapping bound to an unqualified release': mutate('contracts/adapters/make-oklab.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-lab-ok241-candidate'),
+    'mapping bound to an unqualified release': mutate('contracts/adapters/make-oklab.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-lab-a651bf3'),
     'missing German practice text': mutate('content/i18n/de/practice.yaml', '  c36:', '  c99:'),
     'missing lesson translation file': lambda r: (r / 'content/lessons/de/1.9-the-byoh-lifecycle-at-a-glance.md').unlink(),
-    'lab on an unqualified release': add('labs/l1.yaml', 'id: l1\nchapter: 5\nrelease: ok-lab-ok241-candidate\nactions: [protect]\nvalidation: [{id: v1, check: guard-denial}]\nsources: [ok241-plan]\n'),
+    'lab on an unqualified release': add('labs/l1.yaml', 'id: l1\nchapter: 5\nrelease: ok-lab-a651bf3\nactions: [protect]\nvalidation: [{id: v1, check: guard-denial}]\nsources: [ok241-plan]\n'),
     'unknown provenance source': mutate('contracts/actions.yaml', '  - ga-blocker-b1', '  - nowhere'),
-    'answer that is not an option': mutate('content/practice/practice.yaml', 'answer: d', 'answer: z'),
+    'answer that is not an option': mutate('content/practice/practice.yaml', 'answer: c', 'answer: z'),
     'duplicate id': mutate('content/practice/practice.yaml', '- id: c02', '- id: c01'),
     'unknown maturity in lesson callout': mutate('content/lessons/en/0.1-what-is-openkubes.md', '> [!experimental]', '> [!beta]'),
     'maturity register without source': mutate('maturity/capabilities.yaml', "  sources:\n  - po-2026-11-release", '  sources: []'),
+    'command mappings without a commit reference': mutate('contracts/adapters/make-oklab.yaml', 'ref: a651bf345744df148cfb7f6dc88de6dc4e3e4f59', 'ref: OK-241 candidate'),
     'edition texts out of parity': mutate('editions/web/i18n/de.json', '"tip":', '"tipp":'),
 }
 failed = 0

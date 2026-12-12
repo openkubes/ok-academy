@@ -107,7 +107,7 @@ ch9:
   title: Teardown & clean state
   objectives:
     ch9.o1: Tear down and deregister a workload
-    ch9.o2: Remove the infrastructure completely
+    ch9.o2: 'Hand over the hosts: reuse them, or have their owner remove the infrastructure'
     ch9.o3: Prove the clean state
   topics:
     ch9.t1: Clean state

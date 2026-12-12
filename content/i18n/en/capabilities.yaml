@@ -6,7 +6,7 @@ cli-talos-kubevirt-up:
 byoh-lifecycle-make:
   area: BYOH
   name: Lifecycle via OKLab (Make)
-  note: Operator UX Contract; GA qualification in progress (OK-241)
+  note: Operator UX Contract; interface reference ok-lab a651bf3; GA qualification in progress
 byoh-standalone-management:
   area: BYOH
   name: Standalone management bootstrap
@@ -34,11 +34,16 @@ byoh-scale-in:
 byoh-management-reinstall:
   area: BYOH
   name: Management cluster teardown and reinstall
-  note: Gap IG-14
+  note: Teardown (make destroy in the management workspace) and reinstall implemented with tests; not qualified;
+    formal IG-14 closure not confirmed
 byoh-multi-workload:
   area: BYOH
   name: Several workloads on one management cluster
-  note: 'Two workspaces on one management demonstrated; first run: two 1+1 clusters'
+  note: Several workloads on one management cluster; multi-cluster lifecycle as a whole remains experimental
+byoh-coordinated-destroy:
+  area: BYOH
+  name: Coordinated workload destroy
+  note: One lifecycle claim; sibling workloads verified unchanged; implemented with tests, not qualified
 byoh-ha-3-2:
   area: BYOH
   name: HA topology 3+2
@@ -46,15 +51,17 @@ byoh-ha-3-2:
 byoh-arm64-hosts:
   area: BYOH
   name: ARM64 hosts
-  note: Not qualified for the full lifecycle; the incompatible component is still to be identified
+  note: AMD64 is the supported host architecture; ARM64 is not qualified for the full lifecycle; the incompatible
+    component is still to be identified
 cli-byoh-commands:
   area: CLI
   name: ok init / ok up / ok status / ok down / ok recover for BYOH
-  note: Reuses OKLab as engine, backwards compatible
+  note: Integration implemented and in qualification; no command mappings yet
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signed OCI release)
-  note: PoC complete; production trust root empty, no published release
+  note: PoC complete; OKLab runs from the verified installer release contract in development; production trust root
+    empty, no published release
 ops-audit-collector:
   area: Operations
   name: Audit with off-host collector

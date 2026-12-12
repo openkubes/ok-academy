@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.2.0 · Stand 2026-12-12 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.2.1 · Stand 2026-12-12 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -33,7 +33,7 @@ Die Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Co
 - **Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.
 - **Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt.
 
-> **Reife: Experimentell:** „One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI ist geplant.
+> **Reife: Experimentell:** „One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI wird integriert und qualifiziert (experimentell).
 
 *Quellen: po-2026-12-11*
 
@@ -51,7 +51,7 @@ Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talo
 
 Das Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes.
 
-> **Reife: Implementiert:** BYOH ist in OKLab implementiert und wird über Make bedient. Die Qualifizierung für GA läuft (OK-241). Die BYOH-Bedienung über `ok init` → `ok up` ist geplant und soll OKLab als Engine wiederverwenden.
+> **Reife: Implementiert:** BYOH ist in OKLab implementiert und wird über Make bedient. Die Qualifizierung für GA läuft (OK-241). Die BYOH-Bedienung über `ok init` → `ok up` ist auf OKLab als Engine implementiert und wird qualifiziert (experimentell); dieses Curriculum ordnet ihre Befehle noch nicht zu.
 
 Dieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil.
 
@@ -64,7 +64,9 @@ OpenKubes trennt bewusst zwei Rollen. Die Trennung ist kein Formalismus, sondern
 - **Operator:** legt Workspaces an, bringt den Management-Cluster hoch, nimmt Hosts auf, provisioniert und schützt Workload-Cluster, liest Status und baut zurück.
 - **Administrator:** legt einmalig die Reservierungsautorität an (`commission`) und versiegelt für jeden Workload, welche Hosts und welche Absicht autorisiert sind (`authorize`).
 
-Administrator-Schritte verlangen eine eigene, ausdrückliche Bestätigung. Ein Operator kann sie nicht nebenbei mit erledigen.
+Administrator-Schritte verlangen eine eigene, ausdrückliche Bestätigung. Technisch durchgesetzt ist das Ergebnis: commission und authorize erzeugen versiegelte Nachweise, deren Digests die Workload-Schritte prüfen.
+
+Der Abbau des Managements erfolgt aus dem Management-Workspace durch alle, die Zugang zu ihm und zum Management-Host haben (Rolle „Operator (Management)“). Das vom täglichen Betrieb zu trennen ist eine organisatorische Regel, keine technische Prüfung.
 
 In Kapitel 1 sehen Sie, an welchen Stellen genau diese Rollen ineinandergreifen.
 
@@ -90,10 +92,10 @@ Die Übersicht aller Fähigkeiten mit ihrem aktuellen Reifegrad finden Sie im Be
 Einige Prinzipien ziehen sich durch den gesamten Lebenszyklus. Wer sie verstanden hat, kann viele Situationen richtig einschätzen, auch ohne jeden Befehl zu kennen.
 
 - **Simple outside. Secure inside.** Die Bedienung bleibt einfach; interne Details wie Gateway- oder Direktverbindung sind keine Begriffe, mit denen der Operator arbeiten muss.
-- **Fail closed.** Ist etwas unklar oder nicht verifiziert, hält OpenKubes an, bevor es etwas ändert – mit einer STOP-Meldung.
+- **Fail closed.** Scheitert eine Preflight-Prüfung, hält OpenKubes an, bevor es etwas ändert – mit einer STOP-Meldung. Wird eine Operation unterbrochen oder scheitert eine Prüfung mittendrin, können frühere Schritte den Zustand bereits verändert haben: OpenKubes behält den Checkpoint, macht keinen weiteren Schritt und setzt nur über diese erfasste Phase fort oder gleicht ab (zum Beispiel mit `make recover` oder durch erneutes Ausführen desselben Befehls). Ein universelles Rollback gibt es nicht.
 - **Nichts wird übernommen.** Mehrdeutige oder fremde Ressourcen werden nie automatisch adoptiert.
 - **Ausdrückliche Freigabe.** Sensible Änderungen brauchen eine Bestätigung, die an genau die geprüften Eingaben gebunden ist.
-- **Clean State.** Ein vollständiger, nachweisbarer Rückbau gehört zum Lebenszyklus.
+- **Clean State.** Eine vollständige, nachweisbare Stilllegung gehört zum Lebenszyklus.
 - **Every line of code must justify its existence.** Weniger Mechanismen, dafür verlässliche.
 
 > **Merksatz:** Eine STOP-Meldung, die eine unsichere Änderung verhindert, ist ein **korrektes Ergebnis** – kein Fehler, den man umgehen muss.
@@ -114,12 +116,12 @@ Einige Prinzipien ziehen sich durch den gesamten Lebenszyklus. Wer sie verstande
 ### 1.1 Die Bausteine
 
 ```text
-Operator-Arbeitsplatz (Make (heute), ok-CLI (geplant), Workspaces)
+Operator-Arbeitsplatz (Make (heute), ok-CLI (in Qualifizierung), Workspaces)
   ── SSH, gepinnt ──► Management-Host: Management-Cluster (kind) = Cluster API, BYOH-Provider, Guard, API-Audit
                     └─► Audit-Collector (außerhalb des Management-Hosts)
   ── Lebenszyklus ──► Workload-Cluster: Host 1: Control Plane, Host 2: Worker (Ubuntu · AMD64, BYOH-Agent)
 ```
-*Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; BYOH-Hosts werden derzeit auf AMD64 qualifiziert.*
+*Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; AMD64 ist die unterstützte BYOH-Host-Architektur, die Release-Qualifizierung steht noch aus.*
 
 - **Operator-Arbeitsplatz:** der Rechner, auf dem der Operator arbeitet. Von hier laufen Make bzw. künftig die `ok`-CLI.
 - **Management-Host:** ein eigener Host, auf dem der Management-Cluster läuft.
@@ -127,7 +129,7 @@ Operator-Arbeitsplatz (Make (heute), ok-CLI (geplant), Workspaces)
 - **Workload-Hosts:** die mitgebrachten Ubuntu-Hosts, aus denen Control Plane und Worker eines Workload-Clusters werden.
 - **Workload-Cluster:** der Kubernetes-Cluster, auf dem später die Anwendungen laufen.
 
-Wichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während BYOH-Hosts derzeit nur auf AMD64 qualifiziert werden. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen.
+Wichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während AMD64 die unterstützte BYOH-Host-Architektur ist – die Release-Qualifizierung des vollständigen Lebenszyklus steht noch aus, und ARM64 ist nicht qualifiziert. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen.
 
 *Quellen: ok241-plan, scaleway-ops-gap*
 
@@ -144,7 +146,7 @@ Beim Bootstrap des Management-Clusters passiert unter anderem:
 - Guard wird mit leerem Register installiert.
 - API-Audit und ein Collector außerhalb des Hosts werden eingerichtet.
 
-> **Reife: Implementiert:** Ein unterstützter Rückbau und Neuaufbau des Management-Clusters fehlt noch (Lücke IG-14) und wird separat angegangen.
+> **Reife: Implementiert:** Abbau und Neuaufbau des eigenständigen Management-Clusters sind implementiert: `make destroy` im Management-Workspace (erst wenn alle Workloads abgebaut sind), danach baut `make bootstrap` einen neuen Management-Cluster mit neuer Identität auf. Noch nicht qualifiziert.
 
 *Quellen: ok241-plan, ok241-wp3, po-2026-12-11*
 
@@ -164,7 +166,7 @@ Ein Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung,
 - Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.
 - Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen.
 
-> **Reife: Implementiert:** Heute: `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload. Geplant: `ok init`.
+> **Reife: Implementiert:** Heute: `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload. In Qualifizierung: `ok init` (noch nicht zugeordnet).
 
 *Quellen: ok241-wp1, ok241-wp4, ok241-wp5*
 
@@ -217,7 +219,7 @@ Ein sicherer Cluster nützt wenig, wenn die eingesetzten Werkzeuge und Komponent
 - Die Python-Umgebung des Workspace wird nur aus einer Lock-Datei mit Hashes gebaut.
 - Komponenten kommen aus einem Release-Lock und werden mit Bundle-Verifizierern geprüft. Ein Entwicklungs-Quell-Cache ist nur für die Entwicklung gedacht und wird im Status sichtbar markiert.
 
-> **Reife: Experimentell:** Universal Installer: Die CLI soll ein signiertes, versioniertes Multi-Arch-OCI-Release beziehen und prüfen. Der Proof of Concept ist abgeschlossen; der produktive Vertrauensanker ist noch leer, es gibt noch kein veröffentlichtes Release.
+> **Reife: Experimentell:** Universal Installer: Die CLI soll ein signiertes, versioniertes Multi-Arch-OCI-Release beziehen und prüfen. Der Proof of Concept ist abgeschlossen, und OKLab läuft in der Entwicklung bereits aus dem verifizierten Installer-Release-Vertrag; der produktive Vertrauensanker ist noch leer, es gibt noch kein veröffentlichtes Release.
 
 #### Git Provenance
 
@@ -232,7 +234,10 @@ OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sicht
 
 - BYOH setzt voraus, dass Hosts bereits existieren. Wer sie anlegt, ist nicht Aufgabe des Kubernetes-Lebenszyklus.
 - Die Host-Vorbereitung soll anbieterneutral sein, damit dieselben Schritte bei Scaleway, Hetzner oder im eigenen Rechenzentrum funktionieren.
-- Ein vollständiger Rückbau umfasst beide Ebenen: Kubernetes zurück auf null und die Infrastruktur restlos entfernt.
+- Die Stilllegung in OpenKubes betrifft nur Kubernetes. Workload- und Management-Abbau entfernen Cluster, Enrollments, Reservierungen und die Management-Laufzeit, nie die Hosts oder die Infrastruktur.
+- **Host-Wiederverwendung:** Ein Reset (nativer Reset, gründliche Bereinigung, Prüfung auf saubere Hosts) hinterlässt die Hosts bereinigt und verifiziert, sodass sie einen neuen Workload aufnehmen können. Ein Reset gibt ihre Reservierungen nicht frei: Erfasste Reservierungen gibt erst der Workload-Abbau frei, nachdem Cluster und Enrollments entfernt sind.
+- **Stilllegung eines Enrollments:** beendet das BYOH-Enrollment eines Hosts. Sie gehört zum Workload-Abbau und verhindert nicht grundsätzlich, denselben Host später über eine neue Reservierung und ein neues Enrollment wieder aufzunehmen.
+- Ob die darunterliegende Infrastruktur entfernt wird, entscheidet und verantwortet ihr Betreiber getrennt. Eine vollständige Clean-State-Abnahme umfasst dann beide Ebenen, mit Nachweis.
 
 > **Reife: Implementiert:** Anbieterneutrale Host-Vorbereitung ist in OKLab implementiert (IG-13); die Live-Qualifizierung steht noch aus.
 
@@ -241,9 +246,9 @@ OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sicht
 ### 1.9 Der BYOH-Lebenszyklus im Überblick
 
 ```text
-Management     init → bootstrap → status
+Management     init → bootstrap → status → destroy
 Administrator  commission → authorize
-Workload       init → reserve → enroll → provision → register-guard → protect → lifecycle-status
+Workload       init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status
 Day-2          scale-out → upgrade → reset → destroy
 ```
 
@@ -251,7 +256,8 @@ Der Ablauf hat drei Teile: den Management-Teil, die Administrator-Schritte und d
 
 - **Management:** Workspace anlegen → Management-Cluster aufbauen.
 - **Administrator:** Reservierungsautorität anlegen → Workload autorisieren.
-- **Workload:** Workspace anlegen → reservieren → Hosts aufnehmen → provisionieren → bei Guard registrieren → schützen → Status prüfen.
+- **Workload:** Workspace anlegen → Workload-Bereich vorbereiten → reservieren → Hosts aufnehmen → provisionieren → bei Guard registrieren → schützen → Status prüfen.
+- **Stilllegung:** jeden Workload in seinem Workload-Workspace abbauen; erst danach, falls nötig, das Management im Management-Workspace. `make destroy` bedeutet in den beiden Workspaces jeweils etwas anderes.
 
 Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvarianten. Diese stehen im Bereich **Aktionen**. Die konkreten Befehle stehen dort ebenfalls – heute Make, später die `ok`-CLI.
 
@@ -321,7 +327,7 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 **Lernziele:**
 
 - Workload zurückbauen und abmelden
-- Infrastruktur restlos entfernen
+- Hosts übergeben: wiederverwenden oder die Infrastruktur von ihrem Betreiber entfernen lassen
 - Den sauberen Zustand nachweisen
 
 ## Karteikarten
@@ -329,11 +335,11 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - **c01** (Kap. 0) Wie lautet die Produktvision von OpenKubes? → Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.
 - **c02** (Kap. 0) Welche zwei Infrastrukturmodelle kennt OpenKubes derzeit? → Bring Your Own Host (BYOH) und Talos/KubeVirt Same-Plane.
 - **c03** (Kap. 0) Wer legt bei BYOH die Hosts an? → Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
-- **c04** (Kap. 0) Wie wird der BYOH-Lebenszyklus heute bedient? → Über Make in OKLab. Die Bedienung über die ok-CLI ist geplant.
+- **c04** (Kap. 0) Wie wird der BYOH-Lebenszyklus heute bedient? → Über Make in OKLab. Die Bedienung über die ok-CLI wird integriert und qualifiziert (experimentell).
 - **c05** (Kap. 0) Welche zwei Schritte sind dem Administrator vorbehalten? → commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln).
 - **c06** (Kap. 0) Die vier Reifegrade im Trainer? → Qualifiziert, Implementiert, Experimentell, Geplant.
 - **c07** (Kap. 0) Woran werden praktische Labs gebunden? → Nur an qualifizierte OpenKubes-Releases.
-- **c08** (Kap. 0) Was bedeutet „Fail closed“? → Bei Unklarheit hält OpenKubes an, bevor es etwas ändert, und meldet STOP.
+- **c08** (Kap. 0) Was bedeutet „Fail closed“? → Ein fehlgeschlagener Preflight hält an, bevor sich etwas ändert (STOP). Eine unterbrochene Operation behält ihren Checkpoint und wird nur über die erfasste Phase fortgesetzt oder abgeglichen; ein universelles Rollback gibt es nicht.
 - **c09** (Kap. 0) Ist eine STOP-Meldung, die eine unsichere Änderung verhindert, ein Fehler? → Nein. Sie ist ein korrektes Ergebnis für den Operator.
 - **c10** (Kap. 0) Was bedeutet „Simple outside. Secure inside.“? → Einfache Bedienung nach außen; interne Details wie Gateway- oder Direktverbindung sind keine Operator-Begriffe.
 - **c11** (Kap. 0) Wie wird bei ok up der Management-Cluster gewählt? → Immer ausdrücklich, nie aus dem gerade aktiven Kube-Kontext.
@@ -358,10 +364,11 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - **c30** (Kap. 1) Was heißt Git Provenance? → Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
 - **c31** (Kap. 1) Wie steht es um den Universal Installer? → Experimentell: PoC abgeschlossen, produktiver Vertrauensanker leer, kein veröffentlichtes Release.
 - **c32** (Kap. 1) Was bedeutet Infrastructure Decoupling? → Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
-- **c33** (Kap. 1) Was gehört zu einem vollständigen Rückbau? → Kubernetes zurück auf null und die Infrastruktur restlos entfernt, mit Nachweis.
-- **c34** (Kap. 1) Reihenfolge im Workload-Teil? → init → reserve → enroll → provision → register-guard → protect → lifecycle-status.
-- **c35** (Kap. 1) Was macht make destroy – und was nicht? → Baut den Workload ab und meldet ihn ab. Management-Cluster und Infrastruktur bleiben unberührt.
-- **c36** (Kap. 1) Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen? → Die CLI läuft z. B. auf ARM64-Macs, BYOH-Hosts werden derzeit aber nur auf AMD64 qualifiziert.
+- **c33** (Kap. 1) Was gehört zu einer vollständigen Stilllegung? → Kubernetes mit Nachweis stillgelegt (Workload-Abbau, bei Bedarf danach Management-Abbau). Die Infrastruktur entfernt ihr Betreiber in einem eigenen Schritt – oder die bereinigten Hosts werden wiederverwendet.
+- **c34** (Kap. 1) Reihenfolge im Workload-Teil? → init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
+- **c35** (Kap. 1) Was macht make destroy – und was nicht? → Das hängt vom Workspace ab. Workload-Workspace: Abbau und Abmeldung des Workloads; Management, Nachbarn und Infrastruktur bleiben. Management-Workspace: Abbau des Managements, nur wenn es leer ist; der Host bleibt.
+- **c36** (Kap. 1) Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen? → Die CLI läuft z. B. auf ARM64-Macs, während AMD64 die unterstützte BYOH-Host-Architektur ist (Release-Qualifizierung steht noch aus).
+- **c37** (Kap. 1) Was muss vor make destroy im Management-Workspace gelten? → Alle Workloads sind vorher abgebaut und das Management ist nachweislich leer: keine Cluster, Enrollments, Reservierungen oder Guard-Registrierungen. Der Host bleibt.
 
 ## Quiz
 
@@ -381,7 +388,7 @@ Antwort: (b). Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen 
 - (c) Experimentell
 - (d) Geplant
 
-Antwort: (d). Die BYOH-Bedienung über die ok-CLI ist geplant. Heute läuft BYOH über Make in OKLab.
+Antwort: (c). Die BYOH-Integration der ok-CLI ist implementiert und in Qualifizierung, also experimentell. Heute läuft BYOH über Make in OKLab.
 
 **q03** (Kap. 0) Welcher Schritt gehört zum Administrator?
 
@@ -408,7 +415,7 @@ Antwort: (b). Der Trainer folgt der Produktreife. Praktische Labs kommen erst mi
 - (c) Als Hinweis, die Umgebungsvariablen anzupassen
 - (d) Als Zeichen, den Workspace zu löschen
 
-Antwort: (b). Fail closed: Eine STOP-Meldung ohne Änderung schützt den Zustand. Sie ist ein korrektes Operator-Ergebnis.
+Antwort: (b). Eine Ablehnung im Preflight: Die Prüfung ist vor jeder Änderung gescheitert. Fail closed schützt den Zustand; die STOP-Meldung zu lesen ist die richtige Reaktion.
 
 **q06** (Kap. 0) Wie wird bei ok up für Talos/KubeVirt der Management-Cluster ausgewählt?
 
@@ -530,7 +537,7 @@ Antwort: (c). Fortgesetzt werden nur Objekte, deren UID aus der eigenen Anlage-A
 **q19** (Kap. 1) Welche Aussage zum Universal Installer stimmt heute?
 
 - (a) Er ist qualifiziert und veröffentlicht
-- (b) Der PoC ist abgeschlossen; der produktive Vertrauensanker ist noch leer
+- (b) Der PoC ist abgeschlossen und die OKLab-Integration in Entwicklung; der produktive Vertrauensanker ist noch leer
 - (c) Er ist nur geplant
 - (d) Er ersetzt OKLab vollständig
 
@@ -545,7 +552,7 @@ Antwort: (b). Experimentell: PoC abgeschlossen, kein veröffentlichtes Release.
 
 Antwort: (b). Herkunft heißt: geprüfter Stand, signierte Historie, Freigabe vor Merge.
 
-**q21** (Kap. 1) Was baut make destroy ab?
+**q21** (Kap. 1) Was baut make destroy in einem Workload-Workspace ab?
 
 - (a) Workload, Management und Infrastruktur
 - (b) Nur den Workload, inklusive Abmeldung
@@ -557,29 +564,29 @@ Antwort: (b). destroy ist Workload-Abbau und Abmeldung. Management und Infrastru
 **q22** (Kap. 1) Welche Reihenfolge stimmt im Workload-Teil?
 
 - (a) enroll → reserve → provision → protect
-- (b) reserve → enroll → provision → register-guard → protect
+- (b) bootstrap → reserve → enroll → provision → register-guard → protect
 - (c) provision → reserve → enroll → protect
 - (d) protect → register-guard → provision
 
-Antwort: (b). Erst reservieren, dann Hosts aufnehmen, provisionieren, registrieren und schützen.
+Antwort: (b). Workload-Bereich vorbereiten, reservieren, Hosts aufnehmen, provisionieren, registrieren und schützen.
 
 **q23** (Kap. 1) Die CLI läuft auf einem Mac mit ARM64. Was folgt daraus für die Hosts?
 
 - (a) Die Hosts müssen auch ARM64 sein
-- (b) Nichts automatisch – Host-Architektur ist eine eigene Frage; qualifiziert wird derzeit AMD64
+- (b) Nichts automatisch – Host-Architektur ist eine eigene Frage; AMD64 ist die unterstützte Host-Architektur
 - (c) Die Hosts müssen macOS nutzen
 - (d) Die Hosts brauchen keinen Agent
 
 Antwort: (b). Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen.
 
-**q24** (Kap. 1) Was bedeutet Infrastructure Decoupling für einen vollständigen Rückbau?
+**q24** (Kap. 1) Was bedeutet Infrastructure Decoupling für die Stilllegung?
 
-- (a) Es reicht make destroy
-- (b) Kubernetes und Infrastruktur müssen beide zurückgebaut und nachgewiesen werden
-- (c) Die Infrastruktur bleibt immer stehen
-- (d) Der Rückbau ist optional
+- (a) make destroy entfernt alles, auch die Hosts
+- (b) OpenKubes legt Kubernetes still; die Infrastruktur zu entfernen ist ein eigener Schritt mit eigenem Verantwortlichen
+- (c) OpenKubes löscht die VMs beim Cloud-Anbieter
+- (d) Die Stilllegung ist optional
 
-Antwort: (b). Clean State umfasst beide Ebenen.
+Antwort: (b). Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
 
 ## Szenarien
 
@@ -590,7 +597,7 @@ Antwort: (b). Clean State umfasst beide Ebenen.
 - (c) Die Prüfung im Code auskommentieren
 - (d) Den Workload neu aufbauen
 
-Sichere Reaktion: (b). Die STOP-Meldung ist ein korrektes, sicheres Ergebnis: Nichts wurde geändert. Lesende Prüfbefehle bleiben verfügbar.
+Sichere Reaktion: (b). Eine Ablehnung im Preflight: Nichts wurde geändert. Lesende Prüfbefehle bleiben verfügbar.
 
 **s02 – Schnell mal eine Variable** (Kap. 1) Ein Kollege empfiehlt, den Pfad zur Reservierungsautorität einfach per Umgebungsvariable beim Aufruf mitzugeben, damit es schneller geht.
 
@@ -631,11 +638,11 @@ Sichere Reaktion: (b). Abweichende Pins führen zu STOP. Ein erneutes init aktua
 **s06 – Workload abbauen** (Kap. 1) Ein Testcluster wird nicht mehr gebraucht. Ein Kollege fragt, ob nach make destroy alles weg ist und keine Kosten mehr entstehen.
 
 - (a) Ja, alles ist weg
-- (b) Nein: destroy baut nur den Workload ab und meldet ihn ab; Hosts und Infrastruktur müssen separat entfernt und der Clean State nachgewiesen werden
+- (b) Nein: destroy baut nur den Workload ab und meldet ihn ab; die bereinigten Hosts und die Infrastruktur bleiben – wiederverwenden oder separat von ihrem Betreiber entfernen lassen
 - (c) Nur die Worker sind weg
 - (d) Nur der Management-Cluster ist weg
 
-Sichere Reaktion: (b). Infrastructure Decoupling: Kubernetes-Abbau und Infrastruktur-Abbau sind getrennte Schritte.
+Sichere Reaktion: (b). Infrastructure Decoupling: Stilllegung von Kubernetes und Entfernen der Infrastruktur sind getrennte Schritte mit getrennten Verantwortlichen.
 
 **s07 – Neue Funktion in der Präsentation** (Kap. 0) Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.
 
@@ -653,18 +660,18 @@ Sichere Reaktion: (b). Der Trainer – und alle Materialien – folgen der Produ
 - (c) inventory.yaml zurück auf den alten Stand setzen
 - (d) Den Worker manuell entfernen
 
-Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload vor jeder Änderung.
+Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload im Preflight, vor jeder Änderung.
 
 ## Aktionen
 
-- **OKLab (Make)** – Implementiert, OK-241-Kandidat, vor GA. Heutige Bedienung des BYOH-Lebenszyklus.
-- **ok-CLI (BYOH)** – Geplant, noch kein Release. Vorgesehen: ok init → ok up, dazu ok status, ok down, ok recover. Die Zuordnung zu Einzelschritten ist noch nicht festgelegt. Für Day-2 sind noch keine CLI-Befehle definiert.
+- **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
+- **ok-CLI (BYOH)** – Experimentell, noch kein Release. Die BYOH-Integration ist implementiert und in Qualifizierung (experimentell). Keine Befehlszuordnungen, bevor sie gegen eine geprüfte Schnittstelle verifiziert sind; für Day-2 sind keine definiert.
 
 ### Management-Workspace anlegen (mgmt-init)
 
 Phase: management · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (geplant)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Geprüfter, getaggter Stand von OKLab
@@ -681,7 +688,7 @@ Invarianten:
 Prüfvertrag:
 - Erneutes init im selben Workspace validiert und repariert nur das Gerüst
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Management-Cluster aufbauen (mgmt-bootstrap)
 
@@ -707,13 +714,13 @@ Invarianten:
 Prüfvertrag:
 - Status zeigt Management-Identität, Provider, Guard, Register und Audit-Abdeckung
 
-*Quellen: ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4*
 
 ### Management-Status prüfen (mgmt-status)
 
 Phase: management · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make status`; ok-cli: `ok status (geplant)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make status`; ok-cli: `ok status (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Management-Cluster aufgebaut
@@ -727,7 +734,37 @@ Invarianten:
 Prüfvertrag:
 - Keine Abweichung zwischen Nachweis und Live-Zustand
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
+
+### Management abbauen (mgmt-destroy)
+
+Phase: management · Rolle: Operator (Management) · Reife: Implementiert
+
+Befehle: make-oklab: `make destroy`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+
+Voraussetzungen:
+- Ausführung im eigenständigen Management-Workspace, mit SSH-Zugang zum Management-Host
+- Alle Workloads vorher abgebaut: keine Cluster, Maschinen, Enrollments, offenen BYOH-Zertifikatsanfragen oder Bootstrap-Credentials, Guard-Registrierungen, Reservierungen oder fremden Workloads im Management (live geprüft)
+- Lifecycle-Sperre frei; Live-Identität des Managements entspricht dem abgeschlossenen Bootstrap
+- Getippte Bestätigung des genauen Hosts, API-Endpunkts, der Management-UID und des Containers
+
+Ergebnis:
+- Eigene Kind-Laufzeit, ihre anonymen Volumes und der Management-API-Listener entfernt
+- Nachweise auf dem Host und im Workspace archiviert (teardown/<UID>)
+- make bootstrap im selben Workspace kann einen neuen Management-Cluster aufbauen (neue UID, neue Inbetriebnahme, neue Workload-Workspaces)
+
+Invarianten:
+- Eine Sperre blockiert während des Abbaus neue Lifecycle-Operationen
+- Host, Netzwerk, benannte Volumes, Images, Systempakete und SSH bleiben
+- Solange ein Abbau offen ist, laufen nur destroy und lifecycle-status; erneutes make destroy gleicht denselben Checkpoint ab und entfernt nie doppelt
+- Geänderte Eingaben oder Quellen führen zu STOP
+- Ausführen kann, wer Zugang zu Management-Workspace und -Host hat: Die Trennung vom täglichen Betrieb ist eine organisatorische Regel, keine technische Prüfung
+
+Prüfvertrag:
+- MANAGEMENT DESTROYED
+- Ursprünglicher Container, Kind-Cluster und API-Listener nachweislich entfernt
+
+*Quellen: ok-lab-a651bf3, po-2026-12-12-content-review*
 
 ### Reservierungsautorität anlegen (commission)
 
@@ -751,7 +788,7 @@ Invarianten:
 Prüfvertrag:
 - Digest stimmt mit dem freigegebenen Wert überein
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Workload autorisieren (authorize)
 
@@ -774,13 +811,13 @@ Invarianten:
 Prüfvertrag:
 - Digest in der Workload-day0.yaml passt zur Bindung
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Workload-Workspace anlegen (wl-init)
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (geplant)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Abgeschlossener Management-Nachweis mit ready: true
@@ -795,7 +832,35 @@ Invarianten:
 Prüfvertrag:
 - Live-Identität des Management-Clusters entspricht den Pins
 
-*Quellen: ok241-plan, ok241-wp1*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp1*
+
+### Workload-Bereich vorbereiten (wl-bootstrap)
+
+Phase: workload · Rolle: Operator · Reife: Implementiert
+
+Befehle: make-oklab: `make bootstrap`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+
+Voraussetzungen:
+- Workload-Workspace, gebunden an den abgeschlossenen Management-Nachweis
+- Workload vom Management aus autorisiert; Administrator-Digest in day0.yaml eingetragen
+- Management bereits gehärtet (globale BYOH-RBAC) und Guard bereit
+- Workload-Namespace neu oder leer (keine Cluster, keine Host-Enrollments); Lifecycle-Sperre frei, wenn der Namespace angelegt wird
+
+Ergebnis:
+- Namespace für den Workload und seine eingeschränkten BYOH-Rechte für die Inventar-Hosts
+- Bootstrap-Nachweis mit dem verifizierten Workload-Bereich
+
+Invarianten:
+- Getippte Bestätigung von Namespace und eingeschränkten Rechten
+- Geänderter Bereich oder geänderte Management-Identität führen zu STOP
+- Der Namespace wird einmalig angelegt, über den Administrator-Anfrageweg unter der Lifecycle-Sperre
+- Eingaben ausschließlich aus Workspace-Dateien
+
+Prüfvertrag:
+- Erneutes Ausführen auf einem fertigen Bereich meldet BOOTSTRAP PASS und ändert nichts
+- Vor make reserve erforderlich
+
+*Quellen: ok-lab-a651bf3*
 
 ### Reservieren (reserve)
 
@@ -805,10 +870,10 @@ Befehle: make-oklab: `make reserve`; ok-cli: `voraussichtlich Teil von ok up (Zu
 
 Voraussetzungen:
 - Workload-Workspace
+- Workload-Bereich vorbereitet (make bootstrap)
 - Reservierungs- und Administrator-Digest in day0.yaml
 
 Ergebnis:
-- Workload-Bereich (Namespace, eingeschränkte Rechte)
 - Reservierte Hosts und Endpunkte
 
 Invarianten:
@@ -818,7 +883,7 @@ Invarianten:
 Prüfvertrag:
 - Reservierung passt zum Katalog und zur Bindung
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Hosts aufnehmen (enroll)
 
@@ -841,7 +906,7 @@ Invarianten:
 Prüfvertrag:
 - Verifikation nach der Installation bestanden
 
-*Quellen: ok241-plan, ok241-wp3*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp3*
 
 ### Provisionieren (provision)
 
@@ -862,7 +927,7 @@ Invarianten:
 Prüfvertrag:
 - Cluster erreichbar, Control Plane bereit
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Bei Guard registrieren (register-guard)
 
@@ -884,7 +949,7 @@ Invarianten:
 Prüfvertrag:
 - Register enthält die UID des Clusters
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Schützen (protect)
 
@@ -904,13 +969,13 @@ Invarianten:
 Prüfvertrag:
 - Nachgewiesene Guard-Verweigerung
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Lifecycle-Status prüfen (lifecycle-status)
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make lifecycle-status`; ok-cli: `ok status (geplant)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make lifecycle-status`; ok-cli: `ok status (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Workload-Workspace
@@ -924,7 +989,7 @@ Invarianten:
 Prüfvertrag:
 - Erwarteter Schritt ist abgeschlossen
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Scale-out (scale-out)
 
@@ -946,7 +1011,7 @@ Invarianten:
 Prüfvertrag:
 - Neue Basis erst nach verifiziertem Scale-out
 
-*Quellen: ok241-plan, ga-blocker-s1, po-2026-12-10*
+*Quellen: ga-blocker-s1, ok-lab-a651bf3, ok241-plan, po-2026-12-10*
 
 ### Workload Upgrade (upgrade)
 
@@ -967,7 +1032,7 @@ Invarianten:
 Prüfvertrag:
 - „nothing was changed“ in der STOP-Meldung
 
-*Quellen: ok241-plan, ga-blocker-b1*
+*Quellen: ga-blocker-b1, ok-lab-a651bf3, ok241-plan*
 
 ### Zurücksetzen (reset)
 
@@ -987,29 +1052,36 @@ Invarianten:
 Prüfvertrag:
 - Hosts als sauber verifiziert
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ### Workload abbauen (destroy)
 
 Phase: day2 · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make destroy`; ok-cli: `ok down (geplant, Umfang offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make destroy`; ok-cli: `ok down (in Qualifizierung, Umfang offen)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
-- Getippte Bestätigung
+- Ausführung im Workspace des Ziel-Workloads
+- Getippte Bestätigung; jeder Schritt fragt erneut
 - Backup-Nachweis oder bewusste Entscheidung ohne Backup
+- Bei einem in Betrieb genommenen Workload: ursprüngliche Provisionierung abgeschlossen, Lifecycle-Sperre frei, jeder Nachbar-Workload registriert, geschützt und stabil
 
 Ergebnis:
-- Workload abgebaut und abgemeldet
+- Guard-Registrierung und Schutz zurückgezogen, nativer Reset, Hosts gründlich bereinigt und als sauber verifiziert
+- Enrollments außer Dienst gestellt, erfasste Reservierungen freigegeben
+- Hosts und Infrastruktur bleiben; bereinigte Hosts können einen neuen Workload aufnehmen
 
 Invarianten:
-- Management-Cluster und Infrastruktur bleiben unberührt
-- Nachweise bleiben erhalten
+- Management-Cluster, Nachbar-Workloads, Namespace und seine Nachweise sowie die Infrastruktur bleiben unberührt
+- Reservierungen werden erst freigegeben, wenn Cluster und Enrollments weg sind
+- Eine gemeinsame Lifecycle-Sperre deckt den ganzen Ablauf; Nachbar-Workloads dürfen sich nicht verändern
+- Bei Unterbrechung bleiben Sperre und Checkpoints erhalten; vor dem Löschen des Clusters stellt make recover das Ziel wieder her, make destroy setzt dieselbe Sperre fort. Ein universelles Rollback gibt es nicht
 
 Prüfvertrag:
-- Workload nicht mehr registriert
+- DESTROYED: <lab>
+- Workload nicht mehr bei Guard registriert; erfasste Reservierungen freigegeben
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review*
 
 ### Scale-in (scale-in)
 
@@ -1023,33 +1095,34 @@ Ergebnis:
 Invarianten:
 - Keine Änderung
 
-*Quellen: ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan*
 
 ## Reife-Register
 
 | Bereich | Fähigkeit | Reife | Hinweis |
 | --- | --- | --- | --- |
 | CLI | ok up für Talos/KubeVirt Same-Plane | Experimentell | v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates |
-| BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; Qualifizierung für GA läuft (OK-241) |
+| BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft |
 | BYOH | Eigenständiger Management-Bootstrap | Implementiert | Dedizierter Management-Host |
 | BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Implementiert | Live-Installationstest auf Scaleway ist die nächste Priorität |
 | BYOH | Anbieterneutrale Host-Vorbereitung | Implementiert | IG-13; Live-Qualifizierung ausstehend |
 | BYOH | Scale-out | Experimentell | Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant) |
 | BYOH | Workload Upgrade | Experimentell | Für eigenständige Management-Workspaces fail closed (GA-Blocker B-1) |
 | BYOH | Scale-in | Geplant | Nach GA |
-| BYOH | Rückbau und Neuaufbau des Management-Clusters | Geplant | Lücke IG-14 |
-| BYOH | Mehrere Workloads an einem Management-Cluster | Experimentell | Zwei Workspaces an einem Management demonstriert; erster Lauf: zwei 1+1-Cluster |
+| BYOH | Rückbau und Neuaufbau des Management-Clusters | Implementiert | Abbau (make destroy im Management-Workspace) und Neuaufbau mit Tests implementiert; nicht qualifiziert; formaler Abschluss von IG-14 nicht bestätigt |
+| BYOH | Mehrere Workloads an einem Management-Cluster | Experimentell | Mehrere Workloads an einem Management-Cluster; der Multi-Cluster-Lifecycle insgesamt bleibt experimentell |
+| BYOH | Koordinierter Workload-Abbau | Implementiert | Eine Lifecycle-Sperre; Nachbar-Workloads nachweislich unverändert; mit Tests implementiert, nicht qualifiziert |
 | BYOH | HA-Topologie 3+2 | Geplant | Im ersten Lauf blockiert |
-| BYOH | ARM64-Hosts | Geplant | Nicht für den vollständigen Lifecycle qualifiziert; die inkompatible Komponente ist noch zu bestimmen |
-| CLI | ok init / ok up / ok status / ok down / ok recover für BYOH | Geplant | Nutzt OKLab als Engine, abwärtskompatibel |
-| CLI | Universal Installer (signiertes OCI-Release) | Experimentell | PoC abgeschlossen; produktiver Vertrauensanker leer, kein veröffentlichtes Release |
+| BYOH | ARM64-Hosts | Geplant | AMD64 ist die unterstützte Host-Architektur; ARM64 ist für den vollständigen Lifecycle nicht qualifiziert; die inkompatible Komponente ist noch zu bestimmen |
+| CLI | ok init / ok up / ok status / ok down / ok recover für BYOH | Experimentell | Integration implementiert und in Qualifizierung; noch keine Befehlszuordnungen |
+| CLI | Universal Installer (signiertes OCI-Release) | Experimentell | PoC abgeschlossen; OKLab läuft in der Entwicklung aus dem verifizierten Installer-Release-Vertrag; produktiver Vertrauensanker leer, kein veröffentlichtes Release |
 | Betrieb | Audit mit Collector außerhalb des Hosts | Implementiert | Für GA verpflichtend |
 | Betrieb | Clean-State-Abnahme inkl. Infrastruktur | Geplant | Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel |
 
 ## Lab-Stufen
 
 - **A Browser** (In v0.1 enthalten): Lernen und Simulation ohne Infrastruktur: Lernskripte, Karten, Quiz, Szenarien, Aktionskatalog.
-- **B Lokale Infrastruktur** (Nicht enthalten): Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lifecycle derzeit nur auf AMD64-Rechnern denkbar; ARM64 ist nicht qualifiziert.
+- **B Lokale Infrastruktur** (Nicht enthalten): Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lebenszyklus nur auf AMD64-Rechnern (die unterstützte Host-Architektur); ARM64 ist nicht qualifiziert.
 - **C Cloud oder eigene Infrastruktur** (Nicht enthalten): Echte Hosts, z. B. bei Scaleway oder Hetzner. Erst nach Qualifizierung, gebunden an ein qualifiziertes Release.
 - **D Gehostete Sandbox** (Zurückgestellt): Isolierte, zeitlich begrenzte Trainingsumgebung pro Lernendem. Zurückgestellt; Start später mit manuell bereitgestellten Labs.
 
@@ -1057,6 +1130,7 @@ Invarianten:
 
 - **ga-blocker-b1** – OK-241 GA blocker B-1: Workload Upgrade (Internal engineering record (not public), 2026-12-10)
 - **ga-blocker-s1** – OK-241 GA blocker S-1: scaled workload lifecycle (Internal engineering record (not public), 2026-12-10)
+- **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OK-241 Operator UX Plan (canonical Make interface, work packages) (Internal engineering record (not public), 2026-12-07)
 - **ok241-ux-contract** – OpenKubes Operator UX Contract and Day-0 deployment guide (openkubes/ok-lab: operator-ux-contract.md, docs/day0-deployment.md, 2026-12-10)
 - **ok241-wp1** – OK-241 WP-1 handoff: workspace kinds and receipt-derived pins (Internal engineering record (not public), 2026-12-07)
@@ -1067,5 +1141,6 @@ Invarianten:
 - **po-2026-11-release** – Product Owner: CLI v1.0.x release plan and strategy (Product Owner decision record (not yet in a repository), 2026-11-30)
 - **po-2026-12-10** – Product Owner: scale-out baseline, operator terminology, Scaleway lab decisions (Product Owner decision record (not yet in a repository), 2026-12-10)
 - **po-2026-12-11** – Product Owner: one CLI for multiple infrastructure models, Universal Installer status, IG-13/IG-14 (Product Owner decision record (not yet in a repository), 2026-12-11)
+- **po-2026-12-12-content-review** – Product Owner: content review findings F-01 to F-06 and maturity classification (Product Owner decision record (not yet in a repository), 2026-12-12)
 - **po-academy-2026-12-12** – Product Owner: OpenKubes Academy architecture decision and migration GO (Product Owner decision record (not yet in a repository), 2026-12-12)
 - **scaleway-ops-gap** – Scaleway ops guide: inventory and gap analysis (Internal engineering record (not public), 2026-12-10)

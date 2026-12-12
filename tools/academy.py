@@ -162,6 +162,8 @@ def validate(R):
         cmds = a.get('commands', {})
         if cmds and a['maturity'] not in ('implemented', 'qualified'):
             raise Fail(f'adapter {k}: maturity {a["maturity"]} may not carry command mappings')
+        if cmds and not re.fullmatch(r'[0-9a-f]{40}', str(a['interface'].get('ref') or '')):
+            raise Fail(f'adapter {k}: command mappings need interface.ref = a full 40-hex commit of the verified interface')
         qr = a['interface']['qualifiedRelease']
         if qr is not None and not rel.get(qr, {}).get('qualified'):
             raise Fail(f'adapter {k}: qualifiedRelease {qr} is not a qualified release')

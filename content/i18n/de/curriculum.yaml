@@ -107,7 +107,7 @@ ch9:
   title: Rückbau & Clean State
   objectives:
     ch9.o1: Workload zurückbauen und abmelden
-    ch9.o2: Infrastruktur restlos entfernen
+    ch9.o2: 'Hosts übergeben: wiederverwenden oder die Infrastruktur von ihrem Betreiber entfernen lassen'
     ch9.o3: Den sauberen Zustand nachweisen
   topics:
     ch9.t1: Clean State
