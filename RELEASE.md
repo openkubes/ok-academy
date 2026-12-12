@@ -6,13 +6,35 @@ openkubes.org already uses (`openkubes/openkubes`, workflow `ok196-pages-release
 from reviewed `main`, dry run by default, exact SHA, confirmation phrase, release switch variable and the
 `github-pages` environment. No backend, no accounts, no cookies, no third-party requests.
 
+## Status (2026-12-12)
+
+| Item | State |
+| --- | --- |
+| Repository `openkubes/ok-academy` | public, `main` imported (2 commits, licenses included) |
+| CI `academy` (`.github/workflows/academy.yml`) | runs on every push and pull request; first run on `main` green |
+| Release workflow (`academy-pages-release.yml`) | on `main`, manual only, not run yet |
+| History scan | no credentials or secrets (detect-secrets over every commit; only SHA-256 checksums in `manifest.json` flagged, expected); internal document locations replaced by "Internal engineering record (not public)" before the first push |
+| Commit signatures | the 2 imported commits are **unsigned** (see below) |
+| Branch protection / rulesets on `main` | **none yet** |
+| Pages, environment, variable, DNS | **not configured yet** (admin settings below) |
+
+### Commit signatures
+
+The two imported commits are unsigned; the authoring environment has no signing key. Options:
+1. Accept them as the unsigned import baseline (recorded here), and require signed commits from now on.
+   Commits created by GitHub when a pull request is merged in the web UI are signed by GitHub ("Verified").
+2. Or re-sign before protection is enabled: `git rebase --exec 'git commit --amend --no-edit -S' --root`,
+   then force-push `main` once. Do this only before anyone else has cloned the repository.
+
 ## One-time setup (needs organization admin rights)
 
-1. **Repository:** create `openkubes/ok-academy` and push `main`.
-   GitHub Pages on a *private* repository requires a paid organization plan, and everything on the site is
-   public anyway. Decide: make the repository public at go-live (recommended), or confirm the plan.
-2. **Branch protection / ruleset on `main`:** pull request required, status check `academy` required,
-   CODEOWNERS review required, no force push. Replace the placeholder team in `.github/CODEOWNERS`.
+1. **Repository:** done (public).
+2. **Ruleset on `main`** (Settings → Rules → Rulesets → New branch ruleset, target `main`, enforcement *Active*):
+   restrict deletions · block force pushes · require a pull request before merging (1 approval,
+   require review from Code Owners, dismiss stale approvals) · require status check **`validate`**
+   (job of workflow `academy`) · require signed commits (after deciding on the two imported commits).
+   Replace the placeholder team `@openkubes/academy-product-owners` in `.github/CODEOWNERS` with the real
+   team or user before enabling the Code Owners requirement.
 3. **Pages:** Settings → Pages → Source: *GitHub Actions*. Custom domain `academy.openkubes.org`,
    *Enforce HTTPS* once the certificate is issued.
 4. **Environment `github-pages`:** deployment branches restricted to `main` (reviewers optional, as on openkubes.org).
@@ -28,6 +50,16 @@ from reviewed `main`, dry run by default, exact SHA, confirmation phrase, releas
       browser local storage for progress and language (no cookies, no tracking, no third-party requests).
       The footer links to the existing imprint and privacy pages of openkubes.org.
 - [ ] Dry run green: `make release-dry-run`, then download the `academy-pages-candidate-<sha>` artifact and check it.
+
+## Release dry run (no publication)
+
+The dry run builds the site from `main`, runs every check including the browser privacy audit, and stores
+the candidate as an artifact. It does not need Pages, the environment, the variable or DNS, and it cannot
+publish (the publish job requires `dry_run = false`, the confirmation phrase and the release switch).
+
+GitHub UI: Actions → *Academy GitHub Pages release (manual only)* → Run workflow → branch `main`,
+*dry_run* checked, other fields empty. Or: `make release-dry-run` with an authenticated `gh`.
+Then download `academy-pages-candidate-<sha>` and check it locally: `python3 -m http.server -d <folder>`.
 
 ## Each release
 
