@@ -15,6 +15,9 @@ DOMAIN = 'trainer.openkubes.org'
 RETIRED = ['academy.openkubes.org']
 # Hosts a page may LINK to (plain <a href>, opened by the visitor). Nothing external may be LOADED.
 LINK_ALLOW = {'openkubes.org', 'creativecommons.org'}
+# Outbound links of the AI Tutor view (config.json tutorLinks) and the MCP endpoint host.
+TUTOR_LINK_HOSTS = {'chatgpt.com', 'help.openai.com', 'claude.ai', 'support.claude.com'}
+MCP_HOSTS = {'openkubes-academy-mcp.ak-c3b.workers.dev', 'mcp.openkubes.org'}
 BLOCKED = ['googletagmanager.com', 'google-analytics.com', 'doubleclick.net', 'googleadservices.com', 'googlesyndication.com',
            'snap.licdn.com', 'px.ads.linkedin.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'i.ytimg.com', 'img.youtube.com']
 
@@ -43,6 +46,22 @@ def check():
         errors.append(f'config.json site.canonicalHost is not {DOMAIN}')
     if sorted(site_cfg.get('retiredHosts', [])) != sorted(RETIRED) or DOMAIN in RETIRED:
         errors.append(f'config.json site.retiredHosts must be {RETIRED}')
+    cfg = json.loads((SITE / 'config.json').read_text())
+    from urllib.parse import urlsplit
+    mcp = cfg.get('mcp', {})
+    u = urlsplit(mcp.get('endpoint', ''))
+    if u.scheme != 'https' or u.hostname not in MCP_HOSTS or u.path != '/mcp' or u.query or u.fragment:
+        errors.append(f'config.json mcp.endpoint must be https://<{"|".join(sorted(MCP_HOSTS))}>/mcp without query')
+    if mcp.get('stage') not in ('public-preview', 'production'):
+        errors.append('config.json mcp.stage must be public-preview or production')
+    for k, v in cfg.get('tutorLinks', {}).items():
+        lu = urlsplit(v)
+        if lu.scheme != 'https' or lu.hostname not in TUTOR_LINK_HOSTS:
+            errors.append(f'config.json tutorLinks.{k}: only https links to {sorted(TUTOR_LINK_HOSTS)}')
+    for f in [SITE / 'index.html', *SITE.rglob('*.js')]:
+        for m in re.finditer(r'<a\s[^>]*target="_blank"[^>]*>', f.read_text(encoding='utf-8')):
+            if 'rel="noopener noreferrer"' not in m.group(0):
+                errors.append(f'{f.relative_to(SITE)}: target="_blank" link without rel="noopener noreferrer"')
     idx_html = (SITE / 'index.html').read_text(encoding='utf-8')
     if not re.search(r'<p class="note" id="moved"[^>]*\shidden>', idx_html):
         errors.append('index.html: address-change notice #moved missing or not hidden by default')

@@ -93,7 +93,7 @@ async function setLang(l) {
 }
 
 /* ---------- Routing ---------- */
-const VIEWS = { start, lernen, karten, quiz, szenarien, aktionen, reife, fortschritt };
+const VIEWS = { start, lernen, tutor, karten, quiz, szenarien, aktionen, reife, fortschritt };
 function route() {
   const v = (location.hash || '#start').slice(1);
   const name = VIEWS[v] ? v : 'start';
@@ -351,6 +351,44 @@ function szenarien() {
   });
   const nb = document.getElementById('snx');
   if (nb) nb.onclick = () => { const i = D.scenarios.indexOf(s); scenCur = D.scenarios[(i + 1) % D.scenarios.length].id; sAns = null; szenarien(); };
+}
+
+/* ---------- AI Tutor ----------
+   Guidance only: how to use the curriculum with ChatGPT or Claude through the OpenKubes Academy MCP server.
+   No embedded chat, no requests to AI services, no progress leaves the browser. External links open in a new
+   tab without referrer or opener. */
+function tutor() {
+  const T = U.tutor, M = CONFIG.mcp, L = CONFIG.tutorLinks;
+  const ext = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+  const steps = arr => `<ol class="steps">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  const card = (name, internal, stepsArr, note, links) => `<section class="panel tutorcard">
+      <h2>${esc(name)}</h2>
+      <h3>${te('tutor.internal')}</h3><p>${esc(internal)}</p>
+      <h3>${te('tutor.external')}</h3>${steps(stepsArr)}<p class="muted">${esc(note)}</p>
+      <p class="row">${links}</p>
+    </section>`;
+  const fullPrompt = p => `${p.text}\n\n${T.guard}`;
+  main.innerHTML = `<h1>${te('tutor.title')}</h1>
+    <p class="lead">${te('tutor.lead')}</p>
+    <section class="panel" style="margin-bottom:20px">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">${te('tutor.endpointTitle')}</h2><span class="badge m-experimental">${te('tutor.stage')}</span></div>
+      <div class="cmd" style="margin:12px 0"><code id="mcpurl">${esc(M.endpoint)}</code><button class="copy" data-c="${esc(M.endpoint)}">${te('copy')}</button></div>
+      <p class="muted" style="margin:0">${te('tutor.endpointNote', { c: D.meta.curriculum, s: M.serverVersion })}</p>
+    </section>
+    <div class="grid" style="margin-bottom:28px">
+      ${card('ChatGPT', T.chatgptInternal, T.chatgptSteps, T.chatgptNote, `${ext(L.chatgpt, t('tutor.open', { n: 'ChatGPT' }))} · ${ext(L.chatgptGuide, t('tutor.guide'))}`)}
+      ${card('Claude', T.claudeInternal, T.claudeSteps, T.claudeNote, `${ext(L.claude, t('tutor.open', { n: 'Claude' }))} · ${ext(L.claudeConnectors, t('tutor.connectors'))} · ${ext(L.claudeGuide, t('tutor.guide'))}`)}
+    </div>
+    <h2>${te('tutor.promptsTitle')}</h2>
+    <p class="lead" style="font-size:16px">${te('tutor.promptsLead')}</p>
+    <div class="grid">${T.prompts.map(p => `<article class="act prompt">
+      <div class="row" style="justify-content:space-between"><h3>${esc(p.title)}</h3><button class="copy" data-c="${esc(fullPrompt(p))}">${te('copy')}</button></div>
+      <p>${esc(p.text)}</p><p class="muted" style="font-size:13.5px;margin:0">${esc(T.guard)}</p>
+    </article>`).join('')}</div>
+    <p class="muted" style="margin-top:24px;font-size:14px">${te('tutor.privacy')}</p>`;
+  main.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = t('copied'); } catch (e) { b.textContent = t('copyFail'); }
+  });
 }
 
 /* ---------- Actions ---------- */

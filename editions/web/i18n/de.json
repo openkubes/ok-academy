@@ -6,6 +6,7 @@
  "nav": {
   "start": "Start",
   "lernen": "Lernen",
+  "tutor": "AI Tutor",
   "karten": "Karten",
   "quiz": "Quiz",
   "szenarien": "Szenarien",
@@ -125,5 +126,58 @@
  "movedExport": "Fortschritt exportieren",
  "continueLearning": "Weiterlernen",
  "exploreChapters": "Kapitel ansehen",
- "available": "Verfügbar"
+ "available": "Verfügbar",
+ "tutor": {
+  "title": "AI Tutor",
+  "lead": "Lerne mit ChatGPT oder Claude: Beide können dieses Curriculum über den OpenKubes Academy MCP-Server lesen. Der Server ist nur lesend und braucht keine Anmeldung. Diese Seite verbindet sich mit nichts und sendet keinen Lernfortschritt; die Verbindung richtest du selbst in deinem KI-Assistenten ein.",
+  "endpointTitle": "MCP-Server",
+  "stage": "Public Preview – Adresse kann sich ändern",
+  "endpointNote": "Nur lesend, keine Anmeldung, Curriculum {c}, MCP-Server {s}. Ändert sich die Adresse, müssen bestehende Connectoren in ChatGPT und Claude auf die neue URL umgestellt werden.",
+  "internal": "Intern",
+  "external": "Externer Zugang",
+  "chatgptInternal": "Als Plugin „OpenKubes Academy“ im Kubernauts-Workspace von ChatGPT verfügbar. Im Chat @ eingeben und auswählen.",
+  "chatgptSteps": [
+   "In ChatGPT im Web Plugins öffnen, + wählen und dann „Add custom MCP server“.",
+   "Name: OpenKubes Academy. Connection: die MCP-URL oben. Authentifizierung: keine.",
+   "Risikohinweis prüfen, bestätigen und „Create as a plugin“ wählen; danach das Plugin installieren.",
+   "Im Chat @ eingeben und OpenKubes Academy auswählen."
+  ],
+  "chatgptNote": "Nur für unterstützte ChatGPT-Konten und Workspaces, in denen Mitglieder eigene MCP-Server hinzufügen dürfen. Es gibt keinen öffentlichen Plugin-Eintrag.",
+  "claudeInternal": "Als Connector „OpenKubes Academy“ in der Cloudssky-Organisation von Claude verfügbar. Unter Customize → Connectors verbinden und im Chat über + einschalten.",
+  "claudeSteps": [
+   "In Claude Customize → Connectors öffnen und einen Custom Connector hinzufügen.",
+   "Die MCP-URL oben eintragen; Anmeldemethode: Keine Anmeldung.",
+   "Hinzufügen und im Chat über + einschalten."
+  ],
+  "claudeNote": "In einer Organisation fügt zuerst ein Inhaber den Connector hinzu; danach verbinden ihn die Mitglieder. Die Verfügbarkeit hängt von deinem Claude-Plan ab.",
+  "open": "{n} öffnen",
+  "guide": "Offizielle Anleitung",
+  "connectors": "Connectoren",
+  "promptsTitle": "Tutor-Prompts",
+  "promptsLead": "Kopiere einen Prompt in einen Chat, in dem der OpenKubes-Academy-Connector aktiv ist. Jeder Prompt weist den Assistenten an, nur die Curriculum-Tools zu nutzen und abzubrechen, wenn sie nicht verbunden sind.",
+  "privacy": "Der gewählte KI-Dienst verarbeitet dein Gespräch nach seinen eigenen Bedingungen. Der Trainer speichert dazu nichts; der MCP-Server behält keine Anfrageinhalte.",
+  "guard": "Nutze ausschließlich die Tools des OpenKubes Academy MCP-Servers (nur lesend) mit lang=de. Wenn diese Tools in diesem Chat nicht verfügbar sind, sag das und hör auf: Antworte nicht aus dem Gedächtnis und erfinde niemals Curriculum-Inhalte, Befehle, Flags oder CLI-Zuordnungen.",
+  "prompts": [
+   {
+    "title": "Eine Lektion durcharbeiten",
+    "text": "Sei mein Tutor für OpenKubes-Operatoren. Lade Lektion 0.1 mit get_lesson und vermittle sie in kurzen Schritten. Behalte Reifegrad-Hinweise wie [!experimental] oder [!planned] bei und erkläre, was sie bedeuten. Stell mir nach jedem Schritt eine Frage, bevor du weitermachst."
+   },
+   {
+    "title": "Quiz zu einem Kapitel",
+    "text": "Frag mich mit get_quiz zu Kapitel 1 ab. Stell jeweils eine Frage mit ihren Antwortmöglichkeiten. Warte auf meine Antwort, sag mir dann, ob sie richtig war, und gib die Erklärung aus dem Curriculum. Zeig mir am Ende mein Ergebnis."
+   },
+   {
+    "title": "Ein Operator-Szenario spielen",
+    "text": "Spiel Szenario s01 mit get_scenario als Rollenspiel. Beschreib die Situation, nenn mir die Optionen und lass mich entscheiden. Erst danach nennst du die richtige Option und die Erklärung aus dem Curriculum."
+   },
+   {
+    "title": "Einen Aktionsvertrag erklären",
+    "text": "Erkläre mit get_action_contract den Aktionsvertrag mgmt-init: Voraussetzungen, Ergebnis, Invarianten und Validierung. Zeig nur Befehle, die der Vertrag als geprüfte Zuordnung enthält, wörtlich, und sag klar, wo es keine Zuordnung gibt."
+   },
+   {
+    "title": "Was gibt es wirklich?",
+    "text": "Nenne mir mit get_maturity den Reifegrad der BYOH-Befehle der OpenKubes-CLI und des Workload-Upgrades, mit Hinweis und Quellen-IDs aus dem Curriculum. Erkläre dann, was das dafür bedeutet, was ich heute üben kann."
+   }
+  ]
+ }
 }

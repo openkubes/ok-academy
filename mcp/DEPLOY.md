@@ -97,4 +97,6 @@ the Worker. Then set `MCP_WORKER_DEPLOY_ENABLED` to `false`.
 ## Phase 2 (later, separate package)
 
 `mcp.openkubes.org` on the OpenKubes BYOH workload cluster at Scaleway: the Node adapter (`src/node`) as an OCI
-image, DNS in Route 53, rate limit at the ingress. Clients then move from the workers.dev URL to the new address.
+image, DNS in Route 53, rate limit at the ingress. Clients then move from the workers.dev URL to the new address:
+update `mcp.endpoint` in `editions/web/config.json` (AI Tutor view of the trainer) and release the Web Edition,
+and change the URL of every existing ChatGPT plugin and Claude connector.
