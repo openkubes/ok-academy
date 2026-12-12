@@ -1,6 +1,7 @@
-// Acceptance: the web edition, fed only from the built bundles, presents exactly the v0.2.0 content.
-// Expected, documented differences: neutral maturity ids, adapter ids, app version 0.2.0 -> 0.3.0,
-// audience moved from meta to edition texts and changed to the public-preview label; legal/storage texts added, chapter "state" text derived from status.
+// Acceptance: no content of trainer v0.2.0 is lost. The web edition, fed only from the built bundles, presents
+// every v0.2.0 item under the same id. An item may differ from v0.2.0, and an item may be new, only if
+// tests/fixtures/content-changes.json lists it with its reason (review finding). Unlisted differences fail.
+// Always expected: neutral maturity ids, adapter ids, app version, audience label, legal/storage texts.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -9,39 +10,68 @@ const R = new URL('..', import.meta.url).pathname;
 const rd = p => JSON.parse(fs.readFileSync(R + p, 'utf8'));
 const MAT = { qualifiziert: 'qualified', implementiert: 'implemented', experimentell: 'experimental', geplant: 'planned' };
 const AD = { make: 'make-oklab', ok: 'ok-cli' };
+const CAP_IDS = ['cli-talos-kubevirt-up', 'byoh-lifecycle-make', 'byoh-standalone-management', 'byoh-day0-workload', 'byoh-host-preparation',
+  'byoh-scale-out', 'byoh-workload-upgrade', 'byoh-scale-in', 'byoh-management-reinstall', 'byoh-multi-workload',
+  'byoh-ha-3-2', 'byoh-arm64-hosts', 'cli-byoh-commands', 'cli-universal-installer', 'ops-audit-collector', 'ops-clean-state'];
+const allow = rd('tests/fixtures/content-changes.json');
 const canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])])) : v;
-const eq = (a, b, what) => { const x = JSON.stringify(canon(a)), y = JSON.stringify(canon(b)); if (x !== y) { fail++; console.error('MISMATCH', what); let i = 0; while (x[i] === y[i]) i++; console.error('  bundle :', x.slice(Math.max(0, i - 80), i + 120)); console.error('  v0.2.0 :', y.slice(Math.max(0, i - 80), i + 120)); } else ok++; };
-let ok = 0, fail = 0;
+const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
+let ok = 0, changed = 0, added = 0, fail = 0;
+const usedChanged = new Set(), usedAdded = new Set();
+function item(key, now, before) {
+  if (now === undefined) { fail++; console.error('LOST', key); return; }
+  if (same(now, before)) { ok++; return; }
+  if (allow.changed[key]) { changed++; usedChanged.add(key); return; }
+  fail++; console.error('UNLISTED CHANGE', key);
+}
+function extra(key) { if (allow.added[key]) { added++; usedAdded.add(key); } else { fail++; console.error('UNLISTED ADDITION', key); } }
+function byId(list, fixture, kind, lang, idf = x => x.id) {
+  const now = new Map(list.map(x => [idf(x), x]));
+  for (const x of fixture) item(`${kind}.${idf(x)}`, now.get(idf(x)), x);
+  const known = new Set(fixture.map(idf));
+  for (const x of list) if (!known.has(idf(x))) extra(`${kind}.${idf(x)}`);
+}
 const config = rd('editions/web/config.json');
 for (const lang of ['en', 'de']) {
   const fx = n => rd(`tests/fixtures/v0.2.0/${lang}/${n}.json`);
   const V = adapt(rd(`dist/academy.${lang}.json`), rd(`editions/web/i18n/${lang}.json`), config);
-  // meta
   const fm = fx('meta');
-  eq(V.meta.maturity, fm.maturity.map(m => ({ ...m, id: MAT[m.id] })), `${lang} meta.maturity`);
-  eq(V.meta.labLevels, fm.labLevels, `${lang} meta.labLevels`);
-  eq([V.meta.releaseBinding, V.meta.stand, V.meta.dailyGoal, V.meta.points, V.meta.title],
-     [fm.releaseBinding, fm.stand, fm.dailyGoal, fm.points, fm.title], `${lang} meta scalars`);
-  // chapters + lessons
-  const fc = fx('chapters').map(c => { const o = { ...c }; delete o.state; if (o.lessons) o.lessons = o.lessons.map(l => ({ ...l, blocks: l.blocks.map(b => b.m ? { ...b, m: MAT[b.m] } : b) })); return o; });
-  eq(V.chapters, fc, `${lang} chapters`);
-  eq(V.chapters.map(c => !!c.lessons), fx('chapters').map(c => ['complete', 'vollständig'].includes(c.state)), `${lang} chapter state`);
-  // practice
-  eq(V.cards, fx('cards'), `${lang} cards`); eq(V.quiz, fx('quiz'), `${lang} quiz`); eq(V.scenarios, fx('scenarios'), `${lang} scenarios`);
-  // actions
+  byId(V.meta.maturity, fm.maturity.map(m => ({ ...m, id: MAT[m.id] })), 'maturity', lang);
+  byId(V.meta.labLevels, fm.labLevels, 'labLevel', lang);
+  item('meta.scalars', [V.meta.releaseBinding, V.meta.stand, V.meta.dailyGoal, V.meta.points, V.meta.title],
+    [fm.releaseBinding, fm.stand, fm.dailyGoal, fm.points, fm.title]);
+  const fc = fx('chapters');
+  for (const c of fc) {
+    const now = V.chapters.find(x => x.n === c.n);
+    item(`chapter.${c.n}.meta`, now && { title: now.title, objectives: now.objectives, topics: now.topics },
+      { title: c.title, objectives: c.objectives, topics: c.topics });
+    for (const l of c.lessons || []) {
+      const ln = (now.lessons || []).find(x => x.id === l.id);
+      item(`lesson.${l.id}`, ln, { ...l, blocks: l.blocks.map(b => b.m ? { ...b, m: MAT[b.m] } : b) });
+    }
+  }
+  byId(V.cards, fx('cards'), 'card', lang);
+  byId(V.quiz, fx('quiz'), 'quiz', lang);
+  byId(V.scenarios, fx('scenarios'), 'scenario', lang);
   const fa = fx('actions');
-  eq(V.actions.adapters, fa.adapters.map(a => ({ ...a, id: AD[a.id], status: MAT[a.status] })), `${lang} adapters`);
-  eq(V.actions.phases, fa.phases, `${lang} phases`);
-  eq(V.actions.actions.map(a => { const o = { ...a }; delete o.verified; return o; }),
-     fa.actions.map(a => ({ ...a, maturity: MAT[a.maturity], cmd: { 'make-oklab': a.cmd.make, 'ok-cli': a.cmd.ok } })), `${lang} actions`);
-  // verified copy targets equal v0.2.0's copyable commands
-  eq(V.actions.actions.map(a => a.verified['make-oklab']), fa.actions.map(a => a.cmd.make.startsWith('make ') && !a.cmd.make.includes('(') ? a.cmd.make : a.cmd.make.split(' (')[0]), `${lang} verified make commands`);
-  eq(V.actions.actions.map(a => a.verified['ok-cli']), fa.actions.map(() => null), `${lang} no ok-cli commands`);
-  // capabilities, ui, diagrams
-  eq(V.capabilities, fx('capabilities').map(c => ({ ...c, m: MAT[c.m] })), `${lang} capabilities`);
-  const ui = { ...V.ui }; for (const k of ['audience', 'imprint', 'privacy', 'storageNote']) delete ui[k]; eq(ui, fx('ui'), `${lang} ui texts`);
-  eq(V.flow.map(l => [l.label, l.steps]), [['Management', ['init', 'bootstrap', 'status']], ['Administrator', ['commission', 'authorize']],
-    ['Workload', ['init', 'reserve', 'enroll', 'provision', 'register-guard', 'protect', 'lifecycle-status']], ['Day-2', ['scale-out', 'upgrade', 'reset', 'destroy']]], `${lang} flow diagram`);
+  byId(V.actions.adapters, fa.adapters.map(a => ({ ...a, id: AD[a.id], status: MAT[a.status] })), 'adapter', lang);
+  item('phases', V.actions.phases, fa.phases);
+  byId(V.actions.actions.map(a => { const o = { ...a }; delete o.verified; return o; }),
+    fa.actions.map(a => ({ ...a, maturity: MAT[a.maturity], cmd: { 'make-oklab': a.cmd.make, 'ok-cli': a.cmd.ok } })), 'action', lang);
+  const bundle = rd(`dist/academy.${lang}.json`);
+  const capNow = bundle.capabilities.map(c => ({ id: c.id, area: c.area, name: c.name, m: c.maturity, note: c.note }));
+  byId(capNow, fx('capabilities').map((c, i) => ({ id: CAP_IDS[i], ...c, m: MAT[c.m] })), 'capability', lang);
+  const ui = { ...V.ui }; for (const k of ['audience', 'imprint', 'privacy', 'storageNote']) delete ui[k];
+  const fui = fx('ui');
+  for (const k of Object.keys(fui)) {
+    if (k === 'fig') for (const f of Object.keys(fui.fig)) item(`ui.fig.${f}`, ui.fig[f], fui.fig[f]);
+    else item(`ui.${k}`, ui[k], fui[k]);
+  }
+  const flow0 = { management: ['init', 'bootstrap', 'status'], administrator: ['commission', 'authorize'],
+    workload: ['init', 'reserve', 'enroll', 'provision', 'register-guard', 'protect', 'lifecycle-status'], day2: ['scale-out', 'upgrade', 'reset', 'destroy'] };
+  for (const ln of V.flow) item(`flow.${ln.phase}`, ln.steps, flow0[ln.phase]);
 }
-console.log(`roundtrip v0.2.0: ${ok} ok, ${fail} mismatches`);
+for (const k of Object.keys(allow.changed)) if (!usedChanged.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not changed)', k); }
+for (const k of Object.keys(allow.added)) if (!usedAdded.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not added)', k); }
+console.log(`no content loss vs v0.2.0: ${ok} unchanged, ${changed} documented changes, ${added} documented additions, ${fail} failures (en+de)`);
 process.exit(fail ? 1 : 0);

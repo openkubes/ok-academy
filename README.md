@@ -33,14 +33,14 @@ consume one versioned bundle built from this repository; none keeps content of i
     sh tests/run.sh                        # full acceptance run (also in CI)
 
 `tests/run.sh` runs: schema and consistency validation · reproducibility check of `dist/` · round trip
-against the v0.2.0 trainer content (`tests/fixtures/v0.2.0`) · progress migration · 12 rule mutations that
+no-content-loss check against v0.2.0 (`tests/fixtures/v0.2.0`; every intentional change listed in `tests/fixtures/content-changes.json`) · progress migration · 13 rule mutations that
 must be rejected.
 
 Rules the validator enforces:
 - Every id is unique; retired items stay in place (`retired: true`) so old progress files remain readable.
 - Every language covers every id; nothing extra.
 - Lessons, actions, command mappings and capabilities reference sources from `sources/references.yaml`.
-- A command mapping exists only on an adapter that is at least *implemented*, and only with sources.
+- A command mapping exists only on an adapter that is at least *implemented*, only with sources, and only when the adapter names the full commit of the verified interface (`interface.ref`).
   A mapping becomes lab-eligible only when bound to a release marked `qualified: true`.
 - Displayed text that looks like an executable command without a verified mapping fails the build.
 - Labs may only reference qualified releases.
