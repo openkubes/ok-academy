@@ -71,5 +71,5 @@ See `RELEASE.md` (one-time setup, go-live gates, release steps, rollback).
 
 ## Licenses
 
-Code: Apache 2.0 (`LICENSE`). Content: CC BY 4.0 (`LICENSE-CONTENT.md`, legal code `LICENSE-CONTENT.txt`). Fonts: SIL OFL 1.1 (`editions/web/fonts/`). Favicons (`editions/web/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`): the OpenKubes cube logo from `openkubes/openkubes` `docs/openkubes-cube-v2.svg` (commit 3a0990c), PNGs rendered from it. Third-party content keeps its own
+Code: Apache 2.0 (`LICENSE`). Content: CC BY 4.0 (`LICENSE-CONTENT.md`, legal code `LICENSE-CONTENT.txt`). Fonts: SIL OFL 1.1 (`editions/web/fonts/`). Favicons (`editions/web/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`): the OpenKubes cube logo from `openkubes/openkubes` `docs/openkubes-cube-v2.svg` (commit 3a0990c), PNGs rendered from it. The hero illustration `editions/web/assets/hero-cube.svg` is original artwork made for this repository (Apache 2.0). Third-party content keeps its own
 license and attribution.

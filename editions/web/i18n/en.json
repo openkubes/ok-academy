@@ -122,5 +122,8 @@
  "privacy": "Privacy",
  "storageNote": "No account, no cookies, no tracking. Your progress and language choice are stored only in this browser (local storage) and never leave it unless you export them.",
  "moved": "This trainer is moving to {host}. Progress is saved per web address and does not move along automatically: export it here and import it at the new address.",
- "movedExport": "Export progress"
+ "movedExport": "Export progress",
+ "continueLearning": "Continue learning",
+ "exploreChapters": "Explore chapters",
+ "available": "Available"
 }
