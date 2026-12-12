@@ -9,7 +9,7 @@ test:            ## full acceptance run
 build:           ## validate + build dist/ and editions/web/academy/
 	python3 tools/academy.py build
 
-site: build      ## assemble and check site/ for academy.openkubes.org
+site: build      ## assemble and check site/ for trainer.openkubes.org
 	python3 tools/site.py build
 	python3 tools/site.py check
 

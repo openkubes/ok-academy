@@ -74,6 +74,14 @@ function applyChrome() {
   const lg = document.querySelectorAll('#legal a'); lg[0].textContent = t('imprint'); lg[1].textContent = t('privacy');
   document.getElementById('storage').textContent = t('storageNote');
   document.getElementById('foot').textContent = t('footer', { v: D.meta.version, d: fmtDate(D.meta.stand) }) + ` · Curriculum ${D.meta.curriculum}`;
+  // Address change: progress lives in local storage per origin, so visitors on a retired host are asked to
+  // export here and import at the canonical host. Nothing is transferred automatically.
+  const site = CONFIG.site || {}, mv = document.getElementById('moved');
+  if (site.canonicalHost && (site.retiredHosts || []).includes(location.hostname)) {
+    const url = 'https://' + site.canonicalHost + '/';
+    mv.innerHTML = `${te('moved', { host: site.canonicalHost })} <a href="#fortschritt">${te('movedExport')}</a> · <a href="${esc(url)}">${esc(site.canonicalHost)}</a>`;
+    mv.hidden = false;
+  }
 }
 async function setLang(l) {
   try { D = await loadLang(l); } catch (e) { return; }

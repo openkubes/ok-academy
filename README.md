@@ -53,7 +53,8 @@ The OpenKubes runtime is versioned in its own repositories and referenced via `r
 ## Editions
 
 - **Web Edition / Claude Artifact:** `editions/web/` after `build`; same files in both places.
-  Public site: `make site` assembles `site/` for **academy.openkubes.org** (GitHub Pages); publishing is
+  Public site: `make site` assembles `site/` for **trainer.openkubes.org** (GitHub Pages; until 2026-12 at
+  academy.openkubes.org, see `RELEASE.md`); publishing is
   manual and gated, see `RELEASE.md`. Fonts are self-hosted; the site loads nothing from other origins.
 - **GPT Edition:** `dist/academy.<lang>.json` + `dist/academy.<lang>.md` + `editions/gpt/INSTRUCTIONS.md`.
 

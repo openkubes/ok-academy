@@ -120,5 +120,7 @@
  "audience": "Öffentliche Vorschau",
  "imprint": "Impressum",
  "privacy": "Datenschutz",
- "storageNote": "Kein Account, keine Cookies, kein Tracking. Fortschritt und Sprachwahl werden nur in diesem Browser gespeichert (Local Storage) und verlassen ihn nur, wenn Sie sie exportieren."
+ "storageNote": "Kein Account, keine Cookies, kein Tracking. Fortschritt und Sprachwahl werden nur in diesem Browser gespeichert (Local Storage) und verlassen ihn nur, wenn Sie sie exportieren.",
+ "moved": "Dieser Trainer zieht nach {host} um. Der Fortschritt wird je Webadresse gespeichert und zieht nicht automatisch mit: Exportieren Sie ihn hier und importieren Sie ihn unter der neuen Adresse.",
+ "movedExport": "Fortschritt exportieren"
 }
