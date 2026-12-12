@@ -15,12 +15,16 @@
   "devDependencies": {
     "@cloudflare/workers-types": "4.20251210.0",
     "@types/node": "22.19.1",
-    "typescript": "5.9.3"
+    "miniflare": "5.20261208.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.173.1"
   },
   "scripts": {
     "embed": "node scripts/embed.mjs",
     "build": "npm run embed && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
     "start": "node build/src/node/server.js",
-    "test": "npm run build && node --test build/test/mcp.test.js"
+    "test": "npm run build && node --test build/test/mcp.test.js",
+    "build:worker": "wrangler deploy --dry-run --outdir build-worker",
+    "test:worker": "npm run build && npm run build:worker && node --test build/test/worker-runtime.test.js"
   }
 }
