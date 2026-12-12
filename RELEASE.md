@@ -14,17 +14,15 @@ from reviewed `main`, dry run by default, exact SHA, confirmation phrase, releas
 | CI `academy` (`.github/workflows/academy.yml`) | runs on every push and pull request; first run on `main` green |
 | Release workflow (`academy-pages-release.yml`) | on `main`, manual only, not run yet |
 | History scan | no credentials or secrets (detect-secrets over every commit; only SHA-256 checksums in `manifest.json` flagged, expected); internal document locations replaced by "Internal engineering record (not public)" before the first push |
-| Commit signatures | the 2 imported commits are **unsigned** (see below) |
+| Commit signatures | the 2 imported commits are **unsigned**, accepted as the documented import baseline (no rewrite); GitHub-made merge commits are signed |
 | Branch protection / rulesets on `main` | **none yet** |
 | Pages, environment, variable, DNS | **not configured yet** (admin settings below) |
 
 ### Commit signatures
 
-The two imported commits are unsigned; the authoring environment has no signing key. Options:
-1. Accept them as the unsigned import baseline (recorded here), and require signed commits from now on.
-   Commits created by GitHub when a pull request is merged in the web UI are signed by GitHub ("Verified").
-2. Or re-sign before protection is enabled: `git rebase --exec 'git commit --amend --no-edit -S' --root`,
-   then force-push `main` once. Do this only before anyone else has cloned the repository.
+Decision (2026-12-12): the two imported commits (`fe57854`, `0cdf741`) stay unsigned as the documented
+import baseline; no rewrite, no force push. From then on `main` only receives pull request merges made by
+GitHub, which GitHub signs ("Verified").
 
 ## One-time setup (needs organization admin rights)
 
@@ -32,9 +30,18 @@ The two imported commits are unsigned; the authoring environment has no signing 
 2. **Ruleset on `main`** (Settings → Rules → Rulesets → New branch ruleset, target `main`, enforcement *Active*):
    restrict deletions · block force pushes · require a pull request before merging (1 approval,
    require review from Code Owners, dismiss stale approvals) · require status check **`validate`**
-   (job of workflow `academy`) · require signed commits (after deciding on the two imported commits).
-   Replace the placeholder team `@openkubes/academy-product-owners` in `.github/CODEOWNERS` with the real
-   team or user before enabling the Code Owners requirement.
+   (job of workflow `academy`) · require signed commits. The two imported commits are accepted as the
+   unsigned import baseline; merges made by GitHub (web UI or API) are signed by GitHub.
+
+   **Self-approval:** the only code owner is `@arashkaffamanesh`, and pull requests prepared by Claude are
+   opened from that same account. GitHub does not allow approving your own pull request, so the approval
+   requirement can never be met by the author. Until a second maintainer is code owner, use one of:
+   - *Recommended:* add the repository admin role (or `@arashkaffamanesh`) to the ruleset's **bypass list,
+     "For pull requests only"**. Every other rule still applies (status check, no force push, no direct
+     push); merging a pull request without an approval is an explicit, logged bypass by the owner.
+   - Or set required approvals to 0 and keep "Require review from Code Owners" off; CODEOWNERS then only
+     requests the review.
+   Adding a second code owner later removes the need for the bypass.
 3. **Pages:** Settings → Pages → Source: *GitHub Actions*. Custom domain `academy.openkubes.org`,
    *Enforce HTTPS* once the certificate is issued.
 4. **Environment `github-pages`:** deployment branches restricted to `main` (reviewers optional, as on openkubes.org).

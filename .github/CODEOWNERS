@@ -1,7 +1,13 @@
-# Maturity, release compatibility and command mappings require Product Owner approval.
-# Replace the team below with the real GitHub team before enabling branch protection / rulesets.
-/maturity/                  @openkubes/academy-product-owners
-/releases/                  @openkubes/academy-product-owners
-/contracts/adapters/        @openkubes/academy-product-owners
-/labs/                      @openkubes/academy-product-owners
-/sources/                   @openkubes/academy-product-owners
+# Code owners for openkubes/ok-academy.
+# Maturity, release compatibility, command mappings, labs, provenance and repository automation require
+# Product Owner review.
+#
+# Note: GitHub does not let a pull request author approve their own pull request. Pull requests opened from
+# @arashkaffamanesh's account (including those prepared by the Claude integration) therefore cannot receive
+# a code-owner approval from the same account. See RELEASE.md, "Ruleset on main", for the merge path.
+/maturity/                  @arashkaffamanesh
+/releases/                  @arashkaffamanesh
+/contracts/adapters/        @arashkaffamanesh
+/labs/                      @arashkaffamanesh
+/sources/                   @arashkaffamanesh
+/.github/                   @arashkaffamanesh
