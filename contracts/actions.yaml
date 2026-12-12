@@ -10,12 +10,14 @@ actions:
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: mgmt-bootstrap
   phase: management
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
   - ok241-wp2
   - ok241-wp3
@@ -25,37 +27,56 @@ actions:
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
+- id: mgmt-destroy
+  phase: management
+  role: operator-management
+  maturity: implemented
+  sources:
+  - ok-lab-a651bf3
+  - po-2026-12-12-content-review
 - id: commission
   phase: administrator
   role: administrator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: authorize
   phase: administrator
   role: administrator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: wl-init
   phase: workload
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
   - ok241-wp1
+- id: wl-bootstrap
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok-lab-a651bf3
 - id: reserve
   phase: workload
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: enroll
   phase: workload
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
   - ok241-wp3
 - id: provision
@@ -63,55 +84,65 @@ actions:
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: register-guard
   phase: workload
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: protect
   phase: workload
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: lifecycle-status
   phase: workload
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: scale-out
   phase: day2
   role: operator-and-administrator
   maturity: experimental
   sources:
-  - ok241-plan
   - ga-blocker-s1
+  - ok-lab-a651bf3
+  - ok241-plan
   - po-2026-12-10
 - id: upgrade
   phase: day2
   role: operator
   maturity: experimental
   sources:
-  - ok241-plan
   - ga-blocker-b1
+  - ok-lab-a651bf3
+  - ok241-plan
 - id: reset
   phase: day2
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
 - id: destroy
   phase: day2
   role: operator
   maturity: implemented
   sources:
+  - ok-lab-a651bf3
   - ok241-plan
+  - po-2026-12-12-content-review
 - id: scale-in
   phase: day2
   role: operator
   maturity: planned
   sources:
+  - ok-lab-a651bf3
   - ok241-plan

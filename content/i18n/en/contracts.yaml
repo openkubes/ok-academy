@@ -7,18 +7,21 @@ roles:
   operator: Operator
   administrator: Administrator
   operator-and-administrator: Operator + Administrator
+  operator-management: Operator (Management)
 adapters:
   make-oklab:
     name: OKLab (Make)
-    version: OK-241 candidate, pre-GA
-    note: Today's way to operate the BYOH lifecycle.
+    version: 'Interface reference: ok-lab commit a651bf3 (not a qualified release)'
+    note: Today's way to operate the BYOH lifecycle. Commands verified against ok-lab commit a651bf3.
     display:
       mgmt-init: make init WORKSPACE=~/openkubes/mgmt
       mgmt-bootstrap: make bootstrap
       mgmt-status: make status
+      mgmt-destroy: make destroy
       commission: make commission
       authorize: make authorize WORKLOAD=<workspace>
       wl-init: make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt
+      wl-bootstrap: make bootstrap
       reserve: make reserve
       enroll: make enroll
       provision: make provision
@@ -33,25 +36,27 @@ adapters:
   ok-cli:
     name: ok CLI (BYOH)
     version: no release yet
-    note: 'Intended: ok init → ok up, plus ok status, ok down, ok recover. The mapping to individual steps is not
-      decided yet. No CLI commands are defined for Day-2 yet.'
+    note: BYOH integration is implemented and in qualification (experimental). No command mappings until they are
+      verified against a reviewed interface; none are defined for Day-2.
     display:
-      mgmt-init: ok init (planned)
+      mgmt-init: ok init (in qualification, not mapped)
       mgmt-bootstrap: probably part of ok up (mapping open)
-      mgmt-status: ok status (planned)
+      mgmt-status: ok status (in qualification, not mapped)
+      mgmt-destroy: not defined yet
       commission: not defined yet
       authorize: not defined yet
-      wl-init: ok init (planned)
+      wl-init: ok init (in qualification, not mapped)
+      wl-bootstrap: probably part of ok up (mapping open)
       reserve: probably part of ok up (mapping open)
       enroll: probably part of ok up (mapping open)
       provision: probably part of ok up (mapping open)
       register-guard: probably part of ok up (mapping open)
       protect: probably part of ok up (mapping open)
-      lifecycle-status: ok status (planned)
+      lifecycle-status: ok status (in qualification, not mapped)
       scale-out: not defined yet
       upgrade: not defined yet
       reset: not defined yet
-      destroy: ok down (planned, scope open)
+      destroy: ok down (in qualification, scope open)
       scale-in: not defined yet
 actions:
   mgmt-init:
@@ -93,6 +98,30 @@ actions:
     - Changes nothing
     validation:
     - No difference between receipt and live state
+  mgmt-destroy:
+    title: Tear down management
+    prerequisites:
+    - Run in the standalone management workspace, with SSH access to the management host
+    - 'Every workload torn down first: no clusters, machines, enrollments, pending BYOH certificate requests or
+      bootstrap credentials, Guard registrations, reservations or unrelated workloads on management (checked live)'
+    - Lifecycle slot idle; live management identity matches the completed bootstrap
+    - Typed confirmation of the exact host, API endpoint, management UID and container
+    outcome:
+    - Owned Kind runtime, its anonymous volumes and the management API listener removed
+    - Evidence archived on the host and in the workspace (teardown/<UID>)
+    - make bootstrap in the same workspace can build a fresh management cluster (new UID, new commissioning, new
+      workload workspaces)
+    invariants:
+    - A fence blocks new lifecycle operations during teardown
+    - Host, networking, named volumes, images, system packages and SSH stay
+    - While a teardown is unresolved only destroy and lifecycle-status run; re-running make destroy reconciles the
+      same checkpoint and never removes twice
+    - Changed inputs or sources lead to STOP
+    - 'Run by whoever has access to the management workspace and host: separating this from daily operation is an
+      organizational rule, not a technical check'
+    validation:
+    - MANAGEMENT DESTROYED
+    - Original container, Kind cluster and API listener verified gone
   commission:
     title: Create reservation authority
     prerequisites:
@@ -131,13 +160,24 @@ actions:
     - Differing pins lead to STOP instead of a silent update
     validation:
     - Live identity of the management cluster matches the pins
+  wl-bootstrap:
+    title: Prepare workload scope
+    prerequisites:
+    - Workload workspace
+    - Workload authorized by the administrator; its digest in day0.yaml
+    outcome:
+    - Workload scope in management (namespace and scoped permissions)
+    invariants:
+    - Inputs only from workspace files
+    validation:
+    - Required before make reserve
   reserve:
     title: Reserve
     prerequisites:
     - Workload workspace
+    - Workload scope prepared (make bootstrap)
     - Reservation and administrator digests in day0.yaml
     outcome:
-    - Workload scope (namespace, scoped permissions)
     - Reserved hosts and endpoints
     invariants:
     - Only entries from the immutable catalogue
@@ -236,15 +276,24 @@ actions:
   destroy:
     title: Tear down workload
     prerequisites:
-    - Typed confirmation
+    - Run in the target workload workspace
+    - Typed confirmation; each step asks again
     - Backup receipt or a deliberate decision to proceed without backup
+    - 'For a commissioned workload: original provision complete, lifecycle slot idle, every sibling workload registered,
+      protected and stable'
     outcome:
-    - Workload torn down and deregistered
+    - Guard registration and protection withdrawn, native reset, hosts hard-cleaned and verified clean
+    - Enrollments retired, recorded reservations released
+    - Hosts and infrastructure stay; cleaned hosts can serve a new workload
     invariants:
-    - Management cluster and infrastructure remain untouched
-    - Evidence is preserved
+    - Management cluster, sibling workloads, namespace and its receipts and infrastructure remain untouched
+    - Reservations are released only after the Cluster and its enrollments are gone
+    - One management-wide lifecycle claim covers the whole run; sibling workloads must stay unchanged
+    - 'Interrupted: claim and checkpoints are kept; before the Cluster delete make recover restores the target,
+      make destroy continues the same claim. There is no universal rollback'
     validation:
-    - Workload no longer registered
+    - 'DESTROYED: <lab>'
+    - Workload no longer registered with Guard; recorded reservations released
   scale-in:
     title: Scale-in
     prerequisites: []

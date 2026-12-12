@@ -10,7 +10,7 @@ cards:
     back: Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
   c04:
     front: Wie wird der BYOH-Lebenszyklus heute bedient?
-    back: Über Make in OKLab. Die Bedienung über die ok-CLI ist geplant.
+    back: Über Make in OKLab. Die Bedienung über die ok-CLI wird integriert und qualifiziert (experimentell).
   c05:
     front: Welche zwei Schritte sind dem Administrator vorbehalten?
     back: commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln).
@@ -22,7 +22,9 @@ cards:
     back: Nur an qualifizierte OpenKubes-Releases.
   c08:
     front: Was bedeutet „Fail closed“?
-    back: Bei Unklarheit hält OpenKubes an, bevor es etwas ändert, und meldet STOP.
+    back: Ein fehlgeschlagener Preflight hält an, bevor sich etwas ändert (STOP). Eine unterbrochene Operation behält
+      ihren Checkpoint und wird nur über die erfasste Phase fortgesetzt oder abgeglichen; ein universelles Rollback
+      gibt es nicht.
   c09:
     front: Ist eine STOP-Meldung, die eine unsichere Änderung verhindert, ein Fehler?
     back: Nein. Sie ist ein korrektes Ergebnis für den Operator.
@@ -98,17 +100,24 @@ cards:
     front: Was bedeutet Infrastructure Decoupling?
     back: Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
   c33:
-    front: Was gehört zu einem vollständigen Rückbau?
-    back: Kubernetes zurück auf null und die Infrastruktur restlos entfernt, mit Nachweis.
+    front: Was gehört zu einer vollständigen Stilllegung?
+    back: Kubernetes mit Nachweis stillgelegt (Workload-Abbau, bei Bedarf danach Management-Abbau). Die Infrastruktur
+      entfernt ihr Betreiber in einem eigenen Schritt – oder die bereinigten Hosts werden wiederverwendet.
   c34:
     front: Reihenfolge im Workload-Teil?
-    back: init → reserve → enroll → provision → register-guard → protect → lifecycle-status.
+    back: init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
   c35:
     front: Was macht make destroy – und was nicht?
-    back: Baut den Workload ab und meldet ihn ab. Management-Cluster und Infrastruktur bleiben unberührt.
+    back: 'Das hängt vom Workspace ab. Workload-Workspace: Abbau und Abmeldung des Workloads; Management, Nachbarn
+      und Infrastruktur bleiben. Management-Workspace: Abbau des Managements, nur wenn es leer ist; der Host bleibt.'
   c36:
     front: Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen?
-    back: Die CLI läuft z. B. auf ARM64-Macs, BYOH-Hosts werden derzeit aber nur auf AMD64 qualifiziert.
+    back: Die CLI läuft z. B. auf ARM64-Macs, während AMD64 die unterstützte BYOH-Host-Architektur ist (Release-Qualifizierung
+      steht noch aus).
+  c37:
+    front: Was muss vor make destroy im Management-Workspace gelten?
+    back: 'Alle Workloads sind vorher abgebaut und das Management ist nachweislich leer: keine Cluster, Enrollments,
+      Reservierungen oder Guard-Registrierungen. Der Host bleibt.'
 quiz:
   q01:
     question: Was setzt das BYOH-Modell voraus?
@@ -126,7 +135,8 @@ quiz:
       b: Implementiert
       c: Experimentell
       d: Geplant
-    explanation: Die BYOH-Bedienung über die ok-CLI ist geplant. Heute läuft BYOH über Make in OKLab.
+    explanation: Die BYOH-Integration der ok-CLI ist implementiert und in Qualifizierung, also experimentell. Heute
+      läuft BYOH über Make in OKLab.
   q03:
     question: Welcher Schritt gehört zum Administrator?
     options:
@@ -150,7 +160,8 @@ quiz:
       b: Als korrektes, sicheres Ergebnis, das man lesen und verstehen sollte
       c: Als Hinweis, die Umgebungsvariablen anzupassen
       d: Als Zeichen, den Workspace zu löschen
-    explanation: 'Fail closed: Eine STOP-Meldung ohne Änderung schützt den Zustand. Sie ist ein korrektes Operator-Ergebnis.'
+    explanation: 'Eine Ablehnung im Preflight: Die Prüfung ist vor jeder Änderung gescheitert. Fail closed schützt
+      den Zustand; die STOP-Meldung zu lesen ist die richtige Reaktion.'
   q06:
     question: Wie wird bei ok up für Talos/KubeVirt der Management-Cluster ausgewählt?
     options:
@@ -261,7 +272,8 @@ quiz:
     question: Welche Aussage zum Universal Installer stimmt heute?
     options:
       a: Er ist qualifiziert und veröffentlicht
-      b: Der PoC ist abgeschlossen; der produktive Vertrauensanker ist noch leer
+      b: Der PoC ist abgeschlossen und die OKLab-Integration in Entwicklung; der produktive Vertrauensanker ist
+        noch leer
       c: Er ist nur geplant
       d: Er ersetzt OKLab vollständig
     explanation: 'Experimentell: PoC abgeschlossen, kein veröffentlichtes Release.'
@@ -274,7 +286,7 @@ quiz:
       d: Force-Push nach jedem Lauf
     explanation: 'Herkunft heißt: geprüfter Stand, signierte Historie, Freigabe vor Merge.'
   q21:
-    question: Was baut make destroy ab?
+    question: Was baut make destroy in einem Workload-Workspace ab?
     options:
       a: Workload, Management und Infrastruktur
       b: Nur den Workload, inklusive Abmeldung
@@ -285,26 +297,27 @@ quiz:
     question: Welche Reihenfolge stimmt im Workload-Teil?
     options:
       a: enroll → reserve → provision → protect
-      b: reserve → enroll → provision → register-guard → protect
+      b: bootstrap → reserve → enroll → provision → register-guard → protect
       c: provision → reserve → enroll → protect
       d: protect → register-guard → provision
-    explanation: Erst reservieren, dann Hosts aufnehmen, provisionieren, registrieren und schützen.
+    explanation: Workload-Bereich vorbereiten, reservieren, Hosts aufnehmen, provisionieren, registrieren und schützen.
   q23:
     question: Die CLI läuft auf einem Mac mit ARM64. Was folgt daraus für die Hosts?
     options:
       a: Die Hosts müssen auch ARM64 sein
-      b: Nichts automatisch – Host-Architektur ist eine eigene Frage; qualifiziert wird derzeit AMD64
+      b: Nichts automatisch – Host-Architektur ist eine eigene Frage; AMD64 ist die unterstützte Host-Architektur
       c: Die Hosts müssen macOS nutzen
       d: Die Hosts brauchen keinen Agent
     explanation: Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen.
   q24:
-    question: Was bedeutet Infrastructure Decoupling für einen vollständigen Rückbau?
+    question: Was bedeutet Infrastructure Decoupling für die Stilllegung?
     options:
-      a: Es reicht make destroy
-      b: Kubernetes und Infrastruktur müssen beide zurückgebaut und nachgewiesen werden
-      c: Die Infrastruktur bleibt immer stehen
-      d: Der Rückbau ist optional
-    explanation: Clean State umfasst beide Ebenen.
+      a: make destroy entfernt alles, auch die Hosts
+      b: OpenKubes legt Kubernetes still; die Infrastruktur zu entfernen ist ein eigener Schritt mit eigenem Verantwortlichen
+      c: OpenKubes löscht die VMs beim Cloud-Anbieter
+      d: Die Stilllegung ist optional
+    explanation: Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können
+      wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
 scenarios:
   s01:
     title: STOP beim Upgrade
@@ -317,8 +330,7 @@ scenarios:
         nicht durchführen
       c: Die Prüfung im Code auskommentieren
       d: Den Workload neu aufbauen
-    explanation: 'Die STOP-Meldung ist ein korrektes, sicheres Ergebnis: Nichts wurde geändert. Lesende Prüfbefehle
-      bleiben verfügbar.'
+    explanation: 'Eine Ablehnung im Preflight: Nichts wurde geändert. Lesende Prüfbefehle bleiben verfügbar.'
   s02:
     title: Schnell mal eine Variable
     situation: Ein Kollege empfiehlt, den Pfad zur Reservierungsautorität einfach per Umgebungsvariable beim Aufruf
@@ -369,11 +381,12 @@ scenarios:
       und keine Kosten mehr entstehen.
     options:
       a: Ja, alles ist weg
-      b: 'Nein: destroy baut nur den Workload ab und meldet ihn ab; Hosts und Infrastruktur müssen separat entfernt
-        und der Clean State nachgewiesen werden'
+      b: 'Nein: destroy baut nur den Workload ab und meldet ihn ab; die bereinigten Hosts und die Infrastruktur
+        bleiben – wiederverwenden oder separat von ihrem Betreiber entfernen lassen'
       c: Nur die Worker sind weg
       d: Nur der Management-Cluster ist weg
-    explanation: 'Infrastructure Decoupling: Kubernetes-Abbau und Infrastruktur-Abbau sind getrennte Schritte.'
+    explanation: 'Infrastructure Decoupling: Stilllegung von Kubernetes und Entfernen der Infrastruktur sind getrennte
+      Schritte mit getrennten Verantwortlichen.'
   s07:
     title: Neue Funktion in der Präsentation
     situation: Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.
@@ -394,4 +407,4 @@ scenarios:
       c: inventory.yaml zurück auf den alten Stand setzen
       d: Den Worker manuell entfernen
     explanation: 'Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload
-      vor jeder Änderung.'
+      im Preflight, vor jeder Änderung.'

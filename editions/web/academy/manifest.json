@@ -1,7 +1,7 @@
 {
  "format": "openkubes.academy/manifest/v1",
  "versions": {
-  "curriculum": "0.2.0",
+  "curriculum": "0.2.1",
   "bundleFormat": "1",
   "progressSchema": "1",
   "evidenceSchema": "0",
@@ -10,20 +10,20 @@
  },
  "files": {
   "academy.de.json": {
-   "sha256": "79844beadb6a3d4299f364371d10b66260821e02d24382f8d7d3f9a5427f2bc5",
-   "bytes": 100238
+   "sha256": "ee38fed80b7c1fb3817edb754bb6bccbd54c18a7630fe1736def6e9f8bd0604c",
+   "bytes": 112740
   },
   "academy.de.md": {
-   "sha256": "ec50c3b7e680540137e9eb863b34ec7ed2265d57592143b9c76469fa916dc607",
-   "bytes": 50757
+   "sha256": "b6ff31563549356932b64fbb1ecec38a9f6d0acc5fa7d85e56a17101cac00113",
+   "bytes": 59156
   },
   "academy.en.json": {
-   "sha256": "9cbeef03ea5362018cb3474cb98dd8d371ef49bb9ba16d67f3ec5505437b8abf",
-   "bytes": 96220
+   "sha256": "1e45d76925ac2554eed1dd3d4e883c26fba81b218ee1cb6bba81197c2b2c181f",
+   "bytes": 107799
   },
   "academy.en.md": {
-   "sha256": "8123572de7fcf80342cdf37a4a76061c6f0aa03b1355fe5e9f93a33e4925cbf1",
-   "bytes": 47521
+   "sha256": "7180edd8653c074fd3566f6dc588fafc0e0c54df196d09f22268f8af33c17e62",
+   "bytes": 55155
   }
  }
 }

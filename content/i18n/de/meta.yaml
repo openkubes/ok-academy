@@ -19,8 +19,8 @@ labLevels:
     status: In v0.1 enthalten
   B:
     name: Lokale Infrastruktur
-    text: Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lifecycle derzeit nur auf AMD64-Rechnern denkbar;
-      ARM64 ist nicht qualifiziert.
+    text: Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lebenszyklus nur auf AMD64-Rechnern (die unterstützte
+      Host-Architektur); ARM64 ist nicht qualifiziert.
     status: Nicht enthalten
   C:
     name: Cloud oder eigene Infrastruktur

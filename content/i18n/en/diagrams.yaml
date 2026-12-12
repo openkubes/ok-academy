@@ -1,7 +1,7 @@
 labels:
   ws: Operator workstation
   wsMake: Make (today)
-  wsOk: ok CLI (planned)
+  wsOk: ok CLI (in qualification)
   wsWs: Workspaces
   mgmtHost: Management host
   mgmtCluster: Management cluster (kind)
@@ -19,8 +19,8 @@ labels:
   life: Lifecycle
   archAria: 'Architecture: the operator workstation drives the management cluster on the management host, which
     drives the control plane and worker of the workload cluster on BYOH hosts.'
-  archCap: Minimal 1+1 topology. Workstation, management and host architecture are separate questions; BYOH hosts
-    are currently qualified on AMD64.
+  archCap: Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is
+    the supported BYOH host architecture, release qualification is still pending.
   flowAria: BYOH flow
   flowCap: 'Today''s Make targets in OKLab. Dashed: administrator steps with their own confirmation. Day-2 is partly
     still blocked.'

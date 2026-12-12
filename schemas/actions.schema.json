@@ -41,7 +41,8 @@
       "enum": [
        "operator",
        "administrator",
-       "operator-and-administrator"
+       "operator-and-administrator",
+       "operator-management"
       ]
      },
      "maturity": {

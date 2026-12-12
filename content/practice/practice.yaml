@@ -72,6 +72,8 @@ cards:
   chapter: 1
 - id: c36
   chapter: 1
+- id: c37
+  chapter: 1
 quiz:
 - id: q01
   chapter: 0
@@ -88,7 +90,7 @@ quiz:
   - b
   - c
   - d
-  answer: d
+  answer: c
 - id: q03
   chapter: 0
   options:

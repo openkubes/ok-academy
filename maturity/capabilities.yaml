@@ -8,6 +8,7 @@ capabilities:
   maturity: implemented
   sources:
   - ok241-ux-contract
+  - po-2026-12-12-content-review
 - id: byoh-standalone-management
   maturity: implemented
   sources:
@@ -33,13 +34,20 @@ capabilities:
   sources:
   - ok241-plan
 - id: byoh-management-reinstall
-  maturity: planned
+  maturity: implemented
   sources:
-  - po-2026-12-11
+  - ok-lab-a651bf3
+  - po-2026-12-12-content-review
 - id: byoh-multi-workload
   maturity: experimental
   sources:
   - po-2026-12-10
+  - po-2026-12-12-content-review
+- id: byoh-coordinated-destroy
+  maturity: implemented
+  sources:
+  - ok-lab-a651bf3
+  - po-2026-12-12-content-review
 - id: byoh-ha-3-2
   maturity: planned
   sources:
@@ -48,14 +56,17 @@ capabilities:
   maturity: planned
   sources:
   - po-2026-12-11
+  - po-2026-12-12-content-review
 - id: cli-byoh-commands
-  maturity: planned
+  maturity: experimental
   sources:
   - po-2026-12-11
+  - po-2026-12-12-content-review
 - id: cli-universal-installer
   maturity: experimental
   sources:
   - po-2026-12-11
+  - po-2026-12-12-content-review
 - id: ops-audit-collector
   maturity: implemented
   sources:

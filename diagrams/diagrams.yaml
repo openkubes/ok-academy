@@ -34,6 +34,7 @@ diagrams:
     - mgmt-init
     - mgmt-bootstrap
     - mgmt-status
+    - mgmt-destroy
   - phase: administrator
     steps:
     - commission
@@ -41,6 +42,7 @@ diagrams:
   - phase: workload
     steps:
     - wl-init
+    - wl-bootstrap
     - reserve
     - enroll
     - provision

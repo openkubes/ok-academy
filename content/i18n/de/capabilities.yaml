@@ -5,7 +5,7 @@ cli-talos-kubevirt-up:
 byoh-lifecycle-make:
   area: BYOH
   name: Lebenszyklus über OKLab (Make)
-  note: Operator UX Contract; Qualifizierung für GA läuft (OK-241)
+  note: Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft
 byoh-standalone-management:
   area: BYOH
   name: Eigenständiger Management-Bootstrap
@@ -33,11 +33,16 @@ byoh-scale-in:
 byoh-management-reinstall:
   area: BYOH
   name: Rückbau und Neuaufbau des Management-Clusters
-  note: Lücke IG-14
+  note: Abbau (make destroy im Management-Workspace) und Neuaufbau mit Tests implementiert; nicht qualifiziert;
+    formaler Abschluss von IG-14 nicht bestätigt
 byoh-multi-workload:
   area: BYOH
   name: Mehrere Workloads an einem Management-Cluster
-  note: 'Zwei Workspaces an einem Management demonstriert; erster Lauf: zwei 1+1-Cluster'
+  note: Mehrere Workloads an einem Management-Cluster; der Multi-Cluster-Lifecycle insgesamt bleibt experimentell
+byoh-coordinated-destroy:
+  area: BYOH
+  name: Koordinierter Workload-Abbau
+  note: Eine Lifecycle-Sperre; Nachbar-Workloads nachweislich unverändert; mit Tests implementiert, nicht qualifiziert
 byoh-ha-3-2:
   area: BYOH
   name: HA-Topologie 3+2
@@ -45,15 +50,17 @@ byoh-ha-3-2:
 byoh-arm64-hosts:
   area: BYOH
   name: ARM64-Hosts
-  note: Nicht für den vollständigen Lifecycle qualifiziert; die inkompatible Komponente ist noch zu bestimmen
+  note: AMD64 ist die unterstützte Host-Architektur; ARM64 ist für den vollständigen Lifecycle nicht qualifiziert;
+    die inkompatible Komponente ist noch zu bestimmen
 cli-byoh-commands:
   area: CLI
   name: ok init / ok up / ok status / ok down / ok recover für BYOH
-  note: Nutzt OKLab als Engine, abwärtskompatibel
+  note: Integration implementiert und in Qualifizierung; noch keine Befehlszuordnungen
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signiertes OCI-Release)
-  note: PoC abgeschlossen; produktiver Vertrauensanker leer, kein veröffentlichtes Release
+  note: PoC abgeschlossen; OKLab läuft in der Entwicklung aus dem verifizierten Installer-Release-Vertrag; produktiver
+    Vertrauensanker leer, kein veröffentlichtes Release
 ops-audit-collector:
   area: Betrieb
   name: Audit mit Collector außerhalb des Hosts

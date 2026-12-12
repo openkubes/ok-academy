@@ -7,18 +7,21 @@ roles:
   operator: Operator
   administrator: Administrator
   operator-and-administrator: Operator + Administrator
+  operator-management: Operator (Management)
 adapters:
   make-oklab:
     name: OKLab (Make)
-    version: OK-241-Kandidat, vor GA
-    note: Heutige Bedienung des BYOH-Lebenszyklus.
+    version: 'Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release)'
+    note: Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
     display:
       mgmt-init: make init WORKSPACE=~/openkubes/mgmt
       mgmt-bootstrap: make bootstrap
       mgmt-status: make status
+      mgmt-destroy: make destroy
       commission: make commission
       authorize: make authorize WORKLOAD=<workspace>
       wl-init: make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt
+      wl-bootstrap: make bootstrap
       reserve: make reserve
       enroll: make enroll
       provision: make provision
@@ -33,25 +36,27 @@ adapters:
   ok-cli:
     name: ok-CLI (BYOH)
     version: noch kein Release
-    note: 'Vorgesehen: ok init → ok up, dazu ok status, ok down, ok recover. Die Zuordnung zu Einzelschritten ist
-      noch nicht festgelegt. Für Day-2 sind noch keine CLI-Befehle definiert.'
+    note: Die BYOH-Integration ist implementiert und in Qualifizierung (experimentell). Keine Befehlszuordnungen,
+      bevor sie gegen eine geprüfte Schnittstelle verifiziert sind; für Day-2 sind keine definiert.
     display:
-      mgmt-init: ok init (geplant)
+      mgmt-init: ok init (in Qualifizierung, nicht zugeordnet)
       mgmt-bootstrap: voraussichtlich Teil von ok up (Zuordnung offen)
-      mgmt-status: ok status (geplant)
+      mgmt-status: ok status (in Qualifizierung, nicht zugeordnet)
+      mgmt-destroy: noch nicht definiert
       commission: noch nicht definiert
       authorize: noch nicht definiert
-      wl-init: ok init (geplant)
+      wl-init: ok init (in Qualifizierung, nicht zugeordnet)
+      wl-bootstrap: voraussichtlich Teil von ok up (Zuordnung offen)
       reserve: voraussichtlich Teil von ok up (Zuordnung offen)
       enroll: voraussichtlich Teil von ok up (Zuordnung offen)
       provision: voraussichtlich Teil von ok up (Zuordnung offen)
       register-guard: voraussichtlich Teil von ok up (Zuordnung offen)
       protect: voraussichtlich Teil von ok up (Zuordnung offen)
-      lifecycle-status: ok status (geplant)
+      lifecycle-status: ok status (in Qualifizierung, nicht zugeordnet)
       scale-out: noch nicht definiert
       upgrade: noch nicht definiert
       reset: noch nicht definiert
-      destroy: ok down (geplant, Umfang offen)
+      destroy: ok down (in Qualifizierung, Umfang offen)
       scale-in: noch nicht definiert
 actions:
   mgmt-init:
@@ -93,6 +98,30 @@ actions:
     - Ändert nichts
     validation:
     - Keine Abweichung zwischen Nachweis und Live-Zustand
+  mgmt-destroy:
+    title: Management abbauen
+    prerequisites:
+    - Ausführung im eigenständigen Management-Workspace, mit SSH-Zugang zum Management-Host
+    - 'Alle Workloads vorher abgebaut: keine Cluster, Maschinen, Enrollments, offenen BYOH-Zertifikatsanfragen oder
+      Bootstrap-Credentials, Guard-Registrierungen, Reservierungen oder fremden Workloads im Management (live geprüft)'
+    - Lifecycle-Sperre frei; Live-Identität des Managements entspricht dem abgeschlossenen Bootstrap
+    - Getippte Bestätigung des genauen Hosts, API-Endpunkts, der Management-UID und des Containers
+    outcome:
+    - Eigene Kind-Laufzeit, ihre anonymen Volumes und der Management-API-Listener entfernt
+    - Nachweise auf dem Host und im Workspace archiviert (teardown/<UID>)
+    - make bootstrap im selben Workspace kann einen neuen Management-Cluster aufbauen (neue UID, neue Inbetriebnahme,
+      neue Workload-Workspaces)
+    invariants:
+    - Eine Sperre blockiert während des Abbaus neue Lifecycle-Operationen
+    - Host, Netzwerk, benannte Volumes, Images, Systempakete und SSH bleiben
+    - Solange ein Abbau offen ist, laufen nur destroy und lifecycle-status; erneutes make destroy gleicht denselben
+      Checkpoint ab und entfernt nie doppelt
+    - Geänderte Eingaben oder Quellen führen zu STOP
+    - 'Ausführen kann, wer Zugang zu Management-Workspace und -Host hat: Die Trennung vom täglichen Betrieb ist
+      eine organisatorische Regel, keine technische Prüfung'
+    validation:
+    - MANAGEMENT DESTROYED
+    - Ursprünglicher Container, Kind-Cluster und API-Listener nachweislich entfernt
   commission:
     title: Reservierungsautorität anlegen
     prerequisites:
@@ -131,13 +160,24 @@ actions:
     - Abweichende Pins führen zu STOP statt zu stiller Aktualisierung
     validation:
     - Live-Identität des Management-Clusters entspricht den Pins
+  wl-bootstrap:
+    title: Workload-Bereich vorbereiten
+    prerequisites:
+    - Workload-Workspace
+    - Workload vom Administrator autorisiert; Digest in day0.yaml
+    outcome:
+    - Workload-Bereich im Management (Namespace und eingeschränkte Rechte)
+    invariants:
+    - Eingaben ausschließlich aus Workspace-Dateien
+    validation:
+    - Vor make reserve erforderlich
   reserve:
     title: Reservieren
     prerequisites:
     - Workload-Workspace
+    - Workload-Bereich vorbereitet (make bootstrap)
     - Reservierungs- und Administrator-Digest in day0.yaml
     outcome:
-    - Workload-Bereich (Namespace, eingeschränkte Rechte)
     - Reservierte Hosts und Endpunkte
     invariants:
     - Nur Einträge aus dem unveränderlichen Katalog
@@ -236,15 +276,24 @@ actions:
   destroy:
     title: Workload abbauen
     prerequisites:
-    - Getippte Bestätigung
+    - Ausführung im Workspace des Ziel-Workloads
+    - Getippte Bestätigung; jeder Schritt fragt erneut
     - Backup-Nachweis oder bewusste Entscheidung ohne Backup
+    - 'Bei einem in Betrieb genommenen Workload: ursprüngliche Provisionierung abgeschlossen, Lifecycle-Sperre frei,
+      jeder Nachbar-Workload registriert, geschützt und stabil'
     outcome:
-    - Workload abgebaut und abgemeldet
+    - Guard-Registrierung und Schutz zurückgezogen, nativer Reset, Hosts gründlich bereinigt und als sauber verifiziert
+    - Enrollments außer Dienst gestellt, erfasste Reservierungen freigegeben
+    - Hosts und Infrastruktur bleiben; bereinigte Hosts können einen neuen Workload aufnehmen
     invariants:
-    - Management-Cluster und Infrastruktur bleiben unberührt
-    - Nachweise bleiben erhalten
+    - Management-Cluster, Nachbar-Workloads, Namespace und seine Nachweise sowie die Infrastruktur bleiben unberührt
+    - Reservierungen werden erst freigegeben, wenn Cluster und Enrollments weg sind
+    - Eine gemeinsame Lifecycle-Sperre deckt den ganzen Ablauf; Nachbar-Workloads dürfen sich nicht verändern
+    - Bei Unterbrechung bleiben Sperre und Checkpoints erhalten; vor dem Löschen des Clusters stellt make recover
+      das Ziel wieder her, make destroy setzt dieselbe Sperre fort. Ein universelles Rollback gibt es nicht
     validation:
-    - Workload nicht mehr registriert
+    - 'DESTROYED: <lab>'
+    - Workload nicht mehr bei Guard registriert; erfasste Reservierungen freigegeben
   scale-in:
     title: Scale-in
     prerequisites: []
