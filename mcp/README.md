@@ -49,9 +49,9 @@ only where an action contract records them (today: 19 verified Make mappings, no
 5. **Origin validation.** A request with an `Origin` header must match `ALLOWED_ORIGINS` exactly, else 403
    (DNS-rebinding protection as required by the MCP transport spec). Requests without `Origin`
    (server-side clients) are allowed. The public list is decided at deployment.
-6. **Rate limiting (concept).** The application keeps no counters. Phase 1: a Cloudflare rate-limiting rule on
-   `mcp.openkubes.org/mcp` at the edge, optionally the Workers Rate Limiting binding (`RATE_LIMITER`, keyed by
-   client IP, answer 429). Phase 2: the ingress of the workload cluster. Limits are set at deployment.
+6. **Rate limiting.** The application keeps no counters. Phase 1: the Workers Rate Limiting binding
+   (`RATE_LIMITER`, 300 requests per 60 s per client IP and Cloudflare location, answer 429). Phase 2: the ingress
+   of the workload cluster.
 7. **Privacy.** No accounts, no stored learner progress, no cookies. The application never logs requests, tool
    arguments, results or IP addresses (tested); only start-up and fatal errors are logged. Platform request
    logs (Cloudflare, ingress) are configured at deployment.
@@ -82,10 +82,11 @@ logged while serving.
 
 ## Deployment
 
-- **Phase 1:** Cloudflare Worker at `https://mcp.openkubes.org/mcp`: configuration `wrangler.toml`, manual
+- **Phase 1 (temporary):** Cloudflare Worker at its workers.dev address
+  (`https://openkubes-academy-mcp.<account-subdomain>.workers.dev/mcp`): configuration `wrangler.toml`, manual
   workflow `.github/workflows/mcp-worker-deploy.yml`, Product Owner steps, privacy and rollback in `DEPLOY.md`.
-- **Phase 2:** the same core as an OCI container (`src/node`) on a permanent OpenKubes BYOH workload cluster at
-  Scaleway. Not on the management Kind cluster.
+- **Phase 2:** `https://mcp.openkubes.org/mcp`: the same core as an OCI container (`src/node`) on a permanent
+  OpenKubes BYOH workload cluster at Scaleway; DNS stays in Route 53. Not on the management Kind cluster.
 
 A new curriculum version reaches the server only through a rebuild from `dist/` and a release; the server
 serves exactly one curriculum version at a time.

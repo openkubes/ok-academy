@@ -9,7 +9,9 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { unstable_dev } from 'wrangler';
 import { SUPPORTED_PROTOCOL_VERSIONS, LATEST_PROTOCOL_VERSION } from '@modelcontextprotocol/sdk/types.js';
-import { suite, connect } from './contract.js';
+import { suite, connect, manifest } from './contract.js';
+// @ts-expect-error plain ESM script without type declarations
+import { smoke } from '../../scripts/smoke.mjs';
 import { MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, TOOL_NAMES } from '../src/core/index.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -44,13 +46,13 @@ before(async () => {
 after(async () => { await main.stop(); });
 
 describe('worker configuration', () => {
-  test('wrangler.toml: no workers.dev, no previews, no logs, only the rate-limit binding', () => {
-    assert.match(TOML, /^workers_dev = false$/m);
+  test('wrangler.toml: workers.dev only, no previews, no logs, only the rate-limit binding', () => {
     assert.match(TOML, /^preview_urls = false$/m);
     assert.match(TOML, /\[observability\]\nenabled = false/);
     assert.match(TOML, /\[observability\.logs\]\nenabled = false/);
     assert.match(TOML, /^upload_source_maps = false$/m);
-    assert.match(TOML, /pattern = "mcp\.openkubes\.org", custom_domain = true/);
+    assert.match(TOML, /^workers_dev = true$/m, 'phase 1: the workers.dev address only');
+    assert.doesNotMatch(TOML, /^\s*(routes|route)\s*=/m, 'no custom domain or zone route');
     for (const banned of ['durable_objects', 'kv_namespaces', 'd1_databases', 'r2_buckets', 'queues', 'services', 'secrets']) {
       assert.doesNotMatch(TOML, new RegExp(`^\\s*\\[\\[?${banned}`, 'm'), banned);
     }
@@ -148,5 +150,23 @@ describe('Workers runtime: integrity fails closed', () => {
       assert.equal(r.status, 503);
       assert.equal((await r.json()).error.message, 'Curriculum integrity check failed');
     } finally { await bad.stop(); }
+  });
+});
+
+describe('public smoke test script (scripts/smoke.mjs)', () => {
+  test('passes against the Worker in workerd', async () => {
+    const lines: string[] = await smoke(base);
+    assert.ok(lines.some(l => l.startsWith('initialize ok')));
+    assert.ok(lines.some(l => l.startsWith('tools/list ok (9 read-only tools)')));
+    assert.ok(lines.some(l => l.includes('curriculum 0.2.1')));
+  });
+  test('fails when the served curriculum is not the expected one', async () => {
+    const other = { ...manifest, versions: { ...manifest.versions, curriculum: '9.9.9' } };
+    await assert.rejects(smoke(base, other), /smoke: \/healthz reports/);
+  });
+  test('fails when the served bundle checksum differs from dist/manifest.json', async () => {
+    const other = structuredClone(manifest);
+    other.files['academy.de.json'].sha256 = '0'.repeat(64);
+    await assert.rejects(smoke(base, other), /checksum differs/);
   });
 });

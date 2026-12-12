@@ -10,4 +10,5 @@ python3 tests/test_rules.py
 node --check editions/web/app/app.js
 python3 tools/site.py build
 python3 tools/site.py check
+sh tests/test_ci_gate.sh
 echo "all checks passed"

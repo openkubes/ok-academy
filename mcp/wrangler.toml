@@ -8,14 +8,12 @@ compatibility_flags = []
 upload_source_maps = false
 send_metrics = false
 
-# One public hostname only: no *.workers.dev address and no per-version preview URLs.
-workers_dev = false
+# Phase 1 (temporary): served only at the account's workers.dev address,
+# https://openkubes-academy-mcp.<account-subdomain>.workers.dev/mcp. No custom domain and no routes:
+# openkubes.org stays in AWS Route 53; mcp.openkubes.org follows later on the OpenKubes BYOH workload cluster.
+# Per-version preview URLs are off.
+workers_dev = true
 preview_urls = false
-routes = [
-  # Custom Domain: requires the zone openkubes.org to be active on the same Cloudflare account.
-  # The first deploy creates the DNS record and certificate for this hostname.
-  { pattern = "mcp.openkubes.org", custom_domain = true }
-]
 
 # Privacy: no Workers Logs, no traces, no Logpush; nothing the application could log is collected by the platform.
 [observability]
