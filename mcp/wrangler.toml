@@ -1,0 +1,38 @@
+# OpenKubes Academy MCP Server – Cloudflare Worker (WP2).
+# Deployed only by the manual workflow .github/workflows/mcp-worker-deploy.yml from an approved main SHA.
+# No secrets here: the deployment token and account id live in the GitHub environment "mcp-cloudflare".
+name = "openkubes-academy-mcp"
+main = "src/worker/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = []
+upload_source_maps = false
+send_metrics = false
+
+# Phase 1 (temporary): served only at the account's workers.dev address,
+# https://openkubes-academy-mcp.<account-subdomain>.workers.dev/mcp. No custom domain and no routes:
+# openkubes.org stays in AWS Route 53; mcp.openkubes.org follows later on the OpenKubes BYOH workload cluster.
+# Per-version preview URLs are off.
+workers_dev = true
+preview_urls = false
+
+# Privacy: no Workers Logs, no traces, no Logpush; nothing the application could log is collected by the platform.
+[observability]
+enabled = false
+[observability.logs]
+enabled = false
+
+[vars]
+# Browser origins allowed to call /mcp. Empty: browser-origin requests are rejected (403); server-side MCP
+# clients (ChatGPT, Claude) send no Origin header and are served.
+ALLOWED_ORIGINS = ""
+
+# Abuse guard (Workers Rate Limiting binding). Counted per Cloudflare location and approximate; keyed by client
+# IP because the endpoint is anonymous (no user or API key exists). AI platforms (ChatGPT, Claude) call from shared
+# egress IPs, so the limit is generous: 300 requests per 60 seconds, per IP and location. Tune after go-live.
+# The Worker neither reads nor logs the counters or the IP. namespace_id is unique to this binding.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "4201"
+simple = { limit = 300, period = 60 }
+
+# No Durable Objects, KV, D1, R2, queues, services or other bindings.

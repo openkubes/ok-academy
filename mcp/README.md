@@ -4,7 +4,7 @@
 
 A read-only, stateless [Model Context Protocol](https://modelcontextprotocol.io) server that serves the versioned
 OpenKubes Academy curriculum (currently 0.2.1, English and German) to ChatGPT, Claude and any other MCP client.
-Status: **WP1, local only.** No public endpoint, no Cloudflare deployment, no DNS yet.
+Status: **WP2, qualified for Cloudflare Workers, not deployed.** No public endpoint and no DNS yet; see `DEPLOY.md`.
 
 ## Tools
 
@@ -49,9 +49,9 @@ only where an action contract records them (today: 19 verified Make mappings, no
 5. **Origin validation.** A request with an `Origin` header must match `ALLOWED_ORIGINS` exactly, else 403
    (DNS-rebinding protection as required by the MCP transport spec). Requests without `Origin`
    (server-side clients) are allowed. The public list is decided at deployment.
-6. **Rate limiting (concept).** The application keeps no counters. Phase 1: a Cloudflare rate-limiting rule on
-   `mcp.openkubes.org/mcp` at the edge, optionally the Workers Rate Limiting binding (`RATE_LIMITER`, keyed by
-   client IP, answer 429). Phase 2: the ingress of the workload cluster. Limits are set at deployment.
+6. **Rate limiting.** The application keeps no counters. Phase 1: the Workers Rate Limiting binding
+   (`RATE_LIMITER`, 300 requests per 60 s per client IP and Cloudflare location, answer 429). Phase 2: the ingress
+   of the workload cluster.
 7. **Privacy.** No accounts, no stored learner progress, no cookies. The application never logs requests, tool
    arguments, results or IP addresses (tested); only start-up and fatal errors are logged. Platform request
    logs (Cloudflare, ingress) are configured at deployment.
@@ -66,9 +66,12 @@ only where an action contract records them (today: 19 verified Make mappings, no
     npm ci --ignore-scripts
     npm test                     # build (embeds dist/) + MCP client tests against the Node and Worker adapters
     npm start                    # http://127.0.0.1:8787/mcp   (PORT, HOST, ALLOWED_ORIGINS)
+    npm run build:worker         # Worker bundle build-worker/index.js (wrangler, no deployment)
+    npm run test:worker          # the bundle in local workerd (wrangler dev): MCP client, limits, rate limit, integrity
     npx @modelcontextprotocol/inspector --cli http://127.0.0.1:8787/mcp --transport http --method tools/list
 
-From the repository root: `make mcp-test`, `make mcp-serve`. CI job `mcp` in `.github/workflows/academy.yml`.
+From the repository root: `make mcp-test`, `make mcp-serve`. CI job `mcp` in `.github/workflows/academy.yml` runs
+both test suites.
 
 The tests use the official MCP client: initialize, tools/list and tools/call for every tool in both languages,
 compared with `dist/` read independently; negative cases (language, version, ids, unknown arguments, unknown
@@ -77,12 +80,13 @@ on a raw socket (the process keeps serving); the response size limit at and one 
 manifest integrity (changed byte, missing or extra language, wrong checksum or format); and that nothing is
 logged while serving.
 
-## Deployment (not in WP1)
+## Deployment
 
-- **Phase 1:** Cloudflare Worker at `https://mcp.openkubes.org/mcp` (wrangler configuration, route, rate limit
-  and allowed origins in a later, separately approved package).
-- **Phase 2:** the same core as an OCI container (`src/node`) on a permanent OpenKubes BYOH workload cluster at
-  Scaleway. Not on the management Kind cluster.
+- **Phase 1 (temporary):** Cloudflare Worker at its workers.dev address
+  (`https://openkubes-academy-mcp.<account-subdomain>.workers.dev/mcp`): configuration `wrangler.toml`, manual
+  workflow `.github/workflows/mcp-worker-deploy.yml`, Product Owner steps, privacy and rollback in `DEPLOY.md`.
+- **Phase 2:** `https://mcp.openkubes.org/mcp`: the same core as an OCI container (`src/node`) on a permanent
+  OpenKubes BYOH workload cluster at Scaleway; DNS stays in Route 53. Not on the management Kind cluster.
 
 A new curriculum version reaches the server only through a rebuild from `dist/` and a release; the server
 serves exactly one curriculum version at a time.

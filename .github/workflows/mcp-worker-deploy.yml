@@ -1,0 +1,123 @@
+name: MCP Worker deployment (manual only)
+
+# Deploys the Academy MCP server to Cloudflare Workers. Phase 1 (temporary): the account's workers.dev address
+# only (https://openkubes-academy-mcp.<account-subdomain>.workers.dev/mcp); no custom domain, no DNS change.
+# Manual dispatch from reviewed main only; dry run by default. A deployment needs the exact SHA of main, the
+# latest academy CI run on that SHA green (jobs validate and mcp), the confirmation phrase, the kill switch
+# MCP_WORKER_DEPLOY_ENABLED = true and the GitHub environment "mcp-cloudflare" (which holds the secrets).
+# A requested deployment with a wrong phrase or the kill switch off fails; it is never silently skipped.
+# Nothing here runs on push or merge.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and test only, no deployment
+        type: boolean
+        default: true
+      expected_sha:
+        description: Full SHA of the reviewed main commit to deploy (required unless dry run)
+        type: string
+        default: ''
+      deploy_confirmation:
+        description: Type DEPLOY_MCP_OPENKUBES_ORG to deploy
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-worker-deployment
+  cancel-in-progress: false
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  WRANGLER_HIDE_BANNER: 'true'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      bundle_sha256: ${{ steps.bundle.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release gate (main only, exact SHA; a live request needs the phrase and the kill switch)
+        env:
+          EXPECTED: ${{ inputs.expected_sha }}
+          DRY: ${{ inputs.dry_run }}
+          PHRASE: ${{ inputs.deploy_confirmation }}
+          ENABLED: ${{ vars.MCP_WORKER_DEPLOY_ENABLED }}
+        run: bash .github/scripts/mcp-release-gate.sh
+      - name: Latest academy CI run green on this SHA (validate and mcp)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/require-academy-ci.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: mcp
+      - run: npm test
+        working-directory: mcp
+      - run: npm run test:worker
+        working-directory: mcp
+      - id: bundle
+        working-directory: mcp
+        run: |
+          sha=$(sha256sum build-worker/index.js | cut -d' ' -f1)
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          echo "Worker bundle sha256: $sha" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-worker-${{ github.sha }}
+          path: mcp/build-worker/index.js
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    # The gate in "build" already fails a live request without phrase or kill switch; this condition is a second
+    # line of defence and can only skip when the build job itself enforced the same rules.
+    if: ${{ github.ref == 'refs/heads/main' && inputs.dry_run == false && inputs.deploy_confirmation == 'DEPLOY_MCP_OPENKUBES_ORG' && vars.MCP_WORKER_DEPLOY_ENABLED == 'true' }}
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: mcp-cloudflare
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Download the exact tested bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: mcp-worker-${{ github.sha }}
+          path: mcp/build-worker
+      - name: Bundle is the one that passed the tests
+        env:
+          EXPECTED: ${{ needs.build.outputs.bundle_sha256 }}
+        run: echo "$EXPECTED  build-worker/index.js" | sha256sum -c -
+      - name: Deploy to workers.dev (no re-bundling)
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx wrangler deploy build-worker/index.js --no-bundle --message "ok-academy ${GITHUB_SHA}" --tag "${GITHUB_SHA:0:12}" | tee deploy.log
+          url=$(grep -oE 'https://openkubes-academy-mcp\.[a-z0-9-]+\.workers\.dev' deploy.log | head -1)
+          test -n "$url" || { echo "::error::no workers.dev URL in the deploy output"; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed: $url/mcp" >> "$GITHUB_STEP_SUMMARY"
+      - name: Public smoke test (initialize, tools/list, tools/call; curriculum and bundle checksums)
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            node scripts/smoke.mjs "$URL" && exit 0
+            echo "smoke attempt $i failed, retrying in 10 s"; sleep 10
+          done
+          exit 1

@@ -27,8 +27,8 @@ status:          ## recent release runs and the release switch
 	gh run list --repo $(REPO) --workflow academy-pages-release.yml --limit 10
 	gh variable get ACADEMY_PAGES_RELEASE_ENABLED --repo $(REPO) || true
 
-mcp-test:        ## MCP server: build, embed dist/ bundles, run the MCP client tests
-	cd mcp && npm ci --ignore-scripts --no-audit --no-fund && npm test
+mcp-test:        ## MCP server: build, embed dist/ bundles, MCP client tests in Node.js and in local workerd
+	cd mcp && npm ci --ignore-scripts --no-audit --no-fund && npm test && npm run test:worker
 
 mcp-serve:       ## MCP server locally on http://127.0.0.1:8787/mcp (read-only, stateless)
 	cd mcp && npm run build && npm start
