@@ -27,21 +27,24 @@ GitHub, which GitHub signs ("Verified").
 ## One-time setup (needs organization admin rights)
 
 1. **Repository:** done (public).
-2. **Ruleset on `main`** (Settings → Rules → Rulesets → New branch ruleset, target `main`, enforcement *Active*):
-   restrict deletions · block force pushes · require a pull request before merging (1 approval,
-   require review from Code Owners, dismiss stale approvals) · require status check **`validate`**
-   (job of workflow `academy`) · require signed commits. The two imported commits are accepted as the
-   unsigned import baseline; merges made by GitHub (web UI or API) are signed by GitHub.
+2. **Ruleset on `main`** ("Protect main", target: default branch, enforcement *Active*, **bypass list empty**):
+   - restrict deletions, block force pushes (mandatory)
+   - require a pull request before merging (mandatory); **squash merge** is the preferred merge path
+   - required approvals: **0 for now**; "Require review from Code Owners": **off for now**
+   - require status check **`validate`** (job of workflow `academy`) (mandatory)
+   - require signed commits (mandatory). The two imported commits are accepted as the unsigned import
+     baseline; merges made by GitHub (web UI or API) are signed by GitHub.
 
-   **Self-approval:** the only code owner is `@arashkaffamanesh`, and pull requests prepared by Claude are
-   opened from that same account. GitHub does not allow approving your own pull request, so the approval
-   requirement can never be met by the author. Until a second maintainer is code owner, use one of:
-   - *Recommended:* add the repository admin role (or `@arashkaffamanesh`) to the ruleset's **bypass list,
-     "For pull requests only"**. Every other rule still applies (status check, no force push, no direct
-     push); merging a pull request without an approval is an explicit, logged bypass by the owner.
-   - Or set required approvals to 0 and keep "Require review from Code Owners" off; CODEOWNERS then only
-     requests the review.
-   Adding a second code owner later removes the need for the bypass.
+   Why no approvals yet: the only code owner is `@arashkaffamanesh`, and pull requests prepared by Claude are
+   opened from that same account; GitHub does not allow approving your own pull request. A bypass is not
+   used, because a ruleset bypass can also skip the other rules of the same ruleset, including the required
+   status check. CODEOWNERS stays in place and requests the owner's review.
+
+   Review and merge path until then: GPT reviews the pull request independently, the Product Owner
+   authorizes the merge, and the pull request is squash-merged at the reviewed head SHA.
+   As soon as a second maintainer is available as code owner, set required approvals to 1 and turn on
+   "Require review from Code Owners".
+
 3. **Pages:** Settings → Pages → Source: *GitHub Actions*. Custom domain `academy.openkubes.org`,
    *Enforce HTTPS* once the certificate is issued.
 4. **Environment `github-pages`:** deployment branches restricted to `main` (reviewers optional, as on openkubes.org).
