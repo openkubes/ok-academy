@@ -50,7 +50,11 @@ GitHub, which GitHub signs ("Verified").
 4. **Environment `github-pages`:** deployment branches restricted to `main` (reviewers optional, as on openkubes.org).
 5. **DNS** (zone `openkubes.org`): `academy  CNAME  openkubes.github.io.`
    Verify the domain for the organization under Organization settings → Pages to prevent takeover.
-6. **Release switch:** repository variable `ACADEMY_PAGES_RELEASE_ENABLED` = `false` until go-live.
+6. **Emergency kill switch:** repository variable `ACADEMY_PAGES_RELEASE_ENABLED`. Decision (2026-12-12):
+   it stays `true` in regular operation and serves only as an emergency kill switch. Set it to `false` to
+   block every publication (the publish job is skipped) until the cause is resolved. All other safeguards –
+   manual dispatch from reviewed `main`, dry run by default, exact SHA, confirmation phrase, `github-pages`
+   environment, ruleset – and the manual release approval stay unchanged.
 
 ## Go-live gates (Product Owner)
 
@@ -65,7 +69,8 @@ GitHub, which GitHub signs ("Verified").
 
 The dry run builds the site from `main`, runs every check including the browser privacy audit, and stores
 the candidate as an artifact. It does not need Pages, the environment, the variable or DNS, and it cannot
-publish (the publish job requires `dry_run = false`, the confirmation phrase and the release switch).
+publish (the publish job requires `dry_run = false` and the confirmation phrase, and is blocked whenever the
+kill switch is `false`).
 
 GitHub UI: Actions → *Academy GitHub Pages release (manual only)* → Run workflow → branch `main`,
 *dry_run* checked, other fields empty. Or: `make release-dry-run` with an authenticated `gh`.
@@ -76,9 +81,7 @@ Then download `academy-pages-candidate-<sha>` and check it locally: `python3 -m 
     make test                      # locally: everything green
     # merge the reviewed PR to main, note the full SHA of main
     make release-dry-run           # on GitHub: build + all checks + runtime privacy audit, no publication
-    gh variable set ACADEMY_PAGES_RELEASE_ENABLED --body true --repo openkubes/ok-academy
     make release SHA=<full sha of reviewed main>
-    gh variable set ACADEMY_PAGES_RELEASE_ENABLED --body false --repo openkubes/ok-academy
     make status
 
 After publication: open https://academy.openkubes.org in a clean browser profile, switch EN/DE, check the
