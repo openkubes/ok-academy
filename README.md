@@ -52,8 +52,9 @@ The OpenKubes runtime is versioned in its own repositories and referenced via `r
 
 ## Editions
 
-- **Web Edition / Claude Artifact:** `editions/web/` after `build`. Serve the folder statically
-  (`python3 -m http.server -d editions/web`) or publish it as an artifact; same files.
+- **Web Edition / Claude Artifact:** `editions/web/` after `build`; same files in both places.
+  Public site: `make site` assembles `site/` for **academy.openkubes.org** (GitHub Pages); publishing is
+  manual and gated, see `RELEASE.md`. Fonts are self-hosted; the site loads nothing from other origins.
 - **GPT Edition:** `dist/academy.<lang>.json` + `dist/academy.<lang>.md` + `editions/gpt/INSTRUCTIONS.md`.
 
 ## Progress
@@ -63,12 +64,11 @@ Browsers keep their existing store; export and import use `openkubes.academy/pro
 `node tools/migrate-progress.mjs old.json`. Progress is self-reported; competency evidence has its own
 draft schema and is not implemented.
 
-## Repository settings (to do on GitHub)
+## Repository settings and publication
 
-Private repository `openkubes/ok-academy`. Protect `main` (ruleset): pull requests required, CI `academy`
-required, CODEOWNERS review required. Replace the placeholder team in `.github/CODEOWNERS`.
+See `RELEASE.md` (one-time setup, go-live gates, release steps, rollback).
 
 ## Licenses
 
-Code: Apache 2.0 (`LICENSE`). Content: CC BY 4.0 (`LICENSE-CONTENT.md`). Third-party content keeps its own
+Code: Apache 2.0 (`LICENSE`). Content: CC BY 4.0 (`LICENSE-CONTENT.md`, legal code `LICENSE-CONTENT.txt`). Fonts: SIL OFL 1.1 (`editions/web/fonts/`). Third-party content keeps its own
 license and attribution.

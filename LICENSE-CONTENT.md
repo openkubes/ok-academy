@@ -12,4 +12,4 @@ Code (`tools/`, `tests/`, `editions/`, `schemas/`) is licensed under the Apache 
 Third-party content: anything taken over from elsewhere (including the GPT prototype) keeps its own
 license and attribution and must be recorded in `sources/references.yaml` before it is merged.
 
-TODO before going public: add the full CC BY 4.0 legal code as `LICENSE-CONTENT.txt`.
+Full legal code: `LICENSE-CONTENT.txt`.

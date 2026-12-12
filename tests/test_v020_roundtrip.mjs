@@ -1,6 +1,6 @@
 // Acceptance: the web edition, fed only from the built bundles, presents exactly the v0.2.0 content.
 // Expected, documented differences: neutral maturity ids, adapter ids, app version 0.2.0 -> 0.3.0,
-// audience moved from meta to edition texts, chapter "state" text derived from status.
+// audience moved from meta to edition texts and changed to the public-preview label; legal/storage texts added, chapter "state" text derived from status.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -20,8 +20,8 @@ for (const lang of ['en', 'de']) {
   const fm = fx('meta');
   eq(V.meta.maturity, fm.maturity.map(m => ({ ...m, id: MAT[m.id] })), `${lang} meta.maturity`);
   eq(V.meta.labLevels, fm.labLevels, `${lang} meta.labLevels`);
-  eq([V.meta.releaseBinding, V.meta.stand, V.meta.dailyGoal, V.meta.points, V.meta.title, V.meta.audience],
-     [fm.releaseBinding, fm.stand, fm.dailyGoal, fm.points, fm.title, fm.audience], `${lang} meta scalars`);
+  eq([V.meta.releaseBinding, V.meta.stand, V.meta.dailyGoal, V.meta.points, V.meta.title],
+     [fm.releaseBinding, fm.stand, fm.dailyGoal, fm.points, fm.title], `${lang} meta scalars`);
   // chapters + lessons
   const fc = fx('chapters').map(c => { const o = { ...c }; delete o.state; if (o.lessons) o.lessons = o.lessons.map(l => ({ ...l, blocks: l.blocks.map(b => b.m ? { ...b, m: MAT[b.m] } : b) })); return o; });
   eq(V.chapters, fc, `${lang} chapters`);
@@ -39,7 +39,7 @@ for (const lang of ['en', 'de']) {
   eq(V.actions.actions.map(a => a.verified['ok-cli']), fa.actions.map(() => null), `${lang} no ok-cli commands`);
   // capabilities, ui, diagrams
   eq(V.capabilities, fx('capabilities').map(c => ({ ...c, m: MAT[c.m] })), `${lang} capabilities`);
-  const ui = { ...V.ui }; delete ui.audience; eq(ui, fx('ui'), `${lang} ui texts`);
+  const ui = { ...V.ui }; for (const k of ['audience', 'imprint', 'privacy', 'storageNote']) delete ui[k]; eq(ui, fx('ui'), `${lang} ui texts`);
   eq(V.flow.map(l => [l.label, l.steps]), [['Management', ['init', 'bootstrap', 'status']], ['Administrator', ['commission', 'authorize']],
     ['Workload', ['init', 'reserve', 'enroll', 'provision', 'register-guard', 'protect', 'lifecycle-status']], ['Day-2', ['scale-out', 'upgrade', 'reset', 'destroy']]], `${lang} flow diagram`);
 }

@@ -71,6 +71,8 @@ function applyChrome() {
   const lb = document.getElementById('lang');
   lb.textContent = t('switchTo');
   lb.setAttribute('aria-label', t('switchAria'));
+  const lg = document.querySelectorAll('#legal a'); lg[0].textContent = t('imprint'); lg[1].textContent = t('privacy');
+  document.getElementById('storage').textContent = t('storageNote');
   document.getElementById('foot').textContent = t('footer', { v: D.meta.version, d: fmtDate(D.meta.stand) }) + ` · Curriculum ${D.meta.curriculum}`;
 }
 async function setLang(l) {

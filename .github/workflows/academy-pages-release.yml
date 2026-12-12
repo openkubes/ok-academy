@@ -1,0 +1,93 @@
+name: Academy GitHub Pages release (manual only)
+# Same release model as openkubes.org (openkubes/openkubes, OK-196): manual dispatch from main,
+# dry run by default, exact reviewed SHA, confirmation phrase, release switch variable and the
+# github-pages environment. Never triggered by a commit or pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and validate only; do not publish (recommended)'
+        required: true
+        type: boolean
+        default: true
+      expected_sha:
+        description: 'Full SHA of reviewed main commit'
+        required: false
+        type: string
+        default: ''
+      release_confirmation:
+        description: 'For live publication type PUBLISH_ACADEMY_OPENKUBES_ORG; leave blank for dry run'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: academy-github-pages-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout reviewed main
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify reviewed revision
+        if: ${{ inputs.dry_run == false }}
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test -n "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install pinned build dependencies
+        run: pip install -r requirements.txt
+      - name: Full acceptance run (validate, reproducible build, round trip, progress, rules, site checks)
+        run: sh tests/run.sh
+      - name: Runtime privacy audit (no third-party requests, no cookies)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/site_privacy_audit.cjs
+      - name: Preserve validated candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-pages-candidate-${{ github.sha }}
+          path: site/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.dry_run == false && inputs.release_confirmation == 'PUBLISH_ACADEMY_OPENKUBES_ORG' && vars.ACADEMY_PAGES_RELEASE_ENABLED == 'true' }}
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download exact validated candidate from this run
+        uses: actions/download-artifact@v4
+        with:
+          name: academy-pages-candidate-${{ github.sha }}
+          path: site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish to GitHub Pages (academy.openkubes.org)
+        id: deployment
+        uses: actions/deploy-pages@v4

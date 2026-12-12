@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Assemble and check the public static site for academy.openkubes.org.
+
+  python3 tools/site.py build   # tools/academy.py build, then site/ = editions/web + CNAME + .nojekyll
+  python3 tools/site.py check   # privacy and integrity checks on site/ (run in CI and before release)
+
+The site is the same static app as the Claude Artifact; nothing is added except hosting metadata."""
+import pathlib, re, shutil, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SITE = ROOT / 'site'
+DOMAIN = 'academy.openkubes.org'
+# Hosts a page may LINK to (plain <a href>, opened by the visitor). Nothing external may be LOADED.
+LINK_ALLOW = {'openkubes.org', 'creativecommons.org'}
+BLOCKED = ['googletagmanager.com', 'google-analytics.com', 'doubleclick.net', 'googleadservices.com', 'googlesyndication.com',
+           'snap.licdn.com', 'px.ads.linkedin.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'i.ytimg.com', 'img.youtube.com']
+
+
+def build():
+    subprocess.run([sys.executable, str(ROOT / 'tools/academy.py'), 'build'], check=True)
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    shutil.copytree(ROOT / 'editions/web', SITE)
+    (SITE / 'CNAME').write_text(DOMAIN + '\n')
+    (SITE / '.nojekyll').write_text('')
+    for name in ['LICENSE', 'LICENSE-CONTENT.txt']:
+        shutil.copy(ROOT / name, SITE / name)
+    print(f'site: ok -> {SITE.relative_to(ROOT)}/ for {DOMAIN}')
+
+
+def check():
+    errors = []
+    if not SITE.exists():
+        sys.exit('FAIL: site/ missing; run: python3 tools/site.py build')
+    if (SITE / 'CNAME').read_text().strip() != DOMAIN:
+        errors.append('CNAME is not ' + DOMAIN)
+    text_files = [p for p in SITE.rglob('*') if p.suffix in {'.html', '.css', '.js', '.json'}]
+    for p in text_files:
+        s = p.read_text(encoding='utf-8')
+        rel = p.relative_to(SITE)
+        for host in BLOCKED:
+            if host in s:
+                errors.append(f'{rel}: blocked host {host}')
+        if p.suffix in {'.html', '.css', '.js'}:
+            # anything the browser would LOAD from another origin
+            for m in re.finditer(r'''(?:<(?:script|img|iframe|source|video|audio|embed)[^>]*\ssrc|<link[^>]*\shref)=["'](https?:)?//([^/"']+)''', s, re.I):
+                errors.append(f'{rel}: external resource load from {m.group(2)}')
+            for m in re.finditer(r'''url\(\s*["']?(https?:)?//([^/)"']+)''', s, re.I):
+                errors.append(f'{rel}: external url() from {m.group(2)}')
+            for m in re.finditer(r'''fetch\(\s*[`"']https?://([^/`"']+)''', s):
+                errors.append(f'{rel}: external fetch to {m.group(1)}')
+            for m in re.finditer(r'''<a\s[^>]*href=["']https?://([^/"']+)''', s, re.I):
+                if m.group(1).lower() not in LINK_ALLOW:
+                    errors.append(f'{rel}: link to unexpected host {m.group(1)}')
+            if re.search(r'document\.cookie\s*=', s):
+                errors.append(f'{rel}: sets cookies')
+    # every local reference in index.html and fonts.css exists
+    idx = (SITE / 'index.html').read_text(encoding='utf-8')
+    for ref in re.findall(r'''(?:src|href)=["']((?!https?:|#|//)[^"']+)["']''', idx):
+        if not (SITE / ref).exists():
+            errors.append(f'index.html: missing local file {ref}')
+    for ref in re.findall(r'url\(\.\./([^)]+)\)', (SITE / 'app/fonts.css').read_text()):
+        if not (SITE / ref).exists():
+            errors.append(f'app/fonts.css: missing {ref}')
+    for n in ['academy/academy.en.json', 'academy/academy.de.json', 'academy/manifest.json', 'config.json', 'i18n/en.json', 'i18n/de.json']:
+        if not (SITE / n).exists():
+            errors.append(f'missing {n}')
+    if errors:
+        print('FAIL site check:\n  ' + '\n  '.join(errors), file=sys.stderr)
+        sys.exit(1)
+    print(f'site check: ok ({len(text_files)} files, no third-party loads, no cookies, legal links present)'
+          if 'openkubes.org/legal/imprint/' in idx and 'openkubes.org/legal/privacy/' in idx else 'FAIL: legal links missing')
+    if 'openkubes.org/legal/' not in idx:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    {'build': build, 'check': check}[sys.argv[1] if len(sys.argv) > 1 else 'build']()

@@ -8,4 +8,6 @@ node tests/test_v020_roundtrip.mjs
 node tests/test_progress.mjs
 python3 tests/test_rules.py
 node --check editions/web/app/app.js
+python3 tools/site.py build
+python3 tools/site.py check
 echo "all checks passed"

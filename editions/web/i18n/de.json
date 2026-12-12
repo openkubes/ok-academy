@@ -117,5 +117,8 @@
  "imported": "Fortschritt übernommen.",
  "importBad": "Das ist kein gültiger Export dieses Trainers. Nichts wurde geändert.",
  "resetDone": "Fortschritt zurückgesetzt.",
- "audience": "Internes Team (Prototyp)"
+ "audience": "Öffentliche Vorschau",
+ "imprint": "Impressum",
+ "privacy": "Datenschutz",
+ "storageNote": "Kein Account, keine Cookies, kein Tracking. Fortschritt und Sprachwahl werden nur in diesem Browser gespeichert (Local Storage) und verlassen ihn nur, wenn Sie sie exportieren."
 }

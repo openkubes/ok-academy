@@ -117,5 +117,8 @@
  "imported": "Progress imported.",
  "importBad": "This is not a valid export of this trainer. Nothing was changed.",
  "resetDone": "Progress reset.",
- "audience": "Internal team (prototype)"
+ "audience": "Public preview",
+ "imprint": "Imprint",
+ "privacy": "Privacy",
+ "storageNote": "No account, no cookies, no tracking. Your progress and language choice are stored only in this browser (local storage) and never leave it unless you export them."
 }
