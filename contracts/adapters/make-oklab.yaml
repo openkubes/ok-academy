@@ -1,0 +1,128 @@
+# Command mapping for the OKLab Make interface. verifiedRelease stays null until a qualified release is recorded in releases/compatibility.yaml.
+adapter: make-oklab
+adapterVersion: 0.1.0
+maturity: implemented
+interface:
+  repository: openkubes/ok-lab
+  ref: OK-241 candidate (pre-GA)
+  qualifiedRelease: null
+commands:
+  mgmt-init:
+    command: make init WORKSPACE=~/openkubes/mgmt
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  mgmt-bootstrap:
+    command: make bootstrap
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  mgmt-status:
+    command: make status
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  commission:
+    command: make commission
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  authorize:
+    command: make authorize WORKLOAD=<workspace>
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  wl-init:
+    command: make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  reserve:
+    command: make reserve
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  enroll:
+    command: make enroll
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  provision:
+    command: make provision
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  register-guard:
+    command: make register-guard
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  protect:
+    command: make protect
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  lifecycle-status:
+    command: make lifecycle-status
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  scale-out:
+    command: make scale-out
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  upgrade:
+    command: make upgrade
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  reset:
+    command: make reset
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  destroy:
+    command: make destroy
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null
+  scale-in:
+    command: make scale-in
+    interface: ok-lab Make operator interface (OK-241)
+    sources:
+    - ok241-plan
+    - ok241-ux-contract
+    verifiedRelease: null

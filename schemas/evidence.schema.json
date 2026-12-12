@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/evidence.schema.json",
+ "title": "Competency evidence (DRAFT, not implemented)",
+ "description": "Verifiable competency evidence, produced only by reproducible lab validation against a qualified release. Kept strictly separate from progress. No infrastructure implements this yet.",
+ "type": "object",
+ "required": [
+  "schema",
+  "subject",
+  "lab",
+  "release",
+  "checks",
+  "issuedBy"
+ ],
+ "properties": {
+  "schema": {
+   "const": "openkubes.academy/evidence/v0-draft"
+  },
+  "subject": {
+   "type": "string"
+  },
+  "lab": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "release": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "result"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "result": {
+      "enum": [
+       "pass",
+       "fail"
+      ]
+     },
+     "artifactDigest": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "issuedBy": {
+   "type": "string"
+  },
+  "signature": {
+   "type": "string"
+  }
+ }
+}

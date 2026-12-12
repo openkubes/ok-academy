@@ -1,0 +1,137 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/progress.schema.json",
+ "title": "Learner progress (self-reported)",
+ "description": "Self-reported learning progress. Never competency evidence; see evidence.schema.json.",
+ "type": "object",
+ "required": [
+  "schema",
+  "curriculum",
+  "lessons",
+  "cards",
+  "quiz",
+  "scenarios",
+  "activity"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "openkubes.academy/progress/v1"
+  },
+  "curriculum": {
+   "type": "string"
+  },
+  "updated": {
+   "type": "string",
+   "format": "date"
+  },
+  "settings": {
+   "type": "object",
+   "properties": {
+    "dailyGoal": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "lessons": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "read"
+    ],
+    "properties": {
+     "read": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   }
+  },
+  "cards": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "box",
+     "due"
+    ],
+    "properties": {
+     "box": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+     },
+     "due": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   }
+  },
+  "quiz": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "attempts",
+     "correct"
+    ],
+    "properties": {
+     "attempts": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "correct": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "last": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "scenarios": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "solved": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date"
+     }
+    }
+   }
+  },
+  "activity": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "points": {
+      "type": "integer"
+     },
+     "lessons": {
+      "type": "integer"
+     },
+     "cards": {
+      "type": "integer"
+     },
+     "quiz": {
+      "type": "integer"
+     },
+     "scenarios": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}

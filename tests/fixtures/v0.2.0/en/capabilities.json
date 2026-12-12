@@ -1,0 +1,18 @@
+[
+  { "area": "CLI", "name": "ok up for Talos/KubeVirt Same-Plane", "m": "experimentell", "note": "v1.0.1 internal technical preview (macOS ARM64, Linux AMD64); official release after all acceptance gates pass" },
+  { "area": "BYOH", "name": "Lifecycle via OKLab (Make)", "m": "implementiert", "note": "Operator UX Contract; GA qualification in progress (OK-241)" },
+  { "area": "BYOH", "name": "Standalone management bootstrap", "m": "implementiert", "note": "Dedicated management host" },
+  { "area": "BYOH", "name": "Reserve, enrol, provision, Guard, protect", "m": "implementiert", "note": "The live installation test on Scaleway is the next priority" },
+  { "area": "BYOH", "name": "Provider-neutral host preparation", "m": "implementiert", "note": "IG-13; live qualification pending" },
+  { "area": "BYOH", "name": "Scale-out", "m": "experimentell", "note": "After a scale-out, further operations stop deliberately (GA blocker S-1, fix planned)" },
+  { "area": "BYOH", "name": "Workload upgrade", "m": "experimentell", "note": "Fail closed for standalone management workspaces (GA blocker B-1)" },
+  { "area": "BYOH", "name": "Scale-in", "m": "geplant", "note": "Post-GA" },
+  { "area": "BYOH", "name": "Management cluster teardown and reinstall", "m": "geplant", "note": "Gap IG-14" },
+  { "area": "BYOH", "name": "Several workloads on one management cluster", "m": "experimentell", "note": "Two workspaces on one management demonstrated; first run: two 1+1 clusters" },
+  { "area": "BYOH", "name": "HA topology 3+2", "m": "geplant", "note": "Blocked in the first run" },
+  { "area": "BYOH", "name": "ARM64 hosts", "m": "geplant", "note": "Not qualified for the full lifecycle; the incompatible component is still to be identified" },
+  { "area": "CLI", "name": "ok init / ok up / ok status / ok down / ok recover for BYOH", "m": "geplant", "note": "Reuses OKLab as engine, backwards compatible" },
+  { "area": "CLI", "name": "Universal Installer (signed OCI release)", "m": "experimentell", "note": "PoC complete; production trust root empty, no published release" },
+  { "area": "Operations", "name": "Audit with off-host collector", "m": "implementiert", "note": "Mandatory for GA" },
+  { "area": "Operations", "name": "Clean-state acceptance incl. infrastructure", "m": "geplant", "note": "Mandatory acceptance criterion; goal is a supported teardown without ad-hoc changes" }
+]

@@ -1,0 +1,332 @@
+# Language-neutral practice structure. Answers are option ids. Texts: content/i18n/<lang>/practice.yaml
+cards:
+- id: c01
+  chapter: 0
+- id: c02
+  chapter: 0
+- id: c03
+  chapter: 0
+- id: c04
+  chapter: 0
+- id: c05
+  chapter: 0
+- id: c06
+  chapter: 0
+- id: c07
+  chapter: 0
+- id: c08
+  chapter: 0
+- id: c09
+  chapter: 0
+- id: c10
+  chapter: 0
+- id: c11
+  chapter: 0
+- id: c12
+  chapter: 1
+- id: c13
+  chapter: 1
+- id: c14
+  chapter: 1
+- id: c15
+  chapter: 1
+- id: c16
+  chapter: 1
+- id: c17
+  chapter: 1
+- id: c18
+  chapter: 1
+- id: c19
+  chapter: 1
+- id: c20
+  chapter: 1
+- id: c21
+  chapter: 1
+- id: c22
+  chapter: 1
+- id: c23
+  chapter: 1
+- id: c24
+  chapter: 1
+- id: c25
+  chapter: 1
+- id: c26
+  chapter: 1
+- id: c27
+  chapter: 1
+- id: c28
+  chapter: 1
+- id: c29
+  chapter: 1
+- id: c30
+  chapter: 1
+- id: c31
+  chapter: 1
+- id: c32
+  chapter: 1
+- id: c33
+  chapter: 1
+- id: c34
+  chapter: 1
+- id: c35
+  chapter: 1
+- id: c36
+  chapter: 1
+quiz:
+- id: q01
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q02
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: d
+- id: q03
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q04
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q05
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q06
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q07
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q08
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q09
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q10
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q11
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q12
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q13
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q14
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q15
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q16
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q17
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q18
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q19
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q20
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q21
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q22
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q23
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q24
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+scenarios:
+- id: s01
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s02
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s03
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s04
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s05
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s06
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s07
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: s08
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b

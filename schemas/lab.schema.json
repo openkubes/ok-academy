@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/lab.schema.json",
+ "title": "Lab specification (not used yet)",
+ "type": "object",
+ "required": [
+  "id",
+  "chapter",
+  "release",
+  "actions",
+  "validation",
+  "sources"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "chapter": {
+   "type": "integer"
+  },
+  "release": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "actions": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9.-]*$"
+   },
+   "minItems": 1
+  },
+  "validation": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "check"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "check": {
+      "type": "string"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  }
+ }
+}

@@ -1,0 +1,397 @@
+cards:
+  c01:
+    front: Wie lautet die Produktvision von OpenKubes?
+    back: Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.
+  c02:
+    front: Welche zwei Infrastrukturmodelle kennt OpenKubes derzeit?
+    back: Bring Your Own Host (BYOH) und Talos/KubeVirt Same-Plane.
+  c03:
+    front: Wer legt bei BYOH die Hosts an?
+    back: Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
+  c04:
+    front: Wie wird der BYOH-Lebenszyklus heute bedient?
+    back: Über Make in OKLab. Die Bedienung über die ok-CLI ist geplant.
+  c05:
+    front: Welche zwei Schritte sind dem Administrator vorbehalten?
+    back: commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln).
+  c06:
+    front: Die vier Reifegrade im Trainer?
+    back: Qualifiziert, Implementiert, Experimentell, Geplant.
+  c07:
+    front: Woran werden praktische Labs gebunden?
+    back: Nur an qualifizierte OpenKubes-Releases.
+  c08:
+    front: Was bedeutet „Fail closed“?
+    back: Bei Unklarheit hält OpenKubes an, bevor es etwas ändert, und meldet STOP.
+  c09:
+    front: Ist eine STOP-Meldung, die eine unsichere Änderung verhindert, ein Fehler?
+    back: Nein. Sie ist ein korrektes Ergebnis für den Operator.
+  c10:
+    front: Was bedeutet „Simple outside. Secure inside.“?
+    back: Einfache Bedienung nach außen; interne Details wie Gateway- oder Direktverbindung sind keine Operator-Begriffe.
+  c11:
+    front: Wie wird bei ok up der Management-Cluster gewählt?
+    back: Immer ausdrücklich, nie aus dem gerade aktiven Kube-Kontext.
+  c12:
+    front: Wofür ist der Management-Cluster im BYOH-Modell verantwortlich?
+    back: Für den Lebenszyklus der Workload-Cluster.
+  c13:
+    front: Worauf läuft der Management-Cluster?
+    back: Als kind-Cluster auf einem dedizierten Management-Host.
+  c14:
+    front: Welche Komponenten richtet der Management-Bootstrap ein?
+    back: Cluster API mit BYOH-Provider, Guard mit leerem Register, API-Audit mit Collector außerhalb des Hosts.
+  c15:
+    front: Welche zwei Workspace-Arten gibt es?
+    back: Management-Workspace und Workload-Workspace.
+  c16:
+    front: Woher bezieht ein Workload-Workspace seine Management-Pins?
+    back: Aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps.
+  c17:
+    front: Woher kommen Eingaben in einem Workspace?
+    back: Nur aus den eigenen Dateien des Workspace – nicht aus Umgebungsvariablen oder Make-Einstellungen.
+  c18:
+    front: Welches kubectl verwendet ein Workspace?
+    back: Das gepinnte und geprüfte kubectl im Workspace, nicht eines aus dem PATH.
+  c19:
+    front: Aufgabe von cluster.yaml?
+    back: Einzige Quelle der gewünschten Topologie.
+  c20:
+    front: Aufgabe von inventory.yaml?
+    back: Maßgebliches Host-Inventar.
+  c21:
+    front: Aufgabe von day0.yaml?
+    back: Betriebseinstellungen des Workspace, z. B. Reservierungs- und Administrator-Digest oder Upgrade-Zielversion.
+      Keine zweite Topologie.
+  c22:
+    front: Was heißt Host-Key-Pinning bei OpenKubes?
+    back: SSH-Schlüssel kommen aus der Konfiguration; kein Vertrauen beim ersten Kontakt, ~/.ssh wird nicht verwendet.
+  c23:
+    front: Was ist die Reservierungsautorität?
+    back: Ein unveränderlicher Katalog der Hosts und Endpunkte, einmalig vom Administrator angelegt.
+  c24:
+    front: Was versiegelt die Administrator-Bindung?
+    back: Inventar- und Absichts-Hashes eines Workloads.
+  c25:
+    front: Woran ist eine Freigabe gebunden?
+    back: An genau die geprüften Eingaben. Ändern sie sich, gilt sie nicht mehr.
+  c26:
+    front: Was macht register-guard?
+    back: Registriert die Cluster-UID unter der Administrator-Bindung im Guard-Register.
+  c27:
+    front: Wann gilt ein Workload als geschützt?
+    back: Wenn die UID-gebundene Schutzmarkierung gesetzt und eine Verweigerung durch Guard nachgewiesen ist.
+  c28:
+    front: Ist ein neues Objekt mit gleichem Namen für OpenKubes dasselbe Objekt?
+    back: Nein. Entscheidend ist die UID; ein Objekt mit anderer UID wird nicht übernommen.
+  c29:
+    front: Was heißt Artifact Supply Chain im Trainer?
+    back: Werkzeuge und Komponenten werden gegen Prüfsummen bzw. Release-Locks verifiziert, bevor sie verwendet
+      werden.
+  c30:
+    front: Was heißt Git Provenance?
+    back: Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
+  c31:
+    front: Wie steht es um den Universal Installer?
+    back: 'Experimentell: PoC abgeschlossen, produktiver Vertrauensanker leer, kein veröffentlichtes Release.'
+  c32:
+    front: Was bedeutet Infrastructure Decoupling?
+    back: Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
+  c33:
+    front: Was gehört zu einem vollständigen Rückbau?
+    back: Kubernetes zurück auf null und die Infrastruktur restlos entfernt, mit Nachweis.
+  c34:
+    front: Reihenfolge im Workload-Teil?
+    back: init → reserve → enroll → provision → register-guard → protect → lifecycle-status.
+  c35:
+    front: Was macht make destroy – und was nicht?
+    back: Baut den Workload ab und meldet ihn ab. Management-Cluster und Infrastruktur bleiben unberührt.
+  c36:
+    front: Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen?
+    back: Die CLI läuft z. B. auf ARM64-Macs, BYOH-Hosts werden derzeit aber nur auf AMD64 qualifiziert.
+quiz:
+  q01:
+    question: Was setzt das BYOH-Modell voraus?
+    options:
+      a: OpenKubes legt die VMs beim Cloud-Anbieter an
+      b: Die Hosts existieren bereits und sind erreichbar
+      c: Talos ist auf allen Hosts installiert
+      d: Der Management-Cluster läuft auf einem Workload-Host
+    explanation: Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen der Hosts ist ein eigener Schritt
+      außerhalb von OpenKubes.
+  q02:
+    question: Welcher Reifegrad beschreibt die BYOH-Bedienung über ok init → ok up am besten?
+    options:
+      a: Qualifiziert
+      b: Implementiert
+      c: Experimentell
+      d: Geplant
+    explanation: Die BYOH-Bedienung über die ok-CLI ist geplant. Heute läuft BYOH über Make in OKLab.
+  q03:
+    question: Welcher Schritt gehört zum Administrator?
+    options:
+      a: make provision
+      b: make authorize
+      c: make enroll
+      d: make lifecycle-status
+    explanation: commission und authorize sind Administrator-Schritte mit eigener Bestätigung.
+  q04:
+    question: Warum enthält v0.1 keine Live-Labs?
+    options:
+      a: Weil der Trainer nur im Browser läuft
+      b: Weil Labs nur an qualifizierte Releases gebunden werden und noch kein BYOH-Release qualifiziert ist
+      c: Weil Multipass auf dem Mac nicht läuft
+      d: Weil die Sandbox zu teuer ist
+    explanation: Der Trainer folgt der Produktreife. Praktische Labs kommen erst mit einem qualifizierten Release.
+  q05:
+    question: Ein Ablauf hält mit STOP an und meldet „nothing was changed“. Wie ist das einzuordnen?
+    options:
+      a: Als Fehler, der sofort umgangen werden muss
+      b: Als korrektes, sicheres Ergebnis, das man lesen und verstehen sollte
+      c: Als Hinweis, die Umgebungsvariablen anzupassen
+      d: Als Zeichen, den Workspace zu löschen
+    explanation: 'Fail closed: Eine STOP-Meldung ohne Änderung schützt den Zustand. Sie ist ein korrektes Operator-Ergebnis.'
+  q06:
+    question: Wie wird bei ok up für Talos/KubeVirt der Management-Cluster ausgewählt?
+    options:
+      a: Aus dem aktiven Kube-Kontext
+      b: Automatisch der erste gefundene Cluster
+      c: Immer ausdrücklich
+      d: Über eine Umgebungsvariable
+    explanation: Der Management-Cluster wird nie aus dem gerade aktiven Kontext übernommen.
+  q07:
+    question: Welche Aussage passt zu „Simple outside. Secure inside.“?
+    options:
+      a: Der Operator wählt zwischen Gateway- und Direktverbindung
+      b: Interne Verbindungsdetails sind keine Operator-Begriffe
+      c: Sicherheitsprüfungen sind optional
+      d: Die Bedienung braucht viele Parameter
+    explanation: Gateway oder direkte Verbindung sind Implementierungsdetails. Der Operator arbeitet mit einfachen
+      Begriffen.
+  q08:
+    question: Was passiert mit mehrdeutigen oder fremden Ressourcen?
+    options:
+      a: Sie werden automatisch übernommen
+      b: Sie werden automatisch gelöscht
+      c: Sie werden nie automatisch übernommen
+      d: Sie werden umbenannt
+    explanation: OpenKubes adoptiert mehrdeutige Ressourcen nie automatisch.
+  q09:
+    question: Wo läuft der Management-Cluster im BYOH-Modell?
+    options:
+      a: Auf dem Operator-Arbeitsplatz
+      b: Als kind-Cluster auf einem dedizierten Management-Host
+      c: Auf dem ersten Worker
+      d: Beim Cloud-Anbieter als Managed Kubernetes
+    explanation: Der Management-Cluster wird eigenständig auf einem dedizierten Management-Host aufgebaut.
+  q10:
+    question: Woher bekommt ein Workload-Workspace seine Management-Pins?
+    options:
+      a: Aus ~/.kube/config
+      b: Aus Umgebungsvariablen
+      c: Aus dem abgeschlossenen Management-Nachweis
+      d: Vom Administrator per E-Mail
+    explanation: Die Pins werden aus dem Receipt des Management-Bootstraps abgeleitet.
+  q11:
+    question: Welche Datei ist die einzige Quelle der gewünschten Topologie?
+    options:
+      a: day0.yaml
+      b: inventory.yaml
+      c: cluster.yaml
+      d: authority.json
+    explanation: cluster.yaml beschreibt die Topologie; inventory.yaml das Host-Inventar; day0.yaml Betriebseinstellungen.
+  q12:
+    question: Welche Datei ist das maßgebliche Host-Inventar?
+    options:
+      a: cluster.yaml
+      b: inventory.yaml
+      c: day0.yaml
+      d: tools.env
+    explanation: inventory.yaml ist das maßgebliche Host-Inventar.
+  q13:
+    question: Ein Operator setzt eine Einstellung per Umgebungsvariable statt in der Workspace-Datei. Was passiert?
+    options:
+      a: Sie hat Vorrang vor der Datei
+      b: Sie wird zusätzlich übernommen
+      c: Der Ablauf hält an, bevor etwas gelesen oder geschrieben wird
+      d: Sie wird ignoriert und still verworfen
+    explanation: In einem Workspace kommen Eingaben nur aus Dateien. Fremde Einstellungen führen zu STOP.
+  q14:
+    question: Was gilt für das Host-Key-Pinning?
+    options:
+      a: Beim ersten Kontakt wird dem Host vertraut
+      b: Schlüssel kommen aus ~/.ssh/known_hosts
+      c: Schlüssel kommen aus der Konfiguration; kein Vertrauen beim ersten Kontakt
+      d: Pinning ist optional
+    explanation: OpenKubes nutzt kein Trust on First Use und zieht ~/.ssh nicht heran.
+  q15:
+    question: Wie oft wird die Reservierungsautorität angelegt?
+    options:
+      a: Bei jedem Workload
+      b: Einmalig
+      c: Bei jedem Scale-out
+      d: Bei jedem Upgrade
+    explanation: Der Katalog ist unveränderlich und wird einmalig mit commission angelegt.
+  q16:
+    question: Was versiegelt make authorize?
+    options:
+      a: Die Kubernetes-Version
+      b: Inventar- und Absichts-Hashes eines Workloads
+      c: Die SSH-Schlüssel des Operators
+      d: Die Guard-Installation
+    explanation: Die Administrator-Bindung legt fest, welches Inventar und welche Absicht für den Workload autorisiert
+      sind.
+  q17:
+    question: Wann ist der Schritt protect erfolgreich?
+    options:
+      a: Sobald das Label gesetzt ist
+      b: Wenn eine Verweigerung durch Guard nachgewiesen ist
+      c: Wenn der Cluster erreichbar ist
+      d: Wenn der Administrator zustimmt
+    explanation: Schutz zählt erst, wenn Guard eine unerlaubte Änderung nachweislich verweigert.
+  q18:
+    question: Ein Guard-Objekt mit gleichem Namen, aber anderer UID taucht auf. Was tut OpenKubes?
+    options:
+      a: Übernimmt es
+      b: Ersetzt es stillschweigend
+      c: Hält an und übernimmt es nicht
+      d: Ignoriert die UID
+    explanation: Fortgesetzt werden nur Objekte, deren UID aus der eigenen Anlage-Antwort stammt. Alles andere stoppt.
+  q19:
+    question: Welche Aussage zum Universal Installer stimmt heute?
+    options:
+      a: Er ist qualifiziert und veröffentlicht
+      b: Der PoC ist abgeschlossen; der produktive Vertrauensanker ist noch leer
+      c: Er ist nur geplant
+      d: Er ersetzt OKLab vollständig
+    explanation: 'Experimentell: PoC abgeschlossen, kein veröffentlichtes Release.'
+  q20:
+    question: Was gehört zu Git Provenance?
+    options:
+      a: Arbeiten aus einem beliebigen Branch
+      b: Arbeiten aus einem geprüften, getaggten Stand mit signierter Historie
+      c: Automatische Merges
+      d: Force-Push nach jedem Lauf
+    explanation: 'Herkunft heißt: geprüfter Stand, signierte Historie, Freigabe vor Merge.'
+  q21:
+    question: Was baut make destroy ab?
+    options:
+      a: Workload, Management und Infrastruktur
+      b: Nur den Workload, inklusive Abmeldung
+      c: Nur die Infrastruktur
+      d: Nur den Management-Cluster
+    explanation: destroy ist Workload-Abbau und Abmeldung. Management und Infrastruktur bleiben unberührt.
+  q22:
+    question: Welche Reihenfolge stimmt im Workload-Teil?
+    options:
+      a: enroll → reserve → provision → protect
+      b: reserve → enroll → provision → register-guard → protect
+      c: provision → reserve → enroll → protect
+      d: protect → register-guard → provision
+    explanation: Erst reservieren, dann Hosts aufnehmen, provisionieren, registrieren und schützen.
+  q23:
+    question: Die CLI läuft auf einem Mac mit ARM64. Was folgt daraus für die Hosts?
+    options:
+      a: Die Hosts müssen auch ARM64 sein
+      b: Nichts automatisch – Host-Architektur ist eine eigene Frage; qualifiziert wird derzeit AMD64
+      c: Die Hosts müssen macOS nutzen
+      d: Die Hosts brauchen keinen Agent
+    explanation: Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen.
+  q24:
+    question: Was bedeutet Infrastructure Decoupling für einen vollständigen Rückbau?
+    options:
+      a: Es reicht make destroy
+      b: Kubernetes und Infrastruktur müssen beide zurückgebaut und nachgewiesen werden
+      c: Die Infrastruktur bleibt immer stehen
+      d: Der Rückbau ist optional
+    explanation: Clean State umfasst beide Ebenen.
+scenarios:
+  s01:
+    title: STOP beim Upgrade
+    situation: 'Sie starten ein Workload Upgrade in einem Workload, der an einen eigenständigen Management-Workspace
+      gebunden ist. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker
+      B-1); nothing was changed.“'
+    options:
+      a: Den Upgrade-Befehl mit anderen Parametern erneut versuchen
+      b: Das Ergebnis als korrekt akzeptieren, Status lesend prüfen und das Upgrade bis zur Lösung des Blockers
+        nicht durchführen
+      c: Die Prüfung im Code auskommentieren
+      d: Den Workload neu aufbauen
+    explanation: 'Die STOP-Meldung ist ein korrektes, sicheres Ergebnis: Nichts wurde geändert. Lesende Prüfbefehle
+      bleiben verfügbar.'
+  s02:
+    title: Schnell mal eine Variable
+    situation: Ein Kollege empfiehlt, den Pfad zur Reservierungsautorität einfach per Umgebungsvariable beim Aufruf
+      mitzugeben, damit es schneller geht.
+    options:
+      a: Machen – Hauptsache es läuft
+      b: Den Wert in die day0.yaml des Workspace eintragen; Umgebungseinstellungen werden in Workspaces abgelehnt
+      c: Den Wert in ~/.bashrc setzen
+      d: Den Workspace ohne Reservierung betreiben
+    explanation: 'Workspace Isolation: Eingaben kommen nur aus den eigenen Dateien. Eine Umgebungsvariable führt
+      zu STOP.'
+  s03:
+    title: Neuer Host-Schlüssel
+    situation: Beim Aufnehmen eines Hosts meldet OpenKubes, dass der SSH-Schlüssel nicht zum Pin im Inventar passt.
+      Der Host wurde gestern neu installiert.
+    options:
+      a: Den Schlüssel einfach akzeptieren
+      b: Den neuen Schlüssel über einen vertrauenswürdigen Weg prüfen und das Inventar bewusst aktualisieren; danach
+        Freigaben neu einholen
+      c: Pinning abschalten
+      d: Den Schlüssel aus ~/.ssh/known_hosts kopieren
+    explanation: Kein Vertrauen beim ersten Kontakt. Ein geänderter Schlüssel ist eine Inventaränderung, die bewusst
+      geprüft und freigegeben wird.
+  s04:
+    title: Fremdes Guard-Objekt
+    situation: Beim Fortsetzen eines unterbrochenen Bootstraps findet OpenKubes ein Guard-Deployment mit passendem
+      Namen, aber einer UID, die nicht im Checkpoint steht. Der Ablauf hält an.
+    options:
+      a: Das Objekt löschen und neu starten, ohne nachzusehen
+      b: Den Checkpoint behalten, die Herkunft des Objekts klären und erst dann bewusst bereinigen
+      c: Den Checkpoint mit der neuen UID überschreiben
+      d: Guard deaktivieren
+    explanation: Nichts wird übernommen. Ein Objekt mit fremder UID kann ersetzt worden sein; das muss geklärt werden,
+      bevor es weitergeht.
+  s05:
+    title: Falscher Management-Cluster
+    situation: Nach Wartungsarbeiten meldet ein Workload-Workspace, dass die Identität des Management-Clusters nicht
+      zu den Pins passt.
+    options:
+      a: make init erneut ausführen, damit die Pins aktualisiert werden
+      b: Anhalten und klären, ob der Management-Cluster ersetzt wurde; Pins werden nicht still aktualisiert
+      c: Die Pins von Hand anpassen
+      d: Den aktiven Kube-Kontext wechseln
+    explanation: Abweichende Pins führen zu STOP. Ein erneutes init aktualisiert sie nicht stillschweigend.
+  s06:
+    title: Workload abbauen
+    situation: Ein Testcluster wird nicht mehr gebraucht. Ein Kollege fragt, ob nach make destroy alles weg ist
+      und keine Kosten mehr entstehen.
+    options:
+      a: Ja, alles ist weg
+      b: 'Nein: destroy baut nur den Workload ab und meldet ihn ab; Hosts und Infrastruktur müssen separat entfernt
+        und der Clean State nachgewiesen werden'
+      c: Nur die Worker sind weg
+      d: Nur der Management-Cluster ist weg
+    explanation: 'Infrastructure Decoupling: Kubernetes-Abbau und Infrastruktur-Abbau sind getrennte Schritte.'
+  s07:
+    title: Neue Funktion in der Präsentation
+    situation: Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.
+    options:
+      a: Den Befehl so zeigen, er kommt ja bestimmt
+      b: Klarstellen, dass für Day-2 noch keine CLI-Befehle definiert sind; den Ablauf als geplant kennzeichnen
+      c: Den Make-Befehl als CLI-Befehl umbenennen
+      d: Die Folie ohne Hinweis verwenden
+    explanation: Der Trainer – und alle Materialien – folgen der Produktreife und erfinden keine Befehle.
+  s08:
+    title: Scale-out und danach
+    situation: Nach einem erfolgreichen, versiegelten Scale-out stoppt ein anschließendes make reset mit einem Hinweis
+      auf GA-Blocker S-1.
+    options:
+      a: Die Prüfung umgehen
+      b: Das Verhalten als bekannte, bewusste Sperre verstehen und auf die geplante Lösung warten; den Zustand nicht
+        von Hand ändern
+      c: inventory.yaml zurück auf den alten Stand setzen
+      d: Den Worker manuell entfernen
+    explanation: 'Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload
+      vor jeder Änderung.'

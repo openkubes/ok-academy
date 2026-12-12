@@ -1,0 +1,15 @@
+{
+ "webEdition": "0.3.0",
+ "dailyGoal": 8,
+ "points": {
+  "lesson": 2,
+  "card": 1,
+  "quiz": 1,
+  "scenario": 2
+ },
+ "defaultLanguage": "en",
+ "languages": [
+  "en",
+  "de"
+ ]
+}

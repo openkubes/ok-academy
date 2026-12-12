@@ -1,0 +1,3197 @@
+{
+ "format": "openkubes.academy/bundle/v1",
+ "lang": "de",
+ "versions": {
+  "curriculum": "0.2.0",
+  "bundleFormat": 1,
+  "progressSchema": 1,
+  "evidenceSchema": 0
+ },
+ "asOf": "2026-12-12",
+ "license": {
+  "content": "CC-BY-4.0",
+  "code": "Apache-2.0"
+ },
+ "maturityLevels": [
+  {
+   "id": "qualified",
+   "label": "Qualifiziert",
+   "text": "Für ein bestimmtes Release unabhängig abgenommen. Nur darauf werden praktische Labs gebunden."
+  },
+  {
+   "id": "implemented",
+   "label": "Implementiert",
+   "text": "Code ist vorhanden und getestet, aber noch nicht unabhängig für ein Release qualifiziert."
+  },
+  {
+   "id": "experimental",
+   "label": "Experimentell",
+   "text": "Proof of Concept oder technische Vorschau. Verhalten und Bedienung können sich noch ändern."
+  },
+  {
+   "id": "planned",
+   "label": "Geplant",
+   "text": "Richtung entschieden oder vorgesehen, aber noch nicht gebaut. Der Trainer beschreibt hier nur das Ziel, keine Bedienung."
+  }
+ ],
+ "labLevels": [
+  {
+   "id": "A",
+   "name": "Browser",
+   "text": "Lernen und Simulation ohne Infrastruktur: Lernskripte, Karten, Quiz, Szenarien, Aktionskatalog.",
+   "status": "In v0.1 enthalten"
+  },
+  {
+   "id": "B",
+   "name": "Lokale Infrastruktur",
+   "text": "Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lifecycle derzeit nur auf AMD64-Rechnern denkbar; ARM64 ist nicht qualifiziert.",
+   "status": "Nicht enthalten"
+  },
+  {
+   "id": "C",
+   "name": "Cloud oder eigene Infrastruktur",
+   "text": "Echte Hosts, z. B. bei Scaleway oder Hetzner. Erst nach Qualifizierung, gebunden an ein qualifiziertes Release.",
+   "status": "Nicht enthalten"
+  },
+  {
+   "id": "D",
+   "name": "Gehostete Sandbox",
+   "text": "Isolierte, zeitlich begrenzte Trainingsumgebung pro Lernendem. Zurückgestellt; Start später mit manuell bereitgestellten Labs.",
+   "status": "Zurückgestellt"
+  }
+ ],
+ "releaseBinding": "Praktische Labs werden nur an qualifizierte OpenKubes-Releases gebunden. Stand heute ist kein BYOH-Release für GA qualifiziert. Deshalb enthält v0.1 keine Live-Labs.",
+ "chapters": [
+  {
+   "n": 0,
+   "id": "ch0",
+   "status": "complete",
+   "title": "Orientierung",
+   "objectives": [
+    {
+     "id": "ch0.o1",
+     "text": "Erklären, was OpenKubes verspricht und für wen es gedacht ist"
+    },
+    {
+     "id": "ch0.o2",
+     "text": "Die Infrastrukturmodelle BYOH und Talos/KubeVirt Same-Plane unterscheiden"
+    },
+    {
+     "id": "ch0.o3",
+     "text": "Die Rollen Operator und Administrator abgrenzen"
+    },
+    {
+     "id": "ch0.o4",
+     "text": "Die vier Reifegrade lesen und auf Funktionen anwenden"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch0.t1",
+     "text": "Produktversprechen"
+    },
+    {
+     "id": "ch0.t2",
+     "text": "Infrastrukturmodelle"
+    },
+    {
+     "id": "ch0.t3",
+     "text": "Rollen"
+    },
+    {
+     "id": "ch0.t4",
+     "text": "Reifegrade"
+    },
+    {
+     "id": "ch0.t5",
+     "text": "Grundprinzipien"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "0.1",
+     "title": "Was ist OpenKubes?",
+     "minutes": 6,
+     "sources": [
+      "po-2026-12-11"
+     ],
+     "markdown": "OpenKubes ist eine Plattform, mit der Teams eigene Kubernetes-Cluster auf Infrastruktur ihrer Wahl aufbauen und betreiben. Ziel ist **souveränes Kubernetes**: Die Cluster laufen auf Hosts, die das Team selbst kontrolliert, und jeder Schritt im Lebenszyklus ist nachvollziehbar und abgesichert.\n\nDie Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**\n\n- **Any Infrastructure:** Bare Metal, Cloud-VMs oder eigene Rechenzentren, nicht nur ein bestimmter Anbieter.\n- **One Command:** Eine einzige CLI (`ok`) soll mehrere Infrastrukturmodelle bedienen.\n- **Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.\n- **Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt.\n\n> [!experimental]\n> „One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI ist geplant.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes ist eine Plattform, mit der Teams eigene Kubernetes-Cluster auf Infrastruktur ihrer Wahl aufbauen und betreiben. Ziel ist **souveränes Kubernetes**: Die Cluster laufen auf Hosts, die das Team selbst kontrolliert, und jeder Schritt im Lebenszyklus ist nachvollziehbar und abgesichert."
+      },
+      {
+       "t": "p",
+       "x": "Die Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Any Infrastructure:** Bare Metal, Cloud-VMs oder eigene Rechenzentren, nicht nur ein bestimmter Anbieter.",
+        "**One Command:** Eine einzige CLI (`ok`) soll mehrere Infrastrukturmodelle bedienen.",
+        "**Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.",
+        "**Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "experimental",
+       "x": "„One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI ist geplant."
+      }
+     ]
+    },
+    {
+     "id": "0.2",
+     "title": "Zwei Infrastrukturmodelle",
+     "minutes": 7,
+     "sources": [
+      "po-2026-11-release",
+      "po-2026-12-11",
+      "ok241-ux-contract"
+     ],
+     "markdown": "OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künftig über dieselbe CLI laufen, unterscheiden sich aber grundlegend darin, woher die Hosts kommen.\n\n### Talos/KubeVirt Same-Plane\n\nCluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen.\n\n> [!experimental]\n> Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind.\n\n### Bring Your Own Host (BYOH)\n\nDas Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes.\n\n> [!implemented]\n> BYOH ist in OKLab implementiert und wird über Make bedient. Die Qualifizierung für GA läuft (OK-241). Die BYOH-Bedienung über `ok init` → `ok up` ist geplant und soll OKLab als Engine wiederverwenden.\n\nDieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künftig über dieselbe CLI laufen, unterscheiden sich aber grundlegend darin, woher die Hosts kommen."
+      },
+      {
+       "t": "h",
+       "x": "Talos/KubeVirt Same-Plane"
+      },
+      {
+       "t": "p",
+       "x": "Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen."
+      },
+      {
+       "t": "note",
+       "kind": "experimental",
+       "x": "Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind."
+      },
+      {
+       "t": "h",
+       "x": "Bring Your Own Host (BYOH)"
+      },
+      {
+       "t": "p",
+       "x": "Das Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes."
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "BYOH ist in OKLab implementiert und wird über Make bedient. Die Qualifizierung für GA läuft (OK-241). Die BYOH-Bedienung über `ok init` → `ok up` ist geplant und soll OKLab als Engine wiederverwenden."
+      },
+      {
+       "t": "p",
+       "x": "Dieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil."
+      }
+     ]
+    },
+    {
+     "id": "0.3",
+     "title": "Operator und Administrator",
+     "minutes": 6,
+     "sources": [
+      "ok241-plan"
+     ],
+     "markdown": "OpenKubes trennt bewusst zwei Rollen. Die Trennung ist kein Formalismus, sondern eine Sicherheitsgrenze: Wer Cluster betreibt, entscheidet nicht allein darüber, welche Hosts und Änderungen erlaubt sind.\n\n- **Operator:** legt Workspaces an, bringt den Management-Cluster hoch, nimmt Hosts auf, provisioniert und schützt Workload-Cluster, liest Status und baut zurück.\n- **Administrator:** legt einmalig die Reservierungsautorität an (`commission`) und versiegelt für jeden Workload, welche Hosts und welche Absicht autorisiert sind (`authorize`).\n\nAdministrator-Schritte verlangen eine eigene, ausdrückliche Bestätigung. Ein Operator kann sie nicht nebenbei mit erledigen.\n\nIn Kapitel 1 sehen Sie, an welchen Stellen genau diese Rollen ineinandergreifen.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes trennt bewusst zwei Rollen. Die Trennung ist kein Formalismus, sondern eine Sicherheitsgrenze: Wer Cluster betreibt, entscheidet nicht allein darüber, welche Hosts und Änderungen erlaubt sind."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Operator:** legt Workspaces an, bringt den Management-Cluster hoch, nimmt Hosts auf, provisioniert und schützt Workload-Cluster, liest Status und baut zurück.",
+        "**Administrator:** legt einmalig die Reservierungsautorität an (`commission`) und versiegelt für jeden Workload, welche Hosts und welche Absicht autorisiert sind (`authorize`)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Administrator-Schritte verlangen eine eigene, ausdrückliche Bestätigung. Ein Operator kann sie nicht nebenbei mit erledigen."
+      },
+      {
+       "t": "p",
+       "x": "In Kapitel 1 sehen Sie, an welchen Stellen genau diese Rollen ineinandergreifen."
+      }
+     ]
+    },
+    {
+     "id": "0.4",
+     "title": "Reifegrade: Was gibt es wirklich?",
+     "minutes": 5,
+     "sources": [
+      "po-academy-2026-12-12"
+     ],
+     "markdown": "OpenKubes entwickelt sich schnell. Damit niemand eine Funktion bedient, die es so noch nicht gibt, kennzeichnet dieser Trainer jede Fähigkeit mit einem von vier Reifegraden:\n\n- **Qualifiziert** – für ein bestimmtes Release unabhängig abgenommen.\n- **Implementiert** – Code vorhanden und getestet, aber noch nicht unabhängig qualifiziert.\n- **Experimentell** – Proof of Concept oder technische Vorschau.\n- **Geplant** – Richtung entschieden, aber noch nicht gebaut.\n\nDer Trainer folgt der tatsächlichen Produktreife und greift ihr nicht vor. Für geplante Funktionen erfinden wir keine Befehle. Praktische Labs werden nur an **qualifizierte** Releases gebunden – deshalb enthält v0.1 noch keine Live-Labs.\n\nDie Übersicht aller Fähigkeiten mit ihrem aktuellen Reifegrad finden Sie im Bereich **Reife**.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes entwickelt sich schnell. Damit niemand eine Funktion bedient, die es so noch nicht gibt, kennzeichnet dieser Trainer jede Fähigkeit mit einem von vier Reifegraden:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Qualifiziert** – für ein bestimmtes Release unabhängig abgenommen.",
+        "**Implementiert** – Code vorhanden und getestet, aber noch nicht unabhängig qualifiziert.",
+        "**Experimentell** – Proof of Concept oder technische Vorschau.",
+        "**Geplant** – Richtung entschieden, aber noch nicht gebaut."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Der Trainer folgt der tatsächlichen Produktreife und greift ihr nicht vor. Für geplante Funktionen erfinden wir keine Befehle. Praktische Labs werden nur an **qualifizierte** Releases gebunden – deshalb enthält v0.1 noch keine Live-Labs."
+      },
+      {
+       "t": "p",
+       "x": "Die Übersicht aller Fähigkeiten mit ihrem aktuellen Reifegrad finden Sie im Bereich **Reife**."
+      }
+     ]
+    },
+    {
+     "id": "0.5",
+     "title": "Grundprinzipien",
+     "minutes": 7,
+     "sources": [
+      "ok241-plan",
+      "ok241-wp2",
+      "ga-blocker-b1",
+      "po-2026-12-10"
+     ],
+     "markdown": "Einige Prinzipien ziehen sich durch den gesamten Lebenszyklus. Wer sie verstanden hat, kann viele Situationen richtig einschätzen, auch ohne jeden Befehl zu kennen.\n\n- **Simple outside. Secure inside.** Die Bedienung bleibt einfach; interne Details wie Gateway- oder Direktverbindung sind keine Begriffe, mit denen der Operator arbeiten muss.\n- **Fail closed.** Ist etwas unklar oder nicht verifiziert, hält OpenKubes an, bevor es etwas ändert – mit einer STOP-Meldung.\n- **Nichts wird übernommen.** Mehrdeutige oder fremde Ressourcen werden nie automatisch adoptiert.\n- **Ausdrückliche Freigabe.** Sensible Änderungen brauchen eine Bestätigung, die an genau die geprüften Eingaben gebunden ist.\n- **Clean State.** Ein vollständiger, nachweisbarer Rückbau gehört zum Lebenszyklus.\n- **Every line of code must justify its existence.** Weniger Mechanismen, dafür verlässliche.\n\n> [!tip]\n> Eine STOP-Meldung, die eine unsichere Änderung verhindert, ist ein **korrektes Ergebnis** – kein Fehler, den man umgehen muss.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Einige Prinzipien ziehen sich durch den gesamten Lebenszyklus. Wer sie verstanden hat, kann viele Situationen richtig einschätzen, auch ohne jeden Befehl zu kennen."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Simple outside. Secure inside.** Die Bedienung bleibt einfach; interne Details wie Gateway- oder Direktverbindung sind keine Begriffe, mit denen der Operator arbeiten muss.",
+        "**Fail closed.** Ist etwas unklar oder nicht verifiziert, hält OpenKubes an, bevor es etwas ändert – mit einer STOP-Meldung.",
+        "**Nichts wird übernommen.** Mehrdeutige oder fremde Ressourcen werden nie automatisch adoptiert.",
+        "**Ausdrückliche Freigabe.** Sensible Änderungen brauchen eine Bestätigung, die an genau die geprüften Eingaben gebunden ist.",
+        "**Clean State.** Ein vollständiger, nachweisbarer Rückbau gehört zum Lebenszyklus.",
+        "**Every line of code must justify its existence.** Weniger Mechanismen, dafür verlässliche."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Eine STOP-Meldung, die eine unsichere Änderung verhindert, ist ein **korrektes Ergebnis** – kein Fehler, den man umgehen muss."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "id": "ch1",
+   "status": "complete",
+   "title": "Architektur & Begriffe",
+   "objectives": [
+    {
+     "id": "ch1.o1",
+     "text": "Operator-Arbeitsplatz, Management-Cluster, Workload-Cluster und Hosts benennen und abgrenzen"
+    },
+    {
+     "id": "ch1.o2",
+     "text": "Management- und Workload-Workspace und ihre Isolation erklären"
+    },
+    {
+     "id": "ch1.o3",
+     "text": "Die Aufgaben von cluster.yaml, inventory.yaml und day0.yaml unterscheiden"
+    },
+    {
+     "id": "ch1.o4",
+     "text": "Vertrauensanker erklären: Host-Key-Pinning, Reservierungsautorität, Administrator-Bindung, Guard"
+    },
+    {
+     "id": "ch1.o5",
+     "text": "Lieferkette und Herkunft (Artifact Supply Chain, Git Provenance) einordnen"
+    },
+    {
+     "id": "ch1.o6",
+     "text": "Infrastructure Decoupling und den BYOH-Ablauf im Überblick beschreiben"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch1.t1",
+     "text": "Bausteine"
+    },
+    {
+     "id": "ch1.t2",
+     "text": "Management-Cluster"
+    },
+    {
+     "id": "ch1.t3",
+     "text": "Workspace Isolation"
+    },
+    {
+     "id": "ch1.t4",
+     "text": "Konfigurationsmodell"
+    },
+    {
+     "id": "ch1.t5",
+     "text": "Vertrauen & Autorisierung"
+    },
+    {
+     "id": "ch1.t6",
+     "text": "No-Replacement Guard"
+    },
+    {
+     "id": "ch1.t7",
+     "text": "Artifact Supply Chain"
+    },
+    {
+     "id": "ch1.t8",
+     "text": "Git Provenance"
+    },
+    {
+     "id": "ch1.t9",
+     "text": "Infrastructure Decoupling"
+    },
+    {
+     "id": "ch1.t10",
+     "text": "Lebenszyklus"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "1.1",
+     "title": "Die Bausteine",
+     "minutes": 6,
+     "sources": [
+      "ok241-plan",
+      "scaleway-ops-gap"
+     ],
+     "markdown": "![diagram](diagram:arch)\n\n- **Operator-Arbeitsplatz:** der Rechner, auf dem der Operator arbeitet. Von hier laufen Make bzw. künftig die `ok`-CLI.\n- **Management-Host:** ein eigener Host, auf dem der Management-Cluster läuft.\n- **Management-Cluster:** steuert den Lebenszyklus der Workload-Cluster.\n- **Workload-Hosts:** die mitgebrachten Ubuntu-Hosts, aus denen Control Plane und Worker eines Workload-Clusters werden.\n- **Workload-Cluster:** der Kubernetes-Cluster, auf dem später die Anwendungen laufen.\n\nWichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während BYOH-Hosts derzeit nur auf AMD64 qualifiziert werden. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen.",
+     "blocks": [
+      {
+       "t": "fig",
+       "x": "arch"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Operator-Arbeitsplatz:** der Rechner, auf dem der Operator arbeitet. Von hier laufen Make bzw. künftig die `ok`-CLI.",
+        "**Management-Host:** ein eigener Host, auf dem der Management-Cluster läuft.",
+        "**Management-Cluster:** steuert den Lebenszyklus der Workload-Cluster.",
+        "**Workload-Hosts:** die mitgebrachten Ubuntu-Hosts, aus denen Control Plane und Worker eines Workload-Clusters werden.",
+        "**Workload-Cluster:** der Kubernetes-Cluster, auf dem später die Anwendungen laufen."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Wichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während BYOH-Hosts derzeit nur auf AMD64 qualifiziert werden. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen."
+      }
+     ]
+    },
+    {
+     "id": "1.2",
+     "title": "Der Management-Cluster",
+     "minutes": 6,
+     "sources": [
+      "ok241-plan",
+      "ok241-wp3",
+      "po-2026-12-11"
+     ],
+     "markdown": "Im BYOH-Modell ist der Management-Cluster **von sich aus** für den Lebenszyklus der Workload-Cluster verantwortlich. Er wird eigenständig auf einem dedizierten Management-Host aufgebaut, unabhängig von irgendeinem Workload.\n\nBeim Bootstrap des Management-Clusters passiert unter anderem:\n\n- Der Host-Schlüssel des Management-Hosts wird aus der Konfiguration gepinnt.\n- Der Host wird vorbereitet (Container-Laufzeit, Systemeinstellungen).\n- Benötigte Artefakte werden beschafft und verifiziert.\n- Ein kind-Cluster mit Cluster API und dem BYOH-Provider entsteht.\n- Guard wird mit leerem Register installiert.\n- API-Audit und ein Collector außerhalb des Hosts werden eingerichtet.\n\n> [!implemented]\n> Ein unterstützter Rückbau und Neuaufbau des Management-Clusters fehlt noch (Lücke IG-14) und wird separat angegangen.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Im BYOH-Modell ist der Management-Cluster **von sich aus** für den Lebenszyklus der Workload-Cluster verantwortlich. Er wird eigenständig auf einem dedizierten Management-Host aufgebaut, unabhängig von irgendeinem Workload."
+      },
+      {
+       "t": "p",
+       "x": "Beim Bootstrap des Management-Clusters passiert unter anderem:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Der Host-Schlüssel des Management-Hosts wird aus der Konfiguration gepinnt.",
+        "Der Host wird vorbereitet (Container-Laufzeit, Systemeinstellungen).",
+        "Benötigte Artefakte werden beschafft und verifiziert.",
+        "Ein kind-Cluster mit Cluster API und dem BYOH-Provider entsteht.",
+        "Guard wird mit leerem Register installiert.",
+        "API-Audit und ein Collector außerhalb des Hosts werden eingerichtet."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "Ein unterstützter Rückbau und Neuaufbau des Management-Clusters fehlt noch (Lücke IG-14) und wird separat angegangen."
+      }
+     ]
+    },
+    {
+     "id": "1.3",
+     "title": "Workspaces und Workspace Isolation",
+     "minutes": 7,
+     "sources": [
+      "ok241-wp1",
+      "ok241-wp4",
+      "ok241-wp5"
+     ],
+     "markdown": "Alle Arbeit findet in **Workspaces** statt: privaten Verzeichnissen, die ausdrücklich angelegt werden. Es gibt zwei Arten:\n\n- **Management-Workspace:** gehört zum Management-Cluster. Hier laufen auch die Administrator-Schritte.\n- **Workload-Workspace:** gehört zu genau einem Workload-Cluster und ist an einen Management-Workspace gebunden.\n\nEin Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung, sondern leitet sie aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps ab. Stimmen diese Pins später nicht mehr mit dem echten Management-Cluster überein, hält OpenKubes an.\n\n### Was Isolation konkret heißt\n\n- Eingaben kommen **nur aus den eigenen Dateien** des Workspace, nicht aus Umgebungsvariablen oder Kommandozeilen-Einstellungen.\n- Workspace-Dateien sind nur für den Eigentümer lesbar.\n- Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.\n- Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen.\n\n> [!implemented]\n> Heute: `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload. Geplant: `ok init`.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Alle Arbeit findet in **Workspaces** statt: privaten Verzeichnissen, die ausdrücklich angelegt werden. Es gibt zwei Arten:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Management-Workspace:** gehört zum Management-Cluster. Hier laufen auch die Administrator-Schritte.",
+        "**Workload-Workspace:** gehört zu genau einem Workload-Cluster und ist an einen Management-Workspace gebunden."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Ein Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung, sondern leitet sie aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps ab. Stimmen diese Pins später nicht mehr mit dem echten Management-Cluster überein, hält OpenKubes an."
+      },
+      {
+       "t": "h",
+       "x": "Was Isolation konkret heißt"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Eingaben kommen **nur aus den eigenen Dateien** des Workspace, nicht aus Umgebungsvariablen oder Kommandozeilen-Einstellungen.",
+        "Workspace-Dateien sind nur für den Eigentümer lesbar.",
+        "Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.",
+        "Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "Heute: `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload. Geplant: `ok init`."
+      }
+     ]
+    },
+    {
+     "id": "1.4",
+     "title": "Das Konfigurationsmodell",
+     "minutes": 6,
+     "sources": [
+      "po-2026-12-10"
+     ],
+     "markdown": "Drei Dateien tragen die Konfiguration. Jede hat genau eine Aufgabe, und keine Information wird an zwei Stellen gepflegt.\n\n- **cluster.yaml** – die einzige Quelle der gewünschten Topologie: wie der Cluster aussehen soll.\n- **inventory.yaml** – das maßgebliche Host-Inventar: welche Hosts es gibt und wie man ihnen vertraut.\n- **day0.yaml** – Betriebseinstellungen des Workspace, z. B. Verweise auf Reservierung und Administrator-Bindung oder die Zielversion für ein Workload Upgrade.\n\nEs gibt keine zweite Topologie-Definition in day0.yaml. Ändert sich die Topologie, etwa bei einem Scale-out, wird der Unterschied gegen die zuletzt autorisierte, versiegelte Basis berechnet.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Drei Dateien tragen die Konfiguration. Jede hat genau eine Aufgabe, und keine Information wird an zwei Stellen gepflegt."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**cluster.yaml** – die einzige Quelle der gewünschten Topologie: wie der Cluster aussehen soll.",
+        "**inventory.yaml** – das maßgebliche Host-Inventar: welche Hosts es gibt und wie man ihnen vertraut.",
+        "**day0.yaml** – Betriebseinstellungen des Workspace, z. B. Verweise auf Reservierung und Administrator-Bindung oder die Zielversion für ein Workload Upgrade."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Es gibt keine zweite Topologie-Definition in day0.yaml. Ändert sich die Topologie, etwa bei einem Scale-out, wird der Unterschied gegen die zuletzt autorisierte, versiegelte Basis berechnet."
+      }
+     ]
+    },
+    {
+     "id": "1.5",
+     "title": "Vertrauen und Autorisierung",
+     "minutes": 8,
+     "sources": [
+      "ok241-plan",
+      "ok241-wp3"
+     ],
+     "markdown": "OpenKubes vertraut nichts nur deshalb, weil es erreichbar ist. Vier Mechanismen bilden die Vertrauensanker:\n\n- **Host-Key-Pinning:** SSH-Schlüssel der Hosts kommen aus der Konfiguration. Es gibt kein „beim ersten Kontakt vertrauen“, und ~/.ssh wird nicht herangezogen.\n- **Reservierungsautorität:** ein unveränderlicher Katalog der verfügbaren Hosts und Endpunkte. Der Administrator legt ihn einmalig an (`commission`), geprüft gegen einen unabhängig verifizierten Digest.\n- **Administrator-Bindung:** pro Workload versiegelt der Administrator, welches Inventar und welche Absicht autorisiert sind (`authorize`). Der Digest der Bindung steht in der day0.yaml des Workloads.\n- **Bestätigung an Eingaben gebunden:** Eine Freigabe gilt genau für die geprüften Eingaben. Ändern sie sich, gilt die Freigabe nicht mehr.\n\nZusammen sorgen sie dafür, dass ein Cluster nur auf Hosts entsteht, die bekannt, reserviert und autorisiert sind.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes vertraut nichts nur deshalb, weil es erreichbar ist. Vier Mechanismen bilden die Vertrauensanker:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Host-Key-Pinning:** SSH-Schlüssel der Hosts kommen aus der Konfiguration. Es gibt kein „beim ersten Kontakt vertrauen“, und ~/.ssh wird nicht herangezogen.",
+        "**Reservierungsautorität:** ein unveränderlicher Katalog der verfügbaren Hosts und Endpunkte. Der Administrator legt ihn einmalig an (`commission`), geprüft gegen einen unabhängig verifizierten Digest.",
+        "**Administrator-Bindung:** pro Workload versiegelt der Administrator, welches Inventar und welche Absicht autorisiert sind (`authorize`). Der Digest der Bindung steht in der day0.yaml des Workloads.",
+        "**Bestätigung an Eingaben gebunden:** Eine Freigabe gilt genau für die geprüften Eingaben. Ändern sie sich, gilt die Freigabe nicht mehr."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Zusammen sorgen sie dafür, dass ein Cluster nur auf Hosts entsteht, die bekannt, reserviert und autorisiert sind."
+      }
+     ]
+    },
+    {
+     "id": "1.6",
+     "title": "Guard: Schutz vor unbemerktem Ersetzen",
+     "minutes": 6,
+     "sources": [
+      "ok241-plan",
+      "ok241-wp2"
+     ],
+     "markdown": "Guard läuft im Management-Cluster und schützt registrierte Workload-Cluster. Der Lehrplan nennt diesen Schutz **No-Replacement Guard**: Geschützte Objekte sollen nicht unbemerkt ersetzt, gelöscht oder von anderen übernommen werden.\n\n- `register-guard` registriert die Cluster-UID unter der Administrator-Bindung.\n- `protect` setzt eine an die UID gebundene Schutzmarkierung und prüft, dass Guard eine unerlaubte Änderung tatsächlich verweigert.\n- Beim Bootstrap merkt sich OpenKubes die UIDs der Guard-Objekte direkt aus der Antwort beim Anlegen. Taucht später ein Objekt mit anderer UID auf, wird es nicht übernommen – der Ablauf hält an.\n\nDer Schutz wirkt über die UID, nicht über den Namen. Ein neues Objekt mit gleichem Namen ist für OpenKubes ein **anderes** Objekt.\n\n> [!implemented]\n> Details zu Registrierung und Schutz folgen in Kapitel 5.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Guard läuft im Management-Cluster und schützt registrierte Workload-Cluster. Der Lehrplan nennt diesen Schutz **No-Replacement Guard**: Geschützte Objekte sollen nicht unbemerkt ersetzt, gelöscht oder von anderen übernommen werden."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`register-guard` registriert die Cluster-UID unter der Administrator-Bindung.",
+        "`protect` setzt eine an die UID gebundene Schutzmarkierung und prüft, dass Guard eine unerlaubte Änderung tatsächlich verweigert.",
+        "Beim Bootstrap merkt sich OpenKubes die UIDs der Guard-Objekte direkt aus der Antwort beim Anlegen. Taucht später ein Objekt mit anderer UID auf, wird es nicht übernommen – der Ablauf hält an."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Der Schutz wirkt über die UID, nicht über den Namen. Ein neues Objekt mit gleichem Namen ist für OpenKubes ein **anderes** Objekt."
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "Details zu Registrierung und Schutz folgen in Kapitel 5."
+      }
+     ]
+    },
+    {
+     "id": "1.7",
+     "title": "Lieferkette und Herkunft",
+     "minutes": 7,
+     "sources": [
+      "ok241-wp4",
+      "po-2026-12-11"
+     ],
+     "markdown": "Ein sicherer Cluster nützt wenig, wenn die eingesetzten Werkzeuge und Komponenten manipuliert sein könnten. Zwei Begriffe gehören dazu:\n\n### Artifact Supply Chain\n\n- Werkzeuge werden gegen veröffentlichte Prüfsummen geprüft, bevor sie verwendet werden.\n- Die Python-Umgebung des Workspace wird nur aus einer Lock-Datei mit Hashes gebaut.\n- Komponenten kommen aus einem Release-Lock und werden mit Bundle-Verifizierern geprüft. Ein Entwicklungs-Quell-Cache ist nur für die Entwicklung gedacht und wird im Status sichtbar markiert.\n\n> [!experimental]\n> Universal Installer: Die CLI soll ein signiertes, versioniertes Multi-Arch-OCI-Release beziehen und prüfen. Der Proof of Concept ist abgeschlossen; der produktive Vertrauensanker ist noch leer, es gibt noch kein veröffentlichtes Release.\n\n### Git Provenance\n\n- Gearbeitet wird aus einem geprüften, getaggten Stand – nicht aus einem beliebigen Arbeitsstand.\n- Die Git-Historie ist signiert; Merges und Pushes erfolgen nur nach Freigabe.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Ein sicherer Cluster nützt wenig, wenn die eingesetzten Werkzeuge und Komponenten manipuliert sein könnten. Zwei Begriffe gehören dazu:"
+      },
+      {
+       "t": "h",
+       "x": "Artifact Supply Chain"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Werkzeuge werden gegen veröffentlichte Prüfsummen geprüft, bevor sie verwendet werden.",
+        "Die Python-Umgebung des Workspace wird nur aus einer Lock-Datei mit Hashes gebaut.",
+        "Komponenten kommen aus einem Release-Lock und werden mit Bundle-Verifizierern geprüft. Ein Entwicklungs-Quell-Cache ist nur für die Entwicklung gedacht und wird im Status sichtbar markiert."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "experimental",
+       "x": "Universal Installer: Die CLI soll ein signiertes, versioniertes Multi-Arch-OCI-Release beziehen und prüfen. Der Proof of Concept ist abgeschlossen; der produktive Vertrauensanker ist noch leer, es gibt noch kein veröffentlichtes Release."
+      },
+      {
+       "t": "h",
+       "x": "Git Provenance"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Gearbeitet wird aus einem geprüften, getaggten Stand – nicht aus einem beliebigen Arbeitsstand.",
+        "Die Git-Historie ist signiert; Merges und Pushes erfolgen nur nach Freigabe."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1.8",
+     "title": "Infrastructure Decoupling",
+     "minutes": 5,
+     "sources": [
+      "po-2026-12-10",
+      "po-2026-12-11"
+     ],
+     "markdown": "OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sichtbar an zwei getrennten Repositories: eines baut die Infrastruktur, das andere (OKLab) betreibt Kubernetes per Make und YAML.\n\n- BYOH setzt voraus, dass Hosts bereits existieren. Wer sie anlegt, ist nicht Aufgabe des Kubernetes-Lebenszyklus.\n- Die Host-Vorbereitung soll anbieterneutral sein, damit dieselben Schritte bei Scaleway, Hetzner oder im eigenen Rechenzentrum funktionieren.\n- Ein vollständiger Rückbau umfasst beide Ebenen: Kubernetes zurück auf null und die Infrastruktur restlos entfernt.\n\n> [!implemented]\n> Anbieterneutrale Host-Vorbereitung ist in OKLab implementiert (IG-13); die Live-Qualifizierung steht noch aus.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sichtbar an zwei getrennten Repositories: eines baut die Infrastruktur, das andere (OKLab) betreibt Kubernetes per Make und YAML."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "BYOH setzt voraus, dass Hosts bereits existieren. Wer sie anlegt, ist nicht Aufgabe des Kubernetes-Lebenszyklus.",
+        "Die Host-Vorbereitung soll anbieterneutral sein, damit dieselben Schritte bei Scaleway, Hetzner oder im eigenen Rechenzentrum funktionieren.",
+        "Ein vollständiger Rückbau umfasst beide Ebenen: Kubernetes zurück auf null und die Infrastruktur restlos entfernt."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "Anbieterneutrale Host-Vorbereitung ist in OKLab implementiert (IG-13); die Live-Qualifizierung steht noch aus."
+      }
+     ]
+    },
+    {
+     "id": "1.9",
+     "title": "Der BYOH-Lebenszyklus im Überblick",
+     "minutes": 7,
+     "sources": [
+      "ok241-plan",
+      "ga-blocker-s1",
+      "ga-blocker-b1"
+     ],
+     "markdown": "![diagram](diagram:flow)\n\nDer Ablauf hat drei Teile: den Management-Teil, die Administrator-Schritte und den Workload-Teil. Danach folgen Betrieb und Day-2.\n\n- **Management:** Workspace anlegen → Management-Cluster aufbauen.\n- **Administrator:** Reservierungsautorität anlegen → Workload autorisieren.\n- **Workload:** Workspace anlegen → reservieren → Hosts aufnehmen → provisionieren → bei Guard registrieren → schützen → Status prüfen.\n\nJeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvarianten. Diese stehen im Bereich **Aktionen**. Die konkreten Befehle stehen dort ebenfalls – heute Make, später die `ok`-CLI.\n\n> [!experimental]\n> Day-2-Funktionen sind teilweise noch blockiert: Ein Workload nach Scale-out stoppt bewusst (GA-Blocker S-1), Workload Upgrade ist für eigenständige Management-Workspaces noch nicht verfügbar (GA-Blocker B-1), Scale-in kommt nach GA.",
+     "blocks": [
+      {
+       "t": "fig",
+       "x": "flow"
+      },
+      {
+       "t": "p",
+       "x": "Der Ablauf hat drei Teile: den Management-Teil, die Administrator-Schritte und den Workload-Teil. Danach folgen Betrieb und Day-2."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "**Management:** Workspace anlegen → Management-Cluster aufbauen.",
+        "**Administrator:** Reservierungsautorität anlegen → Workload autorisieren.",
+        "**Workload:** Workspace anlegen → reservieren → Hosts aufnehmen → provisionieren → bei Guard registrieren → schützen → Status prüfen."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvarianten. Diese stehen im Bereich **Aktionen**. Die konkreten Befehle stehen dort ebenfalls – heute Make, später die `ok`-CLI."
+      },
+      {
+       "t": "note",
+       "kind": "experimental",
+       "x": "Day-2-Funktionen sind teilweise noch blockiert: Ein Workload nach Scale-out stoppt bewusst (GA-Blocker S-1), Workload Upgrade ist für eigenständige Management-Workspaces noch nicht verfügbar (GA-Blocker B-1), Scale-in kommt nach GA."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "ch2",
+   "status": "placeholder",
+   "title": "Installation & Vertrauenskette",
+   "objectives": [
+    {
+     "id": "ch2.o1",
+     "text": "CLI installieren und Version prüfen"
+    },
+    {
+     "id": "ch2.o2",
+     "text": "Erklären, wie der Installer bezogen und verifiziert wird"
+    },
+    {
+     "id": "ch2.o3",
+     "text": "Voraussetzungen am Arbeitsplatz prüfen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch2.t1",
+     "text": "Artifact Supply Chain"
+    },
+    {
+     "id": "ch2.t2",
+     "text": "Git Provenance"
+    },
+    {
+     "id": "ch2.t3",
+     "text": "Arbeitsplatz-Architektur"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "ch3",
+   "status": "placeholder",
+   "title": "Workspace & Konfiguration",
+   "objectives": [
+    {
+     "id": "ch3.o1",
+     "text": "Management- und Workload-Workspace anlegen"
+    },
+    {
+     "id": "ch3.o2",
+     "text": "cluster.yaml, inventory.yaml und day0.yaml korrekt schreiben"
+    },
+    {
+     "id": "ch3.o3",
+     "text": "Typische Konfigurationsfehler an STOP-Meldungen erkennen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch3.t1",
+     "text": "Workspace Isolation"
+    },
+    {
+     "id": "ch3.t2",
+     "text": "Konfigurationsmodell"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "ch4",
+   "status": "placeholder",
+   "title": "Hosts vorbereiten (BYOH)",
+   "objectives": [
+    {
+     "id": "ch4.o1",
+     "text": "Host-Anforderungen kennen"
+    },
+    {
+     "id": "ch4.o2",
+     "text": "Host-Schlüssel pinnen"
+    },
+    {
+     "id": "ch4.o3",
+     "text": "Hosts anbieterneutral vorbereiten"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch4.t1",
+     "text": "Infrastructure Decoupling"
+    },
+    {
+     "id": "ch4.t2",
+     "text": "Host-Architektur"
+    },
+    {
+     "id": "ch4.t3",
+     "text": "Host-Key-Pinning"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "ch5",
+   "status": "placeholder",
+   "title": "Cluster erstellen",
+   "objectives": [
+    {
+     "id": "ch5.o1",
+     "text": "Management-Cluster aufbauen"
+    },
+    {
+     "id": "ch5.o2",
+     "text": "Reservieren, aufnehmen, provisionieren"
+    },
+    {
+     "id": "ch5.o3",
+     "text": "Bei Guard registrieren und schützen"
+    },
+    {
+     "id": "ch5.o4",
+     "text": "Freigabepunkte erkennen und richtig bestätigen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch5.t1",
+     "text": "No-Replacement Guard"
+    },
+    {
+     "id": "ch5.t2",
+     "text": "Administrator-Bindung"
+    },
+    {
+     "id": "ch5.t3",
+     "text": "Reservierungsautorität"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "ch6",
+   "status": "placeholder",
+   "title": "Betrieb & Nachweise",
+   "objectives": [
+    {
+     "id": "ch6.o1",
+     "text": "Status lesen und einen gesunden Zustand erkennen"
+    },
+    {
+     "id": "ch6.o2",
+     "text": "Audit und Nachweise auswerten"
+    },
+    {
+     "id": "ch6.o3",
+     "text": "Mehrere Workloads an einem Management-Cluster überblicken"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch6.t1",
+     "text": "Audit"
+    },
+    {
+     "id": "ch6.t2",
+     "text": "Evidence"
+    },
+    {
+     "id": "ch6.t3",
+     "text": "Multi-Cluster Management"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "ch7",
+   "status": "placeholder",
+   "title": "Day-2-Betrieb",
+   "objectives": [
+    {
+     "id": "ch7.o1",
+     "text": "Scale-out sicher durchführen"
+    },
+    {
+     "id": "ch7.o2",
+     "text": "Workload Upgrade sicher durchführen"
+    },
+    {
+     "id": "ch7.o3",
+     "text": "Grenzen der aktuellen Version kennen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch7.t1",
+     "text": "Scale-out"
+    },
+    {
+     "id": "ch7.t2",
+     "text": "Workload Upgrade"
+    },
+    {
+     "id": "ch7.t3",
+     "text": "Versiegelte Baselines"
+    },
+    {
+     "id": "ch7.t4",
+     "text": "Multi-Cluster Management"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "ch8",
+   "status": "placeholder",
+   "title": "Störungen & Wiederherstellung",
+   "objectives": [
+    {
+     "id": "ch8.o1",
+     "text": "STOP-Bedingungen lesen und richtig reagieren"
+    },
+    {
+     "id": "ch8.o2",
+     "text": "Unterbrochene Abläufe sicher fortsetzen"
+    },
+    {
+     "id": "ch8.o3",
+     "text": "Abweichungen zwischen Soll und Ist erkennen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch8.t1",
+     "text": "Fail closed"
+    },
+    {
+     "id": "ch8.t2",
+     "text": "Recovery"
+    },
+    {
+     "id": "ch8.t3",
+     "text": "Infrastructure State Reconciliation"
+    },
+    {
+     "id": "ch8.t4",
+     "text": "Eigentumsgrenzen"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "ch9",
+   "status": "placeholder",
+   "title": "Rückbau & Clean State",
+   "objectives": [
+    {
+     "id": "ch9.o1",
+     "text": "Workload zurückbauen und abmelden"
+    },
+    {
+     "id": "ch9.o2",
+     "text": "Infrastruktur restlos entfernen"
+    },
+    {
+     "id": "ch9.o3",
+     "text": "Den sauberen Zustand nachweisen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch9.t1",
+     "text": "Clean State"
+    },
+    {
+     "id": "ch9.t2",
+     "text": "Infrastructure Decoupling"
+    },
+    {
+     "id": "ch9.t3",
+     "text": "Kostenkontrolle"
+    }
+   ]
+  }
+ ],
+ "practice": {
+  "cards": [
+   {
+    "id": "c01",
+    "chapter": 0,
+    "front": "Wie lautet die Produktvision von OpenKubes?",
+    "back": "Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design."
+   },
+   {
+    "id": "c02",
+    "chapter": 0,
+    "front": "Welche zwei Infrastrukturmodelle kennt OpenKubes derzeit?",
+    "back": "Bring Your Own Host (BYOH) und Talos/KubeVirt Same-Plane."
+   },
+   {
+    "id": "c03",
+    "chapter": 0,
+    "front": "Wer legt bei BYOH die Hosts an?",
+    "back": "Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt."
+   },
+   {
+    "id": "c04",
+    "chapter": 0,
+    "front": "Wie wird der BYOH-Lebenszyklus heute bedient?",
+    "back": "Über Make in OKLab. Die Bedienung über die ok-CLI ist geplant."
+   },
+   {
+    "id": "c05",
+    "chapter": 0,
+    "front": "Welche zwei Schritte sind dem Administrator vorbehalten?",
+    "back": "commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln)."
+   },
+   {
+    "id": "c06",
+    "chapter": 0,
+    "front": "Die vier Reifegrade im Trainer?",
+    "back": "Qualifiziert, Implementiert, Experimentell, Geplant."
+   },
+   {
+    "id": "c07",
+    "chapter": 0,
+    "front": "Woran werden praktische Labs gebunden?",
+    "back": "Nur an qualifizierte OpenKubes-Releases."
+   },
+   {
+    "id": "c08",
+    "chapter": 0,
+    "front": "Was bedeutet „Fail closed“?",
+    "back": "Bei Unklarheit hält OpenKubes an, bevor es etwas ändert, und meldet STOP."
+   },
+   {
+    "id": "c09",
+    "chapter": 0,
+    "front": "Ist eine STOP-Meldung, die eine unsichere Änderung verhindert, ein Fehler?",
+    "back": "Nein. Sie ist ein korrektes Ergebnis für den Operator."
+   },
+   {
+    "id": "c10",
+    "chapter": 0,
+    "front": "Was bedeutet „Simple outside. Secure inside.“?",
+    "back": "Einfache Bedienung nach außen; interne Details wie Gateway- oder Direktverbindung sind keine Operator-Begriffe."
+   },
+   {
+    "id": "c11",
+    "chapter": 0,
+    "front": "Wie wird bei ok up der Management-Cluster gewählt?",
+    "back": "Immer ausdrücklich, nie aus dem gerade aktiven Kube-Kontext."
+   },
+   {
+    "id": "c12",
+    "chapter": 1,
+    "front": "Wofür ist der Management-Cluster im BYOH-Modell verantwortlich?",
+    "back": "Für den Lebenszyklus der Workload-Cluster."
+   },
+   {
+    "id": "c13",
+    "chapter": 1,
+    "front": "Worauf läuft der Management-Cluster?",
+    "back": "Als kind-Cluster auf einem dedizierten Management-Host."
+   },
+   {
+    "id": "c14",
+    "chapter": 1,
+    "front": "Welche Komponenten richtet der Management-Bootstrap ein?",
+    "back": "Cluster API mit BYOH-Provider, Guard mit leerem Register, API-Audit mit Collector außerhalb des Hosts."
+   },
+   {
+    "id": "c15",
+    "chapter": 1,
+    "front": "Welche zwei Workspace-Arten gibt es?",
+    "back": "Management-Workspace und Workload-Workspace."
+   },
+   {
+    "id": "c16",
+    "chapter": 1,
+    "front": "Woher bezieht ein Workload-Workspace seine Management-Pins?",
+    "back": "Aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps."
+   },
+   {
+    "id": "c17",
+    "chapter": 1,
+    "front": "Woher kommen Eingaben in einem Workspace?",
+    "back": "Nur aus den eigenen Dateien des Workspace – nicht aus Umgebungsvariablen oder Make-Einstellungen."
+   },
+   {
+    "id": "c18",
+    "chapter": 1,
+    "front": "Welches kubectl verwendet ein Workspace?",
+    "back": "Das gepinnte und geprüfte kubectl im Workspace, nicht eines aus dem PATH."
+   },
+   {
+    "id": "c19",
+    "chapter": 1,
+    "front": "Aufgabe von cluster.yaml?",
+    "back": "Einzige Quelle der gewünschten Topologie."
+   },
+   {
+    "id": "c20",
+    "chapter": 1,
+    "front": "Aufgabe von inventory.yaml?",
+    "back": "Maßgebliches Host-Inventar."
+   },
+   {
+    "id": "c21",
+    "chapter": 1,
+    "front": "Aufgabe von day0.yaml?",
+    "back": "Betriebseinstellungen des Workspace, z. B. Reservierungs- und Administrator-Digest oder Upgrade-Zielversion. Keine zweite Topologie."
+   },
+   {
+    "id": "c22",
+    "chapter": 1,
+    "front": "Was heißt Host-Key-Pinning bei OpenKubes?",
+    "back": "SSH-Schlüssel kommen aus der Konfiguration; kein Vertrauen beim ersten Kontakt, ~/.ssh wird nicht verwendet."
+   },
+   {
+    "id": "c23",
+    "chapter": 1,
+    "front": "Was ist die Reservierungsautorität?",
+    "back": "Ein unveränderlicher Katalog der Hosts und Endpunkte, einmalig vom Administrator angelegt."
+   },
+   {
+    "id": "c24",
+    "chapter": 1,
+    "front": "Was versiegelt die Administrator-Bindung?",
+    "back": "Inventar- und Absichts-Hashes eines Workloads."
+   },
+   {
+    "id": "c25",
+    "chapter": 1,
+    "front": "Woran ist eine Freigabe gebunden?",
+    "back": "An genau die geprüften Eingaben. Ändern sie sich, gilt sie nicht mehr."
+   },
+   {
+    "id": "c26",
+    "chapter": 1,
+    "front": "Was macht register-guard?",
+    "back": "Registriert die Cluster-UID unter der Administrator-Bindung im Guard-Register."
+   },
+   {
+    "id": "c27",
+    "chapter": 1,
+    "front": "Wann gilt ein Workload als geschützt?",
+    "back": "Wenn die UID-gebundene Schutzmarkierung gesetzt und eine Verweigerung durch Guard nachgewiesen ist."
+   },
+   {
+    "id": "c28",
+    "chapter": 1,
+    "front": "Ist ein neues Objekt mit gleichem Namen für OpenKubes dasselbe Objekt?",
+    "back": "Nein. Entscheidend ist die UID; ein Objekt mit anderer UID wird nicht übernommen."
+   },
+   {
+    "id": "c29",
+    "chapter": 1,
+    "front": "Was heißt Artifact Supply Chain im Trainer?",
+    "back": "Werkzeuge und Komponenten werden gegen Prüfsummen bzw. Release-Locks verifiziert, bevor sie verwendet werden."
+   },
+   {
+    "id": "c30",
+    "chapter": 1,
+    "front": "Was heißt Git Provenance?",
+    "back": "Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe."
+   },
+   {
+    "id": "c31",
+    "chapter": 1,
+    "front": "Wie steht es um den Universal Installer?",
+    "back": "Experimentell: PoC abgeschlossen, produktiver Vertrauensanker leer, kein veröffentlichtes Release."
+   },
+   {
+    "id": "c32",
+    "chapter": 1,
+    "front": "Was bedeutet Infrastructure Decoupling?",
+    "back": "Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus."
+   },
+   {
+    "id": "c33",
+    "chapter": 1,
+    "front": "Was gehört zu einem vollständigen Rückbau?",
+    "back": "Kubernetes zurück auf null und die Infrastruktur restlos entfernt, mit Nachweis."
+   },
+   {
+    "id": "c34",
+    "chapter": 1,
+    "front": "Reihenfolge im Workload-Teil?",
+    "back": "init → reserve → enroll → provision → register-guard → protect → lifecycle-status."
+   },
+   {
+    "id": "c35",
+    "chapter": 1,
+    "front": "Was macht make destroy – und was nicht?",
+    "back": "Baut den Workload ab und meldet ihn ab. Management-Cluster und Infrastruktur bleiben unberührt."
+   },
+   {
+    "id": "c36",
+    "chapter": 1,
+    "front": "Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen?",
+    "back": "Die CLI läuft z. B. auf ARM64-Macs, BYOH-Hosts werden derzeit aber nur auf AMD64 qualifiziert."
+   }
+  ],
+  "quiz": [
+   {
+    "id": "q01",
+    "chapter": 0,
+    "question": "Was setzt das BYOH-Modell voraus?",
+    "options": [
+     {
+      "id": "a",
+      "text": "OpenKubes legt die VMs beim Cloud-Anbieter an"
+     },
+     {
+      "id": "b",
+      "text": "Die Hosts existieren bereits und sind erreichbar"
+     },
+     {
+      "id": "c",
+      "text": "Talos ist auf allen Hosts installiert"
+     },
+     {
+      "id": "d",
+      "text": "Der Management-Cluster läuft auf einem Workload-Host"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen der Hosts ist ein eigener Schritt außerhalb von OpenKubes."
+   },
+   {
+    "id": "q02",
+    "chapter": 0,
+    "question": "Welcher Reifegrad beschreibt die BYOH-Bedienung über ok init → ok up am besten?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Qualifiziert"
+     },
+     {
+      "id": "b",
+      "text": "Implementiert"
+     },
+     {
+      "id": "c",
+      "text": "Experimentell"
+     },
+     {
+      "id": "d",
+      "text": "Geplant"
+     }
+    ],
+    "answer": "d",
+    "explanation": "Die BYOH-Bedienung über die ok-CLI ist geplant. Heute läuft BYOH über Make in OKLab."
+   },
+   {
+    "id": "q03",
+    "chapter": 0,
+    "question": "Welcher Schritt gehört zum Administrator?",
+    "options": [
+     {
+      "id": "a",
+      "text": "make provision"
+     },
+     {
+      "id": "b",
+      "text": "make authorize"
+     },
+     {
+      "id": "c",
+      "text": "make enroll"
+     },
+     {
+      "id": "d",
+      "text": "make lifecycle-status"
+     }
+    ],
+    "answer": "b",
+    "explanation": "commission und authorize sind Administrator-Schritte mit eigener Bestätigung."
+   },
+   {
+    "id": "q04",
+    "chapter": 0,
+    "question": "Warum enthält v0.1 keine Live-Labs?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Weil der Trainer nur im Browser läuft"
+     },
+     {
+      "id": "b",
+      "text": "Weil Labs nur an qualifizierte Releases gebunden werden und noch kein BYOH-Release qualifiziert ist"
+     },
+     {
+      "id": "c",
+      "text": "Weil Multipass auf dem Mac nicht läuft"
+     },
+     {
+      "id": "d",
+      "text": "Weil die Sandbox zu teuer ist"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Der Trainer folgt der Produktreife. Praktische Labs kommen erst mit einem qualifizierten Release."
+   },
+   {
+    "id": "q05",
+    "chapter": 0,
+    "question": "Ein Ablauf hält mit STOP an und meldet „nothing was changed“. Wie ist das einzuordnen?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Als Fehler, der sofort umgangen werden muss"
+     },
+     {
+      "id": "b",
+      "text": "Als korrektes, sicheres Ergebnis, das man lesen und verstehen sollte"
+     },
+     {
+      "id": "c",
+      "text": "Als Hinweis, die Umgebungsvariablen anzupassen"
+     },
+     {
+      "id": "d",
+      "text": "Als Zeichen, den Workspace zu löschen"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Fail closed: Eine STOP-Meldung ohne Änderung schützt den Zustand. Sie ist ein korrektes Operator-Ergebnis."
+   },
+   {
+    "id": "q06",
+    "chapter": 0,
+    "question": "Wie wird bei ok up für Talos/KubeVirt der Management-Cluster ausgewählt?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Aus dem aktiven Kube-Kontext"
+     },
+     {
+      "id": "b",
+      "text": "Automatisch der erste gefundene Cluster"
+     },
+     {
+      "id": "c",
+      "text": "Immer ausdrücklich"
+     },
+     {
+      "id": "d",
+      "text": "Über eine Umgebungsvariable"
+     }
+    ],
+    "answer": "c",
+    "explanation": "Der Management-Cluster wird nie aus dem gerade aktiven Kontext übernommen."
+   },
+   {
+    "id": "q07",
+    "chapter": 0,
+    "question": "Welche Aussage passt zu „Simple outside. Secure inside.“?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Der Operator wählt zwischen Gateway- und Direktverbindung"
+     },
+     {
+      "id": "b",
+      "text": "Interne Verbindungsdetails sind keine Operator-Begriffe"
+     },
+     {
+      "id": "c",
+      "text": "Sicherheitsprüfungen sind optional"
+     },
+     {
+      "id": "d",
+      "text": "Die Bedienung braucht viele Parameter"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Gateway oder direkte Verbindung sind Implementierungsdetails. Der Operator arbeitet mit einfachen Begriffen."
+   },
+   {
+    "id": "q08",
+    "chapter": 0,
+    "question": "Was passiert mit mehrdeutigen oder fremden Ressourcen?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sie werden automatisch übernommen"
+     },
+     {
+      "id": "b",
+      "text": "Sie werden automatisch gelöscht"
+     },
+     {
+      "id": "c",
+      "text": "Sie werden nie automatisch übernommen"
+     },
+     {
+      "id": "d",
+      "text": "Sie werden umbenannt"
+     }
+    ],
+    "answer": "c",
+    "explanation": "OpenKubes adoptiert mehrdeutige Ressourcen nie automatisch."
+   },
+   {
+    "id": "q09",
+    "chapter": 1,
+    "question": "Wo läuft der Management-Cluster im BYOH-Modell?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Auf dem Operator-Arbeitsplatz"
+     },
+     {
+      "id": "b",
+      "text": "Als kind-Cluster auf einem dedizierten Management-Host"
+     },
+     {
+      "id": "c",
+      "text": "Auf dem ersten Worker"
+     },
+     {
+      "id": "d",
+      "text": "Beim Cloud-Anbieter als Managed Kubernetes"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Der Management-Cluster wird eigenständig auf einem dedizierten Management-Host aufgebaut."
+   },
+   {
+    "id": "q10",
+    "chapter": 1,
+    "question": "Woher bekommt ein Workload-Workspace seine Management-Pins?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Aus ~/.kube/config"
+     },
+     {
+      "id": "b",
+      "text": "Aus Umgebungsvariablen"
+     },
+     {
+      "id": "c",
+      "text": "Aus dem abgeschlossenen Management-Nachweis"
+     },
+     {
+      "id": "d",
+      "text": "Vom Administrator per E-Mail"
+     }
+    ],
+    "answer": "c",
+    "explanation": "Die Pins werden aus dem Receipt des Management-Bootstraps abgeleitet."
+   },
+   {
+    "id": "q11",
+    "chapter": 1,
+    "question": "Welche Datei ist die einzige Quelle der gewünschten Topologie?",
+    "options": [
+     {
+      "id": "a",
+      "text": "day0.yaml"
+     },
+     {
+      "id": "b",
+      "text": "inventory.yaml"
+     },
+     {
+      "id": "c",
+      "text": "cluster.yaml"
+     },
+     {
+      "id": "d",
+      "text": "authority.json"
+     }
+    ],
+    "answer": "c",
+    "explanation": "cluster.yaml beschreibt die Topologie; inventory.yaml das Host-Inventar; day0.yaml Betriebseinstellungen."
+   },
+   {
+    "id": "q12",
+    "chapter": 1,
+    "question": "Welche Datei ist das maßgebliche Host-Inventar?",
+    "options": [
+     {
+      "id": "a",
+      "text": "cluster.yaml"
+     },
+     {
+      "id": "b",
+      "text": "inventory.yaml"
+     },
+     {
+      "id": "c",
+      "text": "day0.yaml"
+     },
+     {
+      "id": "d",
+      "text": "tools.env"
+     }
+    ],
+    "answer": "b",
+    "explanation": "inventory.yaml ist das maßgebliche Host-Inventar."
+   },
+   {
+    "id": "q13",
+    "chapter": 1,
+    "question": "Ein Operator setzt eine Einstellung per Umgebungsvariable statt in der Workspace-Datei. Was passiert?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sie hat Vorrang vor der Datei"
+     },
+     {
+      "id": "b",
+      "text": "Sie wird zusätzlich übernommen"
+     },
+     {
+      "id": "c",
+      "text": "Der Ablauf hält an, bevor etwas gelesen oder geschrieben wird"
+     },
+     {
+      "id": "d",
+      "text": "Sie wird ignoriert und still verworfen"
+     }
+    ],
+    "answer": "c",
+    "explanation": "In einem Workspace kommen Eingaben nur aus Dateien. Fremde Einstellungen führen zu STOP."
+   },
+   {
+    "id": "q14",
+    "chapter": 1,
+    "question": "Was gilt für das Host-Key-Pinning?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Beim ersten Kontakt wird dem Host vertraut"
+     },
+     {
+      "id": "b",
+      "text": "Schlüssel kommen aus ~/.ssh/known_hosts"
+     },
+     {
+      "id": "c",
+      "text": "Schlüssel kommen aus der Konfiguration; kein Vertrauen beim ersten Kontakt"
+     },
+     {
+      "id": "d",
+      "text": "Pinning ist optional"
+     }
+    ],
+    "answer": "c",
+    "explanation": "OpenKubes nutzt kein Trust on First Use und zieht ~/.ssh nicht heran."
+   },
+   {
+    "id": "q15",
+    "chapter": 1,
+    "question": "Wie oft wird die Reservierungsautorität angelegt?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Bei jedem Workload"
+     },
+     {
+      "id": "b",
+      "text": "Einmalig"
+     },
+     {
+      "id": "c",
+      "text": "Bei jedem Scale-out"
+     },
+     {
+      "id": "d",
+      "text": "Bei jedem Upgrade"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Der Katalog ist unveränderlich und wird einmalig mit commission angelegt."
+   },
+   {
+    "id": "q16",
+    "chapter": 1,
+    "question": "Was versiegelt make authorize?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Die Kubernetes-Version"
+     },
+     {
+      "id": "b",
+      "text": "Inventar- und Absichts-Hashes eines Workloads"
+     },
+     {
+      "id": "c",
+      "text": "Die SSH-Schlüssel des Operators"
+     },
+     {
+      "id": "d",
+      "text": "Die Guard-Installation"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Die Administrator-Bindung legt fest, welches Inventar und welche Absicht für den Workload autorisiert sind."
+   },
+   {
+    "id": "q17",
+    "chapter": 1,
+    "question": "Wann ist der Schritt protect erfolgreich?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Sobald das Label gesetzt ist"
+     },
+     {
+      "id": "b",
+      "text": "Wenn eine Verweigerung durch Guard nachgewiesen ist"
+     },
+     {
+      "id": "c",
+      "text": "Wenn der Cluster erreichbar ist"
+     },
+     {
+      "id": "d",
+      "text": "Wenn der Administrator zustimmt"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Schutz zählt erst, wenn Guard eine unerlaubte Änderung nachweislich verweigert."
+   },
+   {
+    "id": "q18",
+    "chapter": 1,
+    "question": "Ein Guard-Objekt mit gleichem Namen, aber anderer UID taucht auf. Was tut OpenKubes?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Übernimmt es"
+     },
+     {
+      "id": "b",
+      "text": "Ersetzt es stillschweigend"
+     },
+     {
+      "id": "c",
+      "text": "Hält an und übernimmt es nicht"
+     },
+     {
+      "id": "d",
+      "text": "Ignoriert die UID"
+     }
+    ],
+    "answer": "c",
+    "explanation": "Fortgesetzt werden nur Objekte, deren UID aus der eigenen Anlage-Antwort stammt. Alles andere stoppt."
+   },
+   {
+    "id": "q19",
+    "chapter": 1,
+    "question": "Welche Aussage zum Universal Installer stimmt heute?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Er ist qualifiziert und veröffentlicht"
+     },
+     {
+      "id": "b",
+      "text": "Der PoC ist abgeschlossen; der produktive Vertrauensanker ist noch leer"
+     },
+     {
+      "id": "c",
+      "text": "Er ist nur geplant"
+     },
+     {
+      "id": "d",
+      "text": "Er ersetzt OKLab vollständig"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Experimentell: PoC abgeschlossen, kein veröffentlichtes Release."
+   },
+   {
+    "id": "q20",
+    "chapter": 1,
+    "question": "Was gehört zu Git Provenance?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Arbeiten aus einem beliebigen Branch"
+     },
+     {
+      "id": "b",
+      "text": "Arbeiten aus einem geprüften, getaggten Stand mit signierter Historie"
+     },
+     {
+      "id": "c",
+      "text": "Automatische Merges"
+     },
+     {
+      "id": "d",
+      "text": "Force-Push nach jedem Lauf"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Herkunft heißt: geprüfter Stand, signierte Historie, Freigabe vor Merge."
+   },
+   {
+    "id": "q21",
+    "chapter": 1,
+    "question": "Was baut make destroy ab?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Workload, Management und Infrastruktur"
+     },
+     {
+      "id": "b",
+      "text": "Nur den Workload, inklusive Abmeldung"
+     },
+     {
+      "id": "c",
+      "text": "Nur die Infrastruktur"
+     },
+     {
+      "id": "d",
+      "text": "Nur den Management-Cluster"
+     }
+    ],
+    "answer": "b",
+    "explanation": "destroy ist Workload-Abbau und Abmeldung. Management und Infrastruktur bleiben unberührt."
+   },
+   {
+    "id": "q22",
+    "chapter": 1,
+    "question": "Welche Reihenfolge stimmt im Workload-Teil?",
+    "options": [
+     {
+      "id": "a",
+      "text": "enroll → reserve → provision → protect"
+     },
+     {
+      "id": "b",
+      "text": "reserve → enroll → provision → register-guard → protect"
+     },
+     {
+      "id": "c",
+      "text": "provision → reserve → enroll → protect"
+     },
+     {
+      "id": "d",
+      "text": "protect → register-guard → provision"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Erst reservieren, dann Hosts aufnehmen, provisionieren, registrieren und schützen."
+   },
+   {
+    "id": "q23",
+    "chapter": 1,
+    "question": "Die CLI läuft auf einem Mac mit ARM64. Was folgt daraus für die Hosts?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Die Hosts müssen auch ARM64 sein"
+     },
+     {
+      "id": "b",
+      "text": "Nichts automatisch – Host-Architektur ist eine eigene Frage; qualifiziert wird derzeit AMD64"
+     },
+     {
+      "id": "c",
+      "text": "Die Hosts müssen macOS nutzen"
+     },
+     {
+      "id": "d",
+      "text": "Die Hosts brauchen keinen Agent"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen."
+   },
+   {
+    "id": "q24",
+    "chapter": 1,
+    "question": "Was bedeutet Infrastructure Decoupling für einen vollständigen Rückbau?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Es reicht make destroy"
+     },
+     {
+      "id": "b",
+      "text": "Kubernetes und Infrastruktur müssen beide zurückgebaut und nachgewiesen werden"
+     },
+     {
+      "id": "c",
+      "text": "Die Infrastruktur bleibt immer stehen"
+     },
+     {
+      "id": "d",
+      "text": "Der Rückbau ist optional"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Clean State umfasst beide Ebenen."
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "s01",
+    "chapter": 0,
+    "title": "STOP beim Upgrade",
+    "situation": "Sie starten ein Workload Upgrade in einem Workload, der an einen eigenständigen Management-Workspace gebunden ist. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“",
+    "options": [
+     {
+      "id": "a",
+      "text": "Den Upgrade-Befehl mit anderen Parametern erneut versuchen"
+     },
+     {
+      "id": "b",
+      "text": "Das Ergebnis als korrekt akzeptieren, Status lesend prüfen und das Upgrade bis zur Lösung des Blockers nicht durchführen"
+     },
+     {
+      "id": "c",
+      "text": "Die Prüfung im Code auskommentieren"
+     },
+     {
+      "id": "d",
+      "text": "Den Workload neu aufbauen"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Die STOP-Meldung ist ein korrektes, sicheres Ergebnis: Nichts wurde geändert. Lesende Prüfbefehle bleiben verfügbar."
+   },
+   {
+    "id": "s02",
+    "chapter": 1,
+    "title": "Schnell mal eine Variable",
+    "situation": "Ein Kollege empfiehlt, den Pfad zur Reservierungsautorität einfach per Umgebungsvariable beim Aufruf mitzugeben, damit es schneller geht.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Machen – Hauptsache es läuft"
+     },
+     {
+      "id": "b",
+      "text": "Den Wert in die day0.yaml des Workspace eintragen; Umgebungseinstellungen werden in Workspaces abgelehnt"
+     },
+     {
+      "id": "c",
+      "text": "Den Wert in ~/.bashrc setzen"
+     },
+     {
+      "id": "d",
+      "text": "Den Workspace ohne Reservierung betreiben"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Workspace Isolation: Eingaben kommen nur aus den eigenen Dateien. Eine Umgebungsvariable führt zu STOP."
+   },
+   {
+    "id": "s03",
+    "chapter": 1,
+    "title": "Neuer Host-Schlüssel",
+    "situation": "Beim Aufnehmen eines Hosts meldet OpenKubes, dass der SSH-Schlüssel nicht zum Pin im Inventar passt. Der Host wurde gestern neu installiert.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Den Schlüssel einfach akzeptieren"
+     },
+     {
+      "id": "b",
+      "text": "Den neuen Schlüssel über einen vertrauenswürdigen Weg prüfen und das Inventar bewusst aktualisieren; danach Freigaben neu einholen"
+     },
+     {
+      "id": "c",
+      "text": "Pinning abschalten"
+     },
+     {
+      "id": "d",
+      "text": "Den Schlüssel aus ~/.ssh/known_hosts kopieren"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Kein Vertrauen beim ersten Kontakt. Ein geänderter Schlüssel ist eine Inventaränderung, die bewusst geprüft und freigegeben wird."
+   },
+   {
+    "id": "s04",
+    "chapter": 1,
+    "title": "Fremdes Guard-Objekt",
+    "situation": "Beim Fortsetzen eines unterbrochenen Bootstraps findet OpenKubes ein Guard-Deployment mit passendem Namen, aber einer UID, die nicht im Checkpoint steht. Der Ablauf hält an.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Das Objekt löschen und neu starten, ohne nachzusehen"
+     },
+     {
+      "id": "b",
+      "text": "Den Checkpoint behalten, die Herkunft des Objekts klären und erst dann bewusst bereinigen"
+     },
+     {
+      "id": "c",
+      "text": "Den Checkpoint mit der neuen UID überschreiben"
+     },
+     {
+      "id": "d",
+      "text": "Guard deaktivieren"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Nichts wird übernommen. Ein Objekt mit fremder UID kann ersetzt worden sein; das muss geklärt werden, bevor es weitergeht."
+   },
+   {
+    "id": "s05",
+    "chapter": 1,
+    "title": "Falscher Management-Cluster",
+    "situation": "Nach Wartungsarbeiten meldet ein Workload-Workspace, dass die Identität des Management-Clusters nicht zu den Pins passt.",
+    "options": [
+     {
+      "id": "a",
+      "text": "make init erneut ausführen, damit die Pins aktualisiert werden"
+     },
+     {
+      "id": "b",
+      "text": "Anhalten und klären, ob der Management-Cluster ersetzt wurde; Pins werden nicht still aktualisiert"
+     },
+     {
+      "id": "c",
+      "text": "Die Pins von Hand anpassen"
+     },
+     {
+      "id": "d",
+      "text": "Den aktiven Kube-Kontext wechseln"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Abweichende Pins führen zu STOP. Ein erneutes init aktualisiert sie nicht stillschweigend."
+   },
+   {
+    "id": "s06",
+    "chapter": 1,
+    "title": "Workload abbauen",
+    "situation": "Ein Testcluster wird nicht mehr gebraucht. Ein Kollege fragt, ob nach make destroy alles weg ist und keine Kosten mehr entstehen.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Ja, alles ist weg"
+     },
+     {
+      "id": "b",
+      "text": "Nein: destroy baut nur den Workload ab und meldet ihn ab; Hosts und Infrastruktur müssen separat entfernt und der Clean State nachgewiesen werden"
+     },
+     {
+      "id": "c",
+      "text": "Nur die Worker sind weg"
+     },
+     {
+      "id": "d",
+      "text": "Nur der Management-Cluster ist weg"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Infrastructure Decoupling: Kubernetes-Abbau und Infrastruktur-Abbau sind getrennte Schritte."
+   },
+   {
+    "id": "s07",
+    "chapter": 0,
+    "title": "Neue Funktion in der Präsentation",
+    "situation": "Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Den Befehl so zeigen, er kommt ja bestimmt"
+     },
+     {
+      "id": "b",
+      "text": "Klarstellen, dass für Day-2 noch keine CLI-Befehle definiert sind; den Ablauf als geplant kennzeichnen"
+     },
+     {
+      "id": "c",
+      "text": "Den Make-Befehl als CLI-Befehl umbenennen"
+     },
+     {
+      "id": "d",
+      "text": "Die Folie ohne Hinweis verwenden"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Der Trainer – und alle Materialien – folgen der Produktreife und erfinden keine Befehle."
+   },
+   {
+    "id": "s08",
+    "chapter": 1,
+    "title": "Scale-out und danach",
+    "situation": "Nach einem erfolgreichen, versiegelten Scale-out stoppt ein anschließendes make reset mit einem Hinweis auf GA-Blocker S-1.",
+    "options": [
+     {
+      "id": "a",
+      "text": "Die Prüfung umgehen"
+     },
+     {
+      "id": "b",
+      "text": "Das Verhalten als bekannte, bewusste Sperre verstehen und auf die geplante Lösung warten; den Zustand nicht von Hand ändern"
+     },
+     {
+      "id": "c",
+      "text": "inventory.yaml zurück auf den alten Stand setzen"
+     },
+     {
+      "id": "d",
+      "text": "Den Worker manuell entfernen"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload vor jeder Änderung."
+   }
+  ]
+ },
+ "contracts": {
+  "phases": [
+   {
+    "id": "management",
+    "label": "Management"
+   },
+   {
+    "id": "administrator",
+    "label": "Administrator"
+   },
+   {
+    "id": "workload",
+    "label": "Workload"
+   },
+   {
+    "id": "day2",
+    "label": "Day-2"
+   }
+  ],
+  "adapters": [
+   {
+    "id": "make-oklab",
+    "name": "OKLab (Make)",
+    "version": "OK-241-Kandidat, vor GA",
+    "note": "Heutige Bedienung des BYOH-Lebenszyklus.",
+    "adapterVersion": "0.1.0",
+    "maturity": "implemented",
+    "interface": {
+     "repository": "openkubes/ok-lab",
+     "ref": "OK-241 candidate (pre-GA)",
+     "qualifiedRelease": null
+    }
+   },
+   {
+    "id": "ok-cli",
+    "name": "ok-CLI (BYOH)",
+    "version": "noch kein Release",
+    "note": "Vorgesehen: ok init → ok up, dazu ok status, ok down, ok recover. Die Zuordnung zu Einzelschritten ist noch nicht festgelegt. Für Day-2 sind noch keine CLI-Befehle definiert.",
+    "adapterVersion": "0.0.0",
+    "maturity": "planned",
+    "interface": {
+     "repository": "openkubes/ok-cluster",
+     "ref": null,
+     "qualifiedRelease": null
+    }
+   }
+  ],
+  "actions": [
+   {
+    "id": "mgmt-init",
+    "phase": "management",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Management-Workspace anlegen",
+    "prerequisites": [
+     "Geprüfter, getaggter Stand von OKLab",
+     "Python für den Aufbau der Workspace-Umgebung"
+    ],
+    "outcome": [
+     "Privater Workspace mit hash-geprüfter Python-Umgebung",
+     "kubectl und kustomize in gepinnten Versionen im Workspace"
+    ],
+    "invariants": [
+     "Nichts wird geschrieben, wenn der Workspace nicht vertrauenswürdig ist",
+     "Fremde Dateien im Workspace werden nicht überschrieben"
+    ],
+    "validation": [
+     "Erneutes init im selben Workspace validiert und repariert nur das Gerüst"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make init WORKSPACE=~/openkubes/mgmt",
+      "command": "make init WORKSPACE=~/openkubes/mgmt",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "ok init (geplant)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "po-2026-12-11"
+      ]
+     }
+    }
+   },
+   {
+    "id": "mgmt-bootstrap",
+    "phase": "management",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Management-Cluster aufbauen",
+    "prerequisites": [
+     "Management-Workspace angelegt",
+     "Management-Host erreichbar, Host-Schlüssel in der Konfiguration"
+    ],
+    "outcome": [
+     "kind-Cluster mit Cluster API und BYOH-Provider",
+     "Guard mit leerem Register",
+     "API-Audit mit Collector außerhalb des Hosts",
+     "Abgeschlossener Management-Nachweis (Receipt)"
+    ],
+    "invariants": [
+     "Kein Schreibzugriff auf den Host vor passendem Host-Key-Pin",
+     "Freigabe gilt nur für die geprüften Eingaben",
+     "Guard-Objekte werden nur mit selbst angelegter UID fortgesetzt, nie übernommen"
+    ],
+    "validation": [
+     "Status zeigt Management-Identität, Provider, Guard, Register und Audit-Abdeckung"
+    ],
+    "sources": [
+     "ok241-plan",
+     "ok241-wp2",
+     "ok241-wp3",
+     "ok241-wp4"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make bootstrap",
+      "command": "make bootstrap",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "voraussichtlich Teil von ok up (Zuordnung offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "mgmt-status",
+    "phase": "management",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Management-Status prüfen",
+    "prerequisites": [
+     "Management-Cluster aufgebaut"
+    ],
+    "outcome": [
+     "Lesender Überblick über Identität, Provider, Guard, Register und Audit"
+    ],
+    "invariants": [
+     "Ändert nichts"
+    ],
+    "validation": [
+     "Keine Abweichung zwischen Nachweis und Live-Zustand"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make status",
+      "command": "make status",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "ok status (geplant)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "po-2026-12-11"
+      ]
+     }
+    }
+   },
+   {
+    "id": "commission",
+    "phase": "administrator",
+    "role": "administrator",
+    "roleLabel": "Administrator",
+    "maturity": "implemented",
+    "title": "Reservierungsautorität anlegen",
+    "prerequisites": [
+     "Management-Cluster bereit",
+     "authority.json im Management-Workspace",
+     "Unabhängig verifizierter Digest der Autorität"
+    ],
+    "outcome": [
+     "Unveränderlicher Katalog der Hosts und Endpunkte"
+    ],
+    "invariants": [
+     "Einmalig; wird nicht neu angelegt",
+     "Pfad muss innerhalb des Management-Workspace liegen",
+     "Eigene Administrator-Bestätigung"
+    ],
+    "validation": [
+     "Digest stimmt mit dem freigegebenen Wert überein"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make commission",
+      "command": "make commission",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "noch nicht definiert",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "authorize",
+    "phase": "administrator",
+    "role": "administrator",
+    "roleLabel": "Administrator",
+    "maturity": "implemented",
+    "title": "Workload autorisieren",
+    "prerequisites": [
+     "Reservierungsautorität angelegt",
+     "Workload-Workspace mit Inventar und Absicht"
+    ],
+    "outcome": [
+     "Versiegelte Administrator-Bindung für genau diesen Workload",
+     "Digest zur Eintragung in die day0.yaml des Workloads"
+    ],
+    "invariants": [
+     "Bindet Inventar- und Absichts-Hashes",
+     "Eigene Administrator-Bestätigung"
+    ],
+    "validation": [
+     "Digest in der Workload-day0.yaml passt zur Bindung"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make authorize WORKLOAD=<workspace>",
+      "command": "make authorize WORKLOAD=<workspace>",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "noch nicht definiert",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "wl-init",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Workload-Workspace anlegen",
+    "prerequisites": [
+     "Abgeschlossener Management-Nachweis mit ready: true"
+    ],
+    "outcome": [
+     "Workload-Workspace mit Pins aus dem Management-Nachweis"
+    ],
+    "invariants": [
+     "Pins kommen nur aus dem Nachweis, nicht aus der Umgebung",
+     "Abweichende Pins führen zu STOP statt zu stiller Aktualisierung"
+    ],
+    "validation": [
+     "Live-Identität des Management-Clusters entspricht den Pins"
+    ],
+    "sources": [
+     "ok241-plan",
+     "ok241-wp1"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt",
+      "command": "make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "ok init (geplant)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "po-2026-12-11"
+      ]
+     }
+    }
+   },
+   {
+    "id": "reserve",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Reservieren",
+    "prerequisites": [
+     "Workload-Workspace",
+     "Reservierungs- und Administrator-Digest in day0.yaml"
+    ],
+    "outcome": [
+     "Workload-Bereich (Namespace, eingeschränkte Rechte)",
+     "Reservierte Hosts und Endpunkte"
+    ],
+    "invariants": [
+     "Nur Einträge aus dem unveränderlichen Katalog",
+     "Freigabe an Digest gebunden"
+    ],
+    "validation": [
+     "Reservierung passt zum Katalog und zur Bindung"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make reserve",
+      "command": "make reserve",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "voraussichtlich Teil von ok up (Zuordnung offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "enroll",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Hosts aufnehmen",
+    "prerequisites": [
+     "Reservierung abgeschlossen",
+     "Host-Schlüssel im Inventar"
+    ],
+    "outcome": [
+     "Hosts mit Agent und Bereinigungswerkzeug aufgenommen"
+    ],
+    "invariants": [
+     "Host-Keys aus dem Inventar gepinnt",
+     "Zertifikatsanfragen nur passend genehmigt, Widerruf nachgewiesen",
+     "Prüfung nach der Installation ist ein Gate"
+    ],
+    "validation": [
+     "Verifikation nach der Installation bestanden"
+    ],
+    "sources": [
+     "ok241-plan",
+     "ok241-wp3"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make enroll",
+      "command": "make enroll",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "voraussichtlich Teil von ok up (Zuordnung offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "provision",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Provisionieren",
+    "prerequisites": [
+     "Hosts aufgenommen"
+    ],
+    "outcome": [
+     "Workload-Cluster über ClusterClass",
+     "Audit-Streams des Workloads am Collector"
+    ],
+    "invariants": [
+     "Eingaben ausschließlich aus Workspace-Dateien"
+    ],
+    "validation": [
+     "Cluster erreichbar, Control Plane bereit"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make provision",
+      "command": "make provision",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "voraussichtlich Teil von ok up (Zuordnung offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "register-guard",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Bei Guard registrieren",
+    "prerequisites": [
+     "Workload provisioniert",
+     "Administrator-Bindung"
+    ],
+    "outcome": [
+     "Cluster-UID im Guard-Register"
+    ],
+    "invariants": [
+     "Registrierung unter der Administrator-Bindung",
+     "Einträge anderer Cluster bleiben erhalten"
+    ],
+    "validation": [
+     "Register enthält die UID des Clusters"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make register-guard",
+      "command": "make register-guard",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "voraussichtlich Teil von ok up (Zuordnung offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "protect",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Schützen",
+    "prerequisites": [
+     "Bei Guard registriert"
+    ],
+    "outcome": [
+     "UID-gebundene Schutzmarkierung"
+    ],
+    "invariants": [
+     "Schutz ist erst gültig, wenn eine Verweigerung durch Guard nachgewiesen ist"
+    ],
+    "validation": [
+     "Nachgewiesene Guard-Verweigerung"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make protect",
+      "command": "make protect",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "voraussichtlich Teil von ok up (Zuordnung offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "lifecycle-status",
+    "phase": "workload",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Lifecycle-Status prüfen",
+    "prerequisites": [
+     "Workload-Workspace"
+    ],
+    "outcome": [
+     "Lesender Überblick über den Lebenszyklus"
+    ],
+    "invariants": [
+     "Ändert nichts"
+    ],
+    "validation": [
+     "Erwarteter Schritt ist abgeschlossen"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make lifecycle-status",
+      "command": "make lifecycle-status",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "ok status (geplant)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "po-2026-12-11"
+      ]
+     }
+    }
+   },
+   {
+    "id": "scale-out",
+    "phase": "day2",
+    "role": "operator-and-administrator",
+    "roleLabel": "Operator + Administrator",
+    "maturity": "experimental",
+    "title": "Scale-out",
+    "prerequisites": [
+     "Vom Administrator autorisierte Erweiterung"
+    ],
+    "outcome": [
+     "Ein zusätzlicher Worker pro Lauf"
+    ],
+    "invariants": [
+     "Unterschied gegen die versiegelte Basis",
+     "Bei Fehler bleibt der vorherige autorisierte Zustand erhalten",
+     "Nach einem Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1)"
+    ],
+    "validation": [
+     "Neue Basis erst nach verifiziertem Scale-out"
+    ],
+    "sources": [
+     "ok241-plan",
+     "ga-blocker-s1",
+     "po-2026-12-10"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make scale-out",
+      "command": "make scale-out",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "noch nicht definiert",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "upgrade",
+    "phase": "day2",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "experimental",
+    "title": "Workload Upgrade",
+    "prerequisites": [
+     "Zielversion in day0.yaml"
+    ],
+    "outcome": [
+     "Bei eigenständigen Management-Workspaces derzeit: STOP ohne Änderung (GA-Blocker B-1)"
+    ],
+    "invariants": [
+     "Fail closed bis der Blocker gelöst ist",
+     "Prüf- und Statusbefehle bleiben lesend verfügbar"
+    ],
+    "validation": [
+     "„nothing was changed“ in der STOP-Meldung"
+    ],
+    "sources": [
+     "ok241-plan",
+     "ga-blocker-b1"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make upgrade",
+      "command": "make upgrade",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "noch nicht definiert",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "reset",
+    "phase": "day2",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Zurücksetzen",
+    "prerequisites": [
+     "Workload-Workspace"
+    ],
+    "outcome": [
+     "Nativer Reset, gründliche Bereinigung, Prüfung sauberer Hosts"
+    ],
+    "invariants": [
+     "Fortsetzbar nach Unterbrechung"
+    ],
+    "validation": [
+     "Hosts als sauber verifiziert"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make reset",
+      "command": "make reset",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "noch nicht definiert",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   },
+   {
+    "id": "destroy",
+    "phase": "day2",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "implemented",
+    "title": "Workload abbauen",
+    "prerequisites": [
+     "Getippte Bestätigung",
+     "Backup-Nachweis oder bewusste Entscheidung ohne Backup"
+    ],
+    "outcome": [
+     "Workload abgebaut und abgemeldet"
+    ],
+    "invariants": [
+     "Management-Cluster und Infrastruktur bleiben unberührt",
+     "Nachweise bleiben erhalten"
+    ],
+    "validation": [
+     "Workload nicht mehr registriert"
+    ],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make destroy",
+      "command": "make destroy",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "ok down (geplant, Umfang offen)",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "po-2026-12-11"
+      ]
+     }
+    }
+   },
+   {
+    "id": "scale-in",
+    "phase": "day2",
+    "role": "operator",
+    "roleLabel": "Operator",
+    "maturity": "planned",
+    "title": "Scale-in",
+    "prerequisites": [],
+    "outcome": [
+     "STOP ohne Nebenwirkungen: nicht in diesem Release"
+    ],
+    "invariants": [
+     "Keine Änderung"
+    ],
+    "validation": [],
+    "sources": [
+     "ok241-plan"
+    ],
+    "commands": {
+     "make-oklab": {
+      "display": "make scale-in (stoppt: nach GA)",
+      "command": "make scale-in",
+      "verified": true,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": [
+       "ok241-plan",
+       "ok241-ux-contract"
+      ]
+     },
+     "ok-cli": {
+      "display": "noch nicht definiert",
+      "command": null,
+      "verified": false,
+      "verifiedRelease": null,
+      "labEligible": false,
+      "sources": []
+     }
+    }
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "id": "cli-talos-kubevirt-up",
+   "maturity": "experimental",
+   "sources": [
+    "po-2026-11-release"
+   ],
+   "area": "CLI",
+   "name": "ok up für Talos/KubeVirt Same-Plane",
+   "note": "v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates"
+  },
+  {
+   "id": "byoh-lifecycle-make",
+   "maturity": "implemented",
+   "sources": [
+    "ok241-ux-contract"
+   ],
+   "area": "BYOH",
+   "name": "Lebenszyklus über OKLab (Make)",
+   "note": "Operator UX Contract; Qualifizierung für GA läuft (OK-241)"
+  },
+  {
+   "id": "byoh-standalone-management",
+   "maturity": "implemented",
+   "sources": [
+    "ok241-plan"
+   ],
+   "area": "BYOH",
+   "name": "Eigenständiger Management-Bootstrap",
+   "note": "Dedizierter Management-Host"
+  },
+  {
+   "id": "byoh-day0-workload",
+   "maturity": "implemented",
+   "sources": [
+    "ok241-plan"
+   ],
+   "area": "BYOH",
+   "name": "Reservieren, Aufnehmen, Provisionieren, Guard, Schutz",
+   "note": "Live-Installationstest auf Scaleway ist die nächste Priorität"
+  },
+  {
+   "id": "byoh-host-preparation",
+   "maturity": "implemented",
+   "sources": [
+    "po-2026-12-11"
+   ],
+   "area": "BYOH",
+   "name": "Anbieterneutrale Host-Vorbereitung",
+   "note": "IG-13; Live-Qualifizierung ausstehend"
+  },
+  {
+   "id": "byoh-scale-out",
+   "maturity": "experimental",
+   "sources": [
+    "ga-blocker-s1"
+   ],
+   "area": "BYOH",
+   "name": "Scale-out",
+   "note": "Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant)"
+  },
+  {
+   "id": "byoh-workload-upgrade",
+   "maturity": "experimental",
+   "sources": [
+    "ga-blocker-b1"
+   ],
+   "area": "BYOH",
+   "name": "Workload Upgrade",
+   "note": "Für eigenständige Management-Workspaces fail closed (GA-Blocker B-1)"
+  },
+  {
+   "id": "byoh-scale-in",
+   "maturity": "planned",
+   "sources": [
+    "ok241-plan"
+   ],
+   "area": "BYOH",
+   "name": "Scale-in",
+   "note": "Nach GA"
+  },
+  {
+   "id": "byoh-management-reinstall",
+   "maturity": "planned",
+   "sources": [
+    "po-2026-12-11"
+   ],
+   "area": "BYOH",
+   "name": "Rückbau und Neuaufbau des Management-Clusters",
+   "note": "Lücke IG-14"
+  },
+  {
+   "id": "byoh-multi-workload",
+   "maturity": "experimental",
+   "sources": [
+    "po-2026-12-10"
+   ],
+   "area": "BYOH",
+   "name": "Mehrere Workloads an einem Management-Cluster",
+   "note": "Zwei Workspaces an einem Management demonstriert; erster Lauf: zwei 1+1-Cluster"
+  },
+  {
+   "id": "byoh-ha-3-2",
+   "maturity": "planned",
+   "sources": [
+    "po-2026-12-10"
+   ],
+   "area": "BYOH",
+   "name": "HA-Topologie 3+2",
+   "note": "Im ersten Lauf blockiert"
+  },
+  {
+   "id": "byoh-arm64-hosts",
+   "maturity": "planned",
+   "sources": [
+    "po-2026-12-11"
+   ],
+   "area": "BYOH",
+   "name": "ARM64-Hosts",
+   "note": "Nicht für den vollständigen Lifecycle qualifiziert; die inkompatible Komponente ist noch zu bestimmen"
+  },
+  {
+   "id": "cli-byoh-commands",
+   "maturity": "planned",
+   "sources": [
+    "po-2026-12-11"
+   ],
+   "area": "CLI",
+   "name": "ok init / ok up / ok status / ok down / ok recover für BYOH",
+   "note": "Nutzt OKLab als Engine, abwärtskompatibel"
+  },
+  {
+   "id": "cli-universal-installer",
+   "maturity": "experimental",
+   "sources": [
+    "po-2026-12-11"
+   ],
+   "area": "CLI",
+   "name": "Universal Installer (signiertes OCI-Release)",
+   "note": "PoC abgeschlossen; produktiver Vertrauensanker leer, kein veröffentlichtes Release"
+  },
+  {
+   "id": "ops-audit-collector",
+   "maturity": "implemented",
+   "sources": [
+    "ok241-plan"
+   ],
+   "area": "Betrieb",
+   "name": "Audit mit Collector außerhalb des Hosts",
+   "note": "Für GA verpflichtend"
+  },
+  {
+   "id": "ops-clean-state",
+   "maturity": "planned",
+   "sources": [
+    "po-2026-12-10"
+   ],
+   "area": "Betrieb",
+   "name": "Clean-State-Abnahme inkl. Infrastruktur",
+   "note": "Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel"
+  }
+ ],
+ "releases": [
+  {
+   "id": "ok-lab-ok241-candidate",
+   "product": "OpenKubes BYOH (ok-lab)",
+   "ref": "OK-241 candidate (pre-GA)",
+   "qualified": false,
+   "adapters": [
+    "make-oklab"
+   ],
+   "sources": [
+    "ok241-plan",
+    "ok241-ux-contract"
+   ]
+  },
+  {
+   "id": "ok-cli-1.0.1-preview",
+   "product": "OpenKubes CLI, Talos/KubeVirt Same-Plane",
+   "ref": "v1.0.1 internal technical preview",
+   "qualified": false,
+   "adapters": [],
+   "sources": [
+    "po-2026-11-release"
+   ]
+  }
+ ],
+ "diagrams": {
+  "arch": {
+   "kind": "architecture",
+   "labels": {
+    "ws": "Operator-Arbeitsplatz",
+    "wsMake": "Make (heute)",
+    "wsOk": "ok-CLI (geplant)",
+    "wsWs": "Workspaces",
+    "mgmtHost": "Management-Host",
+    "mgmtCluster": "Management-Cluster (kind)",
+    "capi": "Cluster API",
+    "byoh": "BYOH-Provider",
+    "guard": "Guard",
+    "audit": "API-Audit",
+    "wl": "Workload-Cluster",
+    "cp": "Host 1: Control Plane",
+    "worker": "Host 2: Worker",
+    "agent": "BYOH-Agent",
+    "collector": "Audit-Collector",
+    "collectorSub": "außerhalb des Management-Hosts",
+    "ssh": "SSH, gepinnt",
+    "life": "Lebenszyklus",
+    "archAria": "Architektur: Operator-Arbeitsplatz steuert den Management-Cluster auf dem Management-Host; dieser steuert Control Plane und Worker des Workload-Clusters auf BYOH-Hosts.",
+    "archCap": "Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; BYOH-Hosts werden derzeit auf AMD64 qualifiziert.",
+    "flowAria": "BYOH-Ablauf",
+    "flowCap": "Heutige Make-Ziele in OKLab. Gestrichelt: Administrator-Schritte mit eigener Bestätigung. Day-2 ist teilweise noch blockiert."
+   }
+  },
+  "flow": {
+   "kind": "flow",
+   "adapter": "make-oklab",
+   "lanes": [
+    {
+     "phase": "management",
+     "label": "Management",
+     "steps": [
+      "init",
+      "bootstrap",
+      "status"
+     ]
+    },
+    {
+     "phase": "administrator",
+     "label": "Administrator",
+     "steps": [
+      "commission",
+      "authorize"
+     ]
+    },
+    {
+     "phase": "workload",
+     "label": "Workload",
+     "steps": [
+      "init",
+      "reserve",
+      "enroll",
+      "provision",
+      "register-guard",
+      "protect",
+      "lifecycle-status"
+     ]
+    },
+    {
+     "phase": "day2",
+     "label": "Day-2",
+     "steps": [
+      "scale-out",
+      "upgrade",
+      "reset",
+      "destroy"
+     ]
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "ga-blocker-b1",
+   "kind": "internal-doc",
+   "title": "OK-241 GA blocker B-1: Workload Upgrade",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-10"
+  },
+  {
+   "id": "ga-blocker-s1",
+   "kind": "internal-doc",
+   "title": "OK-241 GA blocker S-1: scaled workload lifecycle",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-10"
+  },
+  {
+   "id": "ok241-plan",
+   "kind": "internal-doc",
+   "title": "OK-241 Operator UX Plan (canonical Make interface, work packages)",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "ok241-ux-contract",
+   "kind": "repository",
+   "title": "OpenKubes Operator UX Contract and Day-0 deployment guide",
+   "location": "openkubes/ok-lab: operator-ux-contract.md, docs/day0-deployment.md",
+   "asOf": "2026-12-10",
+   "note": "Not yet bound to a tagged, qualified release."
+  },
+  {
+   "id": "ok241-wp1",
+   "kind": "internal-doc",
+   "title": "OK-241 WP-1 handoff: workspace kinds and receipt-derived pins",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "ok241-wp2",
+   "kind": "internal-doc",
+   "title": "OK-241 WP-2 handoff: Guard UID checkpoints, nothing adopted",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-07"
+  },
+  {
+   "id": "ok241-wp3",
+   "kind": "internal-doc",
+   "title": "OK-241 WP-3 handoff: host key pinning, management host preparation",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-08"
+  },
+  {
+   "id": "ok241-wp4",
+   "kind": "internal-doc",
+   "title": "OK-241 WP-4 handoff: release locks, hash-locked venv, pinned tools",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-08"
+  },
+  {
+   "id": "ok241-wp5",
+   "kind": "internal-doc",
+   "title": "OK-241 WP-5 handoff: operator inputs from workspace files only",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-09"
+  },
+  {
+   "id": "po-2026-11-release",
+   "kind": "po-decision",
+   "title": "Product Owner: CLI v1.0.x release plan and strategy",
+   "location": "Product Owner decision record (not yet in a repository)",
+   "asOf": "2026-11-30"
+  },
+  {
+   "id": "po-2026-12-10",
+   "kind": "po-decision",
+   "title": "Product Owner: scale-out baseline, operator terminology, Scaleway lab decisions",
+   "location": "Product Owner decision record (not yet in a repository)",
+   "asOf": "2026-12-10"
+  },
+  {
+   "id": "po-2026-12-11",
+   "kind": "po-decision",
+   "title": "Product Owner: one CLI for multiple infrastructure models, Universal Installer status, IG-13/IG-14",
+   "location": "Product Owner decision record (not yet in a repository)",
+   "asOf": "2026-12-11"
+  },
+  {
+   "id": "po-academy-2026-12-12",
+   "kind": "po-decision",
+   "title": "Product Owner: OpenKubes Academy architecture decision and migration GO",
+   "location": "Product Owner decision record (not yet in a repository)",
+   "asOf": "2026-12-12"
+  },
+  {
+   "id": "scaleway-ops-gap",
+   "kind": "internal-doc",
+   "title": "Scaleway ops guide: inventory and gap analysis",
+   "location": "Internal engineering record (not public)",
+   "asOf": "2026-12-10"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+cli-talos-kubevirt-up:
+  area: CLI
+  name: ok up for Talos/KubeVirt Same-Plane
+  note: v1.0.1 internal technical preview (macOS ARM64, Linux AMD64); official release after all acceptance gates
+    pass
+byoh-lifecycle-make:
+  area: BYOH
+  name: Lifecycle via OKLab (Make)
+  note: Operator UX Contract; GA qualification in progress (OK-241)
+byoh-standalone-management:
+  area: BYOH
+  name: Standalone management bootstrap
+  note: Dedicated management host
+byoh-day0-workload:
+  area: BYOH
+  name: Reserve, enrol, provision, Guard, protect
+  note: The live installation test on Scaleway is the next priority
+byoh-host-preparation:
+  area: BYOH
+  name: Provider-neutral host preparation
+  note: IG-13; live qualification pending
+byoh-scale-out:
+  area: BYOH
+  name: Scale-out
+  note: After a scale-out, further operations stop deliberately (GA blocker S-1, fix planned)
+byoh-workload-upgrade:
+  area: BYOH
+  name: Workload upgrade
+  note: Fail closed for standalone management workspaces (GA blocker B-1)
+byoh-scale-in:
+  area: BYOH
+  name: Scale-in
+  note: Post-GA
+byoh-management-reinstall:
+  area: BYOH
+  name: Management cluster teardown and reinstall
+  note: Gap IG-14
+byoh-multi-workload:
+  area: BYOH
+  name: Several workloads on one management cluster
+  note: 'Two workspaces on one management demonstrated; first run: two 1+1 clusters'
+byoh-ha-3-2:
+  area: BYOH
+  name: HA topology 3+2
+  note: Blocked in the first run
+byoh-arm64-hosts:
+  area: BYOH
+  name: ARM64 hosts
+  note: Not qualified for the full lifecycle; the incompatible component is still to be identified
+cli-byoh-commands:
+  area: CLI
+  name: ok init / ok up / ok status / ok down / ok recover for BYOH
+  note: Reuses OKLab as engine, backwards compatible
+cli-universal-installer:
+  area: CLI
+  name: Universal Installer (signed OCI release)
+  note: PoC complete; production trust root empty, no published release
+ops-audit-collector:
+  area: Operations
+  name: Audit with off-host collector
+  note: Mandatory for GA
+ops-clean-state:
+  area: Operations
+  name: Clean-state acceptance incl. infrastructure
+  note: Mandatory acceptance criterion; goal is a supported teardown without ad-hoc changes

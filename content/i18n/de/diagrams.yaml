@@ -1,0 +1,26 @@
+labels:
+  ws: Operator-Arbeitsplatz
+  wsMake: Make (heute)
+  wsOk: ok-CLI (geplant)
+  wsWs: Workspaces
+  mgmtHost: Management-Host
+  mgmtCluster: Management-Cluster (kind)
+  capi: Cluster API
+  byoh: BYOH-Provider
+  guard: Guard
+  audit: API-Audit
+  wl: Workload-Cluster
+  cp: 'Host 1: Control Plane'
+  worker: 'Host 2: Worker'
+  agent: BYOH-Agent
+  collector: Audit-Collector
+  collectorSub: außerhalb des Management-Hosts
+  ssh: SSH, gepinnt
+  life: Lebenszyklus
+  archAria: 'Architektur: Operator-Arbeitsplatz steuert den Management-Cluster auf dem Management-Host; dieser steuert
+    Control Plane und Worker des Workload-Clusters auf BYOH-Hosts.'
+  archCap: Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; BYOH-Hosts
+    werden derzeit auf AMD64 qualifiziert.
+  flowAria: BYOH-Ablauf
+  flowCap: 'Heutige Make-Ziele in OKLab. Gestrichelt: Administrator-Schritte mit eigener Bestätigung. Day-2 ist
+    teilweise noch blockiert.'

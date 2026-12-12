@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/practice.schema.json",
+ "title": "Practice structure",
+ "type": "object",
+ "required": [
+  "cards",
+  "quiz",
+  "scenarios"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "choice": {
+   "type": "object",
+   "required": [
+    "id",
+    "chapter",
+    "options",
+    "answer"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "chapter": {
+     "type": "integer"
+    },
+    "options": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2
+    },
+    "answer": {
+     "type": "string"
+    },
+    "retired": {
+     "type": "boolean"
+    }
+   }
+  }
+ },
+ "properties": {
+  "cards": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "chapter"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "chapter": {
+      "type": "integer"
+     },
+     "retired": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "quiz": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/choice"
+   }
+  },
+  "scenarios": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/choice"
+   }
+  }
+ }
+}

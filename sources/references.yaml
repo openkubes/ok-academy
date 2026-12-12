@@ -1,0 +1,73 @@
+# Provenance registry. Every security-relevant item references at least one entry.
+sources:
+- id: ok241-plan
+  kind: internal-doc
+  title: OK-241 Operator UX Plan (canonical Make interface, work packages)
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-07'
+- id: ok241-ux-contract
+  kind: repository
+  title: OpenKubes Operator UX Contract and Day-0 deployment guide
+  location: 'openkubes/ok-lab: operator-ux-contract.md, docs/day0-deployment.md'
+  asOf: '2026-12-10'
+  note: Not yet bound to a tagged, qualified release.
+- id: ok241-wp1
+  kind: internal-doc
+  title: 'OK-241 WP-1 handoff: workspace kinds and receipt-derived pins'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-07'
+- id: ok241-wp2
+  kind: internal-doc
+  title: 'OK-241 WP-2 handoff: Guard UID checkpoints, nothing adopted'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-07'
+- id: ok241-wp3
+  kind: internal-doc
+  title: 'OK-241 WP-3 handoff: host key pinning, management host preparation'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-08'
+- id: ok241-wp4
+  kind: internal-doc
+  title: 'OK-241 WP-4 handoff: release locks, hash-locked venv, pinned tools'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-08'
+- id: ok241-wp5
+  kind: internal-doc
+  title: 'OK-241 WP-5 handoff: operator inputs from workspace files only'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-09'
+- id: ga-blocker-b1
+  kind: internal-doc
+  title: 'OK-241 GA blocker B-1: Workload Upgrade'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-10'
+- id: ga-blocker-s1
+  kind: internal-doc
+  title: 'OK-241 GA blocker S-1: scaled workload lifecycle'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-10'
+- id: scaleway-ops-gap
+  kind: internal-doc
+  title: 'Scaleway ops guide: inventory and gap analysis'
+  location: 'Internal engineering record (not public)'
+  asOf: '2026-12-10'
+- id: po-2026-11-release
+  kind: po-decision
+  title: 'Product Owner: CLI v1.0.x release plan and strategy'
+  location: Product Owner decision record (not yet in a repository)
+  asOf: '2026-11-30'
+- id: po-2026-12-10
+  kind: po-decision
+  title: 'Product Owner: scale-out baseline, operator terminology, Scaleway lab decisions'
+  location: Product Owner decision record (not yet in a repository)
+  asOf: '2026-12-10'
+- id: po-2026-12-11
+  kind: po-decision
+  title: 'Product Owner: one CLI for multiple infrastructure models, Universal Installer status, IG-13/IG-14'
+  location: Product Owner decision record (not yet in a repository)
+  asOf: '2026-12-11'
+- id: po-academy-2026-12-12
+  kind: po-decision
+  title: 'Product Owner: OpenKubes Academy architecture decision and migration GO'
+  location: Product Owner decision record (not yet in a repository)
+  asOf: '2026-12-12'

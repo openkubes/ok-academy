@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenKubes Operator Trainer</title>
+<meta name="claude:search" content="Zweisprachiger Lerntrainer (Englisch und Deutsch) für Operatoren der Kubernetes-Plattform OpenKubes mit Schwerpunkt Bring Your Own Host. Man liest Lernskripte mit Architekturdiagrammen, übt mit Karteikarten im Wiederholungssystem, Quizfragen und Sicherheitsszenarien, schlägt Aktionen mit Voraussetzungen und Sicherheitsinvarianten nach und verfolgt Tagesziel und Fortschritt. Ähnlich einem Zertifizierungstrainer oder Lernportal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap toprow">
+    <a class="brand" href="#start" aria-label="OpenKubes Operator Trainer – Start">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 9v14L16 30 4 23V9Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 9 22 12.5v7L16 23l-6-3.5v-7Z" fill="var(--acc)"/></svg>
+      <span>OpenKubes Operator Trainer</span>
+    </a>
+    <div class="row" style="gap:12px"><span class="ver" id="ver"></span><button id="lang" class="copy" type="button">Deutsch</button></div>
+  </div>
+  <nav class="wrap nav scroll" aria-label="Main navigation">
+    <a href="#start" data-v="start">Start</a>
+    <a href="#lernen" data-v="lernen">Learn</a>
+    <a href="#karten" data-v="karten">Cards</a>
+    <a href="#quiz" data-v="quiz">Quiz</a>
+    <a href="#szenarien" data-v="szenarien">Scenarios</a>
+    <a href="#aktionen" data-v="aktionen">Actions</a>
+    <a href="#reife" data-v="reife">Maturity</a>
+    <a href="#fortschritt" data-v="fortschritt">Progress</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <noscript><p>This page needs JavaScript. Diese Seite braucht JavaScript.</p></noscript>
+  <p class="loading" id="loading">Loading …</p>
+</main>
+<footer class="wrap foot"><p id="foot"></p></footer>
+<script src="app/app.js"></script>
+</body>
+</html>

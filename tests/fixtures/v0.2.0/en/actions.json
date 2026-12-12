@@ -1,0 +1,142 @@
+{
+  "adapters": [
+    { "id": "make", "name": "OKLab (Make)", "version": "OK-241 candidate, pre-GA", "status": "implementiert", "note": "Today's way to operate the BYOH lifecycle." },
+    { "id": "ok", "name": "ok CLI (BYOH)", "version": "no release yet", "status": "geplant", "note": "Intended: ok init → ok up, plus ok status, ok down, ok recover. The mapping to individual steps is not decided yet. No CLI commands are defined for Day-2 yet." }
+  ],
+  "phases": ["Management", "Administrator", "Workload", "Day-2"],
+  "actions": [
+    {
+      "id": "mgmt-init", "phase": "Management", "title": "Create management workspace", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make init WORKSPACE=~/openkubes/mgmt", "ok": "ok init (planned)" },
+      "pre": ["Reviewed, tagged OKLab checkout", "Python to build the workspace environment"],
+      "out": ["Private workspace with a hash-verified Python environment", "kubectl and kustomize in pinned versions inside the workspace"],
+      "inv": ["Nothing is written if the workspace is not trusted", "Foreign files in the workspace are not overwritten"],
+      "val": ["Re-running init in the same workspace only validates and repairs the scaffolding"]
+    },
+    {
+      "id": "mgmt-bootstrap", "phase": "Management", "title": "Build management cluster", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make bootstrap", "ok": "probably part of ok up (mapping open)" },
+      "pre": ["Management workspace created", "Management host reachable, host key in the configuration"],
+      "out": ["kind cluster with Cluster API and BYOH provider", "Guard with an empty registry", "API audit with an off-host collector", "Completed management receipt"],
+      "inv": ["No write to the host before a matching host key pin", "Approval applies only to the checked inputs", "Guard objects are only resumed with the UID they were created with, never adopted"],
+      "val": ["Status shows management identity, providers, Guard, registry and audit coverage"]
+    },
+    {
+      "id": "mgmt-status", "phase": "Management", "title": "Check management status", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make status", "ok": "ok status (planned)" },
+      "pre": ["Management cluster built"],
+      "out": ["Read-only overview of identity, providers, Guard, registry and audit"],
+      "inv": ["Changes nothing"],
+      "val": ["No difference between receipt and live state"]
+    },
+    {
+      "id": "commission", "phase": "Administrator", "title": "Create reservation authority", "role": "Administrator", "maturity": "implementiert",
+      "cmd": { "make": "make commission", "ok": "not defined yet" },
+      "pre": ["Management cluster ready", "authority.json in the management workspace", "Independently verified digest of the authority"],
+      "out": ["Immutable catalogue of hosts and endpoints"],
+      "inv": ["Once only; never recreated", "Path must be inside the management workspace", "Separate administrator confirmation"],
+      "val": ["Digest matches the approved value"]
+    },
+    {
+      "id": "authorize", "phase": "Administrator", "title": "Authorize workload", "role": "Administrator", "maturity": "implementiert",
+      "cmd": { "make": "make authorize WORKLOAD=<workspace>", "ok": "not defined yet" },
+      "pre": ["Reservation authority created", "Workload workspace with inventory and intent"],
+      "out": ["Sealed administrator binding for exactly this workload", "Digest to enter in the workload's day0.yaml"],
+      "inv": ["Binds inventory and intent hashes", "Separate administrator confirmation"],
+      "val": ["Digest in the workload's day0.yaml matches the binding"]
+    },
+    {
+      "id": "wl-init", "phase": "Workload", "title": "Create workload workspace", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt", "ok": "ok init (planned)" },
+      "pre": ["Completed management receipt with ready: true"],
+      "out": ["Workload workspace with pins from the management receipt"],
+      "inv": ["Pins come only from the receipt, not from the environment", "Differing pins lead to STOP instead of a silent update"],
+      "val": ["Live identity of the management cluster matches the pins"]
+    },
+    {
+      "id": "reserve", "phase": "Workload", "title": "Reserve", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make reserve", "ok": "probably part of ok up (mapping open)" },
+      "pre": ["Workload workspace", "Reservation and administrator digests in day0.yaml"],
+      "out": ["Workload scope (namespace, scoped permissions)", "Reserved hosts and endpoints"],
+      "inv": ["Only entries from the immutable catalogue", "Approval bound to the digest"],
+      "val": ["Reservation matches the catalogue and the binding"]
+    },
+    {
+      "id": "enroll", "phase": "Workload", "title": "Enrol hosts", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make enroll", "ok": "probably part of ok up (mapping open)" },
+      "pre": ["Reservation complete", "Host keys in the inventory"],
+      "out": ["Hosts enrolled with agent and hard-clean tool"],
+      "inv": ["Host keys pinned from the inventory", "Certificate requests approved only when they match, revocation proven", "Post-install verification is a gate"],
+      "val": ["Post-install verification passed"]
+    },
+    {
+      "id": "provision", "phase": "Workload", "title": "Provision", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make provision", "ok": "probably part of ok up (mapping open)" },
+      "pre": ["Hosts enrolled"],
+      "out": ["Workload cluster via ClusterClass", "Workload audit streams joined to the collector"],
+      "inv": ["Inputs exclusively from workspace files"],
+      "val": ["Cluster reachable, control plane ready"]
+    },
+    {
+      "id": "register-guard", "phase": "Workload", "title": "Register with Guard", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make register-guard", "ok": "probably part of ok up (mapping open)" },
+      "pre": ["Workload provisioned", "Administrator binding"],
+      "out": ["Cluster UID in the Guard registry"],
+      "inv": ["Registration under the administrator binding", "Entries of other clusters are preserved"],
+      "val": ["Registry contains the cluster's UID"]
+    },
+    {
+      "id": "protect", "phase": "Workload", "title": "Protect", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make protect", "ok": "probably part of ok up (mapping open)" },
+      "pre": ["Registered with Guard"],
+      "out": ["UID-bound protection marker"],
+      "inv": ["Protection only counts once a Guard denial has been proven"],
+      "val": ["Proven Guard denial"]
+    },
+    {
+      "id": "lifecycle-status", "phase": "Workload", "title": "Check lifecycle status", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make lifecycle-status", "ok": "ok status (planned)" },
+      "pre": ["Workload workspace"],
+      "out": ["Read-only overview of the lifecycle"],
+      "inv": ["Changes nothing"],
+      "val": ["Expected step completed"]
+    },
+    {
+      "id": "scale-out", "phase": "Day-2", "title": "Scale-out", "role": "Operator + Administrator", "maturity": "experimentell",
+      "cmd": { "make": "make scale-out", "ok": "not defined yet" },
+      "pre": ["Addition authorized by the administrator"],
+      "out": ["One additional worker per run"],
+      "inv": ["Difference against the sealed baseline", "On failure the previous authorized state is preserved", "After a scale-out, further operations stop deliberately (GA blocker S-1)"],
+      "val": ["New baseline only after a verified scale-out"]
+    },
+    {
+      "id": "upgrade", "phase": "Day-2", "title": "Workload upgrade", "role": "Operator", "maturity": "experimentell",
+      "cmd": { "make": "make upgrade", "ok": "not defined yet" },
+      "pre": ["Target version in day0.yaml"],
+      "out": ["For standalone management workspaces currently: STOP without change (GA blocker B-1)"],
+      "inv": ["Fail closed until the blocker is resolved", "Check and status commands remain available read-only"],
+      "val": ["“nothing was changed” in the STOP message"]
+    },
+    {
+      "id": "reset", "phase": "Day-2", "title": "Reset", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make reset", "ok": "not defined yet" },
+      "pre": ["Workload workspace"],
+      "out": ["Native reset, hard clean, clean-host verification"],
+      "inv": ["Resumable after interruption"],
+      "val": ["Hosts verified as clean"]
+    },
+    {
+      "id": "destroy", "phase": "Day-2", "title": "Tear down workload", "role": "Operator", "maturity": "implementiert",
+      "cmd": { "make": "make destroy", "ok": "ok down (planned, scope open)" },
+      "pre": ["Typed confirmation", "Backup receipt or a deliberate decision to proceed without backup"],
+      "out": ["Workload torn down and deregistered"],
+      "inv": ["Management cluster and infrastructure remain untouched", "Evidence is preserved"],
+      "val": ["Workload no longer registered"]
+    },
+    {
+      "id": "scale-in", "phase": "Day-2", "title": "Scale-in", "role": "Operator", "maturity": "geplant",
+      "cmd": { "make": "make scale-in (stops: post-GA)", "ok": "not defined yet" },
+      "pre": [], "out": ["STOP without side effects: not in this release"], "inv": ["No change"], "val": []
+    }
+  ]
+}

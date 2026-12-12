@@ -1,0 +1,117 @@
+# Action contracts: what an operator does, independent of the command that does it. Texts: content/i18n/<lang>/contracts.yaml
+phases:
+- management
+- administrator
+- workload
+- day2
+actions:
+- id: mgmt-init
+  phase: management
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: mgmt-bootstrap
+  phase: management
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+  - ok241-wp2
+  - ok241-wp3
+  - ok241-wp4
+- id: mgmt-status
+  phase: management
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: commission
+  phase: administrator
+  role: administrator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: authorize
+  phase: administrator
+  role: administrator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: wl-init
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+  - ok241-wp1
+- id: reserve
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: enroll
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+  - ok241-wp3
+- id: provision
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: register-guard
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: protect
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: lifecycle-status
+  phase: workload
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: scale-out
+  phase: day2
+  role: operator-and-administrator
+  maturity: experimental
+  sources:
+  - ok241-plan
+  - ga-blocker-s1
+  - po-2026-12-10
+- id: upgrade
+  phase: day2
+  role: operator
+  maturity: experimental
+  sources:
+  - ok241-plan
+  - ga-blocker-b1
+- id: reset
+  phase: day2
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: destroy
+  phase: day2
+  role: operator
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: scale-in
+  phase: day2
+  role: operator
+  maturity: planned
+  sources:
+  - ok241-plan

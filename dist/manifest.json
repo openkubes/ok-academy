@@ -1,0 +1,29 @@
+{
+ "format": "openkubes.academy/manifest/v1",
+ "versions": {
+  "curriculum": "0.2.0",
+  "bundleFormat": "1",
+  "progressSchema": "1",
+  "evidenceSchema": "0",
+  "webEdition": "0.3.0",
+  "asOf": "2026-12-12"
+ },
+ "files": {
+  "academy.de.json": {
+   "sha256": "79844beadb6a3d4299f364371d10b66260821e02d24382f8d7d3f9a5427f2bc5",
+   "bytes": 100238
+  },
+  "academy.de.md": {
+   "sha256": "ec50c3b7e680540137e9eb863b34ec7ed2265d57592143b9c76469fa916dc607",
+   "bytes": 50757
+  },
+  "academy.en.json": {
+   "sha256": "9cbeef03ea5362018cb3474cb98dd8d371ef49bb9ba16d67f3ec5505437b8abf",
+   "bytes": 96220
+  },
+  "academy.en.md": {
+   "sha256": "8123572de7fcf80342cdf37a4a76061c6f0aa03b1355fe5e9f93a33e4925cbf1",
+   "bytes": 47521
+  }
+ }
+}

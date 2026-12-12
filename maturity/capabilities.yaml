@@ -1,0 +1,66 @@
+# Maturity register. Changes require Product Owner approval (CODEOWNERS).
+capabilities:
+- id: cli-talos-kubevirt-up
+  maturity: experimental
+  sources:
+  - po-2026-11-release
+- id: byoh-lifecycle-make
+  maturity: implemented
+  sources:
+  - ok241-ux-contract
+- id: byoh-standalone-management
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: byoh-day0-workload
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: byoh-host-preparation
+  maturity: implemented
+  sources:
+  - po-2026-12-11
+- id: byoh-scale-out
+  maturity: experimental
+  sources:
+  - ga-blocker-s1
+- id: byoh-workload-upgrade
+  maturity: experimental
+  sources:
+  - ga-blocker-b1
+- id: byoh-scale-in
+  maturity: planned
+  sources:
+  - ok241-plan
+- id: byoh-management-reinstall
+  maturity: planned
+  sources:
+  - po-2026-12-11
+- id: byoh-multi-workload
+  maturity: experimental
+  sources:
+  - po-2026-12-10
+- id: byoh-ha-3-2
+  maturity: planned
+  sources:
+  - po-2026-12-10
+- id: byoh-arm64-hosts
+  maturity: planned
+  sources:
+  - po-2026-12-11
+- id: cli-byoh-commands
+  maturity: planned
+  sources:
+  - po-2026-12-11
+- id: cli-universal-installer
+  maturity: experimental
+  sources:
+  - po-2026-12-11
+- id: ops-audit-collector
+  maturity: implemented
+  sources:
+  - ok241-plan
+- id: ops-clean-state
+  maturity: planned
+  sources:
+  - po-2026-12-10

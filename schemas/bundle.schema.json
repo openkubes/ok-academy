@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/bundle.schema.json",
+ "title": "Academy bundle",
+ "type": "object",
+ "required": [
+  "format",
+  "lang",
+  "versions",
+  "chapters",
+  "practice",
+  "contracts",
+  "capabilities",
+  "sources"
+ ],
+ "properties": {
+  "format": {
+   "const": "openkubes.academy/bundle/v1"
+  },
+  "lang": {
+   "type": "string"
+  },
+  "versions": {
+   "type": "object"
+  }
+ }
+}

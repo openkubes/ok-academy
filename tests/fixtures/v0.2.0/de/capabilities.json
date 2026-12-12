@@ -1,0 +1,18 @@
+[
+  { "area": "CLI", "name": "ok up für Talos/KubeVirt Same-Plane", "m": "experimentell", "note": "v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates" },
+  { "area": "BYOH", "name": "Lebenszyklus über OKLab (Make)", "m": "implementiert", "note": "Operator UX Contract; Qualifizierung für GA läuft (OK-241)" },
+  { "area": "BYOH", "name": "Eigenständiger Management-Bootstrap", "m": "implementiert", "note": "Dedizierter Management-Host" },
+  { "area": "BYOH", "name": "Reservieren, Aufnehmen, Provisionieren, Guard, Schutz", "m": "implementiert", "note": "Live-Installationstest auf Scaleway ist die nächste Priorität" },
+  { "area": "BYOH", "name": "Anbieterneutrale Host-Vorbereitung", "m": "implementiert", "note": "IG-13; Live-Qualifizierung ausstehend" },
+  { "area": "BYOH", "name": "Scale-out", "m": "experimentell", "note": "Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant)" },
+  { "area": "BYOH", "name": "Workload Upgrade", "m": "experimentell", "note": "Für eigenständige Management-Workspaces fail closed (GA-Blocker B-1)" },
+  { "area": "BYOH", "name": "Scale-in", "m": "geplant", "note": "Nach GA" },
+  { "area": "BYOH", "name": "Rückbau und Neuaufbau des Management-Clusters", "m": "geplant", "note": "Lücke IG-14" },
+  { "area": "BYOH", "name": "Mehrere Workloads an einem Management-Cluster", "m": "experimentell", "note": "Zwei Workspaces an einem Management demonstriert; erster Lauf: zwei 1+1-Cluster" },
+  { "area": "BYOH", "name": "HA-Topologie 3+2", "m": "geplant", "note": "Im ersten Lauf blockiert" },
+  { "area": "BYOH", "name": "ARM64-Hosts", "m": "geplant", "note": "Nicht für den vollständigen Lifecycle qualifiziert; die inkompatible Komponente ist noch zu bestimmen" },
+  { "area": "CLI", "name": "ok init / ok up / ok status / ok down / ok recover für BYOH", "m": "geplant", "note": "Nutzt OKLab als Engine, abwärtskompatibel" },
+  { "area": "CLI", "name": "Universal Installer (signiertes OCI-Release)", "m": "experimentell", "note": "PoC abgeschlossen; produktiver Vertrauensanker leer, kein veröffentlichtes Release" },
+  { "area": "Betrieb", "name": "Audit mit Collector außerhalb des Hosts", "m": "implementiert", "note": "Für GA verpflichtend" },
+  { "area": "Betrieb", "name": "Clean-State-Abnahme inkl. Infrastruktur", "m": "geplant", "note": "Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel" }
+]

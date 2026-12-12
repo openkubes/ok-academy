@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/actions.schema.json",
+ "title": "Action contracts",
+ "type": "object",
+ "required": [
+  "phases",
+  "actions"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "phases": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9.-]*$"
+   }
+  },
+  "actions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "phase",
+     "role",
+     "maturity",
+     "sources"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "phase": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "role": {
+      "enum": [
+       "operator",
+       "administrator",
+       "operator-and-administrator"
+      ]
+     },
+     "maturity": {
+      "enum": [
+       "qualified",
+       "implemented",
+       "experimental",
+       "planned"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  }
+ }
+}

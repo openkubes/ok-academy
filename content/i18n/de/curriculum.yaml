@@ -1,0 +1,115 @@
+ch0:
+  title: Orientierung
+  objectives:
+    ch0.o1: Erklären, was OpenKubes verspricht und für wen es gedacht ist
+    ch0.o2: Die Infrastrukturmodelle BYOH und Talos/KubeVirt Same-Plane unterscheiden
+    ch0.o3: Die Rollen Operator und Administrator abgrenzen
+    ch0.o4: Die vier Reifegrade lesen und auf Funktionen anwenden
+  topics:
+    ch0.t1: Produktversprechen
+    ch0.t2: Infrastrukturmodelle
+    ch0.t3: Rollen
+    ch0.t4: Reifegrade
+    ch0.t5: Grundprinzipien
+ch1:
+  title: Architektur & Begriffe
+  objectives:
+    ch1.o1: Operator-Arbeitsplatz, Management-Cluster, Workload-Cluster und Hosts benennen und abgrenzen
+    ch1.o2: Management- und Workload-Workspace und ihre Isolation erklären
+    ch1.o3: Die Aufgaben von cluster.yaml, inventory.yaml und day0.yaml unterscheiden
+    ch1.o4: 'Vertrauensanker erklären: Host-Key-Pinning, Reservierungsautorität, Administrator-Bindung, Guard'
+    ch1.o5: Lieferkette und Herkunft (Artifact Supply Chain, Git Provenance) einordnen
+    ch1.o6: Infrastructure Decoupling und den BYOH-Ablauf im Überblick beschreiben
+  topics:
+    ch1.t1: Bausteine
+    ch1.t2: Management-Cluster
+    ch1.t3: Workspace Isolation
+    ch1.t4: Konfigurationsmodell
+    ch1.t5: Vertrauen & Autorisierung
+    ch1.t6: No-Replacement Guard
+    ch1.t7: Artifact Supply Chain
+    ch1.t8: Git Provenance
+    ch1.t9: Infrastructure Decoupling
+    ch1.t10: Lebenszyklus
+ch2:
+  title: Installation & Vertrauenskette
+  objectives:
+    ch2.o1: CLI installieren und Version prüfen
+    ch2.o2: Erklären, wie der Installer bezogen und verifiziert wird
+    ch2.o3: Voraussetzungen am Arbeitsplatz prüfen
+  topics:
+    ch2.t1: Artifact Supply Chain
+    ch2.t2: Git Provenance
+    ch2.t3: Arbeitsplatz-Architektur
+ch3:
+  title: Workspace & Konfiguration
+  objectives:
+    ch3.o1: Management- und Workload-Workspace anlegen
+    ch3.o2: cluster.yaml, inventory.yaml und day0.yaml korrekt schreiben
+    ch3.o3: Typische Konfigurationsfehler an STOP-Meldungen erkennen
+  topics:
+    ch3.t1: Workspace Isolation
+    ch3.t2: Konfigurationsmodell
+ch4:
+  title: Hosts vorbereiten (BYOH)
+  objectives:
+    ch4.o1: Host-Anforderungen kennen
+    ch4.o2: Host-Schlüssel pinnen
+    ch4.o3: Hosts anbieterneutral vorbereiten
+  topics:
+    ch4.t1: Infrastructure Decoupling
+    ch4.t2: Host-Architektur
+    ch4.t3: Host-Key-Pinning
+ch5:
+  title: Cluster erstellen
+  objectives:
+    ch5.o1: Management-Cluster aufbauen
+    ch5.o2: Reservieren, aufnehmen, provisionieren
+    ch5.o3: Bei Guard registrieren und schützen
+    ch5.o4: Freigabepunkte erkennen und richtig bestätigen
+  topics:
+    ch5.t1: No-Replacement Guard
+    ch5.t2: Administrator-Bindung
+    ch5.t3: Reservierungsautorität
+ch6:
+  title: Betrieb & Nachweise
+  objectives:
+    ch6.o1: Status lesen und einen gesunden Zustand erkennen
+    ch6.o2: Audit und Nachweise auswerten
+    ch6.o3: Mehrere Workloads an einem Management-Cluster überblicken
+  topics:
+    ch6.t1: Audit
+    ch6.t2: Evidence
+    ch6.t3: Multi-Cluster Management
+ch7:
+  title: Day-2-Betrieb
+  objectives:
+    ch7.o1: Scale-out sicher durchführen
+    ch7.o2: Workload Upgrade sicher durchführen
+    ch7.o3: Grenzen der aktuellen Version kennen
+  topics:
+    ch7.t1: Scale-out
+    ch7.t2: Workload Upgrade
+    ch7.t3: Versiegelte Baselines
+    ch7.t4: Multi-Cluster Management
+ch8:
+  title: Störungen & Wiederherstellung
+  objectives:
+    ch8.o1: STOP-Bedingungen lesen und richtig reagieren
+    ch8.o2: Unterbrochene Abläufe sicher fortsetzen
+    ch8.o3: Abweichungen zwischen Soll und Ist erkennen
+  topics:
+    ch8.t1: Fail closed
+    ch8.t2: Recovery
+    ch8.t3: Infrastructure State Reconciliation
+    ch8.t4: Eigentumsgrenzen
+ch9:
+  title: Rückbau & Clean State
+  objectives:
+    ch9.o1: Workload zurückbauen und abmelden
+    ch9.o2: Infrastruktur restlos entfernen
+    ch9.o3: Den sauberen Zustand nachweisen
+  topics:
+    ch9.t1: Clean State
+    ch9.t2: Infrastructure Decoupling
+    ch9.t3: Kostenkontrolle

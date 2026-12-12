@@ -1,0 +1,74 @@
+# OpenKubes Academy
+
+**Learn. Practice. Operate. Validate.** · One Curriculum. Multiple AI Tutors. Any Infrastructure.
+
+Single source of truth for OpenKubes learning content. Editions (Claude Artifact, Web, GPT, later Hands-on)
+consume one versioned bundle built from this repository; none keeps content of its own.
+
+## Layout
+
+| Path | What | Owner |
+| --- | --- | --- |
+| `curriculum/curriculum.yaml` | Chapters, lesson list, objective and topic ids (language-neutral) | Content |
+| `content/lessons/<lang>/*.md` | Lessons, Markdown with front matter | Content |
+| `content/practice/practice.yaml` | Cards, quiz, scenarios: structure and answer ids | Content |
+| `content/i18n/<lang>/*.yaml` | All translatable texts, keyed by id | Content |
+| `contracts/actions.yaml` | Action contracts (phase, role, maturity, sources) | Content |
+| `contracts/adapters/*.yaml` | Verified command mappings per adapter | **Product Owner** |
+| `maturity/` | Maturity register, lab levels | **Product Owner** |
+| `releases/compatibility.yaml` | Runtime releases and whether they are qualified | **Product Owner** |
+| `sources/references.yaml` | Provenance registry | **Product Owner** |
+| `labs/` | Lab specifications (none yet; qualified releases only) | **Product Owner** |
+| `diagrams/` | Diagram definitions (labels in i18n) | Content |
+| `schemas/` | JSON Schemas incl. `progress` (v1) and `evidence` (draft) | Code |
+| `tools/` | `academy.py` (validate, build, check), progress converter | Code |
+| `editions/web/` | The static trainer app = Web Edition = Claude Artifact | Code |
+| `editions/gpt/` | GPT Edition instructions | Content |
+| `dist/` | Built bundles and Markdown exports (committed, reproducible) | generated |
+
+## Build and checks
+
+    pip install -r requirements.txt        # build-time only: PyYAML, jsonschema
+    python3 tools/academy.py build         # validate + write dist/ and editions/web/academy/
+    sh tests/run.sh                        # full acceptance run (also in CI)
+
+`tests/run.sh` runs: schema and consistency validation · reproducibility check of `dist/` · round trip
+against the v0.2.0 trainer content (`tests/fixtures/v0.2.0`) · progress migration · 12 rule mutations that
+must be rejected.
+
+Rules the validator enforces:
+- Every id is unique; retired items stay in place (`retired: true`) so old progress files remain readable.
+- Every language covers every id; nothing extra.
+- Lessons, actions, command mappings and capabilities reference sources from `sources/references.yaml`.
+- A command mapping exists only on an adapter that is at least *implemented*, and only with sources.
+  A mapping becomes lab-eligible only when bound to a release marked `qualified: true`.
+- Displayed text that looks like an executable command without a verified mapping fails the build.
+- Labs may only reference qualified releases.
+
+## Versions (independent, `versions.yaml`)
+
+`curriculum` (content) · `bundleFormat` · `progressSchema` · `evidenceSchema` (draft) · `webEdition`.
+The OpenKubes runtime is versioned in its own repositories and referenced via `releases/compatibility.yaml`.
+
+## Editions
+
+- **Web Edition / Claude Artifact:** `editions/web/` after `build`. Serve the folder statically
+  (`python3 -m http.server -d editions/web`) or publish it as an artifact; same files.
+- **GPT Edition:** `dist/academy.<lang>.json` + `dist/academy.<lang>.md` + `editions/gpt/INSTRUCTIONS.md`.
+
+## Progress
+
+Browsers keep their existing store; export and import use `openkubes.academy/progress/v1`
+(`schemas/progress.schema.json`). Old v0.1/v0.2 exports are imported unchanged, or converted with
+`node tools/migrate-progress.mjs old.json`. Progress is self-reported; competency evidence has its own
+draft schema and is not implemented.
+
+## Repository settings (to do on GitHub)
+
+Private repository `openkubes/ok-academy`. Protect `main` (ruleset): pull requests required, CI `academy`
+required, CODEOWNERS review required. Replace the placeholder team in `.github/CODEOWNERS`.
+
+## Licenses
+
+Code: Apache 2.0 (`LICENSE`). Content: CC BY 4.0 (`LICENSE-CONTENT.md`). Third-party content keeps its own
+license and attribution.

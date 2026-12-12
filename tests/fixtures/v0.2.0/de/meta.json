@@ -1,0 +1,63 @@
+{
+ "title": "OpenKubes Operator Trainer",
+ "version": "0.2.0",
+ "stand": "2026-12-12",
+ "audience": "Internes Team (Prototyp)",
+ "vision": "OpenKubes Academy – Learn. Practice. Operate. Validate.",
+ "dailyGoal": 8,
+ "points": {
+  "lesson": 2,
+  "card": 1,
+  "quiz": 1,
+  "scenario": 2
+ },
+ "maturity": [
+  {
+   "id": "qualifiziert",
+   "label": "Qualifiziert",
+   "text": "Für ein bestimmtes Release unabhängig abgenommen. Nur darauf werden praktische Labs gebunden."
+  },
+  {
+   "id": "implementiert",
+   "label": "Implementiert",
+   "text": "Code ist vorhanden und getestet, aber noch nicht unabhängig für ein Release qualifiziert."
+  },
+  {
+   "id": "experimentell",
+   "label": "Experimentell",
+   "text": "Proof of Concept oder technische Vorschau. Verhalten und Bedienung können sich noch ändern."
+  },
+  {
+   "id": "geplant",
+   "label": "Geplant",
+   "text": "Richtung entschieden oder vorgesehen, aber noch nicht gebaut. Der Trainer beschreibt hier nur das Ziel, keine Bedienung."
+  }
+ ],
+ "labLevels": [
+  {
+   "id": "A",
+   "name": "Browser",
+   "text": "Lernen und Simulation ohne Infrastruktur: Lernskripte, Karten, Quiz, Szenarien, Aktionskatalog.",
+   "status": "In v0.1 enthalten"
+  },
+  {
+   "id": "B",
+   "name": "Lokale Infrastruktur",
+   "text": "Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lifecycle derzeit nur auf AMD64-Rechnern denkbar; ARM64 ist nicht qualifiziert.",
+   "status": "Nicht enthalten"
+  },
+  {
+   "id": "C",
+   "name": "Cloud oder eigene Infrastruktur",
+   "text": "Echte Hosts, z. B. bei Scaleway oder Hetzner. Erst nach Qualifizierung, gebunden an ein qualifiziertes Release.",
+   "status": "Nicht enthalten"
+  },
+  {
+   "id": "D",
+   "name": "Gehostete Sandbox",
+   "text": "Isolierte, zeitlich begrenzte Trainingsumgebung pro Lernendem. Zurückgestellt; Start später mit manuell bereitgestellten Labs.",
+   "status": "Zurückgestellt"
+  }
+ ],
+ "releaseBinding": "Praktische Labs werden nur an qualifizierte OpenKubes-Releases gebunden. Stand heute ist kein BYOH-Release für GA qualifiziert. Deshalb enthält v0.1 keine Live-Labs."
+}

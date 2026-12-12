@@ -1,0 +1,114 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/adapter.schema.json",
+ "title": "Command adapter",
+ "description": "A command mapping is only valid when bound to a verified interface (sources) and, for labs, to a qualified release.",
+ "type": "object",
+ "required": [
+  "adapter",
+  "adapterVersion",
+  "maturity",
+  "interface",
+  "commands"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "adapter": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]*$"
+  },
+  "adapterVersion": {
+   "type": "string"
+  },
+  "maturity": {
+   "enum": [
+    "qualified",
+    "implemented",
+    "experimental",
+    "planned"
+   ]
+  },
+  "interface": {
+   "type": "object",
+   "required": [
+    "repository",
+    "ref",
+    "qualifiedRelease"
+   ],
+   "properties": {
+    "repository": {
+     "type": "string"
+    },
+    "ref": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "qualifiedRelease": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "commands": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "command",
+     "interface",
+     "sources",
+     "verifiedRelease"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "command": {
+      "type": "string",
+      "minLength": 1
+     },
+     "interface": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     },
+     "verifiedRelease": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "intended": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "command",
+     "sources"
+    ],
+    "properties": {
+     "command": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  }
+ }
+}

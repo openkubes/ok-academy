@@ -1,0 +1,115 @@
+ch0:
+  title: Orientation
+  objectives:
+    ch0.o1: Explain what OpenKubes promises and who it is for
+    ch0.o2: Distinguish the infrastructure models BYOH and Talos/KubeVirt Same-Plane
+    ch0.o3: Separate the operator and administrator roles
+    ch0.o4: Read the four maturity levels and apply them to capabilities
+  topics:
+    ch0.t1: Product promise
+    ch0.t2: Infrastructure models
+    ch0.t3: Roles
+    ch0.t4: Maturity levels
+    ch0.t5: Core principles
+ch1:
+  title: Architecture & concepts
+  objectives:
+    ch1.o1: Name and distinguish operator workstation, management cluster, workload cluster and hosts
+    ch1.o2: Explain management and workload workspaces and their isolation
+    ch1.o3: Distinguish the roles of cluster.yaml, inventory.yaml and day0.yaml
+    ch1.o4: 'Explain the trust anchors: host key pinning, reservation authority, administrator binding, Guard'
+    ch1.o5: Place artifact supply chain and Git provenance
+    ch1.o6: Describe infrastructure decoupling and the BYOH flow at a high level
+  topics:
+    ch1.t1: Building blocks
+    ch1.t2: Management cluster
+    ch1.t3: Workspace isolation
+    ch1.t4: Configuration model
+    ch1.t5: Trust & authorization
+    ch1.t6: No-Replacement Guard
+    ch1.t7: Artifact supply chain
+    ch1.t8: Git provenance
+    ch1.t9: Infrastructure decoupling
+    ch1.t10: Lifecycle
+ch2:
+  title: Installation & chain of trust
+  objectives:
+    ch2.o1: Install the CLI and check its version
+    ch2.o2: Explain how the installer is obtained and verified
+    ch2.o3: Check workstation prerequisites
+  topics:
+    ch2.t1: Artifact supply chain
+    ch2.t2: Git provenance
+    ch2.t3: Workstation architecture
+ch3:
+  title: Workspace & configuration
+  objectives:
+    ch3.o1: Create management and workload workspaces
+    ch3.o2: Write cluster.yaml, inventory.yaml and day0.yaml correctly
+    ch3.o3: Recognise typical configuration errors from STOP messages
+  topics:
+    ch3.t1: Workspace isolation
+    ch3.t2: Configuration model
+ch4:
+  title: Preparing hosts (BYOH)
+  objectives:
+    ch4.o1: Know the host requirements
+    ch4.o2: Pin host keys
+    ch4.o3: Prepare hosts in a provider-neutral way
+  topics:
+    ch4.t1: Infrastructure decoupling
+    ch4.t2: Host architecture
+    ch4.t3: Host key pinning
+ch5:
+  title: Creating clusters
+  objectives:
+    ch5.o1: Build the management cluster
+    ch5.o2: Reserve, enrol, provision
+    ch5.o3: Register with Guard and protect
+    ch5.o4: Recognise approval points and confirm them correctly
+  topics:
+    ch5.t1: No-Replacement Guard
+    ch5.t2: Administrator binding
+    ch5.t3: Reservation authority
+ch6:
+  title: Operations & evidence
+  objectives:
+    ch6.o1: Read status and recognise a healthy state
+    ch6.o2: Evaluate audit and evidence
+    ch6.o3: Keep track of several workloads on one management cluster
+  topics:
+    ch6.t1: Audit
+    ch6.t2: Evidence
+    ch6.t3: Multi-cluster management
+ch7:
+  title: Day-2 operations
+  objectives:
+    ch7.o1: Perform a scale-out safely
+    ch7.o2: Perform a workload upgrade safely
+    ch7.o3: Know the limits of the current version
+  topics:
+    ch7.t1: Scale-out
+    ch7.t2: Workload upgrade
+    ch7.t3: Sealed baselines
+    ch7.t4: Multi-cluster management
+ch8:
+  title: Failures & recovery
+  objectives:
+    ch8.o1: Read STOP conditions and respond correctly
+    ch8.o2: Resume interrupted flows safely
+    ch8.o3: Detect differences between desired and actual state
+  topics:
+    ch8.t1: Fail closed
+    ch8.t2: Recovery
+    ch8.t3: Infrastructure state reconciliation
+    ch8.t4: Ownership boundaries
+ch9:
+  title: Teardown & clean state
+  objectives:
+    ch9.o1: Tear down and deregister a workload
+    ch9.o2: Remove the infrastructure completely
+    ch9.o3: Prove the clean state
+  topics:
+    ch9.t1: Clean state
+    ch9.t2: Infrastructure decoupling
+    ch9.t3: Cost control

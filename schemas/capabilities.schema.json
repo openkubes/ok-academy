@@ -1,0 +1,44 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/capabilities.schema.json",
+ "title": "Maturity register",
+ "type": "object",
+ "required": [
+  "capabilities"
+ ],
+ "properties": {
+  "capabilities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "maturity",
+     "sources"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "maturity": {
+      "enum": [
+       "qualified",
+       "implemented",
+       "experimental",
+       "planned"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  }
+ }
+}

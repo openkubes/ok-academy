@@ -1,0 +1,15 @@
+# Release compatibility. Requires Product Owner approval (CODEOWNERS).
+# Practical labs may only reference a runtime release listed here with qualified: true.
+runtime:
+  - id: ok-lab-ok241-candidate
+    product: OpenKubes BYOH (ok-lab)
+    ref: OK-241 candidate (pre-GA)
+    qualified: false
+    adapters: [make-oklab]
+    sources: [ok241-plan, ok241-ux-contract]
+  - id: ok-cli-1.0.1-preview
+    product: OpenKubes CLI, Talos/KubeVirt Same-Plane
+    ref: v1.0.1 internal technical preview
+    qualified: false
+    adapters: []
+    sources: [po-2026-11-release]

@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/compatibility.schema.json",
+ "title": "Release compatibility",
+ "type": "object",
+ "required": [
+  "runtime"
+ ],
+ "properties": {
+  "runtime": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "product",
+     "ref",
+     "qualified",
+     "adapters",
+     "sources"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "product": {
+      "type": "string"
+     },
+     "ref": {
+      "type": "string"
+     },
+     "qualified": {
+      "type": "boolean"
+     },
+     "adapters": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1
+     }
+    }
+   }
+  }
+ }
+}

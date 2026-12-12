@@ -1,0 +1,22 @@
+{
+  "title": "OpenKubes Operator Trainer",
+  "version": "0.2.0",
+  "stand": "2026-12-12",
+  "audience": "Internal team (prototype)",
+  "vision": "OpenKubes Academy – Learn. Practice. Operate. Validate.",
+  "dailyGoal": 8,
+  "points": { "lesson": 2, "card": 1, "quiz": 1, "scenario": 2 },
+  "maturity": [
+    { "id": "qualifiziert", "label": "Qualified", "text": "Independently accepted for a specific release. Only qualified capabilities get practical labs." },
+    { "id": "implementiert", "label": "Implemented", "text": "Code exists and is tested, but has not yet been independently qualified for a release." },
+    { "id": "experimentell", "label": "Experimental", "text": "Proof of concept or technical preview. Behaviour and usage may still change." },
+    { "id": "geplant", "label": "Planned", "text": "Direction decided or intended, but not built yet. The trainer describes only the goal here, not how to operate it." }
+  ],
+  "labLevels": [
+    { "id": "A", "name": "Browser", "text": "Learning and simulation without infrastructure: lessons, flashcards, quizzes, scenarios, action catalogue.", "status": "Included in this version" },
+    { "id": "B", "name": "Local infrastructure", "text": "VMs on your own machine. For the full BYOH lifecycle currently conceivable only on AMD64 machines; ARM64 is not qualified.", "status": "Not included" },
+    { "id": "C", "name": "Cloud or user-provided infrastructure", "text": "Real hosts, e.g. at Scaleway or Hetzner. Only after qualification, bound to a qualified release.", "status": "Not included" },
+    { "id": "D", "name": "Hosted sandbox", "text": "Isolated, time-limited training environment per learner. Deferred; will start later with manually provisioned labs.", "status": "Deferred" }
+  ],
+  "releaseBinding": "Practical labs are bound only to qualified OpenKubes releases. As of today, no BYOH release is qualified for GA, so this version contains no live labs."
+}

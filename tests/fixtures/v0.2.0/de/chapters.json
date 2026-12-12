@@ -1,0 +1,588 @@
+[
+ {
+  "n": 0,
+  "title": "Orientierung",
+  "state": "vollständig",
+  "objectives": [
+   "Erklären, was OpenKubes verspricht und für wen es gedacht ist",
+   "Die Infrastrukturmodelle BYOH und Talos/KubeVirt Same-Plane unterscheiden",
+   "Die Rollen Operator und Administrator abgrenzen",
+   "Die vier Reifegrade lesen und auf Funktionen anwenden"
+  ],
+  "topics": [
+   "Produktversprechen",
+   "Infrastrukturmodelle",
+   "Rollen",
+   "Reifegrade",
+   "Grundprinzipien"
+  ],
+  "lessons": [
+   {
+    "id": "0.1",
+    "title": "Was ist OpenKubes?",
+    "min": 6,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "OpenKubes ist eine Plattform, mit der Teams eigene Kubernetes-Cluster auf Infrastruktur ihrer Wahl aufbauen und betreiben. Ziel ist **souveränes Kubernetes**: Die Cluster laufen auf Hosts, die das Team selbst kontrolliert, und jeder Schritt im Lebenszyklus ist nachvollziehbar und abgesichert."
+     },
+     {
+      "t": "p",
+      "x": "Die Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Any Infrastructure:** Bare Metal, Cloud-VMs oder eigene Rechenzentren, nicht nur ein bestimmter Anbieter.",
+       "**One Command:** Eine einzige CLI (`ok`) soll mehrere Infrastrukturmodelle bedienen.",
+       "**Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.",
+       "**Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt."
+      ]
+     },
+     {
+      "t": "note",
+      "m": "experimentell",
+      "x": "„One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI ist geplant."
+     }
+    ]
+   },
+   {
+    "id": "0.2",
+    "title": "Zwei Infrastrukturmodelle",
+    "min": 7,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künftig über dieselbe CLI laufen, unterscheiden sich aber grundlegend darin, woher die Hosts kommen."
+     },
+     {
+      "t": "h",
+      "x": "Talos/KubeVirt Same-Plane"
+     },
+     {
+      "t": "p",
+      "x": "Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen."
+     },
+     {
+      "t": "note",
+      "m": "experimentell",
+      "x": "Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind."
+     },
+     {
+      "t": "h",
+      "x": "Bring Your Own Host (BYOH)"
+     },
+     {
+      "t": "p",
+      "x": "Das Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes."
+     },
+     {
+      "t": "note",
+      "m": "implementiert",
+      "x": "BYOH ist in OKLab implementiert und wird über Make bedient. Die Qualifizierung für GA läuft (OK-241). Die BYOH-Bedienung über `ok init` → `ok up` ist geplant und soll OKLab als Engine wiederverwenden."
+     },
+     {
+      "t": "p",
+      "x": "Dieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil."
+     }
+    ]
+   },
+   {
+    "id": "0.3",
+    "title": "Operator und Administrator",
+    "min": 6,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "OpenKubes trennt bewusst zwei Rollen. Die Trennung ist kein Formalismus, sondern eine Sicherheitsgrenze: Wer Cluster betreibt, entscheidet nicht allein darüber, welche Hosts und Änderungen erlaubt sind."
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Operator:** legt Workspaces an, bringt den Management-Cluster hoch, nimmt Hosts auf, provisioniert und schützt Workload-Cluster, liest Status und baut zurück.",
+       "**Administrator:** legt einmalig die Reservierungsautorität an (`commission`) und versiegelt für jeden Workload, welche Hosts und welche Absicht autorisiert sind (`authorize`)."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Administrator-Schritte verlangen eine eigene, ausdrückliche Bestätigung. Ein Operator kann sie nicht nebenbei mit erledigen."
+     },
+     {
+      "t": "p",
+      "x": "In Kapitel 1 sehen Sie, an welchen Stellen genau diese Rollen ineinandergreifen."
+     }
+    ]
+   },
+   {
+    "id": "0.4",
+    "title": "Reifegrade: Was gibt es wirklich?",
+    "min": 5,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "OpenKubes entwickelt sich schnell. Damit niemand eine Funktion bedient, die es so noch nicht gibt, kennzeichnet dieser Trainer jede Fähigkeit mit einem von vier Reifegraden:"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Qualifiziert** – für ein bestimmtes Release unabhängig abgenommen.",
+       "**Implementiert** – Code vorhanden und getestet, aber noch nicht unabhängig qualifiziert.",
+       "**Experimentell** – Proof of Concept oder technische Vorschau.",
+       "**Geplant** – Richtung entschieden, aber noch nicht gebaut."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Der Trainer folgt der tatsächlichen Produktreife und greift ihr nicht vor. Für geplante Funktionen erfinden wir keine Befehle. Praktische Labs werden nur an **qualifizierte** Releases gebunden – deshalb enthält v0.1 noch keine Live-Labs."
+     },
+     {
+      "t": "p",
+      "x": "Die Übersicht aller Fähigkeiten mit ihrem aktuellen Reifegrad finden Sie im Bereich **Reife**."
+     }
+    ]
+   },
+   {
+    "id": "0.5",
+    "title": "Grundprinzipien",
+    "min": 7,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Einige Prinzipien ziehen sich durch den gesamten Lebenszyklus. Wer sie verstanden hat, kann viele Situationen richtig einschätzen, auch ohne jeden Befehl zu kennen."
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Simple outside. Secure inside.** Die Bedienung bleibt einfach; interne Details wie Gateway- oder Direktverbindung sind keine Begriffe, mit denen der Operator arbeiten muss.",
+       "**Fail closed.** Ist etwas unklar oder nicht verifiziert, hält OpenKubes an, bevor es etwas ändert – mit einer STOP-Meldung.",
+       "**Nichts wird übernommen.** Mehrdeutige oder fremde Ressourcen werden nie automatisch adoptiert.",
+       "**Ausdrückliche Freigabe.** Sensible Änderungen brauchen eine Bestätigung, die an genau die geprüften Eingaben gebunden ist.",
+       "**Clean State.** Ein vollständiger, nachweisbarer Rückbau gehört zum Lebenszyklus.",
+       "**Every line of code must justify its existence.** Weniger Mechanismen, dafür verlässliche."
+      ]
+     },
+     {
+      "t": "note",
+      "x": "Eine STOP-Meldung, die eine unsichere Änderung verhindert, ist ein **korrektes Ergebnis** – kein Fehler, den man umgehen muss.",
+      "tip": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 1,
+  "title": "Architektur & Begriffe",
+  "state": "vollständig",
+  "objectives": [
+   "Operator-Arbeitsplatz, Management-Cluster, Workload-Cluster und Hosts benennen und abgrenzen",
+   "Management- und Workload-Workspace und ihre Isolation erklären",
+   "Die Aufgaben von cluster.yaml, inventory.yaml und day0.yaml unterscheiden",
+   "Vertrauensanker erklären: Host-Key-Pinning, Reservierungsautorität, Administrator-Bindung, Guard",
+   "Lieferkette und Herkunft (Artifact Supply Chain, Git Provenance) einordnen",
+   "Infrastructure Decoupling und den BYOH-Ablauf im Überblick beschreiben"
+  ],
+  "topics": [
+   "Bausteine",
+   "Management-Cluster",
+   "Workspace Isolation",
+   "Konfigurationsmodell",
+   "Vertrauen & Autorisierung",
+   "No-Replacement Guard",
+   "Artifact Supply Chain",
+   "Git Provenance",
+   "Infrastructure Decoupling",
+   "Lebenszyklus"
+  ],
+  "lessons": [
+   {
+    "id": "1.1",
+    "title": "Die Bausteine",
+    "min": 6,
+    "blocks": [
+     {
+      "t": "fig",
+      "x": "arch"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Operator-Arbeitsplatz:** der Rechner, auf dem der Operator arbeitet. Von hier laufen Make bzw. künftig die `ok`-CLI.",
+       "**Management-Host:** ein eigener Host, auf dem der Management-Cluster läuft.",
+       "**Management-Cluster:** steuert den Lebenszyklus der Workload-Cluster.",
+       "**Workload-Hosts:** die mitgebrachten Ubuntu-Hosts, aus denen Control Plane und Worker eines Workload-Clusters werden.",
+       "**Workload-Cluster:** der Kubernetes-Cluster, auf dem später die Anwendungen laufen."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Wichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während BYOH-Hosts derzeit nur auf AMD64 qualifiziert werden. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen."
+     }
+    ]
+   },
+   {
+    "id": "1.2",
+    "title": "Der Management-Cluster",
+    "min": 6,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Im BYOH-Modell ist der Management-Cluster **von sich aus** für den Lebenszyklus der Workload-Cluster verantwortlich. Er wird eigenständig auf einem dedizierten Management-Host aufgebaut, unabhängig von irgendeinem Workload."
+     },
+     {
+      "t": "p",
+      "x": "Beim Bootstrap des Management-Clusters passiert unter anderem:"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "Der Host-Schlüssel des Management-Hosts wird aus der Konfiguration gepinnt.",
+       "Der Host wird vorbereitet (Container-Laufzeit, Systemeinstellungen).",
+       "Benötigte Artefakte werden beschafft und verifiziert.",
+       "Ein kind-Cluster mit Cluster API und dem BYOH-Provider entsteht.",
+       "Guard wird mit leerem Register installiert.",
+       "API-Audit und ein Collector außerhalb des Hosts werden eingerichtet."
+      ]
+     },
+     {
+      "t": "note",
+      "m": "implementiert",
+      "x": "Ein unterstützter Rückbau und Neuaufbau des Management-Clusters fehlt noch (Lücke IG-14) und wird separat angegangen."
+     }
+    ]
+   },
+   {
+    "id": "1.3",
+    "title": "Workspaces und Workspace Isolation",
+    "min": 7,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Alle Arbeit findet in **Workspaces** statt: privaten Verzeichnissen, die ausdrücklich angelegt werden. Es gibt zwei Arten:"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Management-Workspace:** gehört zum Management-Cluster. Hier laufen auch die Administrator-Schritte.",
+       "**Workload-Workspace:** gehört zu genau einem Workload-Cluster und ist an einen Management-Workspace gebunden."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Ein Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung, sondern leitet sie aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps ab. Stimmen diese Pins später nicht mehr mit dem echten Management-Cluster überein, hält OpenKubes an."
+     },
+     {
+      "t": "h",
+      "x": "Was Isolation konkret heißt"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "Eingaben kommen **nur aus den eigenen Dateien** des Workspace, nicht aus Umgebungsvariablen oder Kommandozeilen-Einstellungen.",
+       "Workspace-Dateien sind nur für den Eigentümer lesbar.",
+       "Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.",
+       "Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen."
+      ]
+     },
+     {
+      "t": "note",
+      "m": "implementiert",
+      "x": "Heute: `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload. Geplant: `ok init`."
+     }
+    ]
+   },
+   {
+    "id": "1.4",
+    "title": "Das Konfigurationsmodell",
+    "min": 6,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Drei Dateien tragen die Konfiguration. Jede hat genau eine Aufgabe, und keine Information wird an zwei Stellen gepflegt."
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**cluster.yaml** – die einzige Quelle der gewünschten Topologie: wie der Cluster aussehen soll.",
+       "**inventory.yaml** – das maßgebliche Host-Inventar: welche Hosts es gibt und wie man ihnen vertraut.",
+       "**day0.yaml** – Betriebseinstellungen des Workspace, z. B. Verweise auf Reservierung und Administrator-Bindung oder die Zielversion für ein Workload Upgrade."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Es gibt keine zweite Topologie-Definition in day0.yaml. Ändert sich die Topologie, etwa bei einem Scale-out, wird der Unterschied gegen die zuletzt autorisierte, versiegelte Basis berechnet."
+     }
+    ]
+   },
+   {
+    "id": "1.5",
+    "title": "Vertrauen und Autorisierung",
+    "min": 8,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "OpenKubes vertraut nichts nur deshalb, weil es erreichbar ist. Vier Mechanismen bilden die Vertrauensanker:"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Host-Key-Pinning:** SSH-Schlüssel der Hosts kommen aus der Konfiguration. Es gibt kein „beim ersten Kontakt vertrauen“, und ~/.ssh wird nicht herangezogen.",
+       "**Reservierungsautorität:** ein unveränderlicher Katalog der verfügbaren Hosts und Endpunkte. Der Administrator legt ihn einmalig an (`commission`), geprüft gegen einen unabhängig verifizierten Digest.",
+       "**Administrator-Bindung:** pro Workload versiegelt der Administrator, welches Inventar und welche Absicht autorisiert sind (`authorize`). Der Digest der Bindung steht in der day0.yaml des Workloads.",
+       "**Bestätigung an Eingaben gebunden:** Eine Freigabe gilt genau für die geprüften Eingaben. Ändern sie sich, gilt die Freigabe nicht mehr."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Zusammen sorgen sie dafür, dass ein Cluster nur auf Hosts entsteht, die bekannt, reserviert und autorisiert sind."
+     }
+    ]
+   },
+   {
+    "id": "1.6",
+    "title": "Guard: Schutz vor unbemerktem Ersetzen",
+    "min": 6,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Guard läuft im Management-Cluster und schützt registrierte Workload-Cluster. Der Lehrplan nennt diesen Schutz **No-Replacement Guard**: Geschützte Objekte sollen nicht unbemerkt ersetzt, gelöscht oder von anderen übernommen werden."
+     },
+     {
+      "t": "ul",
+      "x": [
+       "`register-guard` registriert die Cluster-UID unter der Administrator-Bindung.",
+       "`protect` setzt eine an die UID gebundene Schutzmarkierung und prüft, dass Guard eine unerlaubte Änderung tatsächlich verweigert.",
+       "Beim Bootstrap merkt sich OpenKubes die UIDs der Guard-Objekte direkt aus der Antwort beim Anlegen. Taucht später ein Objekt mit anderer UID auf, wird es nicht übernommen – der Ablauf hält an."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Der Schutz wirkt über die UID, nicht über den Namen. Ein neues Objekt mit gleichem Namen ist für OpenKubes ein **anderes** Objekt."
+     },
+     {
+      "t": "note",
+      "m": "implementiert",
+      "x": "Details zu Registrierung und Schutz folgen in Kapitel 5."
+     }
+    ]
+   },
+   {
+    "id": "1.7",
+    "title": "Lieferkette und Herkunft",
+    "min": 7,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "Ein sicherer Cluster nützt wenig, wenn die eingesetzten Werkzeuge und Komponenten manipuliert sein könnten. Zwei Begriffe gehören dazu:"
+     },
+     {
+      "t": "h",
+      "x": "Artifact Supply Chain"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "Werkzeuge werden gegen veröffentlichte Prüfsummen geprüft, bevor sie verwendet werden.",
+       "Die Python-Umgebung des Workspace wird nur aus einer Lock-Datei mit Hashes gebaut.",
+       "Komponenten kommen aus einem Release-Lock und werden mit Bundle-Verifizierern geprüft. Ein Entwicklungs-Quell-Cache ist nur für die Entwicklung gedacht und wird im Status sichtbar markiert."
+      ]
+     },
+     {
+      "t": "note",
+      "m": "experimentell",
+      "x": "Universal Installer: Die CLI soll ein signiertes, versioniertes Multi-Arch-OCI-Release beziehen und prüfen. Der Proof of Concept ist abgeschlossen; der produktive Vertrauensanker ist noch leer, es gibt noch kein veröffentlichtes Release."
+     },
+     {
+      "t": "h",
+      "x": "Git Provenance"
+     },
+     {
+      "t": "ul",
+      "x": [
+       "Gearbeitet wird aus einem geprüften, getaggten Stand – nicht aus einem beliebigen Arbeitsstand.",
+       "Die Git-Historie ist signiert; Merges und Pushes erfolgen nur nach Freigabe."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "1.8",
+    "title": "Infrastructure Decoupling",
+    "min": 5,
+    "blocks": [
+     {
+      "t": "p",
+      "x": "OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sichtbar an zwei getrennten Repositories: eines baut die Infrastruktur, das andere (OKLab) betreibt Kubernetes per Make und YAML."
+     },
+     {
+      "t": "ul",
+      "x": [
+       "BYOH setzt voraus, dass Hosts bereits existieren. Wer sie anlegt, ist nicht Aufgabe des Kubernetes-Lebenszyklus.",
+       "Die Host-Vorbereitung soll anbieterneutral sein, damit dieselben Schritte bei Scaleway, Hetzner oder im eigenen Rechenzentrum funktionieren.",
+       "Ein vollständiger Rückbau umfasst beide Ebenen: Kubernetes zurück auf null und die Infrastruktur restlos entfernt."
+      ]
+     },
+     {
+      "t": "note",
+      "m": "implementiert",
+      "x": "Anbieterneutrale Host-Vorbereitung ist in OKLab implementiert (IG-13); die Live-Qualifizierung steht noch aus."
+     }
+    ]
+   },
+   {
+    "id": "1.9",
+    "title": "Der BYOH-Lebenszyklus im Überblick",
+    "min": 7,
+    "blocks": [
+     {
+      "t": "fig",
+      "x": "flow"
+     },
+     {
+      "t": "p",
+      "x": "Der Ablauf hat drei Teile: den Management-Teil, die Administrator-Schritte und den Workload-Teil. Danach folgen Betrieb und Day-2."
+     },
+     {
+      "t": "ul",
+      "x": [
+       "**Management:** Workspace anlegen → Management-Cluster aufbauen.",
+       "**Administrator:** Reservierungsautorität anlegen → Workload autorisieren.",
+       "**Workload:** Workspace anlegen → reservieren → Hosts aufnehmen → provisionieren → bei Guard registrieren → schützen → Status prüfen."
+      ]
+     },
+     {
+      "t": "p",
+      "x": "Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvarianten. Diese stehen im Bereich **Aktionen**. Die konkreten Befehle stehen dort ebenfalls – heute Make, später die `ok`-CLI."
+     },
+     {
+      "t": "note",
+      "m": "experimentell",
+      "x": "Day-2-Funktionen sind teilweise noch blockiert: Ein Workload nach Scale-out stoppt bewusst (GA-Blocker S-1), Workload Upgrade ist für eigenständige Management-Workspaces noch nicht verfügbar (GA-Blocker B-1), Scale-in kommt nach GA."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "title": "Installation & Vertrauenskette",
+  "state": "Platzhalter",
+  "objectives": [
+   "CLI installieren und Version prüfen",
+   "Erklären, wie der Installer bezogen und verifiziert wird",
+   "Voraussetzungen am Arbeitsplatz prüfen"
+  ],
+  "topics": [
+   "Artifact Supply Chain",
+   "Git Provenance",
+   "Arbeitsplatz-Architektur"
+  ]
+ },
+ {
+  "n": 3,
+  "title": "Workspace & Konfiguration",
+  "state": "Platzhalter",
+  "objectives": [
+   "Management- und Workload-Workspace anlegen",
+   "cluster.yaml, inventory.yaml und day0.yaml korrekt schreiben",
+   "Typische Konfigurationsfehler an STOP-Meldungen erkennen"
+  ],
+  "topics": [
+   "Workspace Isolation",
+   "Konfigurationsmodell"
+  ]
+ },
+ {
+  "n": 4,
+  "title": "Hosts vorbereiten (BYOH)",
+  "state": "Platzhalter",
+  "objectives": [
+   "Host-Anforderungen kennen",
+   "Host-Schlüssel pinnen",
+   "Hosts anbieterneutral vorbereiten"
+  ],
+  "topics": [
+   "Infrastructure Decoupling",
+   "Host-Architektur",
+   "Host-Key-Pinning"
+  ]
+ },
+ {
+  "n": 5,
+  "title": "Cluster erstellen",
+  "state": "Platzhalter",
+  "objectives": [
+   "Management-Cluster aufbauen",
+   "Reservieren, aufnehmen, provisionieren",
+   "Bei Guard registrieren und schützen",
+   "Freigabepunkte erkennen und richtig bestätigen"
+  ],
+  "topics": [
+   "No-Replacement Guard",
+   "Administrator-Bindung",
+   "Reservierungsautorität"
+  ]
+ },
+ {
+  "n": 6,
+  "title": "Betrieb & Nachweise",
+  "state": "Platzhalter",
+  "objectives": [
+   "Status lesen und einen gesunden Zustand erkennen",
+   "Audit und Nachweise auswerten",
+   "Mehrere Workloads an einem Management-Cluster überblicken"
+  ],
+  "topics": [
+   "Audit",
+   "Evidence",
+   "Multi-Cluster Management"
+  ]
+ },
+ {
+  "n": 7,
+  "title": "Day-2-Betrieb",
+  "state": "Platzhalter",
+  "objectives": [
+   "Scale-out sicher durchführen",
+   "Workload Upgrade sicher durchführen",
+   "Grenzen der aktuellen Version kennen"
+  ],
+  "topics": [
+   "Scale-out",
+   "Workload Upgrade",
+   "Versiegelte Baselines",
+   "Multi-Cluster Management"
+  ]
+ },
+ {
+  "n": 8,
+  "title": "Störungen & Wiederherstellung",
+  "state": "Platzhalter",
+  "objectives": [
+   "STOP-Bedingungen lesen und richtig reagieren",
+   "Unterbrochene Abläufe sicher fortsetzen",
+   "Abweichungen zwischen Soll und Ist erkennen"
+  ],
+  "topics": [
+   "Fail closed",
+   "Recovery",
+   "Infrastructure State Reconciliation",
+   "Eigentumsgrenzen"
+  ]
+ },
+ {
+  "n": 9,
+  "title": "Rückbau & Clean State",
+  "state": "Platzhalter",
+  "objectives": [
+   "Workload zurückbauen und abmelden",
+   "Infrastruktur restlos entfernen",
+   "Den sauberen Zustand nachweisen"
+  ],
+  "topics": [
+   "Clean State",
+   "Infrastructure Decoupling",
+   "Kostenkontrolle"
+  ]
+ }
+]

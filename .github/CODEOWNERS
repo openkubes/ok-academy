@@ -1,0 +1,7 @@
+# Maturity, release compatibility and command mappings require Product Owner approval.
+# Replace the team below with the real GitHub team before enabling branch protection / rulesets.
+/maturity/                  @openkubes/academy-product-owners
+/releases/                  @openkubes/academy-product-owners
+/contracts/adapters/        @openkubes/academy-product-owners
+/labs/                      @openkubes/academy-product-owners
+/sources/                   @openkubes/academy-product-owners

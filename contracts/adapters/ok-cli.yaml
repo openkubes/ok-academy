@@ -1,0 +1,30 @@
+# Planned adapter. No command mappings until the CLI interface exists and is verified; "intended" records stated product direction only.
+adapter: ok-cli
+adapterVersion: 0.0.0
+maturity: planned
+interface:
+  repository: openkubes/ok-cluster
+  ref: null
+  qualifiedRelease: null
+commands: {}
+intended:
+  mgmt-init:
+    command: ok init
+    sources:
+    - po-2026-12-11
+  wl-init:
+    command: ok init
+    sources:
+    - po-2026-12-11
+  mgmt-status:
+    command: ok status
+    sources:
+    - po-2026-12-11
+  lifecycle-status:
+    command: ok status
+    sources:
+    - po-2026-12-11
+  destroy:
+    command: ok down
+    sources:
+    - po-2026-12-11

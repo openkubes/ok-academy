@@ -1,0 +1,92 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/curriculum.schema.json",
+ "title": "Curriculum",
+ "type": "object",
+ "required": [
+  "chapters"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "chapters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "n",
+     "id",
+     "status",
+     "objectives",
+     "topics"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "status": {
+      "enum": [
+       "complete",
+       "placeholder"
+      ]
+     },
+     "objectives": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+     },
+     "topics": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+     },
+     "lessons": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "minutes",
+        "file",
+        "sources"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "minutes": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "file": {
+         "type": "string",
+         "pattern": "^[a-z0-9.-]+\\.md$"
+        },
+        "sources": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 1
+        },
+        "retired": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

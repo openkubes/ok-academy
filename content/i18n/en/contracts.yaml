@@ -1,0 +1,255 @@
+phases:
+  management: Management
+  administrator: Administrator
+  workload: Workload
+  day2: Day-2
+roles:
+  operator: Operator
+  administrator: Administrator
+  operator-and-administrator: Operator + Administrator
+adapters:
+  make-oklab:
+    name: OKLab (Make)
+    version: OK-241 candidate, pre-GA
+    note: Today's way to operate the BYOH lifecycle.
+    display:
+      mgmt-init: make init WORKSPACE=~/openkubes/mgmt
+      mgmt-bootstrap: make bootstrap
+      mgmt-status: make status
+      commission: make commission
+      authorize: make authorize WORKLOAD=<workspace>
+      wl-init: make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt
+      reserve: make reserve
+      enroll: make enroll
+      provision: make provision
+      register-guard: make register-guard
+      protect: make protect
+      lifecycle-status: make lifecycle-status
+      scale-out: make scale-out
+      upgrade: make upgrade
+      reset: make reset
+      destroy: make destroy
+      scale-in: 'make scale-in (stops: post-GA)'
+  ok-cli:
+    name: ok CLI (BYOH)
+    version: no release yet
+    note: 'Intended: ok init → ok up, plus ok status, ok down, ok recover. The mapping to individual steps is not
+      decided yet. No CLI commands are defined for Day-2 yet.'
+    display:
+      mgmt-init: ok init (planned)
+      mgmt-bootstrap: probably part of ok up (mapping open)
+      mgmt-status: ok status (planned)
+      commission: not defined yet
+      authorize: not defined yet
+      wl-init: ok init (planned)
+      reserve: probably part of ok up (mapping open)
+      enroll: probably part of ok up (mapping open)
+      provision: probably part of ok up (mapping open)
+      register-guard: probably part of ok up (mapping open)
+      protect: probably part of ok up (mapping open)
+      lifecycle-status: ok status (planned)
+      scale-out: not defined yet
+      upgrade: not defined yet
+      reset: not defined yet
+      destroy: ok down (planned, scope open)
+      scale-in: not defined yet
+actions:
+  mgmt-init:
+    title: Create management workspace
+    prerequisites:
+    - Reviewed, tagged OKLab checkout
+    - Python to build the workspace environment
+    outcome:
+    - Private workspace with a hash-verified Python environment
+    - kubectl and kustomize in pinned versions inside the workspace
+    invariants:
+    - Nothing is written if the workspace is not trusted
+    - Foreign files in the workspace are not overwritten
+    validation:
+    - Re-running init in the same workspace only validates and repairs the scaffolding
+  mgmt-bootstrap:
+    title: Build management cluster
+    prerequisites:
+    - Management workspace created
+    - Management host reachable, host key in the configuration
+    outcome:
+    - kind cluster with Cluster API and BYOH provider
+    - Guard with an empty registry
+    - API audit with an off-host collector
+    - Completed management receipt
+    invariants:
+    - No write to the host before a matching host key pin
+    - Approval applies only to the checked inputs
+    - Guard objects are only resumed with the UID they were created with, never adopted
+    validation:
+    - Status shows management identity, providers, Guard, registry and audit coverage
+  mgmt-status:
+    title: Check management status
+    prerequisites:
+    - Management cluster built
+    outcome:
+    - Read-only overview of identity, providers, Guard, registry and audit
+    invariants:
+    - Changes nothing
+    validation:
+    - No difference between receipt and live state
+  commission:
+    title: Create reservation authority
+    prerequisites:
+    - Management cluster ready
+    - authority.json in the management workspace
+    - Independently verified digest of the authority
+    outcome:
+    - Immutable catalogue of hosts and endpoints
+    invariants:
+    - Once only; never recreated
+    - Path must be inside the management workspace
+    - Separate administrator confirmation
+    validation:
+    - Digest matches the approved value
+  authorize:
+    title: Authorize workload
+    prerequisites:
+    - Reservation authority created
+    - Workload workspace with inventory and intent
+    outcome:
+    - Sealed administrator binding for exactly this workload
+    - Digest to enter in the workload's day0.yaml
+    invariants:
+    - Binds inventory and intent hashes
+    - Separate administrator confirmation
+    validation:
+    - Digest in the workload's day0.yaml matches the binding
+  wl-init:
+    title: Create workload workspace
+    prerequisites:
+    - 'Completed management receipt with ready: true'
+    outcome:
+    - Workload workspace with pins from the management receipt
+    invariants:
+    - Pins come only from the receipt, not from the environment
+    - Differing pins lead to STOP instead of a silent update
+    validation:
+    - Live identity of the management cluster matches the pins
+  reserve:
+    title: Reserve
+    prerequisites:
+    - Workload workspace
+    - Reservation and administrator digests in day0.yaml
+    outcome:
+    - Workload scope (namespace, scoped permissions)
+    - Reserved hosts and endpoints
+    invariants:
+    - Only entries from the immutable catalogue
+    - Approval bound to the digest
+    validation:
+    - Reservation matches the catalogue and the binding
+  enroll:
+    title: Enrol hosts
+    prerequisites:
+    - Reservation complete
+    - Host keys in the inventory
+    outcome:
+    - Hosts enrolled with agent and hard-clean tool
+    invariants:
+    - Host keys pinned from the inventory
+    - Certificate requests approved only when they match, revocation proven
+    - Post-install verification is a gate
+    validation:
+    - Post-install verification passed
+  provision:
+    title: Provision
+    prerequisites:
+    - Hosts enrolled
+    outcome:
+    - Workload cluster via ClusterClass
+    - Workload audit streams joined to the collector
+    invariants:
+    - Inputs exclusively from workspace files
+    validation:
+    - Cluster reachable, control plane ready
+  register-guard:
+    title: Register with Guard
+    prerequisites:
+    - Workload provisioned
+    - Administrator binding
+    outcome:
+    - Cluster UID in the Guard registry
+    invariants:
+    - Registration under the administrator binding
+    - Entries of other clusters are preserved
+    validation:
+    - Registry contains the cluster's UID
+  protect:
+    title: Protect
+    prerequisites:
+    - Registered with Guard
+    outcome:
+    - UID-bound protection marker
+    invariants:
+    - Protection only counts once a Guard denial has been proven
+    validation:
+    - Proven Guard denial
+  lifecycle-status:
+    title: Check lifecycle status
+    prerequisites:
+    - Workload workspace
+    outcome:
+    - Read-only overview of the lifecycle
+    invariants:
+    - Changes nothing
+    validation:
+    - Expected step completed
+  scale-out:
+    title: Scale-out
+    prerequisites:
+    - Addition authorized by the administrator
+    outcome:
+    - One additional worker per run
+    invariants:
+    - Difference against the sealed baseline
+    - On failure the previous authorized state is preserved
+    - After a scale-out, further operations stop deliberately (GA blocker S-1)
+    validation:
+    - New baseline only after a verified scale-out
+  upgrade:
+    title: Workload upgrade
+    prerequisites:
+    - Target version in day0.yaml
+    outcome:
+    - 'For standalone management workspaces currently: STOP without change (GA blocker B-1)'
+    invariants:
+    - Fail closed until the blocker is resolved
+    - Check and status commands remain available read-only
+    validation:
+    - “nothing was changed” in the STOP message
+  reset:
+    title: Reset
+    prerequisites:
+    - Workload workspace
+    outcome:
+    - Native reset, hard clean, clean-host verification
+    invariants:
+    - Resumable after interruption
+    validation:
+    - Hosts verified as clean
+  destroy:
+    title: Tear down workload
+    prerequisites:
+    - Typed confirmation
+    - Backup receipt or a deliberate decision to proceed without backup
+    outcome:
+    - Workload torn down and deregistered
+    invariants:
+    - Management cluster and infrastructure remain untouched
+    - Evidence is preserved
+    validation:
+    - Workload no longer registered
+  scale-in:
+    title: Scale-in
+    prerequisites: []
+    outcome:
+    - 'STOP without side effects: not in this release'
+    invariants:
+    - No change
+    validation: []

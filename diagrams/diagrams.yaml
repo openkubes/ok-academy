@@ -1,0 +1,55 @@
+# Diagram definitions. Labels: content/i18n/<lang>/diagrams.yaml. The flow shows adapter command names derived from contracts/adapters.
+diagrams:
+- id: arch
+  kind: architecture
+  labels:
+  - ws
+  - wsMake
+  - wsOk
+  - wsWs
+  - mgmtHost
+  - mgmtCluster
+  - capi
+  - byoh
+  - guard
+  - audit
+  - wl
+  - cp
+  - worker
+  - agent
+  - collector
+  - collectorSub
+  - ssh
+  - life
+  - archAria
+  - archCap
+  - flowAria
+  - flowCap
+- id: flow
+  kind: flow
+  adapter: make-oklab
+  lanes:
+  - phase: management
+    steps:
+    - mgmt-init
+    - mgmt-bootstrap
+    - mgmt-status
+  - phase: administrator
+    steps:
+    - commission
+    - authorize
+  - phase: workload
+    steps:
+    - wl-init
+    - reserve
+    - enroll
+    - provision
+    - register-guard
+    - protect
+    - lifecycle-status
+  - phase: day2
+    steps:
+    - scale-out
+    - upgrade
+    - reset
+    - destroy

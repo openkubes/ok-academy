@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://openkubes.io/academy/schemas/sources.schema.json",
+ "title": "Provenance registry",
+ "type": "object",
+ "required": [
+  "sources"
+ ],
+ "properties": {
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "location",
+     "asOf"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+     },
+     "kind": {
+      "enum": [
+       "repository",
+       "internal-doc",
+       "po-decision",
+       "release"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "asOf": {
+      "type": "string",
+      "format": "date"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

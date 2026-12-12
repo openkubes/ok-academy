@@ -1,0 +1,283 @@
+[
+  {
+    "n": 0,
+    "title": "Orientation",
+    "state": "complete",
+    "objectives": [
+      "Explain what OpenKubes promises and who it is for",
+      "Distinguish the infrastructure models BYOH and Talos/KubeVirt Same-Plane",
+      "Separate the operator and administrator roles",
+      "Read the four maturity levels and apply them to capabilities"
+    ],
+    "topics": ["Product promise", "Infrastructure models", "Roles", "Maturity levels", "Core principles"],
+    "lessons": [
+      {
+        "id": "0.1",
+        "title": "What is OpenKubes?",
+        "min": 6,
+        "blocks": [
+          { "t": "p", "x": "OpenKubes is a platform that lets teams build and run their own Kubernetes clusters on infrastructure of their choice. The goal is **sovereign Kubernetes**: clusters run on hosts the team controls, and every step of the lifecycle is traceable and protected." },
+          { "t": "p", "x": "The product vision puts it in one line: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**" },
+          { "t": "ul", "x": [
+            "**Any Infrastructure:** bare metal, cloud VMs or your own data centre – not tied to one provider.",
+            "**One Command:** a single CLI (`ok`) is meant to serve several infrastructure models.",
+            "**Sovereign Kubernetes:** the team keeps control of hosts, access and data.",
+            "**Protected by Design:** security is built in, not bolted on."
+          ] },
+          { "t": "note", "m": "experimentell", "x": "“One Command” is the direction. For BYOH, the lifecycle is still operated through Make today; operation through the `ok` CLI is planned." }
+        ]
+      },
+      {
+        "id": "0.2",
+        "title": "Two infrastructure models",
+        "min": 7,
+        "blocks": [
+          { "t": "p", "x": "OpenKubes currently knows two ways to provide clusters. Both are meant to run through the same CLI in future, but they differ fundamentally in where the hosts come from." },
+          { "t": "h", "x": "Talos/KubeVirt Same-Plane" },
+          { "t": "p", "x": "Clusters are created as virtual machines (KubeVirt) running the Talos operating system on an existing platform. Operation: `ok up` or `ok up -f cluster.yaml`. The management cluster is always selected explicitly, never taken from the currently active kube context." },
+          { "t": "note", "m": "experimentell", "x": "CLI v1.0.1 is an internal technical preview for macOS ARM64 and Linux AMD64. It becomes an official release once all acceptance gates have passed." },
+          { "t": "h", "x": "Bring Your Own Host (BYOH)" },
+          { "t": "p", "x": "The team brings existing Ubuntu hosts. A management cluster enrols these hosts and builds workload clusters from them. OpenKubes does not create the hosts itself – that is a separate step outside OpenKubes." },
+          { "t": "note", "m": "implementiert", "x": "BYOH is implemented in OKLab and operated through Make. Qualification for GA is in progress (OK-241). Operating BYOH through `ok init` → `ok up` is planned and will reuse OKLab as its engine." },
+          { "t": "p", "x": "This trainer focuses on **BYOH**. Talos/KubeVirt will follow later as its own infrastructure profile." }
+        ]
+      },
+      {
+        "id": "0.3",
+        "title": "Operator and administrator",
+        "min": 6,
+        "blocks": [
+          { "t": "p", "x": "OpenKubes deliberately separates two roles. The separation is not a formality but a security boundary: whoever operates clusters does not decide alone which hosts and changes are allowed." },
+          { "t": "ul", "x": [
+            "**Operator:** creates workspaces, brings up the management cluster, enrols hosts, provisions and protects workload clusters, reads status and tears down.",
+            "**Administrator:** creates the reservation authority once (`commission`) and seals, for each workload, which hosts and which intent are authorized (`authorize`)."
+          ] },
+          { "t": "p", "x": "Administrator steps require their own explicit confirmation. An operator cannot complete them in passing." },
+          { "t": "p", "x": "Chapter 1 shows exactly where these roles interlock." }
+        ]
+      },
+      {
+        "id": "0.4",
+        "title": "Maturity levels: what really exists?",
+        "min": 5,
+        "blocks": [
+          { "t": "p", "x": "OpenKubes is evolving quickly. So that nobody operates a capability that does not exist in that form yet, this trainer labels every capability with one of four maturity levels:" },
+          { "t": "ul", "x": [
+            "**Qualified** – independently accepted for a specific release.",
+            "**Implemented** – code exists and is tested, but not yet independently qualified.",
+            "**Experimental** – proof of concept or technical preview.",
+            "**Planned** – direction decided, but not built yet."
+          ] },
+          { "t": "p", "x": "The trainer follows actual product maturity and does not anticipate it. We do not invent commands for planned capabilities. Practical labs are bound only to **qualified** releases – which is why this version contains no live labs yet." },
+          { "t": "p", "x": "The **Maturity** section lists all capabilities with their current level." }
+        ]
+      },
+      {
+        "id": "0.5",
+        "title": "Core principles",
+        "min": 7,
+        "blocks": [
+          { "t": "p", "x": "A few principles run through the entire lifecycle. Once you understand them, you can judge many situations correctly without knowing every command." },
+          { "t": "ul", "x": [
+            "**Simple outside. Secure inside.** Operation stays simple; internal details such as gateway or direct connectivity are not concepts the operator has to work with.",
+            "**Fail closed.** If something is unclear or unverified, OpenKubes stops before changing anything – with a STOP message.",
+            "**Nothing is adopted.** Ambiguous or foreign resources are never adopted automatically.",
+            "**Explicit approval.** Sensitive changes need a confirmation bound to exactly the inputs that were checked.",
+            "**Clean state.** A complete, verifiable teardown is part of the lifecycle.",
+            "**Every line of code must justify its existence.** Fewer mechanisms, but reliable ones."
+          ] },
+          { "t": "note", "tip": true, "x": "A STOP message that prevents an unsafe change is a **correct outcome** – not an error to work around." }
+        ]
+      }
+    ]
+  },
+  {
+    "n": 1,
+    "title": "Architecture & concepts",
+    "state": "complete",
+    "objectives": [
+      "Name and distinguish operator workstation, management cluster, workload cluster and hosts",
+      "Explain management and workload workspaces and their isolation",
+      "Distinguish the roles of cluster.yaml, inventory.yaml and day0.yaml",
+      "Explain the trust anchors: host key pinning, reservation authority, administrator binding, Guard",
+      "Place artifact supply chain and Git provenance",
+      "Describe infrastructure decoupling and the BYOH flow at a high level"
+    ],
+    "topics": ["Building blocks", "Management cluster", "Workspace isolation", "Configuration model", "Trust & authorization", "No-Replacement Guard", "Artifact supply chain", "Git provenance", "Infrastructure decoupling", "Lifecycle"],
+    "lessons": [
+      {
+        "id": "1.1",
+        "title": "The building blocks",
+        "min": 6,
+        "blocks": [
+          { "t": "fig", "x": "arch" },
+          { "t": "ul", "x": [
+            "**Operator workstation:** the machine the operator works on. Make – and in future the `ok` CLI – runs from here.",
+            "**Management host:** a dedicated host that runs the management cluster.",
+            "**Management cluster:** controls the lifecycle of the workload clusters.",
+            "**Workload hosts:** the Ubuntu hosts you bring, which become the control plane and workers of a workload cluster.",
+            "**Workload cluster:** the Kubernetes cluster your applications will run on."
+          ] },
+          { "t": "p", "x": "Important: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while BYOH hosts are currently only qualified on AMD64. Workstation, management and host architecture are three separate questions." }
+        ]
+      },
+      {
+        "id": "1.2",
+        "title": "The management cluster",
+        "min": 6,
+        "blocks": [
+          { "t": "p", "x": "In the BYOH model, the management cluster is **inherently** responsible for the lifecycle of the workload clusters. It is built standalone on a dedicated management host, independent of any workload." },
+          { "t": "p", "x": "Bootstrapping the management cluster includes, among other things:" },
+          { "t": "ul", "x": [
+            "The management host's key is pinned from the configuration.",
+            "The host is prepared (container runtime, system settings).",
+            "Required artifacts are acquired and verified.",
+            "A kind cluster with Cluster API and the BYOH provider is created.",
+            "Guard is installed with an empty registry.",
+            "API audit and an off-host collector are set up."
+          ] },
+          { "t": "note", "m": "implementiert", "x": "A supported teardown and reinstall of the management cluster is still missing (gap IG-14) and will be addressed separately." }
+        ]
+      },
+      {
+        "id": "1.3",
+        "title": "Workspaces and workspace isolation",
+        "min": 7,
+        "blocks": [
+          { "t": "p", "x": "All work happens in **workspaces**: private directories that are created explicitly. There are two kinds:" },
+          { "t": "ul", "x": [
+            "**Management workspace:** belongs to the management cluster. Administrator steps run here too.",
+            "**Workload workspace:** belongs to exactly one workload cluster and is bound to a management workspace."
+          ] },
+          { "t": "p", "x": "A workload workspace does not take its connection data from the environment; it derives it from the completed receipt of the management bootstrap. If these pins later no longer match the real management cluster, OpenKubes stops." },
+          { "t": "h", "x": "What isolation means in practice" },
+          { "t": "ul", "x": [
+            "Inputs come **only from the workspace's own files**, not from environment variables or command-line settings.",
+            "Workspace files are readable by their owner only.",
+            "Tools such as kubectl and kustomize live in the workspace, pinned and verified; an arbitrary kubectl from PATH is not used.",
+            "A workspace cannot silently use another workspace's files."
+          ] },
+          { "t": "note", "m": "implementiert", "x": "Today: `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload. Planned: `ok init`." }
+        ]
+      },
+      {
+        "id": "1.4",
+        "title": "The configuration model",
+        "min": 6,
+        "blocks": [
+          { "t": "p", "x": "Three files carry the configuration. Each has exactly one job, and no information is maintained in two places." },
+          { "t": "ul", "x": [
+            "**cluster.yaml** – the single source of the desired topology: what the cluster should look like.",
+            "**inventory.yaml** – the authoritative host inventory: which hosts exist and how they are trusted.",
+            "**day0.yaml** – operational settings of the workspace, e.g. references to the reservation and administrator binding, or the target version for a workload upgrade."
+          ] },
+          { "t": "p", "x": "There is no second topology definition in day0.yaml. When the topology changes, for example during a scale-out, the difference is computed against the last authorized, sealed baseline." }
+        ]
+      },
+      {
+        "id": "1.5",
+        "title": "Trust and authorization",
+        "min": 8,
+        "blocks": [
+          { "t": "p", "x": "OpenKubes trusts nothing just because it is reachable. Four mechanisms form the trust anchors:" },
+          { "t": "ul", "x": [
+            "**Host key pinning:** host SSH keys come from the configuration. There is no trust on first use, and ~/.ssh is not consulted.",
+            "**Reservation authority:** an immutable catalogue of the available hosts and endpoints. The administrator creates it once (`commission`), checked against an independently verified digest.",
+            "**Administrator binding:** for each workload, the administrator seals which inventory and which intent are authorized (`authorize`). The binding's digest goes into the workload's day0.yaml.",
+            "**Approval bound to inputs:** an approval applies to exactly the inputs that were checked. If they change, the approval no longer applies."
+          ] },
+          { "t": "p", "x": "Together they ensure that a cluster is only created on hosts that are known, reserved and authorized." }
+        ]
+      },
+      {
+        "id": "1.6",
+        "title": "Guard: protection against silent replacement",
+        "min": 6,
+        "blocks": [
+          { "t": "p", "x": "Guard runs in the management cluster and protects registered workload clusters. The curriculum calls this protection the **No-Replacement Guard**: protected objects must not be silently replaced, deleted or taken over." },
+          { "t": "ul", "x": [
+            "`register-guard` registers the cluster UID under the administrator binding.",
+            "`protect` sets a UID-bound protection marker and verifies that Guard actually denies an unauthorized change.",
+            "During bootstrap, OpenKubes records the UIDs of the Guard objects directly from the create response. If an object with a different UID appears later, it is not adopted – the flow stops."
+          ] },
+          { "t": "p", "x": "Protection works through the UID, not the name. A new object with the same name is a **different** object to OpenKubes." },
+          { "t": "note", "m": "implementiert", "x": "Details on registration and protection follow in chapter 5." }
+        ]
+      },
+      {
+        "id": "1.7",
+        "title": "Supply chain and provenance",
+        "min": 7,
+        "blocks": [
+          { "t": "p", "x": "A secure cluster is of little use if the tools and components it relies on could have been tampered with. Two concepts belong here:" },
+          { "t": "h", "x": "Artifact supply chain" },
+          { "t": "ul", "x": [
+            "Tools are verified against published checksums before they are used.",
+            "The workspace's Python environment is built only from a lock file with hashes.",
+            "Components come from a release lock and are checked by bundle verifiers. A development source cache is meant for development only and is visibly flagged in status."
+          ] },
+          { "t": "note", "m": "experimentell", "x": "Universal Installer: the CLI is to fetch and verify a signed, versioned, multi-arch OCI release. The proof of concept is complete; the production trust root is still empty and there is no published release yet." },
+          { "t": "h", "x": "Git provenance" },
+          { "t": "ul", "x": [
+            "Work is done from a reviewed, tagged state – not from an arbitrary working copy.",
+            "Git history is signed; merges and pushes happen only after approval."
+          ] }
+        ]
+      },
+      {
+        "id": "1.8",
+        "title": "Infrastructure decoupling",
+        "min": 5,
+        "blocks": [
+          { "t": "p", "x": "OpenKubes separates infrastructure from Kubernetes. In the Scaleway lab this is visible in two separate repositories: one builds the infrastructure, the other (OKLab) operates Kubernetes through Make and YAML." },
+          { "t": "ul", "x": [
+            "BYOH assumes that hosts already exist. Who creates them is not the job of the Kubernetes lifecycle.",
+            "Host preparation is meant to be provider-neutral, so the same steps work at Scaleway, Hetzner or in your own data centre.",
+            "A complete teardown covers both layers: Kubernetes back to zero and the infrastructure fully removed."
+          ] },
+          { "t": "note", "m": "implementiert", "x": "Provider-neutral host preparation is implemented in OKLab (IG-13); live qualification is still pending." }
+        ]
+      },
+      {
+        "id": "1.9",
+        "title": "The BYOH lifecycle at a glance",
+        "min": 7,
+        "blocks": [
+          { "t": "fig", "x": "flow" },
+          { "t": "p", "x": "The flow has three parts: the management part, the administrator steps and the workload part. Operations and Day-2 follow afterwards." },
+          { "t": "ul", "x": [
+            "**Management:** create workspace → build management cluster.",
+            "**Administrator:** create reservation authority → authorize workload.",
+            "**Workload:** create workspace → reserve → enrol hosts → provision → register with Guard → protect → check status."
+          ] },
+          { "t": "p", "x": "Every step has prerequisites, an expected outcome and safety invariants. You will find them in the **Actions** section, together with the concrete commands – Make today, the `ok` CLI later." },
+          { "t": "note", "m": "experimentell", "x": "Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade is not yet available for standalone management workspaces (GA blocker B-1), and scale-in comes after GA." }
+        ]
+      }
+    ]
+  },
+  { "n": 2, "title": "Installation & chain of trust", "state": "placeholder",
+    "objectives": ["Install the CLI and check its version", "Explain how the installer is obtained and verified", "Check workstation prerequisites"],
+    "topics": ["Artifact supply chain", "Git provenance", "Workstation architecture"] },
+  { "n": 3, "title": "Workspace & configuration", "state": "placeholder",
+    "objectives": ["Create management and workload workspaces", "Write cluster.yaml, inventory.yaml and day0.yaml correctly", "Recognise typical configuration errors from STOP messages"],
+    "topics": ["Workspace isolation", "Configuration model"] },
+  { "n": 4, "title": "Preparing hosts (BYOH)", "state": "placeholder",
+    "objectives": ["Know the host requirements", "Pin host keys", "Prepare hosts in a provider-neutral way"],
+    "topics": ["Infrastructure decoupling", "Host architecture", "Host key pinning"] },
+  { "n": 5, "title": "Creating clusters", "state": "placeholder",
+    "objectives": ["Build the management cluster", "Reserve, enrol, provision", "Register with Guard and protect", "Recognise approval points and confirm them correctly"],
+    "topics": ["No-Replacement Guard", "Administrator binding", "Reservation authority"] },
+  { "n": 6, "title": "Operations & evidence", "state": "placeholder",
+    "objectives": ["Read status and recognise a healthy state", "Evaluate audit and evidence", "Keep track of several workloads on one management cluster"],
+    "topics": ["Audit", "Evidence", "Multi-cluster management"] },
+  { "n": 7, "title": "Day-2 operations", "state": "placeholder",
+    "objectives": ["Perform a scale-out safely", "Perform a workload upgrade safely", "Know the limits of the current version"],
+    "topics": ["Scale-out", "Workload upgrade", "Sealed baselines", "Multi-cluster management"] },
+  { "n": 8, "title": "Failures & recovery", "state": "placeholder",
+    "objectives": ["Read STOP conditions and respond correctly", "Resume interrupted flows safely", "Detect differences between desired and actual state"],
+    "topics": ["Fail closed", "Recovery", "Infrastructure state reconciliation", "Ownership boundaries"] },
+  { "n": 9, "title": "Teardown & clean state", "state": "placeholder",
+    "objectives": ["Tear down and deregister a workload", "Remove the infrastructure completely", "Prove the clean state"],
+    "topics": ["Clean state", "Infrastructure decoupling", "Cost control"] }
+]

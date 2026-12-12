@@ -1,0 +1,64 @@
+cli-talos-kubevirt-up:
+  area: CLI
+  name: ok up für Talos/KubeVirt Same-Plane
+  note: v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates
+byoh-lifecycle-make:
+  area: BYOH
+  name: Lebenszyklus über OKLab (Make)
+  note: Operator UX Contract; Qualifizierung für GA läuft (OK-241)
+byoh-standalone-management:
+  area: BYOH
+  name: Eigenständiger Management-Bootstrap
+  note: Dedizierter Management-Host
+byoh-day0-workload:
+  area: BYOH
+  name: Reservieren, Aufnehmen, Provisionieren, Guard, Schutz
+  note: Live-Installationstest auf Scaleway ist die nächste Priorität
+byoh-host-preparation:
+  area: BYOH
+  name: Anbieterneutrale Host-Vorbereitung
+  note: IG-13; Live-Qualifizierung ausstehend
+byoh-scale-out:
+  area: BYOH
+  name: Scale-out
+  note: Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant)
+byoh-workload-upgrade:
+  area: BYOH
+  name: Workload Upgrade
+  note: Für eigenständige Management-Workspaces fail closed (GA-Blocker B-1)
+byoh-scale-in:
+  area: BYOH
+  name: Scale-in
+  note: Nach GA
+byoh-management-reinstall:
+  area: BYOH
+  name: Rückbau und Neuaufbau des Management-Clusters
+  note: Lücke IG-14
+byoh-multi-workload:
+  area: BYOH
+  name: Mehrere Workloads an einem Management-Cluster
+  note: 'Zwei Workspaces an einem Management demonstriert; erster Lauf: zwei 1+1-Cluster'
+byoh-ha-3-2:
+  area: BYOH
+  name: HA-Topologie 3+2
+  note: Im ersten Lauf blockiert
+byoh-arm64-hosts:
+  area: BYOH
+  name: ARM64-Hosts
+  note: Nicht für den vollständigen Lifecycle qualifiziert; die inkompatible Komponente ist noch zu bestimmen
+cli-byoh-commands:
+  area: CLI
+  name: ok init / ok up / ok status / ok down / ok recover für BYOH
+  note: Nutzt OKLab als Engine, abwärtskompatibel
+cli-universal-installer:
+  area: CLI
+  name: Universal Installer (signiertes OCI-Release)
+  note: PoC abgeschlossen; produktiver Vertrauensanker leer, kein veröffentlichtes Release
+ops-audit-collector:
+  area: Betrieb
+  name: Audit mit Collector außerhalb des Hosts
+  note: Für GA verpflichtend
+ops-clean-state:
+  area: Betrieb
+  name: Clean-State-Abnahme inkl. Infrastruktur
+  note: Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel
