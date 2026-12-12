@@ -16,3 +16,14 @@ jobs:
         with: { node-version: '22' }
       - run: pip install -r requirements.txt
       - run: sh tests/run.sh
+  mcp:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
