@@ -9,7 +9,8 @@
   "F-05": "Make mappings bound to ok-lab commit a651bf3 (interface reference, not a qualified release); workload bootstrap step verified at that commit",
   "F-06": "Workspace-specific destroy: workload destroy vs management destroy (mgmt-destroy)",
   "F-07": "Reset (clean, verified, reusable hosts) distinguished from reservation release (only workload destroy)",
-  "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)"
+  "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)",
+  "WE-0.5.0": "AI Tutor view: navigation entry 'AI Tutor' after Learn (Product Owner, 2026-12-12; Web Edition 0.5.0, UI text only)"
  },
  "changed": {
   "action.destroy": {
@@ -495,6 +496,16 @@
    "sha256": {
     "en": "2b73c256dfcb4a8bcff73f17a7123f160fbc387dedb6b77e4c9179b2d57f67ec",
     "de": "2b73c256dfcb4a8bcff73f17a7123f160fbc387dedb6b77e4c9179b2d57f67ec"
+   }
+  },
+  "ui.nav": {
+   "finding": "WE-0.5.0",
+   "fields": [
+    "tutor"
+   ],
+   "sha256": {
+    "en": "8affaea6c00d7fcad11d8af7cc2f65cdc6e74dcb2c74dd324aa7bf0895063020",
+    "de": "051fa81900802ab94d43f3988cafb4ba6b3252853c1a7a64e7b4c8636cb2e01a"
    }
   }
  },

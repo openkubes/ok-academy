@@ -1,5 +1,5 @@
 {
- "webEdition": "0.4.1",
+ "webEdition": "0.5.0",
  "dailyGoal": 8,
  "points": {
   "lesson": 2,
@@ -17,5 +17,17 @@
   "retiredHosts": [
    "academy.openkubes.org"
   ]
+ },
+ "mcp": {
+  "endpoint": "https://openkubes-academy-mcp.ak-c3b.workers.dev/mcp",
+  "stage": "public-preview",
+  "serverVersion": "0.1.0"
+ },
+ "tutorLinks": {
+  "chatgpt": "https://chatgpt.com/",
+  "chatgptGuide": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+  "claude": "https://claude.ai/",
+  "claudeConnectors": "https://claude.ai/customize/connectors",
+  "claudeGuide": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"
  }
 }

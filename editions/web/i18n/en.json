@@ -6,6 +6,7 @@
  "nav": {
   "start": "Start",
   "lernen": "Learn",
+  "tutor": "AI Tutor",
   "karten": "Cards",
   "quiz": "Quiz",
   "szenarien": "Scenarios",
@@ -125,5 +126,58 @@
  "movedExport": "Export progress",
  "continueLearning": "Continue learning",
  "exploreChapters": "Explore chapters",
- "available": "Available"
+ "available": "Available",
+ "tutor": {
+  "title": "AI Tutor",
+  "lead": "Learn with ChatGPT or Claude: both can read this curriculum through the OpenKubes Academy MCP server. The server is read-only and needs no sign-in. This page connects to nothing and sends no learning progress anywhere; you set up the connection in your AI assistant yourself.",
+  "endpointTitle": "MCP server",
+  "stage": "Public Preview – endpoint may change",
+  "endpointNote": "Read-only, no sign-in, curriculum {c}, MCP server {s}. When the address changes, existing connectors in ChatGPT and Claude must be updated to the new URL.",
+  "internal": "Internal",
+  "external": "External access",
+  "chatgptInternal": "Available as the plugin “OpenKubes Academy” in the Kubernauts ChatGPT workspace. In a chat, type @ and select it.",
+  "chatgptSteps": [
+   "In ChatGPT on the web, open Plugins, select + and then “Add custom MCP server”.",
+   "Name: OpenKubes Academy. Connection: the MCP URL above. Authentication: none.",
+   "Review the risk warning, confirm it and select “Create as a plugin”; then install the plugin.",
+   "In a chat, type @ and select OpenKubes Academy."
+  ],
+  "chatgptNote": "Only for supported ChatGPT accounts and workspaces that allow members to add custom MCP servers. There is no public plugin listing.",
+  "claudeInternal": "Available as the connector “OpenKubes Academy” in the Cloudssky Claude organisation. Connect it under Customize → Connectors, then turn it on in a chat with +.",
+  "claudeSteps": [
+   "In Claude, open Customize → Connectors and add a custom connector.",
+   "Enter the MCP URL above; sign-in method: No sign-in.",
+   "Add it, then turn it on in a chat with +."
+  ],
+  "claudeNote": "In an organisation, an owner adds the connector first; members then connect it. Availability depends on your Claude plan.",
+  "open": "Open {n}",
+  "guide": "Official guide",
+  "connectors": "Connectors",
+  "promptsTitle": "Tutor prompts",
+  "promptsLead": "Copy a prompt into a chat in which the OpenKubes Academy connector is active. Each prompt tells the assistant to use only the curriculum tools and to stop if they are not connected.",
+  "privacy": "The AI service you choose processes your conversation under its own terms. The trainer stores nothing about it; the MCP server keeps no request content.",
+  "guard": "Use only the tools of the OpenKubes Academy MCP server (read-only) and lang=en. If these tools are not available in this chat, say so and stop: do not answer from memory, and never invent curriculum content, commands, flags or CLI mappings.",
+  "prompts": [
+   {
+    "title": "Work through a lesson",
+    "text": "Be my OpenKubes operator tutor. Load lesson 0.1 with get_lesson and teach it in short steps. Keep maturity callouts such as [!experimental] or [!planned] and explain what they mean. After each step, ask me one question before you continue."
+   },
+   {
+    "title": "Quiz me on a chapter",
+    "text": "Quiz me on chapter 1 with get_quiz. Ask one question at a time with its options. Wait for my answer, then tell me whether it was right and give the explanation from the curriculum. At the end, show my score."
+   },
+   {
+    "title": "Play an operator scenario",
+    "text": "Run scenario s01 with get_scenario as a role play. Describe the situation, give me the options and let me decide. Only then reveal the correct option and the explanation from the curriculum."
+   },
+   {
+    "title": "Explain an action contract",
+    "text": "Explain the action contract mgmt-init with get_action_contract: prerequisites, outcome, invariants and validation. Show only commands that the contract lists as verified mappings, exactly as written, and say clearly where no mapping exists."
+   },
+   {
+    "title": "What really exists?",
+    "text": "Using get_maturity, tell me the maturity level of the OpenKubes BYOH CLI commands and of workload upgrade, with the note and the source ids from the curriculum. Then explain what this means for what I can practise today."
+   }
+  ]
+ }
 }

@@ -69,8 +69,11 @@ answers against the versioned `dist/` files successful. Recorded as reported by 
 detailed record is GPT's.
 
 **ChatGPT plugin 1.0.1:** installed successfully with the official OpenKubes logo; plugin identity and MCP
-endpoint unchanged; logo confirmed in the user interface. This was a cosmetic update. **A new MCP call after
-this update is still pending.**
+endpoint unchanged; logo confirmed in the user interface. This was a cosmetic update.
+
+**Post-update MCP smoke test (plugin 1.0.1, GPT, 2026-12-12):** `get_curriculum_info` called successfully through
+the native ChatGPT MCP connection after the update: curriculum version 0.2.1, content counts and both bundle
+checksums (`8c628a16…a76f36dd`, `fff348c2…59455186e`) unchanged.
 
 ## Claude native MCP qualification (Claude, 2026-12-12)
 
@@ -117,7 +120,9 @@ the automated tests.
 
 `https://mcp.openkubes.org/mcp` on the permanent OpenKubes BYOH workload cluster at Scaleway: the same core
 through the Node adapter (`mcp/src/node`) as an OCI image, DNS in Route 53, rate limit at the ingress; not on the
-management Kind cluster. Then: move the ChatGPT and Claude connectors to the new URL, update the privacy notice,
+management Kind cluster. Then: change `mcp.endpoint` in `editions/web/config.json` (shown in the trainer's AI Tutor
+view since Web Edition 0.5.0) and release the Web Edition, move the existing ChatGPT and Claude connectors (internal
+and any external ones) to the new URL, update the privacy notice,
 and retire the workers.dev Worker (disable its route or delete it, set `MCP_WORKER_DEPLOY_ENABLED` to `false`).
 Separate, approved work package.
 
