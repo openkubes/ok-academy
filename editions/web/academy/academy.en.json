@@ -686,7 +686,7 @@
   {
    "n": 2,
    "id": "ch2",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Installation & chain of trust",
    "objectives": [
     {
@@ -769,7 +769,7 @@
   {
    "n": 3,
    "id": "ch3",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Workspace & configuration",
    "objectives": [
     {
@@ -848,7 +848,7 @@
   {
    "n": 4,
    "id": "ch4",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Preparing hosts (BYOH)",
    "objectives": [
     {
@@ -929,7 +929,7 @@
   {
    "n": 5,
    "id": "ch5",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Creating clusters",
    "objectives": [
     {
@@ -1012,7 +1012,7 @@
   {
    "n": 6,
    "id": "ch6",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Operations & evidence",
    "objectives": [
     {
@@ -1085,7 +1085,7 @@
   {
    "n": 7,
    "id": "ch7",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Day-2 operations",
    "objectives": [
     {
@@ -1163,7 +1163,7 @@
   {
    "n": 8,
    "id": "ch8",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Failures & recovery",
    "objectives": [
     {
@@ -1246,7 +1246,7 @@
   {
    "n": 9,
    "id": "ch9",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Teardown & clean state",
    "objectives": [
     {
@@ -1352,7 +1352,7 @@
     "id": "c04",
     "chapter": 0,
     "front": "How is the BYOH lifecycle operated today?",
-    "back": "Through Make in OKLab. Operation through the ok CLI is being integrated and qualified (experimental)."
+    "back": "Through the ok CLI v1.2.0 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains available underneath."
    },
    {
     "id": "c05",
@@ -1578,31 +1578,6 @@
     ],
     "answer": "b",
     "explanation": "With BYOH the team brings existing Ubuntu hosts. Creating the hosts is a separate step outside OpenKubes."
-   },
-   {
-    "id": "q02",
-    "chapter": 0,
-    "question": "Which maturity level best describes operating BYOH through ok init → ok up?",
-    "options": [
-     {
-      "id": "a",
-      "text": "Qualified"
-     },
-     {
-      "id": "b",
-      "text": "Implemented"
-     },
-     {
-      "id": "c",
-      "text": "Experimental"
-     },
-     {
-      "id": "d",
-      "text": "Planned"
-     }
-    ],
-    "answer": "c",
-    "explanation": "The BYOH integration of the ok CLI is implemented and in qualification, so it is experimental. Today BYOH is operated through Make in OKLab."
    },
    {
     "id": "q03",
@@ -2153,6 +2128,31 @@
     ],
     "answer": "b",
     "explanation": "Workload and management destroy never remove hosts or infrastructure. Cleaned hosts can be reused; removing the infrastructure is decided and done by its owner."
+   },
+   {
+    "id": "q25",
+    "chapter": 0,
+    "question": "Which maturity level does this trainer give operating BYOH through ok init → ok up in OK CLI v1.2.0?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Qualified"
+     },
+     {
+      "id": "b",
+      "text": "Implemented"
+     },
+     {
+      "id": "c",
+      "text": "Experimental"
+     },
+     {
+      "id": "d",
+      "text": "Planned"
+     }
+    ],
+    "answer": "b",
+    "explanation": "The commands are published in v1.2.0 and mapped. The release notes report a live qualification for one topology, but the trainer does not yet record the release as qualified."
    }
   ],
   "scenarios": [
@@ -2160,7 +2160,7 @@
     "id": "s01",
     "chapter": 0,
     "title": "STOP during upgrade",
-    "situation": "You start a workload upgrade on a workload bound to a standalone management workspace. The output ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”",
+    "situation": "You start a workload upgrade on a workload whose host tooling lacks direct API verification. The output ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”",
     "options": [
      {
       "id": "a",
@@ -2324,7 +2324,7 @@
      },
      {
       "id": "b",
-      "text": "Make clear that no CLI commands are defined for Day-2 yet; label the flow as planned"
+      "text": "Make clear that the CLI defines no scale command; label adding workers as not available"
      },
      {
       "id": "c",

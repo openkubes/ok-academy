@@ -265,7 +265,7 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 
 *Quellen: ok241-plan, ga-blocker-s1, ga-blocker-b1*
 
-## Kapitel 2: Installation & Vertrauenskette
+## Kapitel 2: Installation & Vertrauenskette (Platzhalter)
 
 **Lernziele:**
 
@@ -294,7 +294,7 @@ Sie brauchen macOS ARM64 oder Linux AMD64/ARM64 mit OpenSSH und `jq` im `PATH`.
 
 *Quellen: ok-cli-v1.2.0, ok-homebrew-tap-ok-1.2.0*
 
-## Kapitel 3: Workspace & Konfiguration
+## Kapitel 3: Workspace & Konfiguration (Platzhalter)
 
 **Lernziele:**
 
@@ -323,7 +323,7 @@ Geben Sie die Hosts und Fingerprints aus Lektion 4.1 ein. Wird `ok init` unterbr
 
 *Quellen: ok-cli-v1.2.0*
 
-## Kapitel 4: Hosts vorbereiten (BYOH)
+## Kapitel 4: Hosts vorbereiten (BYOH) (Platzhalter)
 
 **Lernziele:**
 
@@ -352,7 +352,7 @@ Verwenden Sie eine frühere Management-VM erneut, prüfen Sie zuerst, dass ihre 
 
 *Quellen: ok-cli-v1.2.0*
 
-## Kapitel 5: Cluster erstellen
+## Kapitel 5: Cluster erstellen (Platzhalter)
 
 **Lernziele:**
 
@@ -379,7 +379,7 @@ Hinter dem Plan baut die Engine das Management auf, reserviert und nimmt die Hos
 
 *Quellen: ok-cli-v1.2.0*
 
-## Kapitel 6: Betrieb & Nachweise
+## Kapitel 6: Betrieb & Nachweise (Platzhalter)
 
 **Lernziele:**
 
@@ -404,7 +404,7 @@ Verwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugan
 
 *Quellen: ok-cli-v1.2.0*
 
-## Kapitel 7: Day-2-Betrieb
+## Kapitel 7: Day-2-Betrieb (Platzhalter)
 
 **Lernziele:**
 
@@ -429,7 +429,7 @@ Beginnen Sie immer mit `check`. Prüfen Sie dann den einen gebundenen Plan von `
 
 *Quellen: ok-cli-v1.2.0, ga-blocker-b1*
 
-## Kapitel 8: Störungen & Wiederherstellung
+## Kapitel 8: Störungen & Wiederherstellung (Platzhalter)
 
 **Lernziele:**
 
@@ -456,7 +456,7 @@ Ein STOP ist kein Absturz. OpenKubes hat einen Zustand gefunden, den es nicht al
 
 *Quellen: ok-cli-v1.2.0*
 
-## Kapitel 9: Rückbau & Clean State
+## Kapitel 9: Rückbau & Clean State (Platzhalter)
 
 **Lernziele:**
 
@@ -491,7 +491,7 @@ Warten Sie vor dem nächsten Schritt auf die Erfolgsmeldung des Abbaus. Der Abba
 - **c01** (Kap. 0) Wie lautet die Produktvision von OpenKubes? → Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.
 - **c02** (Kap. 0) Welche zwei Infrastrukturmodelle kennt OpenKubes derzeit? → Bring Your Own Host (BYOH) und Talos/KubeVirt Same-Plane.
 - **c03** (Kap. 0) Wer legt bei BYOH die Hosts an? → Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
-- **c04** (Kap. 0) Wie wird der BYOH-Lebenszyklus heute bedient? → Über Make in OKLab. Die Bedienung über die ok-CLI wird integriert und qualifiziert (experimentell).
+- **c04** (Kap. 0) Wie wird der BYOH-Lebenszyklus heute bedient? → Über die ok-CLI v1.2.0 (ok init → ok up) mit OKLab als Engine. Die Make-Schnittstelle von OKLab bleibt darunter verfügbar.
 - **c05** (Kap. 0) Welche zwei Schritte sind dem Administrator vorbehalten? → commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln).
 - **c06** (Kap. 0) Die vier Reifegrade im Trainer? → Qualifiziert, Implementiert, Experimentell, Geplant.
 - **c07** (Kap. 0) Woran werden praktische Labs gebunden? → Nur an qualifizierte OpenKubes-Releases.
@@ -536,15 +536,6 @@ Warten Sie vor dem nächsten Schritt auf die Erfolgsmeldung des Abbaus. Der Abba
 - (d) Der Management-Cluster läuft auf einem Workload-Host
 
 Antwort: (b). Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen der Hosts ist ein eigener Schritt außerhalb von OpenKubes.
-
-**q02** (Kap. 0) Welcher Reifegrad beschreibt die BYOH-Bedienung über ok init → ok up am besten?
-
-- (a) Qualifiziert
-- (b) Implementiert
-- (c) Experimentell
-- (d) Geplant
-
-Antwort: (c). Die BYOH-Integration der ok-CLI ist implementiert und in Qualifizierung, also experimentell. Heute läuft BYOH über Make in OKLab.
 
 **q03** (Kap. 0) Welcher Schritt gehört zum Administrator?
 
@@ -744,9 +735,18 @@ Antwort: (b). Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fra
 
 Antwort: (b). Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
 
+**q25** (Kap. 0) Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.0?
+
+- (a) Qualifiziert
+- (b) Implementiert
+- (c) Experimentell
+- (d) Geplant
+
+Antwort: (b). Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
+
 ## Szenarien
 
-**s01 – STOP beim Upgrade** (Kap. 0) Sie starten ein Workload Upgrade in einem Workload, der an einen eigenständigen Management-Workspace gebunden ist. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“
+**s01 – STOP beim Upgrade** (Kap. 0) Sie starten ein Workload Upgrade in einem Workload, dessen Host-Werkzeuge keine direkte API-Prüfung haben. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“
 
 - (a) Den Upgrade-Befehl mit anderen Parametern erneut versuchen
 - (b) Das Ergebnis als korrekt akzeptieren, Status lesend prüfen und das Upgrade bis zur Lösung des Blockers nicht durchführen
@@ -803,7 +803,7 @@ Sichere Reaktion: (b). Infrastructure Decoupling: Stilllegung von Kubernetes und
 **s07 – Neue Funktion in der Präsentation** (Kap. 0) Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.
 
 - (a) Den Befehl so zeigen, er kommt ja bestimmt
-- (b) Klarstellen, dass für Day-2 noch keine CLI-Befehle definiert sind; den Ablauf als geplant kennzeichnen
+- (b) Klarstellen, dass die CLI keinen Scale-Befehl definiert; das Hinzufügen von Workern als nicht verfügbar kennzeichnen
 - (c) Den Make-Befehl als CLI-Befehl umbenennen
 - (d) Die Folie ohne Hinweis verwenden
 

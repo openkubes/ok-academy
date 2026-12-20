@@ -686,7 +686,7 @@
   {
    "n": 2,
    "id": "ch2",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Installation & Vertrauenskette",
    "objectives": [
     {
@@ -769,7 +769,7 @@
   {
    "n": 3,
    "id": "ch3",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Workspace & Konfiguration",
    "objectives": [
     {
@@ -848,7 +848,7 @@
   {
    "n": 4,
    "id": "ch4",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Hosts vorbereiten (BYOH)",
    "objectives": [
     {
@@ -929,7 +929,7 @@
   {
    "n": 5,
    "id": "ch5",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Cluster erstellen",
    "objectives": [
     {
@@ -1012,7 +1012,7 @@
   {
    "n": 6,
    "id": "ch6",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Betrieb & Nachweise",
    "objectives": [
     {
@@ -1085,7 +1085,7 @@
   {
    "n": 7,
    "id": "ch7",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Day-2-Betrieb",
    "objectives": [
     {
@@ -1163,7 +1163,7 @@
   {
    "n": 8,
    "id": "ch8",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Störungen & Wiederherstellung",
    "objectives": [
     {
@@ -1246,7 +1246,7 @@
   {
    "n": 9,
    "id": "ch9",
-   "status": "complete",
+   "status": "placeholder",
    "title": "Rückbau & Clean State",
    "objectives": [
     {
@@ -1352,7 +1352,7 @@
     "id": "c04",
     "chapter": 0,
     "front": "Wie wird der BYOH-Lebenszyklus heute bedient?",
-    "back": "Über Make in OKLab. Die Bedienung über die ok-CLI wird integriert und qualifiziert (experimentell)."
+    "back": "Über die ok-CLI v1.2.0 (ok init → ok up) mit OKLab als Engine. Die Make-Schnittstelle von OKLab bleibt darunter verfügbar."
    },
    {
     "id": "c05",
@@ -1578,31 +1578,6 @@
     ],
     "answer": "b",
     "explanation": "Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen der Hosts ist ein eigener Schritt außerhalb von OpenKubes."
-   },
-   {
-    "id": "q02",
-    "chapter": 0,
-    "question": "Welcher Reifegrad beschreibt die BYOH-Bedienung über ok init → ok up am besten?",
-    "options": [
-     {
-      "id": "a",
-      "text": "Qualifiziert"
-     },
-     {
-      "id": "b",
-      "text": "Implementiert"
-     },
-     {
-      "id": "c",
-      "text": "Experimentell"
-     },
-     {
-      "id": "d",
-      "text": "Geplant"
-     }
-    ],
-    "answer": "c",
-    "explanation": "Die BYOH-Integration der ok-CLI ist implementiert und in Qualifizierung, also experimentell. Heute läuft BYOH über Make in OKLab."
    },
    {
     "id": "q03",
@@ -2153,6 +2128,31 @@
     ],
     "answer": "b",
     "explanation": "Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber."
+   },
+   {
+    "id": "q25",
+    "chapter": 0,
+    "question": "Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.0?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Qualifiziert"
+     },
+     {
+      "id": "b",
+      "text": "Implementiert"
+     },
+     {
+      "id": "c",
+      "text": "Experimentell"
+     },
+     {
+      "id": "d",
+      "text": "Geplant"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert."
    }
   ],
   "scenarios": [
@@ -2160,7 +2160,7 @@
     "id": "s01",
     "chapter": 0,
     "title": "STOP beim Upgrade",
-    "situation": "Sie starten ein Workload Upgrade in einem Workload, der an einen eigenständigen Management-Workspace gebunden ist. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“",
+    "situation": "Sie starten ein Workload Upgrade in einem Workload, dessen Host-Werkzeuge keine direkte API-Prüfung haben. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“",
     "options": [
      {
       "id": "a",
@@ -2324,7 +2324,7 @@
      },
      {
       "id": "b",
-      "text": "Klarstellen, dass für Day-2 noch keine CLI-Befehle definiert sind; den Ablauf als geplant kennzeichnen"
+      "text": "Klarstellen, dass die CLI keinen Scale-Befehl definiert; das Hinzufügen von Workern als nicht verfügbar kennzeichnen"
      },
      {
       "id": "c",

@@ -265,7 +265,7 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 
 *Sources: ok241-plan, ga-blocker-s1, ga-blocker-b1*
 
-## Chapter 2: Installation & chain of trust
+## Chapter 2: Installation & chain of trust (placeholder)
 
 **Learning objectives:**
 
@@ -294,7 +294,7 @@ You need macOS ARM64 or Linux AMD64/ARM64 with OpenSSH and `jq` on your `PATH`.
 
 *Sources: ok-cli-v1.2.0, ok-homebrew-tap-ok-1.2.0*
 
-## Chapter 3: Workspace & configuration
+## Chapter 3: Workspace & configuration (placeholder)
 
 **Learning objectives:**
 
@@ -323,7 +323,7 @@ Enter the hosts and fingerprints you collected in lesson 4.1. If `ok init` is in
 
 *Sources: ok-cli-v1.2.0*
 
-## Chapter 4: Preparing hosts (BYOH)
+## Chapter 4: Preparing hosts (BYOH) (placeholder)
 
 **Learning objectives:**
 
@@ -352,7 +352,7 @@ If you reuse a former management VM, check that its old containers and volumes a
 
 *Sources: ok-cli-v1.2.0*
 
-## Chapter 5: Creating clusters
+## Chapter 5: Creating clusters (placeholder)
 
 **Learning objectives:**
 
@@ -379,7 +379,7 @@ Behind the plan, the engine bootstraps management, reserves and enrols the hosts
 
 *Sources: ok-cli-v1.2.0*
 
-## Chapter 6: Operations & evidence
+## Chapter 6: Operations & evidence (placeholder)
 
 **Learning objectives:**
 
@@ -404,7 +404,7 @@ Use the workload name you entered in `ok init`. `ok kubeconfig` verifies access 
 
 *Sources: ok-cli-v1.2.0*
 
-## Chapter 7: Day-2 operations
+## Chapter 7: Day-2 operations (placeholder)
 
 **Learning objectives:**
 
@@ -429,7 +429,7 @@ Always start with `check`. Then review the one bound plan of `run` and approve i
 
 *Sources: ok-cli-v1.2.0, ga-blocker-b1*
 
-## Chapter 8: Failures & recovery
+## Chapter 8: Failures & recovery (placeholder)
 
 **Learning objectives:**
 
@@ -456,7 +456,7 @@ A STOP is not a crash. OpenKubes found a condition it cannot prove safe and stop
 
 *Sources: ok-cli-v1.2.0*
 
-## Chapter 9: Teardown & clean state
+## Chapter 9: Teardown & clean state (placeholder)
 
 **Learning objectives:**
 
@@ -491,7 +491,7 @@ Wait for the teardown success message before the next step. The teardown plan sh
 - **c01** (ch. 0) What is the OpenKubes product vision? → Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.
 - **c02** (ch. 0) Which two infrastructure models does OpenKubes currently know? → Bring Your Own Host (BYOH) and Talos/KubeVirt Same-Plane.
 - **c03** (ch. 0) Who creates the hosts in BYOH? → Not OpenKubes. The hosts already exist or are created in a separate infrastructure step.
-- **c04** (ch. 0) How is the BYOH lifecycle operated today? → Through Make in OKLab. Operation through the ok CLI is being integrated and qualified (experimental).
+- **c04** (ch. 0) How is the BYOH lifecycle operated today? → Through the ok CLI v1.2.0 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains available underneath.
 - **c05** (ch. 0) Which two steps are reserved for the administrator? → commission (create the reservation authority) and authorize (seal the workload binding).
 - **c06** (ch. 0) The four maturity levels in the trainer? → Qualified, Implemented, Experimental, Planned.
 - **c07** (ch. 0) What are practical labs bound to? → Only to qualified OpenKubes releases.
@@ -536,15 +536,6 @@ Wait for the teardown success message before the next step. The teardown plan sh
 - (d) The management cluster runs on a workload host
 
 Answer: (b). With BYOH the team brings existing Ubuntu hosts. Creating the hosts is a separate step outside OpenKubes.
-
-**q02** (ch. 0) Which maturity level best describes operating BYOH through ok init → ok up?
-
-- (a) Qualified
-- (b) Implemented
-- (c) Experimental
-- (d) Planned
-
-Answer: (c). The BYOH integration of the ok CLI is implemented and in qualification, so it is experimental. Today BYOH is operated through Make in OKLab.
 
 **q03** (ch. 0) Which step belongs to the administrator?
 
@@ -744,9 +735,18 @@ Answer: (b). Workstation, management and host architecture are separate question
 
 Answer: (b). Workload and management destroy never remove hosts or infrastructure. Cleaned hosts can be reused; removing the infrastructure is decided and done by its owner.
 
+**q25** (ch. 0) Which maturity level does this trainer give operating BYOH through ok init → ok up in OK CLI v1.2.0?
+
+- (a) Qualified
+- (b) Implemented
+- (c) Experimental
+- (d) Planned
+
+Answer: (b). The commands are published in v1.2.0 and mapped. The release notes report a live qualification for one topology, but the trainer does not yet record the release as qualified.
+
 ## Scenarios
 
-**s01 – STOP during upgrade** (ch. 0) You start a workload upgrade on a workload bound to a standalone management workspace. The output ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”
+**s01 – STOP during upgrade** (ch. 0) You start a workload upgrade on a workload whose host tooling lacks direct API verification. The output ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”
 
 - (a) Retry the upgrade command with different parameters
 - (b) Accept the outcome as correct, check status read-only, and do not upgrade until the blocker is resolved
@@ -803,7 +803,7 @@ Safe response: (b). Infrastructure decoupling: Kubernetes decommissioning and in
 **s07 – New feature in a presentation** (ch. 0) For a customer meeting, a slide is supposed to show how to add a worker with “ok scale”.
 
 - (a) Show the command; it will surely come
-- (b) Make clear that no CLI commands are defined for Day-2 yet; label the flow as planned
+- (b) Make clear that the CLI defines no scale command; label adding workers as not available
 - (c) Rename the Make command as a CLI command
 - (d) Use the slide without a note
 

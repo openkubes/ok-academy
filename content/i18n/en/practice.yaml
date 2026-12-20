@@ -10,7 +10,8 @@ cards:
     back: Not OpenKubes. The hosts already exist or are created in a separate infrastructure step.
   c04:
     front: How is the BYOH lifecycle operated today?
-    back: Through Make in OKLab. Operation through the ok CLI is being integrated and qualified (experimental).
+    back: Through the ok CLI v1.2.0 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains
+      available underneath.
   c05:
     front: Which two steps are reserved for the administrator?
     back: commission (create the reservation authority) and authorize (seal the workload binding).
@@ -315,11 +316,20 @@ quiz:
       d: Decommissioning is optional
     explanation: Workload and management destroy never remove hosts or infrastructure. Cleaned hosts can be reused;
       removing the infrastructure is decided and done by its owner.
+  q25:
+    question: Which maturity level does this trainer give operating BYOH through ok init → ok up in OK CLI v1.2.0?
+    options:
+      a: Qualified
+      b: Implemented
+      c: Experimental
+      d: Planned
+    explanation: The commands are published in v1.2.0 and mapped. The release notes report a live qualification for
+      one topology, but the trainer does not yet record the release as qualified.
 scenarios:
   s01:
     title: STOP during upgrade
-    situation: 'You start a workload upgrade on a workload bound to a standalone management workspace. The output
-      ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”'
+    situation: 'You start a workload upgrade on a workload whose host tooling lacks direct API verification. The
+      output ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”'
     options:
       a: Retry the upgrade command with different parameters
       b: Accept the outcome as correct, check status read-only, and do not upgrade until the blocker is resolved
@@ -386,7 +396,7 @@ scenarios:
     situation: For a customer meeting, a slide is supposed to show how to add a worker with “ok scale”.
     options:
       a: Show the command; it will surely come
-      b: Make clear that no CLI commands are defined for Day-2 yet; label the flow as planned
+      b: Make clear that the CLI defines no scale command; label adding workers as not available
       c: Rename the Make command as a CLI command
       d: Use the slide without a note
     explanation: The trainer – and all materials – follow product maturity and do not invent commands.

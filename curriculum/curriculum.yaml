@@ -125,7 +125,7 @@ chapters:
     - ga-blocker-b1
 - n: 2
   id: ch2
-  status: complete
+  status: placeholder
   objectives:
   - ch2.o1
   - ch2.o2
@@ -143,7 +143,7 @@ chapters:
     - ok-homebrew-tap-ok-1.2.0
 - n: 3
   id: ch3
-  status: complete
+  status: placeholder
   objectives:
   - ch3.o1
   - ch3.o2
@@ -159,7 +159,7 @@ chapters:
     - ok-cli-v1.2.0
 - n: 4
   id: ch4
-  status: complete
+  status: placeholder
   objectives:
   - ch4.o1
   - ch4.o2
@@ -176,7 +176,7 @@ chapters:
     - ok-cli-v1.2.0
 - n: 5
   id: ch5
-  status: complete
+  status: placeholder
   objectives:
   - ch5.o1
   - ch5.o2
@@ -194,7 +194,7 @@ chapters:
     - ok-cli-v1.2.0
 - n: 6
   id: ch6
-  status: complete
+  status: placeholder
   objectives:
   - ch6.o1
   - ch6.o2
@@ -211,7 +211,7 @@ chapters:
     - ok-cli-v1.2.0
 - n: 7
   id: ch7
-  status: complete
+  status: placeholder
   objectives:
   - ch7.o1
   - ch7.o2
@@ -230,7 +230,7 @@ chapters:
     - ga-blocker-b1
 - n: 8
   id: ch8
-  status: complete
+  status: placeholder
   objectives:
   - ch8.o1
   - ch8.o2
@@ -248,7 +248,7 @@ chapters:
     - ok-cli-v1.2.0
 - n: 9
   id: ch9
-  status: complete
+  status: placeholder
   objectives:
   - ch9.o1
   - ch9.o2

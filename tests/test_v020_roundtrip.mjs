@@ -23,11 +23,15 @@ const RECORD = process.argv.includes('--record');
 const sha = v => crypto.createHash('sha256').update(JSON.stringify(canon(v))).digest('hex');
 const diffFields = (a, b) => (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a))
   ? [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => !same(a[k], b[k])).sort() : ['value'];
-let ok = 0, changed = 0, added = 0, fail = 0, LANG = '';
-const usedChanged = new Set(), usedAdded = new Set();
+let ok = 0, changed = 0, added = 0, retired = 0, fail = 0, LANG = '';
+const usedChanged = new Set(), usedAdded = new Set(), usedRetired = new Set();
 const rec = { changed: {}, added: {} };
 function item(key, now, before) {
-  if (now === undefined) { fail++; console.error('LOST', key); return; }
+  if (now === undefined) {
+    // A retired item is withheld on purpose (its id stays reserved; learner progress keeps it).
+    if (allow.retired?.[key]) { retired++; usedRetired.add(key); return; }
+    fail++; console.error('LOST', key); return;
+  }
   if (same(now, before)) { ok++; return; }
   const fields = diffFields(now, before), e = allow.changed[key];
   if (RECORD) { const r = rec.changed[key] ||= { finding: e?.finding || 'UNSET', fields: [], sha256: {} };
@@ -120,5 +124,6 @@ if (RECORD) {
 }
 for (const k of Object.keys(allow.changed)) if (!usedChanged.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not changed)', k); }
 for (const k of Object.keys(allow.added)) if (!usedAdded.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not added)', k); }
-console.log(`no content loss vs v0.2.0: ${ok} unchanged, ${changed} documented changes, ${added} documented additions, ${fail} failures (en+de)`);
+for (const k of Object.keys(allow.retired || {})) if (!usedRetired.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not retired)', k); }
+console.log(`no content loss vs v0.2.0: ${ok} unchanged, ${changed} documented changes, ${added} documented additions, ${retired} documented retirements, ${fail} failures (en+de)`);
 process.exit(fail ? 1 : 0);

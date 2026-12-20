@@ -289,13 +289,13 @@
    }
   },
   "card.c04": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "b"
    ],
    "sha256": {
-    "en": "5b16a6252946c6e6d6ac8cd611b4f35305a40cabf9f78ba697dd97b5bf5b57fd",
-    "de": "779c41518c0ca0b36dd401046bac78597d867f6ebe32bfdf92fbd89cf0a5e1d5"
+    "en": "8668f16ea9ca1ba76be3294058d0eaa336b5847a6e80eb7253660a183c1093f6",
+    "de": "4ee1b29bd730e048282d8d1ff87fa29e9f03525ce287cc9b3eacb48713f23b10"
    }
   },
   "card.c08": {
@@ -518,17 +518,6 @@
     "de": "517ae8f6d3b51893a267dc5d881a6ead3726e7042b4333119be94fbcb3dab1e7"
    }
   },
-  "quiz.q02": {
-   "finding": "F-04",
-   "fields": [
-    "a",
-    "e"
-   ],
-   "sha256": {
-    "en": "0da6d1e9452f66110f77a3516ce3b5349da9d47738ffb099f2b506ac61519a2b",
-    "de": "b6d0cadc293090854c3dd6c374e1b8dda00859f9dd2ad58af1085e6461237c79"
-   }
-  },
   "quiz.q04": {
    "finding": "CLI-1.2.0",
    "fields": [
@@ -605,13 +594,14 @@
    }
   },
   "scenario.s01": {
-   "finding": "F-01",
+   "finding": "F-01, CLI-1.2.0",
    "fields": [
-    "e"
+    "e",
+    "sit"
    ],
    "sha256": {
-    "en": "c4fce58b5ffeef8be7861c0dc2bbb7af6db0349079b4f95c5b6c91d705c6895c",
-    "de": "130f3d63224d321c09cc1850e1e93f3c798ff4125ba562ed000ab37a414b18b9"
+    "en": "4663e6356dec34d7e1e50209eb9c0b5274a02b4a86281d2c5061d2f57a5d2ea0",
+    "de": "e300b6daa6adb47b1e03de70ff0b80842dccd654c0e1a696c50d8ba8f685e690"
    }
   },
   "scenario.s06": {
@@ -623,6 +613,16 @@
    "sha256": {
     "en": "0e26ae1efa7590ac62fe178ff846680b77281676f3d7e8f3c56993e445de1032",
     "de": "72af78bcbf04a28057eb91301e28a789b1173a99513573a9a4135e3a86d87e73"
+   }
+  },
+  "scenario.s07": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "o"
+   ],
+   "sha256": {
+    "en": "887379899c895e171729754bb2cc8f5477879fdaa997323257c191358cccb571",
+    "de": "14d93fe6a440ec5db8cd78340e448c51bbff4351430e75e251c4666daa0165ca"
    }
   },
   "scenario.s08": {
@@ -714,6 +714,16 @@
     "en": "d6ceace251d369ba0b4eb2c14188e86a8c4dc9ca42ec98a05d80360faca66b54",
     "de": "74acad60940477bd48456e2f83f32aa48ee251184990a0c03615f40226bd0809"
    }
+  },
+  "quiz.q25": {
+   "finding": "CLI-1.2.0",
+   "sha256": {
+    "en": "c0a3a3e065f3eb7ef6eca26817a6e3a54ee507be500da78d4f4e10dae1c8e685",
+    "de": "5ab0b6679c5b94a86ddfedeb797e7b103e1118be2ef46f3b09a3d9335b818349"
+   }
   }
+ },
+ "retired": {
+  "quiz.q02": "CLI-1.2.0: the correct answer changed from Experimental to Implemented; replaced by q25. The id stays reserved and learner progress keeps it."
  }
 }
