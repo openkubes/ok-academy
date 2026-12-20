@@ -95,7 +95,7 @@ cards:
     back: Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
   c31:
     front: Wie steht es um den Universal Installer?
-    back: 'Experimentell: PoC abgeschlossen, produktiver Vertrauensanker leer, kein veröffentlichtes Release.'
+    back: 'Implementiert: veröffentlicht mit OK CLI v1.2.0. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.'
   c32:
     front: Was bedeutet Infrastructure Decoupling?
     back: Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
@@ -146,10 +146,11 @@ quiz:
       d: make lifecycle-status
     explanation: commission und authorize sind Administrator-Schritte mit eigener Bestätigung.
   q04:
-    question: Warum enthält v0.1 keine Live-Labs?
+    question: Warum enthält diese Version keine Live-Labs?
     options:
       a: Weil der Trainer nur im Browser läuft
-      b: Weil Labs nur an qualifizierte Releases gebunden werden und noch kein BYOH-Release qualifiziert ist
+      b: Weil Labs nur an Releases gebunden werden, die der Trainer als qualifiziert führt, und noch keines so geführt
+        wird
       c: Weil Multipass auf dem Mac nicht läuft
       d: Weil die Sandbox zu teuer ist
     explanation: Der Trainer folgt der Produktreife. Praktische Labs kommen erst mit einem qualifizierten Release.
@@ -272,11 +273,11 @@ quiz:
     question: Welche Aussage zum Universal Installer stimmt heute?
     options:
       a: Er ist qualifiziert und veröffentlicht
-      b: Der PoC ist abgeschlossen und die OKLab-Integration in Entwicklung; der produktive Vertrauensanker ist
-        noch leer
+      b: Er ist mit OK CLI v1.2.0 veröffentlicht und prüft die signierte Runtime per Digest; der Trainer führt ihn
+        noch nicht als qualifiziert
       c: Er ist nur geplant
       d: Er ersetzt OKLab vollständig
-    explanation: 'Experimentell: PoC abgeschlossen, kein veröffentlichtes Release.'
+    explanation: 'Implementiert: mit v1.2.0 veröffentlicht; die Qualifizierung wird getrennt geführt.'
   q20:
     question: Was gehört zu Git Provenance?
     options:

@@ -100,7 +100,7 @@ describe('Workers runtime: protocol and transport', () => {
     assert.equal((await fetch(`${base}/mcp`)).status, 405);
     assert.equal((await fetch(`${base}/mcp`, { method: 'DELETE' })).status, 405);
     assert.equal((await fetch(`${base}/x`)).status, 404);
-    assert.deepEqual(await (await fetch(`${base}/healthz`)).json(), { status: 'ok', server: 'openkubes-academy', curriculum: '0.2.1' });
+    assert.deepEqual(await (await fetch(`${base}/healthz`)).json(), { status: 'ok', server: 'openkubes-academy', curriculum: '0.3.0' });
   });
   test('request limit: one byte over 64 KiB is 413, at the limit is accepted', async () => {
     const make = (n: number) => { const s = JSON.stringify({ jsonrpc: '2.0', id: 9, method: 'ping', params: { p: '' } }); return s.replace('"p":""', `"p":"${'x'.repeat(n - s.length)}"`); };
@@ -158,7 +158,7 @@ describe('public smoke test script (scripts/smoke.mjs)', () => {
     const lines: string[] = await smoke(base);
     assert.ok(lines.some(l => l.startsWith('initialize ok')));
     assert.ok(lines.some(l => l.startsWith('tools/list ok (9 read-only tools)')));
-    assert.ok(lines.some(l => l.includes('curriculum 0.2.1')));
+    assert.ok(lines.some(l => l.includes('curriculum 0.3.0')));
   });
   test('fails when the served curriculum is not the expected one', async () => {
     const other = { ...manifest, versions: { ...manifest.versions, curriculum: '9.9.9' } };

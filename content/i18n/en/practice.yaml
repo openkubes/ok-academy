@@ -94,7 +94,7 @@ cards:
     back: Working from a reviewed, tagged state; signed Git history; merges only after approval.
   c31:
     front: What is the status of the Universal Installer?
-    back: 'Experimental: PoC complete, production trust root empty, no published release.'
+    back: 'Implemented: published with OK CLI v1.2.0. ok init verifies the signed runtime by digest against the CLI''s trust root. Not yet recorded as qualified in this trainer.'
   c32:
     front: What does infrastructure decoupling mean?
     back: Infrastructure and the Kubernetes lifecycle are separate; BYOH assumes existing hosts.
@@ -148,7 +148,7 @@ quiz:
     question: Why does this version contain no live labs?
     options:
       a: Because the trainer only runs in the browser
-      b: Because labs are bound only to qualified releases and no BYOH release is qualified yet
+      b: Because labs are bound only to releases the trainer records as qualified, and none is recorded yet
       c: Because Multipass does not run on Macs
       d: Because the sandbox is too expensive
     explanation: The trainer follows product maturity. Practical labs come with a qualified release.
@@ -269,10 +269,11 @@ quiz:
     question: Which statement about the Universal Installer is true today?
     options:
       a: It is qualified and published
-      b: The PoC is complete and OKLab integration is in development; the production trust root is still empty
+      b: It is published with OK CLI v1.2.0 and verifies the signed runtime by digest; the trainer does not record it
+        as qualified yet
       c: It is only planned
       d: It fully replaces OKLab
-    explanation: 'Experimental: PoC complete, no published release.'
+    explanation: 'Implemented: published with v1.2.0; qualification is recorded separately.'
   q20:
     question: What belongs to Git provenance?
     options:

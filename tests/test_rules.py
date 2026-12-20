@@ -15,8 +15,9 @@ def add(path, text):
     return f
 
 CASES = {
-    'invented ok-cli command shown as executable': mutate('content/i18n/en/contracts.yaml', '    scale-out: not defined yet', '    scale-out: ok scale-out'),
-    'command mapping on a planned adapter': mutate('contracts/adapters/ok-cli.yaml', 'commands: {}', "commands:\n  mgmt-init: {command: ok init, interface: x, sources: [po-2026-12-11], verifiedRelease: null}"),
+    'invented ok-cli command shown as executable': mutate('content/i18n/en/contracts.yaml', '    scale-out: not part of the beginner CLI path', '    scale-out: ok scale-out'),
+    'command mappings on an experimental adapter': mutate('contracts/adapters/ok-cli.yaml', 'maturity: implemented', 'maturity: experimental'),
+    'ok-cli mapping bound to an unqualified release': mutate('contracts/adapters/ok-cli.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-cli-v1.2.0'),
     'mapping bound to an unqualified release': mutate('contracts/adapters/make-oklab.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-lab-a651bf3'),
     'missing German practice text': mutate('content/i18n/de/practice.yaml', '  c36:', '  c99:'),
     'missing lesson translation file': lambda r: (r / 'content/lessons/de/1.9-the-byoh-lifecycle-at-a-glance.md').unlink(),

@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (en)
 
-Curriculum 0.2.1 · As of 2026-12-12 · bundle format 1 · Content CC BY 4.0
+Curriculum 0.3.0 · As of 2026-12-20 · bundle format 1 · Content CC BY 4.0
 
 > Machine-readable source: academy.en.json. This file is a reading copy for AI tutors and people. Use commands only from the “Actions” section; the ok CLI has no command mappings yet.
 
@@ -11,7 +11,7 @@ Curriculum 0.2.1 · As of 2026-12-12 · bundle format 1 · Content CC BY 4.0
 - **Experimental** – Proof of concept or technical preview. Behaviour and usage may still change.
 - **Planned** – Direction decided or intended, but not built yet. The trainer describes only the goal here, not how to operate it.
 
-Practical labs are bound only to qualified OpenKubes releases. As of today, no BYOH release is qualified for GA, so this version contains no live labs.
+Practical labs are bound only to OpenKubes releases this trainer records as qualified. OK CLI v1.2.0 is published, and the CLI quickstart (chapters 2–9) follows it on your own hosts. The trainer does not yet record a release as qualified, so it hosts no live labs.
 
 ## Chapter 0: Orientation
 
@@ -51,7 +51,7 @@ Clusters are created as virtual machines (KubeVirt) running the Talos operating 
 
 The team brings existing Ubuntu hosts. A management cluster enrols these hosts and builds workload clusters from them. OpenKubes does not create the hosts itself – that is a separate step outside OpenKubes.
 
-> **Maturity: Implemented:** BYOH is implemented in OKLab and operated through Make. Qualification for GA is in progress (OK-241). Operating BYOH through `ok init` → `ok up` is implemented on top of OKLab as its engine and is being qualified (experimental); this curriculum does not map its commands yet.
+> **Maturity: Implemented:** BYOH is implemented in OKLab, which serves as the engine. Since OK CLI v1.2.0 you operate it with `ok init` → `ok up`. The release notes report live qualification for a workload with three control planes and one worker; this trainer does not record the release as qualified yet. Chapters 2–9 show the CLI path step by step.
 
 This trainer focuses on **BYOH**. Talos/KubeVirt will follow later as its own infrastructure profile.
 
@@ -166,7 +166,7 @@ A workload workspace does not take its connection data from the environment; it 
 - Tools such as kubectl and kustomize live in the workspace, pinned and verified; an arbitrary kubectl from PATH is not used.
 - A workspace cannot silently use another workspace's files.
 
-> **Maturity: Implemented:** Today: `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload. In qualification: `ok init` (not mapped yet).
+> **Maturity: Implemented:** With OK CLI v1.2.0, `ok init` creates the workspaces for you and keeps them per installation context (lesson 3.1). The underlying OKLab interface is `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload.
 
 *Sources: ok241-wp1, ok241-wp4, ok241-wp5*
 
@@ -219,7 +219,7 @@ A secure cluster is of little use if the tools and components it relies on could
 - The workspace's Python environment is built only from a lock file with hashes.
 - Components come from a release lock and are checked by bundle verifiers. A development source cache is meant for development only and is visibly flagged in status.
 
-> **Maturity: Experimental:** Universal Installer: the CLI is to fetch and verify a signed, versioned, multi-arch OCI release. The proof of concept is complete and OKLab already runs from the verified installer release contract in development; the production trust root is still empty and there is no published release yet.
+> **Maturity: Implemented:** Universal Installer: OK CLI v1.2.0 carries a trust root with a release signing key. `ok init` selects the exact signed runtime shipped with the CLI, verifies it by digest and reuses or fetches it. This trainer does not record the release as qualified yet.
 
 #### Git provenance
 
@@ -259,13 +259,13 @@ The flow has three parts: the management part, the administrator steps and the w
 - **Workload:** create workspace → prepare workload scope → reserve → enrol hosts → provision → register with Guard → protect → check status.
 - **Decommissioning:** tear down each workload in its workload workspace; only then, if needed, tear down management in the management workspace. `make destroy` means something different in each of the two workspaces.
 
-Every step has prerequisites, an expected outcome and safety invariants. You will find them in the **Actions** section, together with the concrete commands – Make today, the `ok` CLI later.
+Every step has prerequisites, an expected outcome and safety invariants. You will find them in the **Actions** section, together with the concrete commands for Make and for the `ok` CLI.
 
-> **Maturity: Experimental:** Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade is not yet available for standalone management workspaces (GA blocker B-1), and scale-in comes after GA.
+> **Maturity: Experimental:** Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade stops for workloads whose host tooling lacks direct API verification (GA blocker B-1; the protected `ok upgrade` of v1.2.0 covers the others), and scale-in comes after GA.
 
 *Sources: ok241-plan, ga-blocker-s1, ga-blocker-b1*
 
-## Chapter 2: Installation & chain of trust (placeholder)
+## Chapter 2: Installation & chain of trust
 
 **Learning objectives:**
 
@@ -273,7 +273,28 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Explain how the installer is obtained and verified
 - Check workstation prerequisites
 
-## Chapter 3: Workspace & configuration (placeholder)
+### 2.1 Quickstart 1: Install the OK CLI
+
+This quickstart takes you from an empty workstation to a running, verified Kubernetes cluster on your own hosts, and back to a clean state. You use one tool throughout: the `ok` CLI v1.2.0. Do the steps in this order: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, then 8.1, 7.1 and 9.1 when you need them.
+
+You need macOS ARM64 or Linux AMD64/ARM64 with OpenSSH and `jq` on your `PATH`.
+
+#### Do it: install with Homebrew
+
+- `brew tap openkubes/tap`
+- `brew trust openkubes/tap` (Homebrew 7 and later only)
+- `brew install openkubes/tap/ok`
+- `ok version`
+
+`ok version` must report v1.2.0. If an older `ok` comes first on your `PATH`, check the Homebrew copy with `"$(brew --prefix)/bin/ok" version`. Update later with `brew upgrade openkubes/tap/ok`. A CLI upgrade keeps the runtime that existing installations are bound to.
+
+> **Remember:** The formula installs the official v1.2.0 bundle pinned by SHA-256; the four pinned values match the release notes. The official installation guide also offers a stricter route: download the bundle, check its SHA-256 against a value you obtained independently, verify its build attestation with `gh attestation verify`, then run `sh ./install-ok.sh --archive "$ARCHIVE" --sha256 "$SHA256" --link`.
+
+> **Maturity: Implemented:** OK CLI v1.2.0 is a published release. The signed BYOH runtime is provided for macOS ARM64, Linux AMD64 and Linux ARM64.
+
+*Sources: ok-cli-v1.2.0, ok-homebrew-tap-ok-1.2.0*
+
+## Chapter 3: Workspace & configuration
 
 **Learning objectives:**
 
@@ -281,7 +302,28 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Write cluster.yaml, inventory.yaml and day0.yaml correctly
 - Recognise typical configuration errors from STOP messages
 
-## Chapter 4: Preparing hosts (BYOH) (placeholder)
+### 3.1 Quickstart 3: Configure with ok init
+
+`ok init` is a wizard. It asks for your hosts and the audit collector, saves the answers in an installation context and verifies the signed runtime that belongs to your CLI.
+
+#### Do it
+
+- `ok init` (on a Linux operator host that keeps the audit archive itself: `ok init --audit-local`)
+- `ok context`
+- `ok context paths`
+
+Enter the hosts and fingerprints you collected in lesson 4.1. If `ok init` is interrupted, run it again: it shows the saved answers, or continues with the confirmed configuration. `ok context` lists your contexts; `ok context paths` shows where the saved inputs, runtime, logs and evidence live.
+
+#### Repeatable setup
+
+- `ok init --context edge --inventory hosts.yaml` reads hosts from a native OKLab inventory.
+- `ok init --file installation.json` reads the wizard answers from a private JSON file.
+
+> **Remember:** A saved installation always keeps its original runtime binding. Upgrading the CLI does not move it.
+
+*Sources: ok-cli-v1.2.0*
+
+## Chapter 4: Preparing hosts (BYOH)
 
 **Learning objectives:**
 
@@ -289,7 +331,28 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Pin host keys
 - Prepare hosts in a provider-neutral way
 
-## Chapter 5: Creating clusters (placeholder)
+### 4.1 Quickstart 2: Prepare your hosts
+
+OpenKubes does not create machines. You bring them, and you prove to OpenKubes which machines they are.
+
+#### What you need
+
+- One Ubuntu 24.04 AMD64 VM for management.
+- One Ubuntu VM for the control plane and one for the worker. AMD64 is the supported host architecture.
+- Noninteractive root SSH from your workstation to all three, and access to their private Kubernetes API addresses.
+- A Linux host for the audit archive, outside the management and workload VMs. Either a separate Linux operator host with systemd and root SSH to localhost (then `ok init --audit-local`), or an existing Linux collector.
+
+#### Do it: pin each host key
+
+For every host, and for the audit collector, write down the hostname, address and ED25519 SHA-256 fingerprint. Obtain the fingerprint independently: from the VM console, the provisioning console or an approved inventory. On the host's console, `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` prints it.
+
+> **Remember:** Do not copy the fingerprint from your first SSH connection. That would trust whatever answered, which is exactly what pinning is meant to rule out.
+
+If you reuse a former management VM, check that its old containers and volumes are gone first.
+
+*Sources: ok-cli-v1.2.0*
+
+## Chapter 5: Creating clusters
 
 **Learning objectives:**
 
@@ -298,7 +361,25 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Register with Guard and protect
 - Recognise approval points and confirm them correctly
 
-## Chapter 6: Operations & evidence (placeholder)
+### 5.1 Quickstart 4: Deploy with ok up
+
+`ok up` installs the management cluster and your first workload. For a fresh installation it shows one plan for both roles: management administrator and workload operator.
+
+#### Do it
+
+- `ok up`
+
+Read the plan before you approve. Check the pinned hosts, the audit destination and the operations. Then type `ok`. A reboot, a recovery or a changed scope gets its own approval.
+
+Behind the plan, the engine bootstraps management, reserves and enrols the hosts, provisions the workload, registers it with the No-Replacement Guard and protects it.
+
+> **Remember:** Add `--verbose` for more detail or `--json` for machine-readable events. Run evidence goes to `$XDG_STATE_HOME/ok/runs`, the full technical log to `$XDG_STATE_HOME/ok/logs`.
+
+> **Maturity: Implemented:** The release notes report live qualification for a workload with three control planes and one worker. This quickstart's two-host workload follows the official quickstart but is not named in that qualification.
+
+*Sources: ok-cli-v1.2.0*
+
+## Chapter 6: Operations & evidence
 
 **Learning objectives:**
 
@@ -306,7 +387,24 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Evaluate audit and evidence
 - Keep track of several workloads on one management cluster
 
-## Chapter 7: Day-2 operations (placeholder)
+### 6.1 Quickstart 5: Prove that your cluster works
+
+A finished `ok up` is not the end. Prove the result yourself.
+
+#### Do it
+
+- `ok up` (again: a completed installation is verified, nothing changes)
+- `ok status`
+- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`
+- `kubectl --kubeconfig <name>.kubeconfig get nodes`
+
+Use the workload name you entered in `ok init`. `ok kubeconfig` verifies access and writes a new private file. `ok kubeconfig --cluster management --output management.kubeconfig` does the same for management.
+
+> **Remember:** Your cluster is ready when the repeated `ok up` asks for no approval, `ok status` reports no problem, and `kubectl` lists the control-plane and worker nodes.
+
+*Sources: ok-cli-v1.2.0*
+
+## Chapter 7: Day-2 operations
 
 **Learning objectives:**
 
@@ -314,7 +412,24 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Perform a workload upgrade safely
 - Know the limits of the current version
 
-## Chapter 8: Failures & recovery (placeholder)
+### 7.1 Quickstart 7: Protected Kubernetes upgrade
+
+`ok upgrade` performs a protected direct in-place Kubernetes upgrade of a workload. It keeps the No-Replacement Guard, TLS identity checks, per-host safety gates and a final verification.
+
+#### Do it
+
+- `ok upgrade check --cluster <name> --kubernetes-version vX.Y.Z`
+- `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z`
+- `ok upgrade status --cluster <name>`
+- `ok upgrade verify --cluster <name>`
+
+Always start with `check`. Then review the one bound plan of `run` and approve it. The CLI shows five numbered phases and groups each node under its phase. After successful verification and cleanup, the temporary upgrade grants are closed. Use only an approved target version.
+
+> **Maturity: Implemented:** The release notes report live qualification for a workload with three control planes and one worker. The upgrade stops when effective Cilium Secret access is unsafe or cannot be verified. Workloads whose host tooling lacks direct API verification still stop (GA blocker B-1). There is no general rollback or snapshot restore.
+
+*Sources: ok-cli-v1.2.0, ga-blocker-b1*
+
+## Chapter 8: Failures & recovery
 
 **Learning objectives:**
 
@@ -322,13 +437,54 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - Resume interrupted flows safely
 - Detect differences between desired and actual state
 
-## Chapter 9: Teardown & clean state (placeholder)
+### 8.1 Quickstart 6: Recover an interrupted operation
+
+Network drops, closed laptops and Ctrl-C happen. OpenKubes records every lifecycle step, so you continue instead of starting over.
+
+#### Do it
+
+- `ok status`
+- `ok recover`
+
+`ok recover` continues the recorded interrupted operation. Use it only after an interruption. If `ok init` itself was interrupted, run `ok init` again instead.
+
+#### Read a STOP correctly
+
+A STOP is not a crash. OpenKubes found a condition it cannot prove safe and stopped. Read the message, fix the cause, then run the command again.
+
+> **Remember:** Keep the original receipts and logs. Never delete workspace files to "start fresh"; that removes the record recovery depends on. There is no general rollback.
+
+*Sources: ok-cli-v1.2.0*
+
+## Chapter 9: Teardown & clean state
 
 **Learning objectives:**
 
 - Tear down and deregister a workload
 - Hand over the hosts: reuse them, or have their owner remove the infrastructure
 - Prove the clean state
+
+### 9.1 Quickstart 8: Tear down cleanly
+
+Tear down in the reverse order: workloads first, management last. Each teardown has its own approval.
+
+#### Do it
+
+- `ok down --cluster <name>`
+- `ok status --cluster management`
+- `ok down --cluster management`
+
+Wait for the teardown success message before the next step. The teardown plan shows the recorded backup policy; read its data-loss warning before you approve.
+
+#### Afterwards
+
+- Keep the audit archive when you retire a cluster.
+- Your hosts still exist. Reuse them, or have their owner remove them: OpenKubes never deletes infrastructure.
+- To start again with the current CLI: `ok init --context <new-name>`.
+
+> **Maturity: Implemented:** The release notes report that multicluster isolation and independent teardown were demonstrated. A fresh unattended multicluster deployment through the public CLI is not qualified, so this quickstart stays with one workload.
+
+*Sources: ok-cli-v1.2.0*
 
 ## Flashcards
 
@@ -362,7 +518,7 @@ Every step has prerequisites, an expected outcome and safety invariants. You wil
 - **c28** (ch. 1) Is a new object with the same name the same object for OpenKubes? → No. The UID decides; an object with a different UID is not adopted.
 - **c29** (ch. 1) What does artifact supply chain mean in the trainer? → Tools and components are verified against checksums or release locks before they are used.
 - **c30** (ch. 1) What does Git provenance mean? → Working from a reviewed, tagged state; signed Git history; merges only after approval.
-- **c31** (ch. 1) What is the status of the Universal Installer? → Experimental: PoC complete, production trust root empty, no published release.
+- **c31** (ch. 1) What is the status of the Universal Installer? → Implemented: published with OK CLI v1.2.0. ok init verifies the signed runtime by digest against the CLI's trust root. Not yet recorded as qualified in this trainer.
 - **c32** (ch. 1) What does infrastructure decoupling mean? → Infrastructure and the Kubernetes lifecycle are separate; BYOH assumes existing hosts.
 - **c33** (ch. 1) What belongs to a complete decommissioning? → Kubernetes decommissioned with evidence (workload destroy, then management destroy if needed). Removing the infrastructure is a separate step by its owner – or the cleaned hosts are reused.
 - **c34** (ch. 1) Order of the workload part? → init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
@@ -402,7 +558,7 @@ Answer: (b). commission and authorize are administrator steps with their own con
 **q04** (ch. 0) Why does this version contain no live labs?
 
 - (a) Because the trainer only runs in the browser
-- (b) Because labs are bound only to qualified releases and no BYOH release is qualified yet
+- (b) Because labs are bound only to releases the trainer records as qualified, and none is recorded yet
 - (c) Because Multipass does not run on Macs
 - (d) Because the sandbox is too expensive
 
@@ -537,11 +693,11 @@ Answer: (c). Only objects whose UID comes from the flow's own create response ar
 **q19** (ch. 1) Which statement about the Universal Installer is true today?
 
 - (a) It is qualified and published
-- (b) The PoC is complete and OKLab integration is in development; the production trust root is still empty
+- (b) It is published with OK CLI v1.2.0 and verifies the signed runtime by digest; the trainer does not record it as qualified yet
 - (c) It is only planned
 - (d) It fully replaces OKLab
 
-Answer: (b). Experimental: PoC complete, no published release.
+Answer: (b). Implemented: published with v1.2.0; qualification is recorded separately.
 
 **q20** (ch. 1) What belongs to Git provenance?
 
@@ -665,13 +821,13 @@ Safe response: (b). Fail closed: until the fix for S-1 lands, operations on a sc
 ## Actions
 
 - **OKLab (Make)** – Implemented, Interface reference: ok-lab commit a651bf3 (not a qualified release). Today's way to operate the BYOH lifecycle. Commands verified against ok-lab commit a651bf3.
-- **ok CLI (BYOH)** – Experimental, no release yet. BYOH integration is implemented and in qualification (experimental). No command mappings until they are verified against a reviewed interface; none are defined for Day-2.
+- **ok CLI (BYOH)** – Implemented, v1.2.0. Mapped to the published v1.2.0 source (installation context). Live qualification in the release notes covers a workload with three control planes and one worker; this trainer does not yet record the release as qualified.
 
 ### Create management workspace (mgmt-init)
 
 Phase: management · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (in qualification, not mapped)` (no verified mapping)
+Commands: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
 
 Prerequisites:
 - Reviewed, tagged OKLab checkout
@@ -694,7 +850,7 @@ Validation:
 
 Phase: management · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make bootstrap`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make bootstrap`; ok-cli: `ok up (one reviewed plan for management and workload)`
 
 Prerequisites:
 - Management workspace created
@@ -720,7 +876,7 @@ Validation:
 
 Phase: management · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make status`; ok-cli: `ok status (in qualification, not mapped)` (no verified mapping)
+Commands: make-oklab: `make status`; ok-cli: `ok status`
 
 Prerequisites:
 - Management cluster built
@@ -740,7 +896,7 @@ Validation:
 
 Phase: management · Role: Operator (Management) · Maturity: Implemented
 
-Commands: make-oklab: `make destroy`; ok-cli: `not defined yet` (no verified mapping)
+Commands: make-oklab: `make destroy`; ok-cli: `ok down --cluster management (only after every workload is gone)`
 
 Prerequisites:
 - Run in the standalone management workspace, with SSH access to the management host
@@ -770,7 +926,7 @@ Validation:
 
 Phase: administrator · Role: Administrator · Maturity: Implemented
 
-Commands: make-oklab: `make commission`; ok-cli: `not defined yet` (no verified mapping)
+Commands: make-oklab: `make commission`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Management cluster ready
@@ -794,7 +950,7 @@ Validation:
 
 Phase: administrator · Role: Administrator · Maturity: Implemented
 
-Commands: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `not defined yet` (no verified mapping)
+Commands: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Reservation authority created
@@ -817,7 +973,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (in qualification, not mapped)` (no verified mapping)
+Commands: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
 
 Prerequisites:
 - Completed management receipt with ready: true
@@ -838,7 +994,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make bootstrap`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make bootstrap`; ok-cli: `ok up (one reviewed plan for management and workload)`
 
 Prerequisites:
 - Workload workspace bound to the completed management receipt
@@ -866,7 +1022,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make reserve`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make reserve`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Workload workspace
@@ -889,7 +1045,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make enroll`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make enroll`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Reservation complete
@@ -912,7 +1068,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make provision`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make provision`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Hosts enrolled
@@ -933,7 +1089,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make register-guard`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make register-guard`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Workload provisioned
@@ -955,7 +1111,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make protect`; ok-cli: `probably part of ok up (mapping open)` (no verified mapping)
+Commands: make-oklab: `make protect`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
 Prerequisites:
 - Registered with Guard
@@ -975,7 +1131,7 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make lifecycle-status`; ok-cli: `ok status (in qualification, not mapped)` (no verified mapping)
+Commands: make-oklab: `make lifecycle-status`; ok-cli: `ok status --cluster <name>`
 
 Prerequisites:
 - Workload workspace
@@ -995,7 +1151,7 @@ Validation:
 
 Phase: day2 · Role: Operator + Administrator · Maturity: Experimental
 
-Commands: make-oklab: `make scale-out`; ok-cli: `not defined yet` (no verified mapping)
+Commands: make-oklab: `make scale-out`; ok-cli: `not part of the beginner CLI path` (no verified mapping)
 
 Prerequisites:
 - Addition authorized by the administrator
@@ -1017,7 +1173,7 @@ Validation:
 
 Phase: day2 · Role: Operator · Maturity: Experimental
 
-Commands: make-oklab: `make upgrade`; ok-cli: `not defined yet` (no verified mapping)
+Commands: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (after ok upgrade check)`
 
 Prerequisites:
 - Target version in day0.yaml
@@ -1038,7 +1194,7 @@ Validation:
 
 Phase: day2 · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make reset`; ok-cli: `not defined yet` (no verified mapping)
+Commands: make-oklab: `make reset`; ok-cli: `not part of the beginner CLI path` (no verified mapping)
 
 Prerequisites:
 - Workload workspace
@@ -1058,7 +1214,7 @@ Validation:
 
 Phase: day2 · Role: Operator · Maturity: Implemented
 
-Commands: make-oklab: `make destroy`; ok-cli: `ok down (in qualification, scope open)` (no verified mapping)
+Commands: make-oklab: `make destroy`; ok-cli: `ok down --cluster <name>`
 
 Prerequisites:
 - Run in the target workload workspace
@@ -1104,18 +1260,18 @@ Invariants:
 | CLI | ok up for Talos/KubeVirt Same-Plane | Experimental | v1.0.1 internal technical preview (macOS ARM64, Linux AMD64); official release after all acceptance gates pass |
 | BYOH | Lifecycle via OKLab (Make) | Implemented | Operator UX Contract; interface reference ok-lab a651bf3; GA qualification in progress |
 | BYOH | Standalone management bootstrap | Implemented | Dedicated management host |
-| BYOH | Reserve, enrol, provision, Guard, protect | Implemented | The live installation test on Scaleway is the next priority |
+| BYOH | Reserve, enrol, provision, Guard, protect | Implemented | Runs inside ok up (OK CLI v1.2.0); live-qualified per the release notes for three control planes and one worker |
 | BYOH | Provider-neutral host preparation | Implemented | IG-13; live qualification pending |
 | BYOH | Scale-out | Experimental | After a scale-out, further operations stop deliberately (GA blocker S-1, fix planned) |
-| BYOH | Workload upgrade | Experimental | Fail closed for standalone management workspaces (GA blocker B-1) |
+| BYOH | Workload upgrade | Implemented | Protected direct in-place upgrade with ok upgrade (v1.2.0), live-qualified per the release notes for three control planes and one worker; workloads without direct API verification still stop (GA blocker B-1) |
 | BYOH | Scale-in | Planned | Post-GA |
 | BYOH | Management cluster teardown and reinstall | Implemented | Teardown (make destroy in the management workspace) and reinstall implemented with tests; not qualified; formal IG-14 closure not confirmed |
 | BYOH | Several workloads on one management cluster | Experimental | Several workloads on one management cluster; multi-cluster lifecycle as a whole remains experimental |
 | BYOH | Coordinated workload destroy | Implemented | One lifecycle claim; sibling workloads verified unchanged; implemented with tests, not qualified |
 | BYOH | HA topology 3+2 | Planned | Blocked in the first run |
 | BYOH | ARM64 hosts | Planned | AMD64 is the supported host architecture; ARM64 is not qualified for the full lifecycle; the incompatible component is still to be identified |
-| CLI | ok init / ok up / ok status / ok down / ok recover for BYOH | Experimental | Integration implemented and in qualification; no command mappings yet |
-| CLI | Universal Installer (signed OCI release) | Experimental | PoC complete; OKLab runs from the verified installer release contract in development; production trust root empty, no published release |
+| CLI | ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down for BYOH | Implemented | Published in OK CLI v1.2.0 and mapped in the ok-cli adapter; not yet recorded as qualified in this trainer |
+| CLI | Universal Installer (signed OCI release) | Implemented | Shipped with OK CLI v1.2.0; trust root with a release key; ok init verifies the signed runtime by digest |
 | Operations | Audit with off-host collector | Implemented | Mandatory for GA |
 | Operations | Clean-state acceptance incl. infrastructure | Planned | Mandatory acceptance criterion; goal is a supported teardown without ad-hoc changes |
 
@@ -1130,6 +1286,8 @@ Invariants:
 
 - **ga-blocker-b1** – OK-241 GA blocker B-1: Workload Upgrade (Internal engineering record (not public), 2026-12-10)
 - **ga-blocker-s1** – OK-241 GA blocker S-1: scaled workload lifecycle (Internal engineering record (not public), 2026-12-10)
+- **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
+- **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OK-241 Operator UX Plan (canonical Make interface, work packages) (Internal engineering record (not public), 2026-12-07)
 - **ok241-ux-contract** – OpenKubes Operator UX Contract and Day-0 deployment guide (openkubes/ok-lab: operator-ux-contract.md, docs/day0-deployment.md, 2026-12-10)

@@ -125,7 +125,7 @@ chapters:
     - ga-blocker-b1
 - n: 2
   id: ch2
-  status: placeholder
+  status: complete
   objectives:
   - ch2.o1
   - ch2.o2
@@ -134,9 +134,16 @@ chapters:
   - ch2.t1
   - ch2.t2
   - ch2.t3
+  lessons:
+  - id: '2.1'
+    minutes: 4
+    file: 2.1-install-the-ok-cli.md
+    sources:
+    - ok-cli-v1.2.0
+    - ok-homebrew-tap-ok-1.2.0
 - n: 3
   id: ch3
-  status: placeholder
+  status: complete
   objectives:
   - ch3.o1
   - ch3.o2
@@ -144,9 +151,15 @@ chapters:
   topics:
   - ch3.t1
   - ch3.t2
+  lessons:
+  - id: '3.1'
+    minutes: 4
+    file: 3.1-configure-with-ok-init.md
+    sources:
+    - ok-cli-v1.2.0
 - n: 4
   id: ch4
-  status: placeholder
+  status: complete
   objectives:
   - ch4.o1
   - ch4.o2
@@ -155,9 +168,15 @@ chapters:
   - ch4.t1
   - ch4.t2
   - ch4.t3
+  lessons:
+  - id: '4.1'
+    minutes: 5
+    file: 4.1-prepare-your-hosts.md
+    sources:
+    - ok-cli-v1.2.0
 - n: 5
   id: ch5
-  status: placeholder
+  status: complete
   objectives:
   - ch5.o1
   - ch5.o2
@@ -167,9 +186,15 @@ chapters:
   - ch5.t1
   - ch5.t2
   - ch5.t3
+  lessons:
+  - id: '5.1'
+    minutes: 4
+    file: 5.1-deploy-with-ok-up.md
+    sources:
+    - ok-cli-v1.2.0
 - n: 6
   id: ch6
-  status: placeholder
+  status: complete
   objectives:
   - ch6.o1
   - ch6.o2
@@ -178,9 +203,15 @@ chapters:
   - ch6.t1
   - ch6.t2
   - ch6.t3
+  lessons:
+  - id: '6.1'
+    minutes: 3
+    file: 6.1-status-and-kubeconfig.md
+    sources:
+    - ok-cli-v1.2.0
 - n: 7
   id: ch7
-  status: placeholder
+  status: complete
   objectives:
   - ch7.o1
   - ch7.o2
@@ -190,9 +221,16 @@ chapters:
   - ch7.t2
   - ch7.t3
   - ch7.t4
+  lessons:
+  - id: '7.1'
+    minutes: 4
+    file: 7.1-protected-upgrade.md
+    sources:
+    - ok-cli-v1.2.0
+    - ga-blocker-b1
 - n: 8
   id: ch8
-  status: placeholder
+  status: complete
   objectives:
   - ch8.o1
   - ch8.o2
@@ -202,9 +240,15 @@ chapters:
   - ch8.t2
   - ch8.t3
   - ch8.t4
+  lessons:
+  - id: '8.1'
+    minutes: 3
+    file: 8.1-recover-an-interrupted-operation.md
+    sources:
+    - ok-cli-v1.2.0
 - n: 9
   id: ch9
-  status: placeholder
+  status: complete
   objectives:
   - ch9.o1
   - ch9.o2
@@ -213,3 +257,9 @@ chapters:
   - ch9.t1
   - ch9.t2
   - ch9.t3
+  lessons:
+  - id: '9.1'
+    minutes: 4
+    file: 9.1-tear-down-cleanly.md
+    sources:
+    - ok-cli-v1.2.0

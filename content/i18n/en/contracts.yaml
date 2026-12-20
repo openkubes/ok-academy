@@ -35,28 +35,28 @@ adapters:
       scale-in: 'make scale-in (stops: post-GA)'
   ok-cli:
     name: ok CLI (BYOH)
-    version: no release yet
-    note: BYOH integration is implemented and in qualification (experimental). No command mappings until they are
-      verified against a reviewed interface; none are defined for Day-2.
+    version: v1.2.0
+    note: Mapped to the published v1.2.0 source (installation context). Live qualification in the release notes covers
+      a workload with three control planes and one worker; this trainer does not yet record the release as qualified.
     display:
-      mgmt-init: ok init (in qualification, not mapped)
-      mgmt-bootstrap: probably part of ok up (mapping open)
-      mgmt-status: ok status (in qualification, not mapped)
-      mgmt-destroy: not defined yet
-      commission: not defined yet
-      authorize: not defined yet
-      wl-init: ok init (in qualification, not mapped)
-      wl-bootstrap: probably part of ok up (mapping open)
-      reserve: probably part of ok up (mapping open)
-      enroll: probably part of ok up (mapping open)
-      provision: probably part of ok up (mapping open)
-      register-guard: probably part of ok up (mapping open)
-      protect: probably part of ok up (mapping open)
-      lifecycle-status: ok status (in qualification, not mapped)
-      scale-out: not defined yet
-      upgrade: not defined yet
-      reset: not defined yet
-      destroy: ok down (in qualification, scope open)
+      mgmt-init: ok init (one wizard for management and workload)
+      mgmt-bootstrap: ok up (one reviewed plan for management and workload)
+      mgmt-status: ok status
+      mgmt-destroy: ok down --cluster management (only after every workload is gone)
+      commission: part of ok up (inside the reviewed plan)
+      authorize: part of ok up (inside the reviewed plan)
+      wl-init: ok init (one wizard for management and workload)
+      wl-bootstrap: ok up (one reviewed plan for management and workload)
+      reserve: part of ok up (inside the reviewed plan)
+      enroll: part of ok up (inside the reviewed plan)
+      provision: part of ok up (inside the reviewed plan)
+      register-guard: part of ok up (inside the reviewed plan)
+      protect: part of ok up (inside the reviewed plan)
+      lifecycle-status: ok status --cluster <name>
+      scale-out: not part of the beginner CLI path
+      upgrade: ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (after ok upgrade check)
+      reset: not part of the beginner CLI path
+      destroy: ok down --cluster <name>
       scale-in: not defined yet
 actions:
   mgmt-init:

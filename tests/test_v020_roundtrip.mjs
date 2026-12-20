@@ -52,6 +52,7 @@ function byId(list, fixture, kind, lang, idf = x => x.id) {
   const known = new Set(fixture.map(idf));
   for (const x of list) if (!known.has(idf(x))) { NOWITEM = x; extra(`${kind}.${idf(x)}`); }
 }
+const OK_CLI_MAPPED = ['destroy', 'lifecycle-status', 'mgmt-bootstrap', 'mgmt-destroy', 'mgmt-init', 'mgmt-status', 'upgrade', 'wl-bootstrap', 'wl-init'];
 const config = rd('editions/web/config.json');
 for (const lang of ['en', 'de']) {
   LANG = lang;
@@ -102,8 +103,12 @@ for (const lang of ['en', 'de']) {
     reset: 'make reset', destroy: 'make destroy', 'scale-in': 'make scale-in' };
   const verifiedMake = Object.fromEntries(V.actions.actions.map(a => [a.id, a.verified['make-oklab']]));
   if (same(verifiedMake, MAKE)) ok++; else { fail++; console.error('MAKE MAPPINGS DIFFER', lang, JSON.stringify(verifiedMake)); }
-  const okMapped = V.actions.actions.filter(a => a.verified['ok-cli'] !== null).map(a => a.id);
-  if (okMapped.length === 0) ok++; else { fail++; console.error('OK CLI MAPPINGS PRESENT', lang, okMapped.join(',')); }
+  // OK CLI v1.2.0 (finding CLI-1.2.0): exactly these actions are mapped, bound to the published source, no qualified release.
+  const okMapped = V.actions.actions.filter(a => a.verified['ok-cli'] !== null).map(a => a.id).sort();
+  if (same(okMapped, OK_CLI_MAPPED)) ok++; else { fail++; console.error('OK CLI MAPPINGS DIFFER', lang, okMapped.join(',')); }
+  const okcli = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'ok-cli');
+  if (okcli.interface.ref === '595c21d44c33ab36cc65107601cd12471ef3fae6' && okcli.interface.qualifiedRelease === null) ok++;
+  else { fail++; console.error('OK CLI INTERFACE REFERENCE DIFFERS', lang); }
   const make = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'make-oklab');
   if (make.interface.ref === 'a651bf345744df148cfb7f6dc88de6dc4e3e4f59' && make.interface.qualifiedRelease === null) ok++;
   else { fail++; console.error('MAKE INTERFACE REFERENCE DIFFERS', lang); }

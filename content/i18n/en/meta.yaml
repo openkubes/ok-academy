@@ -31,5 +31,6 @@ labLevels:
     text: Isolated, time-limited training environment per learner. Deferred; will start later with manually provisioned
       labs.
     status: Deferred
-releaseBinding: Practical labs are bound only to qualified OpenKubes releases. As of today, no BYOH release is qualified
-  for GA, so this version contains no live labs.
+releaseBinding: Practical labs are bound only to OpenKubes releases this trainer records as qualified. OK CLI v1.2.0 is
+  published, and the CLI quickstart (chapters 2–9) follows it on your own hosts. The trainer does not yet record a
+  release as qualified, so it hosts no live labs.

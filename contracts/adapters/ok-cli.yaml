@@ -1,35 +1,64 @@
-# Planned adapter. No command mappings until the CLI interface exists and is verified; "intended" records stated product direction only.
+# OK CLI adapter, bound to the published v1.2.0 source. verifiedRelease stays null until the Product Owner records
+# ok-cli-v1.2.0 as qualified in releases/compatibility.yaml. Only commands present in that source are mapped.
 adapter: ok-cli
-adapterVersion: 0.0.0
-maturity: experimental
+adapterVersion: 1.2.0
+maturity: implemented
 interface:
   repository: openkubes/ok-cluster
-  ref: null
+  ref: 595c21d44c33ab36cc65107601cd12471ef3fae6
   qualifiedRelease: null
-commands: {}
-intended:
+commands:
   mgmt-init:
     command: ok init
+    interface: ok-cluster cmd/ok @ v1.2.0
     sources:
-    - po-2026-12-11
-    - po-2026-12-12-content-review
-  wl-init:
-    command: ok init
+    - ok-cli-v1.2.0
+    verifiedRelease: null
+  mgmt-bootstrap:
+    command: ok up
+    interface: ok-cluster cmd/ok @ v1.2.0
     sources:
-    - po-2026-12-11
-    - po-2026-12-12-content-review
+    - ok-cli-v1.2.0
+    verifiedRelease: null
   mgmt-status:
     command: ok status
+    interface: ok-cluster cmd/ok @ v1.2.0
     sources:
-    - po-2026-12-11
-    - po-2026-12-12-content-review
+    - ok-cli-v1.2.0
+    verifiedRelease: null
+  mgmt-destroy:
+    command: ok down --cluster management
+    interface: ok-cluster cmd/ok @ v1.2.0
+    sources:
+    - ok-cli-v1.2.0
+    verifiedRelease: null
+  wl-init:
+    command: ok init
+    interface: ok-cluster cmd/ok @ v1.2.0
+    sources:
+    - ok-cli-v1.2.0
+    verifiedRelease: null
+  wl-bootstrap:
+    command: ok up
+    interface: ok-cluster cmd/ok @ v1.2.0
+    sources:
+    - ok-cli-v1.2.0
+    verifiedRelease: null
   lifecycle-status:
-    command: ok status
+    command: ok status --cluster <name>
+    interface: ok-cluster cmd/ok @ v1.2.0
     sources:
-    - po-2026-12-11
-    - po-2026-12-12-content-review
+    - ok-cli-v1.2.0
+    verifiedRelease: null
+  upgrade:
+    command: ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z
+    interface: ok-cluster cmd/ok @ v1.2.0
+    sources:
+    - ok-cli-v1.2.0
+    verifiedRelease: null
   destroy:
-    command: ok down
+    command: ok down --cluster <name>
+    interface: ok-cluster cmd/ok @ v1.2.0
     sources:
-    - po-2026-12-11
-    - po-2026-12-12-content-review
+    - ok-cli-v1.2.0
+    verifiedRelease: null

@@ -15,3 +15,11 @@ runtime:
   adapters: []
   sources:
   - po-2026-11-release
+- id: ok-cli-v1.2.0
+  product: OpenKubes CLI v1.2.0 (BYOH)
+  ref: tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6; runtime ok-lab 291b9998d3f037bb148a3497f9c37a048c145316
+  qualified: false
+  adapters:
+  - ok-cli
+  sources:
+  - ok-cli-v1.2.0

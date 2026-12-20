@@ -1,5 +1,5 @@
 {
- "curriculum": "0.2.1",
+ "curriculum": "0.3.0",
  "baseline": "trainer v0.2.0 (tests/fixtures/v0.2.0)",
  "findings": {
   "F-01": "Fail closed: preflight rejection vs interrupted operation; no universal rollback",
@@ -10,11 +10,32 @@
   "F-06": "Workspace-specific destroy: workload destroy vs management destroy (mgmt-destroy)",
   "F-07": "Reset (clean, verified, reusable hosts) distinguished from reservation release (only workload destroy)",
   "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)",
-  "WE-0.5.0": "AI Tutor view: navigation entry 'AI Tutor' after Learn (Product Owner, 2026-12-12; Web Edition 0.5.0, UI text only)"
+  "WE-0.5.0": "AI Tutor view: navigation entry 'AI Tutor' after Learn (Product Owner, 2026-12-12; Web Edition 0.5.0, UI text only)",
+  "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)"
  },
  "changed": {
+  "action.authorize": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "cbf56aa3ad2950a1160cc45084e174c86bf8f736d23999b92552f82c3b8243fd",
+    "de": "383fb94b32d7e471b0ed9f4d8cc306ce7c17febae525826fb83c5eed6677badb"
+   }
+  },
+  "action.commission": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "6097888b1f4afd59f6324c253b7b63f16b3330297e72a653ac8a78599b76ef5f",
+    "de": "5af321089e1b7802989aaed8d602d3e589c2684762b92f7975a725c7e9048103"
+   }
+  },
   "action.destroy": {
-   "finding": "F-06, F-01, F-02",
+   "finding": "F-06, F-01, F-02, CLI-1.2.0",
    "fields": [
     "cmd",
     "inv",
@@ -23,59 +44,140 @@
     "val"
    ],
    "sha256": {
-    "en": "f067b7e0cf2f64ff0a3fee1ebb215bc553d30c7631b37f15f66e2f3f1a663210",
-    "de": "a1401ab6b7cb352b01a0a2bad2676d5c19c1238e4776f58ee739beb2045ef2d3"
+    "en": "c3b0259db845d334dcefe120a8eadd216e42ef23249a9b97d713616a7d17bf82",
+    "de": "8a6361fba4e0bb4646af9121e170db96d3b753a5c844179f05dd77679e81dca7"
+   }
+  },
+  "action.enroll": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "e1c1c385ee6a16bfed749fbeaa075ef5431703e4953f1622721b1394f5eaebd5",
+    "de": "cd4b62c70fc64fd0f73d60b028529d842d4caf65f02ef50b7b4c1c80b19ca0d5"
    }
   },
   "action.lifecycle-status": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "cmd"
    ],
    "sha256": {
-    "en": "b28f65602516f841f143b6f2ec05c3f1bf9d900e1ea88be9f5be9af3b050dbde",
-    "de": "8626631678a59956a116dfb4421d1e1c2695b695b0cdece1c68d1b52c705a0f2"
+    "en": "4a0032ee20de52deee3c578541cd0aab6a0745b923b1791eed3214c49c0f8d83",
+    "de": "01dc9de6ce1c543afcd7ec7fb346e3c73b70d9ccc413393a1aee1df3955e0154"
+   }
+  },
+  "action.mgmt-bootstrap": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "405b5d676aaf53b3e73855f01cc742460f7b9c01ab537550808030f2e1d477a0",
+    "de": "1cdeaff574f7dd060d653ee1aae55fa2b01dda74a5910c9d1f491d9e54ea8165"
    }
   },
   "action.mgmt-init": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "cmd"
    ],
    "sha256": {
-    "en": "a3c571a4d74f575606b262c2ff054b36359c82251119f16ad6f749446674cd7c",
-    "de": "84128b304f92a618026bf6821d3da97247c83f0be2137f6afc4530cb385ab267"
+    "en": "6faee885ef49e4d322e5b45a434c75ba46bef746bc21b06c6419c931ea11ecd2",
+    "de": "0300b97a9e3738bdf59a79ccf42284fd2e373d1a0dd5b1671e65fd92a3977dd2"
    }
   },
   "action.mgmt-status": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "cmd"
    ],
    "sha256": {
-    "en": "de953942bef832c5f1368535fad1a4e430a19f2daad6c94d1c7a188af79b7b42",
-    "de": "dd80f75581a2b01e1d773303e6685012268f6eda905612ba32dac8dee2d1c36f"
+    "en": "6cf14c72833ef67ad2ff59fbfe338a0d985f4589cf248cce1964d26095fd2649",
+    "de": "14369ae2fea92ab0f3e9a5e7558fad62a65f6194ed36fcd582baee99303fe7cd"
+   }
+  },
+  "action.protect": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "1e32794e8c49da5b5674c0797471eadaf72788719a630ada33d42e3683a961c6",
+    "de": "c6203d39ef4570ba5b7c58e11b85f6a241ffc6addac7a40b76a261263d07fc3f"
+   }
+  },
+  "action.provision": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "5a5a6e315fbce3941d972b47362ffda9981a0fb68434e6a9718a0a227174ed55",
+    "de": "5654582decd054886801286f32496f3023691be3dbb752096d2b3583b7920abe"
+   }
+  },
+  "action.register-guard": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "db43dbbe231d6dcd5a4ca1ae3a4469f49f10de325b5a92a2392216f08f2ad7d5",
+    "de": "620eb1fb7cb2396c955d5fead70948ed231bcf98bc69fc70afbe95cc96622c6f"
    }
   },
   "action.reserve": {
-   "finding": "F-05",
+   "finding": "F-05, CLI-1.2.0",
    "fields": [
+    "cmd",
     "out",
     "pre"
    ],
    "sha256": {
-    "en": "da1ccb41f58d0295308657cab4d0d496ffaa0fdc5f96462414f53af65161a61d",
-    "de": "6892d33d0e9d0461236f3273a7dc5edfe0d746e3e3faf25b50fff3c1a18be931"
+    "en": "9389a018dadca376187f37bb93a345fa8ae60e7088fb9cc35f12832ff153379c",
+    "de": "3a973e5191adb39ca7247e5bf3adacafda34c3e57257a6e6a15504621bb9fb97"
    }
   },
-  "action.wl-init": {
-   "finding": "F-04",
+  "action.reset": {
+   "finding": "CLI-1.2.0",
    "fields": [
     "cmd"
    ],
    "sha256": {
-    "en": "d577b5adee7ddf5a69f34d8f60fe4077f11ecba1bc76eec2b9121b27edfedd69",
-    "de": "904dfb0da853ff9dbdf3de71447a1fa02c9d98a36cbd0a4f9f3453470e96fab6"
+    "en": "a6c8e5824e27e3e8dbf9421ae1dc265527af799eb0bda4f7ee45c096d7453d6e",
+    "de": "43557de8f83889e34c91ffe1e678da98e4deb556744990c2e5ee2067a486fa00"
+   }
+  },
+  "action.scale-out": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "ba8ccc676aec39eeeab84bff6e8ebbb48d4bdc4b9346debc04e8f1a3b4face89",
+    "de": "4057ed0136f9fe20776a290d4cbab4d7f7a3d3104c1ee3af967268c5d25d80ad"
+   }
+  },
+  "action.upgrade": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "d851b79d711d919a9b8097de723f16edd05909eb42007b5bda22fd9a4551e91c",
+    "de": "dcf182f98a4e3a559093e872dc46d92ebc98c1c33a8f09bc70163ddbc593650a"
+   }
+  },
+  "action.wl-init": {
+   "finding": "F-04, CLI-1.2.0",
+   "fields": [
+    "cmd"
+   ],
+   "sha256": {
+    "en": "db353c1a4e2caf5b5b72850e30947f78868c372cbbe8fb46a7ed3d101c450df6",
+    "de": "bedc32d8ebef9f3db090acc3dc7eb6c6a6d40146299a0c7679e6c16e13f9a360"
    }
   },
   "adapter.make-oklab": {
@@ -90,14 +192,15 @@
    }
   },
   "adapter.ok-cli": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "note",
-    "status"
+    "status",
+    "version"
    ],
    "sha256": {
-    "en": "bb3a252a5aed85d8b2958e6ff46d68cb376458b22fff8c43d8a4ee4cb3a5ccc4",
-    "de": "8eb2f0c1ebfcb5f3558a4582b6720bd0fd586516f46787181baa1f3aa0c66e1e"
+    "en": "3c33d529983dc10e76c66c882645b6627ffe974192f3105ef3e50189f5226df1",
+    "de": "a3b8fef64b8b867c1733a4ba3de68f7f85dd50e2918393937d5e4af5af0d049e"
    }
   },
   "capability.byoh-arm64-hosts": {
@@ -108,6 +211,16 @@
    "sha256": {
     "en": "07784f28821fdac31fb430c612f13deaf32fd796783830360ba01d96bda59cd8",
     "de": "7319fbbe8bb5792a25ffa5f9a56b725b60a596874893056b7497861e2c46b82a"
+   }
+  },
+  "capability.byoh-day0-workload": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "note"
+   ],
+   "sha256": {
+    "en": "55d71562d1f124f12f30d7536cf47868f9601fc221bc5c76b1e3f966a8488007",
+    "de": "c6526c1cc15e877d447ccca552277ca4a81274faa6e64884c17152397b745a41"
    }
   },
   "capability.byoh-lifecycle-make": {
@@ -141,25 +254,38 @@
     "de": "e36c6ca3faf713ab03221c4b333d26a2ae24d64b410f688dc83725a17b6ec64d"
    }
   },
-  "capability.cli-byoh-commands": {
-   "finding": "F-04",
+  "capability.byoh-workload-upgrade": {
+   "finding": "CLI-1.2.0",
    "fields": [
     "m",
     "note"
    ],
    "sha256": {
-    "en": "f593737377af62c34f9d76dc04c0f8700f70cf74020f1732038f5b339d598774",
-    "de": "94fea9571aa9342a1498ac0408d3cd5688a81666a166eddaf8d595585077bf42"
+    "en": "a3b54969b26437d3e6a1f7187351e2f18d9156e47d2c19acfe4e20017a8704a2",
+    "de": "59b473efb7a3fd2a03a1de07843620eed135f57b3010860aa8dad987d9029432"
    }
   },
-  "capability.cli-universal-installer": {
-   "finding": "F-04",
+  "capability.cli-byoh-commands": {
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
+    "m",
+    "name",
     "note"
    ],
    "sha256": {
-    "en": "6bf42fa714852b5ca6ca4b38ecf54587e88e9444b520f4dccb3594cbd7e7b65b",
-    "de": "1b4a51723b3e9d9bc54038c83cfed8c240b86dac64ce8c52f6b69d3563e1ba03"
+    "en": "8c53afda1757a60f0ff334d9273e0b26c3b46e9cd7cddbba0bc9cc248d8ea787",
+    "de": "347b5eabf9360c633fde4a25495807b7683f57df04b5bc806ec71dc272827726"
+   }
+  },
+  "capability.cli-universal-installer": {
+   "finding": "F-04, CLI-1.2.0",
+   "fields": [
+    "m",
+    "note"
+   ],
+   "sha256": {
+    "en": "26f3552ac28c1a51041cd8499382107b41e282683a632b565223569e6d5d6e10",
+    "de": "29acd14c9805ef220abc2fb79b4ac17e180684a8050d8c678849c23c530c6a2d"
    }
   },
   "card.c04": {
@@ -180,6 +306,16 @@
    "sha256": {
     "en": "f072f02b91535db348a20bf2442761f188d39745e95c1f0a774f16ce80f9ff2f",
     "de": "0d9cceafadeb1055c9c604a33d27b4e2e0a66631546e529b2222c89faba5219d"
+   }
+  },
+  "card.c31": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "b"
+   ],
+   "sha256": {
+    "en": "8841aa7e9ce772656c3ed3c6566aa911dda5f105a032689575f2aeb00ae11201",
+    "de": "66539930152974cfd928c5843429afc1dcaf224940ba2b018e1b92612f29ce56"
    }
   },
   "card.c33": {
@@ -253,6 +389,15 @@
     "de": "913affd59d647b24e3a567cae4fe7dac99547eee36364b3c690d3ad12d2485d5"
    }
   },
+  "labLevel.A": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "status"
+   ],
+   "sha256": {
+    "de": "624716ac32a2dc10708959f055243a1c75da6c66abc614b00dd798b7ed77b84b"
+   }
+  },
   "labLevel.B": {
    "finding": "F-03",
    "fields": [
@@ -274,13 +419,13 @@
    }
   },
   "lesson.0.2": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "51a79bc240f28dba38c2d11eace3f7f96c2eb26b3a41348e08cbde325eb0fc98",
-    "de": "fd5db72ace9af01c5497bd913ec0f2d5fb97dc629375409f24645a6210d55191"
+    "en": "b00dfce1e1eae18abb71346815b582f4f4183a9594efef2f5fcdbee35eee5093",
+    "de": "bf1489bf4ee5f5d0443a2c51708786fde90029806bbb28a6941b1bbdedd71a6c"
    }
   },
   "lesson.0.3": {
@@ -324,23 +469,23 @@
    }
   },
   "lesson.1.3": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "2211c306c7e785b352a530811808bbf6de906254816ee379d2145b04bdb572c4",
-    "de": "56328beab4ea1dd3a52c639be7876466638b122ff9ed803c9172518c3b41376e"
+    "en": "2ef3083c37159d045745977c58f2f8c1ee779912f208534340d7121cf31d791a",
+    "de": "40070eda56756a744bf3277b5c95fc675a89666c89a436b8ab5f0e84a66dca73"
    }
   },
   "lesson.1.7": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "c8695e48d00d690090838c64240426af7563702c08d90aedefae1681ecc23b32",
-    "de": "163c24c7019861e0c6649089990ac9eac2c14a8ba2070dee75d11aa7bacac4bf"
+    "en": "0f9bc1d49edfc57a26b862129c81def941eea4e96fddc66c2ae6a599b75cfc1a",
+    "de": "fe2474be0315cbea16d5bee0e95e261d1d032c99559d77ec7ea548d46fcb70db"
    }
   },
   "lesson.1.8": {
@@ -354,13 +499,23 @@
    }
   },
   "lesson.1.9": {
-   "finding": "F-06, F-05",
+   "finding": "F-06, F-05, CLI-1.2.0",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "ee08d17fabdc15ce804033f7f566eb4a59c50db27be8fdc829520daf3d8ef342",
-    "de": "0f528e617c9e78bf678c037b0d6689b67cdcc112dd27279d4c7e70ec865fe3da"
+    "en": "e71cbdbb7bbd6717f9cd14aea00820797fd7e66e2f55c529e86e4d2b080a1d19",
+    "de": "380e0557a06c28ebccdfdc11e07819cf0cb6faf964405916aab56a827eb30746"
+   }
+  },
+  "meta.scalars": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "value"
+   ],
+   "sha256": {
+    "en": "056cfd4e12f76aa8b6a3147285b754df292e0c92e68ab5a12c20a89483063c49",
+    "de": "517ae8f6d3b51893a267dc5d881a6ead3726e7042b4333119be94fbcb3dab1e7"
    }
   },
   "quiz.q02": {
@@ -374,6 +529,17 @@
     "de": "b6d0cadc293090854c3dd6c374e1b8dda00859f9dd2ad58af1085e6461237c79"
    }
   },
+  "quiz.q04": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "o",
+    "q"
+   ],
+   "sha256": {
+    "en": "776521f4bd43fb14d57564a1e3bea558e2501e7e01c92dd6d4ff37ee5509795f",
+    "de": "d2e91d0d13a66d410857422637de14ca217ee9fb9f804e15987816a01e548c15"
+   }
+  },
   "quiz.q05": {
    "finding": "F-01",
    "fields": [
@@ -385,13 +551,14 @@
    }
   },
   "quiz.q19": {
-   "finding": "F-04",
+   "finding": "F-04, CLI-1.2.0",
    "fields": [
+    "e",
     "o"
    ],
    "sha256": {
-    "en": "a029a1b460300f4b67777297bc0cf9ef05d26bac90c042b91ba110cfe353630b",
-    "de": "235158b6c0ff75f29043e35634a6de9a196dd0eceb77407be49237cadb25fb27"
+    "en": "fbd674995c31e1ec8f27bb3609eb1f9ca4baa2d1eee64ce29792aebab80cfe1d",
+    "de": "4202058b137859d8f874966843da4c4b5e07dce4f26bc7b64354148f9639568f"
    }
   },
   "quiz.q21": {
@@ -488,6 +655,16 @@
     "de": "99b79ab87ad5020aa70e93f529c92034cd31b4e62e9f54c4cf1fe3d036896568"
    }
   },
+  "ui.heroLead": {
+   "finding": "CLI-1.2.0",
+   "fields": [
+    "value"
+   ],
+   "sha256": {
+    "en": "556e3c28e1dc448e13ddb60edc605ce895c51b014412297d86ed7e3aa7611373",
+    "de": "ac93e8d9262aef0cf3eea4703b472ebd3b5bc4d25bd7393f679721de359db401"
+   }
+  },
   "ui.heroTitle": {
    "finding": "WE-0.4.1",
    "fields": [
@@ -511,17 +688,17 @@
  },
  "added": {
   "action.mgmt-destroy": {
-   "finding": "F-06",
+   "finding": "F-06, CLI-1.2.0",
    "sha256": {
-    "en": "282c2c9d67b1ac96f28c44b32bea59f39076a2cf8cd6f374adb4e5295b9db09a",
-    "de": "f0ac86223ac6b8629f9ac028c067c88ca385c8c88af8ee1e39ee789baa64c50d"
+    "en": "ea531beb6e55603b778b29a7755d31591a2c1c0c457aba21bf9d29928a21000a",
+    "de": "259b4e4588be2676298550056675e8eb39a710a3cd235a5ab26ff120de7e33bf"
    }
   },
   "action.wl-bootstrap": {
-   "finding": "F-05",
+   "finding": "F-05, CLI-1.2.0",
    "sha256": {
-    "en": "e102c940a9216ffdb90af3f7c98547ed21d7ce6e79189936f85f2cf94d4feb98",
-    "de": "2cf3b5c5f34a0fc173b51e735a569843136be93dc1d4819b15769cc2e2073642"
+    "en": "f49b21ec053b1bffd845b69d9d5845923bc1168ddc7b555816b987f814eabf20",
+    "de": "d960c275fcb875029be00b57fd53650592f91e8c1a0ab9e1f3a785876f8c38e6"
    }
   },
   "capability.byoh-coordinated-destroy": {

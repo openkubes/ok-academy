@@ -83,3 +83,17 @@ sources:
   title: 'Product Owner: content review findings F-01 to F-06 and maturity classification'
   location: Product Owner decision record (not yet in a repository)
   asOf: '2026-12-12'
+- id: ok-cli-v1.2.0
+  kind: release
+  title: OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide)
+  location: 'openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes,
+    docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok'
+  asOf: '2026-12-20'
+  note: Published, not a prerelease. OKLab runtime source openkubes/ok-lab@291b9998d3f037bb148a3497f9c37a048c145316.
+    Live qualification per the release notes used a workload with three control planes and one worker.
+- id: ok-homebrew-tap-ok-1.2.0
+  kind: repository
+  title: 'OpenKubes Homebrew tap: formula ok 1.2.0'
+  location: openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md)
+  asOf: '2026-12-20'
+  note: The four bundle SHA-256 values in the formula equal those published in the v1.2.0 release notes.

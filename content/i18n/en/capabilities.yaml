@@ -14,7 +14,8 @@ byoh-standalone-management:
 byoh-day0-workload:
   area: BYOH
   name: Reserve, enrol, provision, Guard, protect
-  note: The live installation test on Scaleway is the next priority
+  note: Runs inside ok up (OK CLI v1.2.0); live-qualified per the release notes for three control planes and one
+    worker
 byoh-host-preparation:
   area: BYOH
   name: Provider-neutral host preparation
@@ -26,7 +27,8 @@ byoh-scale-out:
 byoh-workload-upgrade:
   area: BYOH
   name: Workload upgrade
-  note: Fail closed for standalone management workspaces (GA blocker B-1)
+  note: Protected direct in-place upgrade with ok upgrade (v1.2.0), live-qualified per the release notes for three
+    control planes and one worker; workloads without direct API verification still stop (GA blocker B-1)
 byoh-scale-in:
   area: BYOH
   name: Scale-in
@@ -55,13 +57,12 @@ byoh-arm64-hosts:
     component is still to be identified
 cli-byoh-commands:
   area: CLI
-  name: ok init / ok up / ok status / ok down / ok recover for BYOH
-  note: Integration implemented and in qualification; no command mappings yet
+  name: ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down for BYOH
+  note: Published in OK CLI v1.2.0 and mapped in the ok-cli adapter; not yet recorded as qualified in this trainer
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signed OCI release)
-  note: PoC complete; OKLab runs from the verified installer release contract in development; production trust root
-    empty, no published release
+  note: Shipped with OK CLI v1.2.0; trust root with a release key; ok init verifies the signed runtime by digest
 ops-audit-collector:
   area: Operations
   name: Audit with off-host collector
