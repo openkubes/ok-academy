@@ -91,6 +91,7 @@ quiz:
   - c
   - d
   answer: c
+  retired: true
 - id: q03
   chapter: 0
   options:
@@ -261,6 +262,14 @@ quiz:
   answer: b
 - id: q24
   chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q25
+  chapter: 0
   options:
   - a
   - b

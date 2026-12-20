@@ -67,7 +67,7 @@ describe('HTTP transport', () => {
   });
   test('other paths are 404; /healthz reports the curriculum', async () => {
     assert.equal((await fetch(`${node.url}/`)).status, 404);
-    assert.deepEqual(await (await fetch(`${node.url}/healthz`)).json(), { status: 'ok', server: 'openkubes-academy', curriculum: '0.2.1' });
+    assert.deepEqual(await (await fetch(`${node.url}/healthz`)).json(), { status: 'ok', server: 'openkubes-academy', curriculum: '0.3.0' });
   });
 });
 
@@ -76,12 +76,12 @@ describe('manifest integrity', () => {
   test('the real bundles pass', async () => {
     const c = await loadCurriculum(manifestText, texts);
     assert.deepEqual(c.languages, ['de', 'en']);
-    assert.equal(c.version, '0.2.1');
+    assert.equal(c.version, '0.3.0');
     assert.ok(Object.isFrozen(c.bundles.en.chapters[0]), 'content is immutable');
   });
   const cases: [string, () => [string, Record<string, string>]][] = [
     ['one changed byte', () => [manifestText, { ...texts, de: texts.de.replace('OpenKubes', 'OpenKubez') }]],
-    ['same length, different content', () => [manifestText, { ...texts, en: texts.en.replace('"0.2.1"', '"0.2.2"') }]],
+    ['same length, different content', () => [manifestText, { ...texts, en: texts.en.replace('"0.3.0"', '"0.3.1"') }]],
     ['missing language', () => [manifestText, { en: texts.en }]],
     ['extra language', () => [manifestText, { ...texts, fr: texts.en }]],
     ['manifest with another checksum', () => [manifestText.replace(manifest.files['academy.en.json'].sha256, '0'.repeat(64)), texts]],

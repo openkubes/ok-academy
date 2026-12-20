@@ -74,7 +74,7 @@ export function createServer(cur: Curriculum): McpServer {
 
   server.registerTool('list_chapters', {
     title: 'List chapters',
-    description: 'All chapters with status (complete or placeholder), objectives, topics and lesson ids. Placeholder chapters have objectives but no lessons yet.',
+    description: 'All chapters with status (complete or placeholder), objectives, topics and lesson ids. A placeholder chapter may already contain individual lessons, but its objectives are not fully covered yet.',
     inputSchema: z.object(base).strict(),
     annotations: READ_ONLY
   }, async ({ lang }) => {

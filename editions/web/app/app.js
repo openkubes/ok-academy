@@ -47,6 +47,9 @@ function streak() {
   return n;
 }
 const lessons = () => D.chapters.flatMap(c => (c.lessons || []).map(l => ({ ...l, ch: c.n })));
+/* CLI quickstart: lessons in the order you do them (hosts before ok init). */
+const QUICKSTART = ['2.1', '4.1', '3.1', '5.1', '6.1', '8.1', '7.1', '9.1'];
+const quickstart = () => QUICKSTART.map(id => lessons().find(l => l.id === id)).filter(Boolean);
 function dueCards() {
   const d = today();
   return D.cards.filter(c => { const s = S.cards[c.id]; return !s || s.due <= d; });
@@ -152,16 +155,25 @@ function start() {
   const p = ptsToday() / goal();
   const wd = new Date().toLocaleDateString(U.locale, { weekday: 'short', day: 'numeric', month: 'short' });
   const heroTitle = te('heroTitle').replace('OpenKubes', '<span class="hl">OpenKubes</span>');
+  const qs = quickstart(), qsNext = qs.find(l => !S.read[l.id]) || qs[0];
+  const qsStarted = qs.some(l => S.read[l.id]);
   main.innerHTML = `
   <section class="hero" aria-labelledby="h-hero">
     <div>
       <p class="eyebrow">OpenKubes Academy</p>
       <h1 id="h-hero">${heroTitle}</h1>
       <p class="lead">${te('heroLead')}</p>
-      <div class="row"><button class="pri" id="cont" type="button">${te('continueLearning')}</button><button id="explore" type="button">${te('exploreChapters')}</button></div>
+      <div class="row">${qs.length ? `<button class="pri" id="qshero" type="button">${te('qsHero')}</button>` : ''}<button${qs.length ? '' : ' class="pri"'} id="cont" type="button">${te('continueLearning')}</button><button id="explore" type="button">${te('exploreChapters')}</button></div>
     </div>
     <img class="ill" src="assets/hero-cube.svg" alt="" width="480" height="360">
   </section>
+  ${qs.length ? `<section class="panel qs" aria-labelledby="h-qs">
+    <div class="qshead">
+      <div><p class="eyebrow">${te('qsEyebrow')}</p><h2 id="h-qs">${te('qsTitle')}</h2><p class="muted">${te('qsLead')}</p></div>
+      <button class="pri" id="qsgo" type="button">${te(qsStarted ? 'qsContinue' : 'qsStart')}</button>
+    </div>
+    <ol class="qssteps">${qs.map((l, i) => `<li class="${S.read[l.id] ? 'done' : ''}"><button type="button" data-qs="${esc(l.id)}"><span class="n" aria-hidden="true">${i + 1}</span>${esc(l.title.replace(/^Quickstart \d+: /, ''))}</button></li>`).join('')}</ol>
+  </section>` : ''}
   <div class="today">
     <section class="panel" aria-labelledby="h-today">
       <div class="dayhead">${ring(p)}
@@ -183,6 +195,11 @@ function start() {
     </section>
   </div>`;
   document.getElementById('cont').onclick = () => main.querySelector('[data-task="0"]').click();
+  const openLesson = id => { cur.l = id; cur.ch = +id.split('.')[0]; go('lernen'); };
+  if (qs.length) {
+    document.getElementById('qshero').onclick = document.getElementById('qsgo').onclick = () => openLesson(qsNext.id);
+    main.querySelectorAll('[data-qs]').forEach(b => b.onclick = () => openLesson(b.dataset.qs));
+  }
   document.getElementById('explore').onclick = () => { const h = document.getElementById('h-ch'); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); };
   main.querySelectorAll('[data-task]').forEach(b => b.onclick = () => {
     const x = tasks[+b.dataset.task];

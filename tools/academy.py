@@ -269,7 +269,7 @@ def bundle(R, lang):
         'cards': [{'id': x['id'], 'chapter': x['chapter'], 'front': tp['cards'][x['id']]['front'], 'back': tp['cards'][x['id']]['back']} for x in P['cards']],
         'quiz': [{'id': x['id'], 'chapter': x['chapter'], 'question': tp['quiz'][x['id']]['question'],
                   'options': [{'id': o, 'text': tp['quiz'][x['id']]['options'][o]} for o in x['options']],
-                  'answer': x['answer'], 'explanation': tp['quiz'][x['id']]['explanation']} for x in P['quiz']],
+                  'answer': x['answer'], 'explanation': tp['quiz'][x['id']]['explanation']} for x in P['quiz'] if not x.get('retired')],
         'scenarios': [{'id': x['id'], 'chapter': x['chapter'], 'title': tp['scenarios'][x['id']]['title'], 'situation': tp['scenarios'][x['id']]['situation'],
                        'options': [{'id': o, 'text': tp['scenarios'][x['id']]['options'][o]} for o in x['options']],
                        'answer': x['answer'], 'explanation': tp['scenarios'][x['id']]['explanation']} for x in P['scenarios']]}

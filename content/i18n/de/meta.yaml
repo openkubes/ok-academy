@@ -16,7 +16,7 @@ labLevels:
   A:
     name: Browser
     text: 'Lernen und Simulation ohne Infrastruktur: Lernskripte, Karten, Quiz, Szenarien, Aktionskatalog.'
-    status: In v0.1 enthalten
+    status: In dieser Version enthalten
   B:
     name: Lokale Infrastruktur
     text: Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lebenszyklus nur auf AMD64-Rechnern (die unterstützte
@@ -32,5 +32,6 @@ labLevels:
     text: Isolierte, zeitlich begrenzte Trainingsumgebung pro Lernendem. Zurückgestellt; Start später mit manuell
       bereitgestellten Labs.
     status: Zurückgestellt
-releaseBinding: Praktische Labs werden nur an qualifizierte OpenKubes-Releases gebunden. Stand heute ist kein BYOH-Release
-  für GA qualifiziert. Deshalb enthält v0.1 keine Live-Labs.
+releaseBinding: Praktische Labs werden nur an OpenKubes-Releases gebunden, die dieser Trainer als qualifiziert führt. OK CLI
+  v1.2.0 ist veröffentlicht, und der CLI-Quickstart (Kapitel 2–9) folgt ihm auf Ihren eigenen Hosts. Noch führt der
+  Trainer kein Release als qualifiziert; deshalb gibt es keine gehosteten Live-Labs.

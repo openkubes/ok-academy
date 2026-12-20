@@ -23,11 +23,15 @@ const RECORD = process.argv.includes('--record');
 const sha = v => crypto.createHash('sha256').update(JSON.stringify(canon(v))).digest('hex');
 const diffFields = (a, b) => (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a))
   ? [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => !same(a[k], b[k])).sort() : ['value'];
-let ok = 0, changed = 0, added = 0, fail = 0, LANG = '';
-const usedChanged = new Set(), usedAdded = new Set();
+let ok = 0, changed = 0, added = 0, retired = 0, fail = 0, LANG = '';
+const usedChanged = new Set(), usedAdded = new Set(), usedRetired = new Set();
 const rec = { changed: {}, added: {} };
 function item(key, now, before) {
-  if (now === undefined) { fail++; console.error('LOST', key); return; }
+  if (now === undefined) {
+    // A retired item is withheld on purpose (its id stays reserved; learner progress keeps it).
+    if (allow.retired?.[key]) { retired++; usedRetired.add(key); return; }
+    fail++; console.error('LOST', key); return;
+  }
   if (same(now, before)) { ok++; return; }
   const fields = diffFields(now, before), e = allow.changed[key];
   if (RECORD) { const r = rec.changed[key] ||= { finding: e?.finding || 'UNSET', fields: [], sha256: {} };
@@ -52,6 +56,7 @@ function byId(list, fixture, kind, lang, idf = x => x.id) {
   const known = new Set(fixture.map(idf));
   for (const x of list) if (!known.has(idf(x))) { NOWITEM = x; extra(`${kind}.${idf(x)}`); }
 }
+const OK_CLI_MAPPED = ['destroy', 'lifecycle-status', 'mgmt-bootstrap', 'mgmt-destroy', 'mgmt-init', 'mgmt-status', 'upgrade', 'wl-bootstrap', 'wl-init'];
 const config = rd('editions/web/config.json');
 for (const lang of ['en', 'de']) {
   LANG = lang;
@@ -102,8 +107,12 @@ for (const lang of ['en', 'de']) {
     reset: 'make reset', destroy: 'make destroy', 'scale-in': 'make scale-in' };
   const verifiedMake = Object.fromEntries(V.actions.actions.map(a => [a.id, a.verified['make-oklab']]));
   if (same(verifiedMake, MAKE)) ok++; else { fail++; console.error('MAKE MAPPINGS DIFFER', lang, JSON.stringify(verifiedMake)); }
-  const okMapped = V.actions.actions.filter(a => a.verified['ok-cli'] !== null).map(a => a.id);
-  if (okMapped.length === 0) ok++; else { fail++; console.error('OK CLI MAPPINGS PRESENT', lang, okMapped.join(',')); }
+  // OK CLI v1.2.0 (finding CLI-1.2.0): exactly these actions are mapped, bound to the published source, no qualified release.
+  const okMapped = V.actions.actions.filter(a => a.verified['ok-cli'] !== null).map(a => a.id).sort();
+  if (same(okMapped, OK_CLI_MAPPED)) ok++; else { fail++; console.error('OK CLI MAPPINGS DIFFER', lang, okMapped.join(',')); }
+  const okcli = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'ok-cli');
+  if (okcli.interface.ref === '595c21d44c33ab36cc65107601cd12471ef3fae6' && okcli.interface.qualifiedRelease === null) ok++;
+  else { fail++; console.error('OK CLI INTERFACE REFERENCE DIFFERS', lang); }
   const make = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'make-oklab');
   if (make.interface.ref === 'a651bf345744df148cfb7f6dc88de6dc4e3e4f59' && make.interface.qualifiedRelease === null) ok++;
   else { fail++; console.error('MAKE INTERFACE REFERENCE DIFFERS', lang); }
@@ -115,5 +124,6 @@ if (RECORD) {
 }
 for (const k of Object.keys(allow.changed)) if (!usedChanged.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not changed)', k); }
 for (const k of Object.keys(allow.added)) if (!usedAdded.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not added)', k); }
-console.log(`no content loss vs v0.2.0: ${ok} unchanged, ${changed} documented changes, ${added} documented additions, ${fail} failures (en+de)`);
+for (const k of Object.keys(allow.retired || {})) if (!usedRetired.has(k)) { fail++; console.error('STALE ALLOWLIST ENTRY (not retired)', k); }
+console.log(`no content loss vs v0.2.0: ${ok} unchanged, ${changed} documented changes, ${added} documented additions, ${retired} documented retirements, ${fail} failures (en+de)`);
 process.exit(fail ? 1 : 0);

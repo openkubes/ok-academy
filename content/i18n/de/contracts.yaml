@@ -35,28 +35,29 @@ adapters:
       scale-in: 'make scale-in (stoppt: nach GA)'
   ok-cli:
     name: ok-CLI (BYOH)
-    version: noch kein Release
-    note: Die BYOH-Integration ist implementiert und in Qualifizierung (experimentell). Keine Befehlszuordnungen,
-      bevor sie gegen eine geprüfte Schnittstelle verifiziert sind; für Day-2 sind keine definiert.
+    version: v1.2.0
+    note: Zugeordnet zum veröffentlichten Quellstand v1.2.0 (Installationskontext). Die Live-Qualifizierung laut
+      Release Notes umfasst einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release
+      noch nicht als qualifiziert.
     display:
-      mgmt-init: ok init (in Qualifizierung, nicht zugeordnet)
-      mgmt-bootstrap: voraussichtlich Teil von ok up (Zuordnung offen)
-      mgmt-status: ok status (in Qualifizierung, nicht zugeordnet)
-      mgmt-destroy: noch nicht definiert
-      commission: noch nicht definiert
-      authorize: noch nicht definiert
-      wl-init: ok init (in Qualifizierung, nicht zugeordnet)
-      wl-bootstrap: voraussichtlich Teil von ok up (Zuordnung offen)
-      reserve: voraussichtlich Teil von ok up (Zuordnung offen)
-      enroll: voraussichtlich Teil von ok up (Zuordnung offen)
-      provision: voraussichtlich Teil von ok up (Zuordnung offen)
-      register-guard: voraussichtlich Teil von ok up (Zuordnung offen)
-      protect: voraussichtlich Teil von ok up (Zuordnung offen)
-      lifecycle-status: ok status (in Qualifizierung, nicht zugeordnet)
-      scale-out: noch nicht definiert
-      upgrade: noch nicht definiert
-      reset: noch nicht definiert
-      destroy: ok down (in Qualifizierung, Umfang offen)
+      mgmt-init: ok init (ein Assistent für Management und Workload)
+      mgmt-bootstrap: ok up (ein geprüfter Plan für Management und Workload)
+      mgmt-status: ok status
+      mgmt-destroy: ok down --cluster management (erst wenn kein Workload mehr existiert)
+      commission: Teil von ok up (im geprüften Plan)
+      authorize: Teil von ok up (im geprüften Plan)
+      wl-init: ok init (ein Assistent für Management und Workload)
+      wl-bootstrap: ok up (ein geprüfter Plan für Management und Workload)
+      reserve: Teil von ok up (im geprüften Plan)
+      enroll: Teil von ok up (im geprüften Plan)
+      provision: Teil von ok up (im geprüften Plan)
+      register-guard: Teil von ok up (im geprüften Plan)
+      protect: Teil von ok up (im geprüften Plan)
+      lifecycle-status: ok status --cluster <name>
+      scale-out: nicht Teil des CLI-Einstiegspfads
+      upgrade: ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (nach ok upgrade check)
+      reset: nicht Teil des CLI-Einstiegspfads
+      destroy: ok down --cluster <name>
       scale-in: noch nicht definiert
 actions:
   mgmt-init:

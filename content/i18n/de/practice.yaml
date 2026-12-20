@@ -10,7 +10,8 @@ cards:
     back: Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
   c04:
     front: Wie wird der BYOH-Lebenszyklus heute bedient?
-    back: Über Make in OKLab. Die Bedienung über die ok-CLI wird integriert und qualifiziert (experimentell).
+    back: Über die ok-CLI v1.2.0 (ok init → ok up) mit OKLab als Engine. Die Make-Schnittstelle von OKLab bleibt
+      darunter verfügbar.
   c05:
     front: Welche zwei Schritte sind dem Administrator vorbehalten?
     back: commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln).
@@ -95,7 +96,7 @@ cards:
     back: Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
   c31:
     front: Wie steht es um den Universal Installer?
-    back: 'Experimentell: PoC abgeschlossen, produktiver Vertrauensanker leer, kein veröffentlichtes Release.'
+    back: 'Implementiert: veröffentlicht mit OK CLI v1.2.0. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.'
   c32:
     front: Was bedeutet Infrastructure Decoupling?
     back: Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
@@ -146,10 +147,11 @@ quiz:
       d: make lifecycle-status
     explanation: commission und authorize sind Administrator-Schritte mit eigener Bestätigung.
   q04:
-    question: Warum enthält v0.1 keine Live-Labs?
+    question: Warum enthält diese Version keine Live-Labs?
     options:
       a: Weil der Trainer nur im Browser läuft
-      b: Weil Labs nur an qualifizierte Releases gebunden werden und noch kein BYOH-Release qualifiziert ist
+      b: Weil Labs nur an Releases gebunden werden, die der Trainer als qualifiziert führt, und noch keines so geführt
+        wird
       c: Weil Multipass auf dem Mac nicht läuft
       d: Weil die Sandbox zu teuer ist
     explanation: Der Trainer folgt der Produktreife. Praktische Labs kommen erst mit einem qualifizierten Release.
@@ -272,11 +274,11 @@ quiz:
     question: Welche Aussage zum Universal Installer stimmt heute?
     options:
       a: Er ist qualifiziert und veröffentlicht
-      b: Der PoC ist abgeschlossen und die OKLab-Integration in Entwicklung; der produktive Vertrauensanker ist
-        noch leer
+      b: Er ist mit OK CLI v1.2.0 veröffentlicht und prüft die signierte Runtime per Digest; der Trainer führt ihn
+        noch nicht als qualifiziert
       c: Er ist nur geplant
       d: Er ersetzt OKLab vollständig
-    explanation: 'Experimentell: PoC abgeschlossen, kein veröffentlichtes Release.'
+    explanation: 'Implementiert: mit v1.2.0 veröffentlicht; die Qualifizierung wird getrennt geführt.'
   q20:
     question: Was gehört zu Git Provenance?
     options:
@@ -318,11 +320,20 @@ quiz:
       d: Die Stilllegung ist optional
     explanation: Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können
       wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
+  q25:
+    question: Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.0?
+    options:
+      a: Qualifiziert
+      b: Implementiert
+      c: Experimentell
+      d: Geplant
+    explanation: Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine
+      Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
 scenarios:
   s01:
     title: STOP beim Upgrade
-    situation: 'Sie starten ein Workload Upgrade in einem Workload, der an einen eigenständigen Management-Workspace
-      gebunden ist. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker
+    situation: 'Sie starten ein Workload Upgrade in einem Workload, dessen Host-Werkzeuge keine direkte API-Prüfung
+      haben. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker
       B-1); nothing was changed.“'
     options:
       a: Den Upgrade-Befehl mit anderen Parametern erneut versuchen
@@ -392,7 +403,8 @@ scenarios:
     situation: Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.
     options:
       a: Den Befehl so zeigen, er kommt ja bestimmt
-      b: Klarstellen, dass für Day-2 noch keine CLI-Befehle definiert sind; den Ablauf als geplant kennzeichnen
+      b: Klarstellen, dass die CLI keinen Scale-Befehl definiert; das Hinzufügen von Workern als nicht verfügbar
+        kennzeichnen
       c: Den Make-Befehl als CLI-Befehl umbenennen
       d: Die Folie ohne Hinweis verwenden
     explanation: Der Trainer – und alle Materialien – folgen der Produktreife und erfinden keine Befehle.

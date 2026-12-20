@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.2.1 · Stand 2026-12-12 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.3.0 · Stand 2026-12-20 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -11,7 +11,7 @@ Curriculum 0.2.1 · Stand 2026-12-12 · bundle format 1 · Inhalte CC BY 4.0
 - **Experimentell** – Proof of Concept oder technische Vorschau. Verhalten und Bedienung können sich noch ändern.
 - **Geplant** – Richtung entschieden oder vorgesehen, aber noch nicht gebaut. Der Trainer beschreibt hier nur das Ziel, keine Bedienung.
 
-Praktische Labs werden nur an qualifizierte OpenKubes-Releases gebunden. Stand heute ist kein BYOH-Release für GA qualifiziert. Deshalb enthält v0.1 keine Live-Labs.
+Praktische Labs werden nur an OpenKubes-Releases gebunden, die dieser Trainer als qualifiziert führt. OK CLI v1.2.0 ist veröffentlicht, und der CLI-Quickstart (Kapitel 2–9) folgt ihm auf Ihren eigenen Hosts. Noch führt der Trainer kein Release als qualifiziert; deshalb gibt es keine gehosteten Live-Labs.
 
 ## Kapitel 0: Orientierung
 
@@ -51,7 +51,7 @@ Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talo
 
 Das Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes.
 
-> **Reife: Implementiert:** BYOH ist in OKLab implementiert und wird über Make bedient. Die Qualifizierung für GA läuft (OK-241). Die BYOH-Bedienung über `ok init` → `ok up` ist auf OKLab als Engine implementiert und wird qualifiziert (experimentell); dieses Curriculum ordnet ihre Befehle noch nicht zu.
+> **Reife: Implementiert:** BYOH ist in OKLab implementiert, das als Engine dient. Seit OK CLI v1.2.0 bedienen Sie es mit `ok init` → `ok up`. Die Release Notes melden eine Live-Qualifizierung für einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release noch nicht als qualifiziert. Die Kapitel 2–9 zeigen den CLI-Weg Schritt für Schritt.
 
 Dieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil.
 
@@ -166,7 +166,7 @@ Ein Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung,
 - Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.
 - Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen.
 
-> **Reife: Implementiert:** Heute: `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload. In Qualifizierung: `ok init` (noch nicht zugeordnet).
+> **Reife: Implementiert:** Mit OK CLI v1.2.0 legt `ok init` die Workspaces für Sie an und führt sie je Installationskontext (Lektion 3.1). Die darunterliegende OKLab-Schnittstelle ist `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload.
 
 *Quellen: ok241-wp1, ok241-wp4, ok241-wp5*
 
@@ -219,7 +219,7 @@ Ein sicherer Cluster nützt wenig, wenn die eingesetzten Werkzeuge und Komponent
 - Die Python-Umgebung des Workspace wird nur aus einer Lock-Datei mit Hashes gebaut.
 - Komponenten kommen aus einem Release-Lock und werden mit Bundle-Verifizierern geprüft. Ein Entwicklungs-Quell-Cache ist nur für die Entwicklung gedacht und wird im Status sichtbar markiert.
 
-> **Reife: Experimentell:** Universal Installer: Die CLI soll ein signiertes, versioniertes Multi-Arch-OCI-Release beziehen und prüfen. Der Proof of Concept ist abgeschlossen, und OKLab läuft in der Entwicklung bereits aus dem verifizierten Installer-Release-Vertrag; der produktive Vertrauensanker ist noch leer, es gibt noch kein veröffentlichtes Release.
+> **Reife: Implementiert:** Universal Installer: OK CLI v1.2.0 enthält einen Vertrauensanker mit einem Release-Signaturschlüssel. `ok init` wählt genau die signierte Runtime, die mit der CLI ausgeliefert wird, prüft sie per Digest und verwendet sie wieder oder lädt sie. Dieser Trainer führt das Release noch nicht als qualifiziert.
 
 #### Git Provenance
 
@@ -259,9 +259,9 @@ Der Ablauf hat drei Teile: den Management-Teil, die Administrator-Schritte und d
 - **Workload:** Workspace anlegen → Workload-Bereich vorbereiten → reservieren → Hosts aufnehmen → provisionieren → bei Guard registrieren → schützen → Status prüfen.
 - **Stilllegung:** jeden Workload in seinem Workload-Workspace abbauen; erst danach, falls nötig, das Management im Management-Workspace. `make destroy` bedeutet in den beiden Workspaces jeweils etwas anderes.
 
-Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvarianten. Diese stehen im Bereich **Aktionen**. Die konkreten Befehle stehen dort ebenfalls – heute Make, später die `ok`-CLI.
+Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvarianten. Diese stehen im Bereich **Aktionen**. Die konkreten Befehle für Make und für die `ok`-CLI stehen dort ebenfalls.
 
-> **Reife: Experimentell:** Day-2-Funktionen sind teilweise noch blockiert: Ein Workload nach Scale-out stoppt bewusst (GA-Blocker S-1), Workload Upgrade ist für eigenständige Management-Workspaces noch nicht verfügbar (GA-Blocker B-1), Scale-in kommt nach GA.
+> **Reife: Experimentell:** Day-2-Funktionen sind teilweise noch blockiert: Ein Workload nach Scale-out stoppt bewusst (GA-Blocker S-1), Workload Upgrade stoppt bei Workloads, deren Host-Werkzeuge keine direkte API-Prüfung haben (GA-Blocker B-1; das geschützte `ok upgrade` aus v1.2.0 deckt die übrigen ab), Scale-in kommt nach GA.
 
 *Quellen: ok241-plan, ga-blocker-s1, ga-blocker-b1*
 
@@ -273,6 +273,27 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - Erklären, wie der Installer bezogen und verifiziert wird
 - Voraussetzungen am Arbeitsplatz prüfen
 
+### 2.1 Quickstart 1: OK CLI installieren
+
+Dieser Quickstart führt Sie von einer leeren Workstation zu einem laufenden, geprüften Kubernetes-Cluster auf Ihren eigenen Hosts und zurück zu einem sauberen Zustand. Sie verwenden durchgehend ein Werkzeug: die `ok`-CLI v1.2.0. Gehen Sie in dieser Reihenfolge vor: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, danach 8.1, 7.1 und 9.1, wenn Sie sie brauchen.
+
+Sie brauchen macOS ARM64 oder Linux AMD64/ARM64 mit OpenSSH und `jq` im `PATH`.
+
+#### Selbst machen: mit Homebrew installieren
+
+- `brew tap openkubes/tap`
+- `brew trust openkubes/tap` (nur ab Homebrew 7)
+- `brew install openkubes/tap/ok`
+- `ok version`
+
+`ok version` muss v1.2.0 melden. Liegt ein älteres `ok` weiter vorn im `PATH`, prüfen Sie die Homebrew-Kopie mit `"$(brew --prefix)/bin/ok" version`. Später aktualisieren Sie mit `brew upgrade openkubes/tap/ok`. Ein CLI-Upgrade behält die Runtime, an die bestehende Installationen gebunden sind.
+
+> **Merksatz:** Die Formel installiert das offizielle v1.2.0-Bundle, fixiert per SHA-256; die vier fixierten Werte stimmen mit den Release Notes überein. Die offizielle Installationsanleitung bietet zusätzlich einen strengeren Weg: Bundle laden, SHA-256 gegen einen unabhängig beschafften Wert prüfen, die Build-Attestierung mit `gh attestation verify` prüfen, dann `sh ./install-ok.sh --archive "$ARCHIVE" --sha256 "$SHA256" --link` ausführen.
+
+> **Reife: Implementiert:** OK CLI v1.2.0 ist ein veröffentlichtes Release. Die signierte BYOH-Runtime gibt es für macOS ARM64, Linux AMD64 und Linux ARM64.
+
+*Quellen: ok-cli-v1.2.0, ok-homebrew-tap-ok-1.2.0*
+
 ## Kapitel 3: Workspace & Konfiguration (Platzhalter)
 
 **Lernziele:**
@@ -281,6 +302,27 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - cluster.yaml, inventory.yaml und day0.yaml korrekt schreiben
 - Typische Konfigurationsfehler an STOP-Meldungen erkennen
 
+### 3.1 Quickstart 3: Mit ok init konfigurieren
+
+`ok init` ist ein Assistent. Er fragt nach Ihren Hosts und dem Audit-Collector, speichert die Antworten in einem Installationskontext und prüft die signierte Runtime, die zu Ihrer CLI gehört.
+
+#### Selbst machen
+
+- `ok init` (auf einem Linux-Operator-Host, der das Audit-Archiv selbst hält: `ok init --audit-local`)
+- `ok context`
+- `ok context paths`
+
+Geben Sie die Hosts und Fingerprints aus Lektion 4.1 ein. Wird `ok init` unterbrochen, starten Sie es erneut: Es zeigt die gespeicherten Antworten oder setzt mit der bestätigten Konfiguration fort. `ok context` listet Ihre Kontexte; `ok context paths` zeigt, wo gespeicherte Eingaben, Runtime, Logs und Nachweise liegen.
+
+#### Wiederholbare Einrichtung
+
+- `ok init --context edge --inventory hosts.yaml` liest die Hosts aus einem nativen OKLab-Inventar.
+- `ok init --file installation.json` liest die Antworten des Assistenten aus einer privaten JSON-Datei.
+
+> **Merksatz:** Eine gespeicherte Installation behält immer ihre ursprüngliche Runtime-Bindung. Ein CLI-Upgrade ändert sie nicht.
+
+*Quellen: ok-cli-v1.2.0*
+
 ## Kapitel 4: Hosts vorbereiten (BYOH) (Platzhalter)
 
 **Lernziele:**
@@ -288,6 +330,27 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - Host-Anforderungen kennen
 - Host-Schlüssel pinnen
 - Hosts anbieterneutral vorbereiten
+
+### 4.1 Quickstart 2: Hosts vorbereiten
+
+OpenKubes erzeugt keine Maschinen. Sie bringen sie mit und weisen OpenKubes nach, um welche Maschinen es sich handelt.
+
+#### Was Sie brauchen
+
+- Eine Ubuntu-24.04-VM (AMD64) für das Management.
+- Eine Ubuntu-VM für die Control Plane und eine für den Worker. AMD64 ist die unterstützte Host-Architektur.
+- Nicht-interaktives Root-SSH von Ihrer Workstation zu allen drei sowie Zugriff auf ihre privaten Kubernetes-API-Adressen.
+- Einen Linux-Host für das Audit-Archiv, außerhalb der Management- und Workload-VMs. Entweder ein separater Linux-Operator-Host mit systemd und Root-SSH auf localhost (dann `ok init --audit-local`) oder ein bestehender Linux-Collector.
+
+#### Selbst machen: jeden Host-Schlüssel pinnen
+
+Notieren Sie für jeden Host und für den Audit-Collector Hostname, Adresse und ED25519-SHA-256-Fingerprint. Beschaffen Sie den Fingerprint unabhängig: über die VM-Konsole, die Provisioning-Konsole oder ein freigegebenes Inventar. Auf der Konsole des Hosts gibt `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` ihn aus.
+
+> **Merksatz:** Übernehmen Sie den Fingerprint nicht aus Ihrer ersten SSH-Verbindung. Damit würden Sie dem vertrauen, was gerade geantwortet hat – genau das soll das Pinnen ausschließen.
+
+Verwenden Sie eine frühere Management-VM erneut, prüfen Sie zuerst, dass ihre alten Container und Volumes entfernt sind.
+
+*Quellen: ok-cli-v1.2.0*
 
 ## Kapitel 5: Cluster erstellen (Platzhalter)
 
@@ -298,6 +361,24 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - Bei Guard registrieren und schützen
 - Freigabepunkte erkennen und richtig bestätigen
 
+### 5.1 Quickstart 4: Mit ok up bereitstellen
+
+`ok up` installiert den Management-Cluster und Ihren ersten Workload. Bei einer neuen Installation zeigt es einen Plan für beide Rollen: Management-Administrator und Workload-Operator.
+
+#### Selbst machen
+
+- `ok up`
+
+Lesen Sie den Plan, bevor Sie zustimmen. Prüfen Sie die gepinnten Hosts, das Audit-Ziel und die Operationen. Tippen Sie dann `ok`. Ein Neustart, eine Recovery oder ein geänderter Umfang bekommt eine eigene Freigabe.
+
+Hinter dem Plan baut die Engine das Management auf, reserviert und nimmt die Hosts auf, provisioniert den Workload, registriert ihn beim No-Replacement Guard und schützt ihn.
+
+> **Merksatz:** Mit `--verbose` sehen Sie mehr Details, mit `--json` maschinenlesbare Ereignisse. Nachweise landen unter `$XDG_STATE_HOME/ok/runs`, das vollständige technische Log unter `$XDG_STATE_HOME/ok/logs`.
+
+> **Reife: Implementiert:** Die Release Notes melden eine Live-Qualifizierung für einen Workload mit drei Control Planes und einem Worker. Der Workload mit zwei Hosts in diesem Quickstart folgt dem offiziellen Quickstart, ist in dieser Qualifizierung aber nicht genannt.
+
+*Quellen: ok-cli-v1.2.0*
+
 ## Kapitel 6: Betrieb & Nachweise (Platzhalter)
 
 **Lernziele:**
@@ -305,6 +386,23 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - Status lesen und einen gesunden Zustand erkennen
 - Audit und Nachweise auswerten
 - Mehrere Workloads an einem Management-Cluster überblicken
+
+### 6.1 Quickstart 5: Nachweisen, dass der Cluster funktioniert
+
+Ein abgeschlossenes `ok up` ist nicht das Ende. Weisen Sie das Ergebnis selbst nach.
+
+#### Selbst machen
+
+- `ok up` (erneut: eine fertige Installation wird geprüft, nichts ändert sich)
+- `ok status`
+- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`
+- `kubectl --kubeconfig <name>.kubeconfig get nodes`
+
+Verwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugang und schreibt eine neue private Datei. `ok kubeconfig --cluster management --output management.kubeconfig` macht dasselbe für das Management.
+
+> **Merksatz:** Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet.
+
+*Quellen: ok-cli-v1.2.0*
 
 ## Kapitel 7: Day-2-Betrieb (Platzhalter)
 
@@ -314,6 +412,23 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - Workload Upgrade sicher durchführen
 - Grenzen der aktuellen Version kennen
 
+### 7.1 Quickstart 7: Geschütztes Kubernetes-Upgrade
+
+`ok upgrade` führt ein geschütztes direktes In-place-Kubernetes-Upgrade eines Workloads aus. Dabei bleiben No-Replacement Guard, TLS-Identitätsprüfungen, Sicherheits-Gates je Host und eine abschließende Prüfung erhalten.
+
+#### Selbst machen
+
+- `ok upgrade check --cluster <name> --kubernetes-version vX.Y.Z`
+- `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z`
+- `ok upgrade status --cluster <name>`
+- `ok upgrade verify --cluster <name>`
+
+Beginnen Sie immer mit `check`. Prüfen Sie dann den einen gebundenen Plan von `run` und geben Sie ihn frei. Die CLI zeigt fünf nummerierte Phasen und ordnet jeden Node seiner Phase zu. Nach erfolgreicher Prüfung und Bereinigung werden die temporären Upgrade-Freigaben geschlossen. Verwenden Sie nur eine freigegebene Zielversion.
+
+> **Reife: Implementiert:** Die Release Notes melden eine Live-Qualifizierung für einen Workload mit drei Control Planes und einem Worker. Das Upgrade stoppt, wenn der effektive Cilium-Secret-Zugriff unsicher ist oder nicht geprüft werden kann. Workloads, deren Host-Werkzeuge keine direkte API-Prüfung haben, stoppen weiterhin (GA-Blocker B-1). Ein allgemeines Rollback oder Snapshot-Restore gibt es nicht.
+
+*Quellen: ok-cli-v1.2.0, ga-blocker-b1*
+
 ## Kapitel 8: Störungen & Wiederherstellung (Platzhalter)
 
 **Lernziele:**
@@ -321,6 +436,25 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - STOP-Bedingungen lesen und richtig reagieren
 - Unterbrochene Abläufe sicher fortsetzen
 - Abweichungen zwischen Soll und Ist erkennen
+
+### 8.1 Quickstart 6: Eine unterbrochene Operation fortsetzen
+
+Netzabbrüche, zugeklappte Laptops und Ctrl-C passieren. OpenKubes zeichnet jeden Lebenszyklusschritt auf, deshalb setzen Sie fort, statt neu zu beginnen.
+
+#### Selbst machen
+
+- `ok status`
+- `ok recover`
+
+`ok recover` setzt die aufgezeichnete unterbrochene Operation fort. Verwenden Sie es nur nach einer Unterbrechung. Wurde `ok init` selbst unterbrochen, starten Sie stattdessen `ok init` erneut.
+
+#### Ein STOP richtig lesen
+
+Ein STOP ist kein Absturz. OpenKubes hat einen Zustand gefunden, den es nicht als sicher nachweisen kann, und angehalten. Lesen Sie die Meldung, beheben Sie die Ursache und führen Sie den Befehl erneut aus.
+
+> **Merksatz:** Bewahren Sie die ursprünglichen Quittungen und Logs auf. Löschen Sie nie Workspace-Dateien, um „neu anzufangen“; damit entfernen Sie die Aufzeichnung, von der die Recovery abhängt. Ein allgemeines Rollback gibt es nicht.
+
+*Quellen: ok-cli-v1.2.0*
 
 ## Kapitel 9: Rückbau & Clean State (Platzhalter)
 
@@ -330,12 +464,34 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - Hosts übergeben: wiederverwenden oder die Infrastruktur von ihrem Betreiber entfernen lassen
 - Den sauberen Zustand nachweisen
 
+### 9.1 Quickstart 8: Sauber abbauen
+
+Bauen Sie in umgekehrter Reihenfolge ab: zuerst die Workloads, zuletzt das Management. Jeder Abbau hat eine eigene Freigabe.
+
+#### Selbst machen
+
+- `ok down --cluster <name>`
+- `ok status --cluster management`
+- `ok down --cluster management`
+
+Warten Sie vor dem nächsten Schritt auf die Erfolgsmeldung des Abbaus. Der Abbauplan zeigt die aufgezeichnete Backup-Richtlinie; lesen Sie seine Warnung vor Datenverlust, bevor Sie zustimmen.
+
+#### Danach
+
+- Bewahren Sie das Audit-Archiv auf, wenn Sie einen Cluster stilllegen.
+- Ihre Hosts existieren weiter. Verwenden Sie sie wieder oder lassen Sie sie von ihrem Eigentümer entfernen: OpenKubes löscht nie Infrastruktur.
+- Für einen Neustart mit der aktuellen CLI: `ok init --context <neuer-name>`.
+
+> **Reife: Implementiert:** Die Release Notes melden, dass Multi-Cluster-Isolation und unabhängiger Abbau gezeigt wurden. Eine neue unbeaufsichtigte Multi-Cluster-Bereitstellung über die öffentliche CLI ist nicht qualifiziert; deshalb bleibt dieser Quickstart bei einem Workload.
+
+*Quellen: ok-cli-v1.2.0*
+
 ## Karteikarten
 
 - **c01** (Kap. 0) Wie lautet die Produktvision von OpenKubes? → Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.
 - **c02** (Kap. 0) Welche zwei Infrastrukturmodelle kennt OpenKubes derzeit? → Bring Your Own Host (BYOH) und Talos/KubeVirt Same-Plane.
 - **c03** (Kap. 0) Wer legt bei BYOH die Hosts an? → Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
-- **c04** (Kap. 0) Wie wird der BYOH-Lebenszyklus heute bedient? → Über Make in OKLab. Die Bedienung über die ok-CLI wird integriert und qualifiziert (experimentell).
+- **c04** (Kap. 0) Wie wird der BYOH-Lebenszyklus heute bedient? → Über die ok-CLI v1.2.0 (ok init → ok up) mit OKLab als Engine. Die Make-Schnittstelle von OKLab bleibt darunter verfügbar.
 - **c05** (Kap. 0) Welche zwei Schritte sind dem Administrator vorbehalten? → commission (Reservierungsautorität anlegen) und authorize (Workload-Bindung versiegeln).
 - **c06** (Kap. 0) Die vier Reifegrade im Trainer? → Qualifiziert, Implementiert, Experimentell, Geplant.
 - **c07** (Kap. 0) Woran werden praktische Labs gebunden? → Nur an qualifizierte OpenKubes-Releases.
@@ -362,7 +518,7 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 - **c28** (Kap. 1) Ist ein neues Objekt mit gleichem Namen für OpenKubes dasselbe Objekt? → Nein. Entscheidend ist die UID; ein Objekt mit anderer UID wird nicht übernommen.
 - **c29** (Kap. 1) Was heißt Artifact Supply Chain im Trainer? → Werkzeuge und Komponenten werden gegen Prüfsummen bzw. Release-Locks verifiziert, bevor sie verwendet werden.
 - **c30** (Kap. 1) Was heißt Git Provenance? → Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
-- **c31** (Kap. 1) Wie steht es um den Universal Installer? → Experimentell: PoC abgeschlossen, produktiver Vertrauensanker leer, kein veröffentlichtes Release.
+- **c31** (Kap. 1) Wie steht es um den Universal Installer? → Implementiert: veröffentlicht mit OK CLI v1.2.0. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.
 - **c32** (Kap. 1) Was bedeutet Infrastructure Decoupling? → Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
 - **c33** (Kap. 1) Was gehört zu einer vollständigen Stilllegung? → Kubernetes mit Nachweis stillgelegt (Workload-Abbau, bei Bedarf danach Management-Abbau). Die Infrastruktur entfernt ihr Betreiber in einem eigenen Schritt – oder die bereinigten Hosts werden wiederverwendet.
 - **c34** (Kap. 1) Reihenfolge im Workload-Teil? → init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
@@ -381,15 +537,6 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 
 Antwort: (b). Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen der Hosts ist ein eigener Schritt außerhalb von OpenKubes.
 
-**q02** (Kap. 0) Welcher Reifegrad beschreibt die BYOH-Bedienung über ok init → ok up am besten?
-
-- (a) Qualifiziert
-- (b) Implementiert
-- (c) Experimentell
-- (d) Geplant
-
-Antwort: (c). Die BYOH-Integration der ok-CLI ist implementiert und in Qualifizierung, also experimentell. Heute läuft BYOH über Make in OKLab.
-
 **q03** (Kap. 0) Welcher Schritt gehört zum Administrator?
 
 - (a) make provision
@@ -399,10 +546,10 @@ Antwort: (c). Die BYOH-Integration der ok-CLI ist implementiert und in Qualifizi
 
 Antwort: (b). commission und authorize sind Administrator-Schritte mit eigener Bestätigung.
 
-**q04** (Kap. 0) Warum enthält v0.1 keine Live-Labs?
+**q04** (Kap. 0) Warum enthält diese Version keine Live-Labs?
 
 - (a) Weil der Trainer nur im Browser läuft
-- (b) Weil Labs nur an qualifizierte Releases gebunden werden und noch kein BYOH-Release qualifiziert ist
+- (b) Weil Labs nur an Releases gebunden werden, die der Trainer als qualifiziert führt, und noch keines so geführt wird
 - (c) Weil Multipass auf dem Mac nicht läuft
 - (d) Weil die Sandbox zu teuer ist
 
@@ -537,11 +684,11 @@ Antwort: (c). Fortgesetzt werden nur Objekte, deren UID aus der eigenen Anlage-A
 **q19** (Kap. 1) Welche Aussage zum Universal Installer stimmt heute?
 
 - (a) Er ist qualifiziert und veröffentlicht
-- (b) Der PoC ist abgeschlossen und die OKLab-Integration in Entwicklung; der produktive Vertrauensanker ist noch leer
+- (b) Er ist mit OK CLI v1.2.0 veröffentlicht und prüft die signierte Runtime per Digest; der Trainer führt ihn noch nicht als qualifiziert
 - (c) Er ist nur geplant
 - (d) Er ersetzt OKLab vollständig
 
-Antwort: (b). Experimentell: PoC abgeschlossen, kein veröffentlichtes Release.
+Antwort: (b). Implementiert: mit v1.2.0 veröffentlicht; die Qualifizierung wird getrennt geführt.
 
 **q20** (Kap. 1) Was gehört zu Git Provenance?
 
@@ -588,9 +735,18 @@ Antwort: (b). Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fra
 
 Antwort: (b). Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
 
+**q25** (Kap. 0) Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.0?
+
+- (a) Qualifiziert
+- (b) Implementiert
+- (c) Experimentell
+- (d) Geplant
+
+Antwort: (b). Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
+
 ## Szenarien
 
-**s01 – STOP beim Upgrade** (Kap. 0) Sie starten ein Workload Upgrade in einem Workload, der an einen eigenständigen Management-Workspace gebunden ist. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“
+**s01 – STOP beim Upgrade** (Kap. 0) Sie starten ein Workload Upgrade in einem Workload, dessen Host-Werkzeuge keine direkte API-Prüfung haben. Die Ausgabe endet mit: „STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.“
 
 - (a) Den Upgrade-Befehl mit anderen Parametern erneut versuchen
 - (b) Das Ergebnis als korrekt akzeptieren, Status lesend prüfen und das Upgrade bis zur Lösung des Blockers nicht durchführen
@@ -647,7 +803,7 @@ Sichere Reaktion: (b). Infrastructure Decoupling: Stilllegung von Kubernetes und
 **s07 – Neue Funktion in der Präsentation** (Kap. 0) Für einen Kundentermin soll eine Folie zeigen, wie man mit „ok scale“ einen Worker hinzufügt.
 
 - (a) Den Befehl so zeigen, er kommt ja bestimmt
-- (b) Klarstellen, dass für Day-2 noch keine CLI-Befehle definiert sind; den Ablauf als geplant kennzeichnen
+- (b) Klarstellen, dass die CLI keinen Scale-Befehl definiert; das Hinzufügen von Workern als nicht verfügbar kennzeichnen
 - (c) Den Make-Befehl als CLI-Befehl umbenennen
 - (d) Die Folie ohne Hinweis verwenden
 
@@ -665,13 +821,13 @@ Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stop
 ## Aktionen
 
 - **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
-- **ok-CLI (BYOH)** – Experimentell, noch kein Release. Die BYOH-Integration ist implementiert und in Qualifizierung (experimentell). Keine Befehlszuordnungen, bevor sie gegen eine geprüfte Schnittstelle verifiziert sind; für Day-2 sind keine definiert.
+- **ok-CLI (BYOH)** – Implementiert, v1.2.0. Zugeordnet zum veröffentlichten Quellstand v1.2.0 (Installationskontext). Die Live-Qualifizierung laut Release Notes umfasst einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release noch nicht als qualifiziert.
 
 ### Management-Workspace anlegen (mgmt-init)
 
 Phase: management · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent für Management und Workload)`
 
 Voraussetzungen:
 - Geprüfter, getaggter Stand von OKLab
@@ -694,7 +850,7 @@ Prüfvertrag:
 
 Phase: management · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make bootstrap`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make bootstrap`; ok-cli: `ok up (ein geprüfter Plan für Management und Workload)`
 
 Voraussetzungen:
 - Management-Workspace angelegt
@@ -720,7 +876,7 @@ Prüfvertrag:
 
 Phase: management · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make status`; ok-cli: `ok status (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make status`; ok-cli: `ok status`
 
 Voraussetzungen:
 - Management-Cluster aufgebaut
@@ -740,7 +896,7 @@ Prüfvertrag:
 
 Phase: management · Rolle: Operator (Management) · Reife: Implementiert
 
-Befehle: make-oklab: `make destroy`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make destroy`; ok-cli: `ok down --cluster management (erst wenn kein Workload mehr existiert)`
 
 Voraussetzungen:
 - Ausführung im eigenständigen Management-Workspace, mit SSH-Zugang zum Management-Host
@@ -770,7 +926,7 @@ Prüfvertrag:
 
 Phase: administrator · Rolle: Administrator · Reife: Implementiert
 
-Befehle: make-oklab: `make commission`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make commission`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Management-Cluster bereit
@@ -794,7 +950,7 @@ Prüfvertrag:
 
 Phase: administrator · Rolle: Administrator · Reife: Implementiert
 
-Befehle: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Reservierungsautorität angelegt
@@ -817,7 +973,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent für Management und Workload)`
 
 Voraussetzungen:
 - Abgeschlossener Management-Nachweis mit ready: true
@@ -838,7 +994,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make bootstrap`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make bootstrap`; ok-cli: `ok up (ein geprüfter Plan für Management und Workload)`
 
 Voraussetzungen:
 - Workload-Workspace, gebunden an den abgeschlossenen Management-Nachweis
@@ -866,7 +1022,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make reserve`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make reserve`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Workload-Workspace
@@ -889,7 +1045,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make enroll`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make enroll`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Reservierung abgeschlossen
@@ -912,7 +1068,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make provision`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make provision`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Hosts aufgenommen
@@ -933,7 +1089,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make register-guard`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make register-guard`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Workload provisioniert
@@ -955,7 +1111,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make protect`; ok-cli: `voraussichtlich Teil von ok up (Zuordnung offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make protect`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Bei Guard registriert
@@ -975,7 +1131,7 @@ Prüfvertrag:
 
 Phase: workload · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make lifecycle-status`; ok-cli: `ok status (in Qualifizierung, nicht zugeordnet)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make lifecycle-status`; ok-cli: `ok status --cluster <name>`
 
 Voraussetzungen:
 - Workload-Workspace
@@ -995,7 +1151,7 @@ Prüfvertrag:
 
 Phase: day2 · Rolle: Operator + Administrator · Reife: Experimentell
 
-Befehle: make-oklab: `make scale-out`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make scale-out`; ok-cli: `nicht Teil des CLI-Einstiegspfads` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Vom Administrator autorisierte Erweiterung
@@ -1017,7 +1173,7 @@ Prüfvertrag:
 
 Phase: day2 · Rolle: Operator · Reife: Experimentell
 
-Befehle: make-oklab: `make upgrade`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (nach ok upgrade check)`
 
 Voraussetzungen:
 - Zielversion in day0.yaml
@@ -1038,7 +1194,7 @@ Prüfvertrag:
 
 Phase: day2 · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make reset`; ok-cli: `noch nicht definiert` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make reset`; ok-cli: `nicht Teil des CLI-Einstiegspfads` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Workload-Workspace
@@ -1058,7 +1214,7 @@ Prüfvertrag:
 
 Phase: day2 · Rolle: Operator · Reife: Implementiert
 
-Befehle: make-oklab: `make destroy`; ok-cli: `ok down (in Qualifizierung, Umfang offen)` (keine verifizierte Zuordnung)
+Befehle: make-oklab: `make destroy`; ok-cli: `ok down --cluster <name>`
 
 Voraussetzungen:
 - Ausführung im Workspace des Ziel-Workloads
@@ -1104,24 +1260,24 @@ Invarianten:
 | CLI | ok up für Talos/KubeVirt Same-Plane | Experimentell | v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates |
 | BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft |
 | BYOH | Eigenständiger Management-Bootstrap | Implementiert | Dedizierter Management-Host |
-| BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Implementiert | Live-Installationstest auf Scaleway ist die nächste Priorität |
+| BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Implementiert | Läuft in ok up (OK CLI v1.2.0); laut Release Notes live qualifiziert für drei Control Planes und einen Worker |
 | BYOH | Anbieterneutrale Host-Vorbereitung | Implementiert | IG-13; Live-Qualifizierung ausstehend |
 | BYOH | Scale-out | Experimentell | Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant) |
-| BYOH | Workload Upgrade | Experimentell | Für eigenständige Management-Workspaces fail closed (GA-Blocker B-1) |
+| BYOH | Workload Upgrade | Implementiert | Geschütztes direktes In-place-Upgrade mit ok upgrade (v1.2.0), laut Release Notes live qualifiziert für drei Control Planes und einen Worker; Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1) |
 | BYOH | Scale-in | Geplant | Nach GA |
 | BYOH | Rückbau und Neuaufbau des Management-Clusters | Implementiert | Abbau (make destroy im Management-Workspace) und Neuaufbau mit Tests implementiert; nicht qualifiziert; formaler Abschluss von IG-14 nicht bestätigt |
 | BYOH | Mehrere Workloads an einem Management-Cluster | Experimentell | Mehrere Workloads an einem Management-Cluster; der Multi-Cluster-Lifecycle insgesamt bleibt experimentell |
 | BYOH | Koordinierter Workload-Abbau | Implementiert | Eine Lifecycle-Sperre; Nachbar-Workloads nachweislich unverändert; mit Tests implementiert, nicht qualifiziert |
 | BYOH | HA-Topologie 3+2 | Geplant | Im ersten Lauf blockiert |
 | BYOH | ARM64-Hosts | Geplant | AMD64 ist die unterstützte Host-Architektur; ARM64 ist für den vollständigen Lifecycle nicht qualifiziert; die inkompatible Komponente ist noch zu bestimmen |
-| CLI | ok init / ok up / ok status / ok down / ok recover für BYOH | Experimentell | Integration implementiert und in Qualifizierung; noch keine Befehlszuordnungen |
-| CLI | Universal Installer (signiertes OCI-Release) | Experimentell | PoC abgeschlossen; OKLab läuft in der Entwicklung aus dem verifizierten Installer-Release-Vertrag; produktiver Vertrauensanker leer, kein veröffentlichtes Release |
+| CLI | ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH | Implementiert | Veröffentlicht in OK CLI v1.2.0 und im ok-cli-Adapter zugeordnet; in diesem Trainer noch nicht als qualifiziert geführt |
+| CLI | Universal Installer (signiertes OCI-Release) | Implementiert | Ausgeliefert mit OK CLI v1.2.0; Vertrauensanker mit Release-Schlüssel; ok init prüft die signierte Runtime per Digest |
 | Betrieb | Audit mit Collector außerhalb des Hosts | Implementiert | Für GA verpflichtend |
 | Betrieb | Clean-State-Abnahme inkl. Infrastruktur | Geplant | Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel |
 
 ## Lab-Stufen
 
-- **A Browser** (In v0.1 enthalten): Lernen und Simulation ohne Infrastruktur: Lernskripte, Karten, Quiz, Szenarien, Aktionskatalog.
+- **A Browser** (In dieser Version enthalten): Lernen und Simulation ohne Infrastruktur: Lernskripte, Karten, Quiz, Szenarien, Aktionskatalog.
 - **B Lokale Infrastruktur** (Nicht enthalten): Eigene VMs auf dem Rechner. Für den vollständigen BYOH-Lebenszyklus nur auf AMD64-Rechnern (die unterstützte Host-Architektur); ARM64 ist nicht qualifiziert.
 - **C Cloud oder eigene Infrastruktur** (Nicht enthalten): Echte Hosts, z. B. bei Scaleway oder Hetzner. Erst nach Qualifizierung, gebunden an ein qualifiziertes Release.
 - **D Gehostete Sandbox** (Zurückgestellt): Isolierte, zeitlich begrenzte Trainingsumgebung pro Lernendem. Zurückgestellt; Start später mit manuell bereitgestellten Labs.
@@ -1130,6 +1286,8 @@ Invarianten:
 
 - **ga-blocker-b1** – OK-241 GA blocker B-1: Workload Upgrade (Internal engineering record (not public), 2026-12-10)
 - **ga-blocker-s1** – OK-241 GA blocker S-1: scaled workload lifecycle (Internal engineering record (not public), 2026-12-10)
+- **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
+- **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OK-241 Operator UX Plan (canonical Make interface, work packages) (Internal engineering record (not public), 2026-12-07)
 - **ok241-ux-contract** – OpenKubes Operator UX Contract and Day-0 deployment guide (openkubes/ok-lab: operator-ux-contract.md, docs/day0-deployment.md, 2026-12-10)

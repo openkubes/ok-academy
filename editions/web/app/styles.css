@@ -63,6 +63,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .hero .row{gap:var(--s-3)}.hero .ill{position:relative;z-index:1;width:100%;max-width:380px;justify-self:center;height:auto}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .ill{max-width:210px;order:-1;margin:-8px 0 -12px}}
 /* start: progress and chapters */
+.qs{margin-bottom:var(--s-6);border-color:var(--acc2)}
+.qshead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s-4)}
+.qshead h2{margin:0 0 var(--s-2)}.qshead .muted{margin:0;max-width:62ch}
+.qssteps{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-2);grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.qssteps li{display:flex}.qssteps button{width:100%;text-align:left;display:flex;align-items:center;gap:var(--s-2)}
+.qssteps .n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;font-size:13px}
+.qssteps .done .n{background:var(--acc2);border-color:var(--acc2);color:#fff}
 .today{display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
 @media(max-width:900px){.today{grid-template-columns:minmax(0,1fr)}}
 .today>.panel{background:var(--tint)}

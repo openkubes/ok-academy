@@ -73,7 +73,7 @@ export function suite(label: string, setup: () => Promise<{ client: Client; clos
       const b = () => dist[lang];
       test(`${lang}: get_curriculum_info matches dist and manifest`, async () => {
         const r = await data(client, 'get_curriculum_info', { lang });
-        assert.equal(r.curriculum, '0.2.1');
+        assert.equal(r.curriculum, '0.3.0');
         assert.equal(r.lang, lang);
         assert.deepEqual(r.versions, b().versions);
         assert.deepEqual(r.maturityLevels, b().maturityLevels);
@@ -123,13 +123,15 @@ export function suite(label: string, setup: () => Promise<{ client: Client; clos
         assert.deepEqual(list.adapters, c.adapters);
         assert.deepEqual(list.actions.map((a: any) => a.id), c.actions.map((a: any) => a.id));
         let make = 0;
+        const ok: string[] = [];
         for (const a of c.actions) {
           const r = await data(client, 'get_action_contract', { lang, actionId: a.id });
           assert.deepEqual(r.action, a, a.id);
           if (r.action.commands['make-oklab']?.verified && r.action.commands['make-oklab']?.command) make++;
-          assert.equal(r.action.commands['ok-cli']?.command ?? null, null, `${a.id}: no ok-cli mapping`);
+          if (r.action.commands['ok-cli']?.command) ok.push(a.id);
         }
         assert.equal(make, 19, '19 verified Make mappings');
+        assert.deepEqual(ok.sort(), ['destroy', 'lifecycle-status', 'mgmt-bootstrap', 'mgmt-destroy', 'mgmt-init', 'mgmt-status', 'upgrade', 'wl-bootstrap', 'wl-init'], 'ok-cli v1.2.0 mappings');
       });
 
       test(`${lang}: get_maturity and get_references match dist`, async () => {
@@ -147,7 +149,7 @@ export function suite(label: string, setup: () => Promise<{ client: Client; clos
     });
 
     test('pinned curriculum version is accepted', async () => {
-      assert.equal((await data(client, 'list_chapters', { lang: 'de', curriculumVersion: '0.2.1' })).curriculum, '0.2.1');
+      assert.equal((await data(client, 'list_chapters', { lang: 'de', curriculumVersion: '0.3.0' })).curriculum, '0.3.0');
     });
 
     const negatives: [string, Record<string, unknown>, RegExp][] = [
