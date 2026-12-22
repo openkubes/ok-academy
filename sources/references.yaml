@@ -1,75 +1,81 @@
 # Provenance registry. Every security-relevant item references at least one entry.
 sources:
 - id: ok241-plan
-  kind: internal-doc
-  title: OK-241 Operator UX Plan (canonical Make interface, work packages)
-  location: Internal engineering record (not public)
-  asOf: '2026-12-07'
+  kind: repository
+  title: OKLab operator contract for the reviewed Make interface
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md
+  asOf: '2026-12-12'
 - id: ok241-ux-contract
   kind: repository
-  title: OpenKubes Operator UX Contract and Day-0 deployment guide
-  location: 'openkubes/ok-lab: operator-ux-contract.md, docs/day0-deployment.md'
-  asOf: '2026-12-10'
-  note: Not yet bound to a tagged, qualified release.
+  title: OKLab operator roles and Day-0 workspace commands
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#commands
+  asOf: '2026-12-12'
+  note: This Make interface has no Academy-qualified release binding.
 - id: ok241-wp1
-  kind: internal-doc
-  title: 'OK-241 WP-1 handoff: workspace kinds and receipt-derived pins'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-07'
+  kind: repository
+  title: Management and workload workspaces
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#workspaces
+  asOf: '2026-12-12'
 - id: ok241-wp2
-  kind: internal-doc
-  title: 'OK-241 WP-2 handoff: Guard UID checkpoints, nothing adopted'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-07'
+  kind: repository
+  title: Standalone management bootstrap and Guard checkpoints
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#fresh-management-on-a-dedicated-host
+  asOf: '2026-12-12'
 - id: ok241-wp3
-  kind: internal-doc
-  title: 'OK-241 WP-3 handoff: host key pinning, management host preparation'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-08'
+  kind: repository
+  title: Existing BYOH host preparation and SSH identity verification
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#prepare-existing-byoh-hosts
+  asOf: '2026-12-12'
 - id: ok241-wp4
-  kind: internal-doc
-  title: 'OK-241 WP-4 handoff: release locks, hash-locked venv, pinned tools'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-08'
+  kind: repository
+  title: Development installer pins and supply-chain limits
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#supply-chain-limits-of-the-development-installer
+  asOf: '2026-12-12'
 - id: ok241-wp5
-  kind: internal-doc
-  title: 'OK-241 WP-5 handoff: operator inputs from workspace files only'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-09'
+  kind: repository
+  title: Workspace input files and tool pins
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#workspace-inputs-files-only
+  asOf: '2026-12-12'
 - id: ga-blocker-b1
-  kind: internal-doc
-  title: 'OK-241 GA blocker B-1: Workload Upgrade'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-10'
+  kind: repository
+  title: Workload upgrade limit in the reviewed Make interface (B-1)
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands
+  asOf: '2026-12-12'
+  note: This limit describes the pinned Make interface. See the OK CLI release notes for the later CLI scope.
 - id: ga-blocker-s1
-  kind: internal-doc
-  title: 'OK-241 GA blocker S-1: scaled workload lifecycle'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-10'
+  kind: repository
+  title: Scale-out follow-up limit in the reviewed Make interface (S-1)
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands
+  asOf: '2026-12-12'
+  note: This limit describes lifecycle operations after a scale-out in the pinned Make interface.
 - id: scaleway-ops-gap
-  kind: internal-doc
-  title: 'Scaleway ops guide: inventory and gap analysis'
-  location: Internal engineering record (not public)
-  asOf: '2026-12-10'
+  kind: repository
+  title: Infrastructure inventory handoff and operator prerequisites
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#prerequisites
+  asOf: '2026-12-12'
+  note: The provider-neutral prerequisites apply after the infrastructure operator hands over the hosts.
 - id: po-2026-11-release
   kind: po-decision
-  title: 'Product Owner: CLI v1.0.x release plan and strategy'
-  location: Product Owner decision record (not yet in a repository)
+  title: Release planning for the OK CLI v1.0.x series
+  location: https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1
   asOf: '2026-11-30'
+  note: Public reference for the published scope of v1.0.1.
 - id: po-2026-12-10
   kind: po-decision
-  title: 'Product Owner: scale-out baseline, operator terminology, Scaleway lab decisions'
-  location: Product Owner decision record (not yet in a repository)
+  title: Operator roles, scale-out baseline and host preparation
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#commands
   asOf: '2026-12-10'
+  note: Public context for the reviewed Make command scope.
 - id: po-2026-12-11
   kind: po-decision
-  title: 'Product Owner: one CLI for multiple infrastructure models, Universal Installer status, IG-13/IG-14'
-  location: Product Owner decision record (not yet in a repository)
+  title: Infrastructure placements and the signed Installer interface
+  location: https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#run-a-signed-installer-release
   asOf: '2026-12-11'
+  note: Public context for the interface and release trust requirements. Academy maturity and qualification are recorded separately.
 - id: po-academy-2026-12-12
   kind: po-decision
-  title: 'Product Owner: OpenKubes Academy architecture decision and migration GO'
-  location: Product Owner decision record (not yet in a repository)
+  title: OpenKubes Academy curriculum migration and public preview
+  location: https://github.com/openkubes/ok-academy/blob/3b089e94c97787d2bf4a9c3e1334ac4b1a5c6eae/docs/releases/2026-12-12-public-preview.md
   asOf: '2026-12-12'
 - id: ok-lab-a651bf3
   kind: repository
@@ -79,9 +85,9 @@ sources:
   asOf: '2026-12-12'
   note: Verifiable Make interface reference. Not a qualified runtime release.
 - id: po-2026-12-12-content-review
-  kind: po-decision
-  title: 'Product Owner: content review findings F-01 to F-06 and maturity classification'
-  location: Product Owner decision record (not yet in a repository)
+  kind: repository
+  title: Curriculum 0.2.1 content review findings F-01 to F-06
+  location: https://github.com/openkubes/ok-academy/pull/4
   asOf: '2026-12-12'
 - id: ok-cli-v1.2.0
   kind: release
