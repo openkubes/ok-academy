@@ -79,3 +79,19 @@ capabilities:
   maturity: planned
   sources:
   - po-2026-12-10
+- id: console-helm-install
+  maturity: planned
+  sources:
+  - ok-console-chart-preview
+- id: console-first-admin
+  maturity: planned
+  sources:
+  - ok-console-chart-preview
+- id: console-local-cluster
+  maturity: planned
+  sources:
+  - ok-console-chart-preview
+- id: console-resource-explorer
+  maturity: planned
+  sources:
+  - ok-console-chart-preview

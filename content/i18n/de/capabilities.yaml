@@ -72,3 +72,19 @@ ops-clean-state:
   area: Betrieb
   name: Clean-State-Abnahme inkl. Infrastruktur
   note: Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel
+console-helm-install:
+  area: Console
+  name: Standard-Helm-Installation mit gebündeltem PostgreSQL und automatischen Zertifikaten
+  note: Für das erste Console-Release angekündigt; Chart, Version und Standardwerte werden gegen das Release geprüft
+console-first-admin:
+  area: Console
+  name: Erster Super Admin mit einmaligem Setup-Code und TOTP
+  note: Für das erste Console-Release angekündigt; der Setup-Ablauf wird gegen das Release geprüft
+console-local-cluster:
+  area: Console
+  name: Automatische Erkennung des Local Cluster (Producer im selben Cluster)
+  note: Als Standardverhalten des ersten Console-Release angekündigt; wird gegen das Release geprüft
+console-resource-explorer:
+  area: Console
+  name: Live-Kubernetes-Ressourcen und Resource Explorer
+  note: Für das erste Console-Release angekündigt; wird gegen das Release geprüft

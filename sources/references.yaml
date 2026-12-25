@@ -103,3 +103,10 @@ sources:
   location: openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md)
   asOf: '2026-12-20'
   note: The four bundle SHA-256 values in the formula equal those published in the v1.2.0 release notes.
+- id: ok-console-chart-preview
+  kind: repository
+  title: OpenKubes Console Helm chart (pre-release snapshot, preparation only)
+  location: https://github.com/openkubes/ok-console/blob/3a8c8b46d70c87c417363390ae72cc09b31835dc/deploy/helm/openkubes-console/README.md
+  asOf: '2026-12-26'
+  note: Not a release. Used to prepare the Console learning path; every executable step is taken from the released
+    chart and validated before publication.

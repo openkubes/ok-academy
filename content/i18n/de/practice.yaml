@@ -329,6 +329,25 @@ quiz:
       d: Geplant
     explanation: Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine
       Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
+  q26:
+    question: Warum führen Sie vor der Installation der Console kubectl config current-context aus?
+    options:
+      a: Um die Datenbank der Console zu starten
+      b: Um das Helm-Chart herunterzuladen
+      c: Um sicherzustellen, dass Helm und kubectl auf dem gemeinten Cluster arbeiten
+      d: Um den Namespace openkubes anzulegen
+    explanation: Helm und kubectl verwenden den aktuellen kubeconfig-Kontext. Ihn vorher zu prüfen, verhindert eine
+      Installation im falschen Cluster.
+  q27:
+    question: Welche Cluster-Einstellung braucht die gebündelte Datenbank der Console, damit ihr Daten-Volume angelegt
+      werden kann?
+    options:
+      a: Eine Standard-StorageClass
+      b: Einen Ingress-Controller
+      c: Einen LoadBalancer-Service
+      d: Einen zweiten Namespace
+    explanation: Die Datenbank speichert ihre Daten auf einem persistenten Volume. Ohne Standard-StorageClass bleibt ihr
+      Claim ungebunden und der Pod bleibt Pending.
 scenarios:
   s01:
     title: STOP beim Upgrade
@@ -420,3 +439,15 @@ scenarios:
       d: Den Worker manuell entfernen
     explanation: 'Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload
       im Preflight, vor jeder Änderung.'
+  s09:
+    title: Die Console startet nicht
+    situation: Nach helm install ist der Datenbank-Pod der Console seit zehn Minuten Pending. kubectl get pvc zeigt seinen
+      Claim als Pending, und kubectl get storageclass zeigt keine Klasse mit der Markierung (default).
+    options:
+      a: Den Pod löschen, bis er startet
+      b: Deinstallieren und mit demselben Befehl neu installieren
+      c: Dem Cluster eine Standard-StorageClass geben (oder das vom Administrator erledigen lassen) und prüfen, ob der
+        Claim Bound wird
+      d: Warten, bis die Console das selbst behebt
+    explanation: Der Persistent Volume Claim kann ohne StorageClass nicht gebunden werden. Beheben Sie die Ursache im
+      Cluster; Neustarten oder Neuinstallieren ändert nichts.

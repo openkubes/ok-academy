@@ -2,12 +2,12 @@
  "format": "openkubes.academy/bundle/v1",
  "lang": "en",
  "versions": {
-  "curriculum": "0.3.0",
+  "curriculum": "0.4.0",
   "bundleFormat": 1,
   "progressSchema": 1,
   "evidenceSchema": 0
  },
- "asOf": "2026-12-20",
+ "asOf": "2026-12-26",
  "license": {
   "content": "CC-BY-4.0",
   "code": "Apache-2.0"
@@ -1326,6 +1326,334 @@
      ]
     }
    ]
+  },
+  {
+   "n": 10,
+   "id": "ch10",
+   "status": "placeholder",
+   "title": "OpenKubes Console",
+   "objectives": [
+    {
+     "id": "ch10.o1",
+     "text": "Check that a Kubernetes cluster is ready for the Console"
+    },
+    {
+     "id": "ch10.o2",
+     "text": "Install the Console with Helm and open it in the browser"
+    },
+    {
+     "id": "ch10.o3",
+     "text": "Create the first Super Admin with TOTP"
+    },
+    {
+     "id": "ch10.o4",
+     "text": "See the Local Cluster and its live resources, and verify the installation"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch10.t1",
+     "text": "Cluster prerequisites"
+    },
+    {
+     "id": "ch10.t2",
+     "text": "Helm installation"
+    },
+    {
+     "id": "ch10.t3",
+     "text": "First administrator"
+    },
+    {
+     "id": "ch10.t4",
+     "text": "Local Cluster and Resource Explorer"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "10.1",
+     "title": "Console 1: Check your cluster",
+     "minutes": 4,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "The OpenKubes Console runs inside a Kubernetes cluster and observes that same cluster. Before you install it, make sure the cluster, your access and your tools are ready.\n\nYou can use the cluster from the BYOH quickstart: export its kubeconfig with `ok kubeconfig --cluster <name> --output <name>.kubeconfig` (lesson 6.1) and point `kubectl` at it with `export KUBECONFIG=$PWD/<name>.kubeconfig`. Any other compatible Kubernetes cluster works too.\n\n### Do it\n\n- `kubectl config current-context`\n- `kubectl get nodes`\n- `kubectl get storageclass`\n- `kubectl auth can-i create namespace`\n- `helm version`\n\n### You should see\n\n- The context of the cluster you mean, not another one.\n- All nodes `Ready`.\n- One StorageClass marked `(default)`. The Console's bundled database stores its data on a persistent volume.\n- `yes` for creating a namespace.\n- Helm v3.8 or later, which installs charts from OCI registries such as `ghcr.io`.\n\n> [!planned]\n> The minimum Kubernetes version, CPU, memory and storage size come from the released Console chart and are added before this path is published.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The OpenKubes Console runs inside a Kubernetes cluster and observes that same cluster. Before you install it, make sure the cluster, your access and your tools are ready."
+      },
+      {
+       "t": "p",
+       "x": "You can use the cluster from the BYOH quickstart: export its kubeconfig with `ok kubeconfig --cluster <name> --output <name>.kubeconfig` (lesson 6.1) and point `kubectl` at it with `export KUBECONFIG=$PWD/<name>.kubeconfig`. Any other compatible Kubernetes cluster works too."
+      },
+      {
+       "t": "h",
+       "x": "Do it"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl config current-context`",
+        "`kubectl get nodes`",
+        "`kubectl get storageclass`",
+        "`kubectl auth can-i create namespace`",
+        "`helm version`"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "You should see"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "The context of the cluster you mean, not another one.",
+        "All nodes `Ready`.",
+        "One StorageClass marked `(default)`. The Console's bundled database stores its data on a persistent volume.",
+        "`yes` for creating a namespace.",
+        "Helm v3.8 or later, which installs charts from OCI registries such as `ghcr.io`."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "The minimum Kubernetes version, CPU, memory and storage size come from the released Console chart and are added before this path is published."
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "title": "Console 2: Install with Helm",
+     "minutes": 4,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "One Helm command installs the Console. By default the chart is to bring everything a first installation needs: the Console itself, a bundled PostgreSQL database on a persistent volume, certificates created inside the cluster, and a Producer that observes this same cluster.\n\n### Do it\n\n- `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --namespace openkubes --create-namespace`\n- `helm status ok-console --namespace openkubes`\n- `kubectl --namespace openkubes get pods`\n\nWait until every pod is `Running` and ready. The first start takes a little longer, because the database is created and prepared.\n\n> [!planned]\n> This is the intended installation command. The chart version, the image and any value you must set are confirmed against the released chart before this path is published. Pin the released chart version with `--version` once it is known.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "One Helm command installs the Console. By default the chart is to bring everything a first installation needs: the Console itself, a bundled PostgreSQL database on a persistent volume, certificates created inside the cluster, and a Producer that observes this same cluster."
+      },
+      {
+       "t": "h",
+       "x": "Do it"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --namespace openkubes --create-namespace`",
+        "`helm status ok-console --namespace openkubes`",
+        "`kubectl --namespace openkubes get pods`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Wait until every pod is `Running` and ready. The first start takes a little longer, because the database is created and prepared."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "This is the intended installation command. The chart version, the image and any value you must set are confirmed against the released chart before this path is published. Pin the released chart version with `--version` once it is known."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "title": "Console 3: Open the Console in your browser",
+     "minutes": 3,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "For a first look you need no Ingress and no DNS. `kubectl port-forward` connects a port on your machine to the Console service in the cluster.\n\n### Do it\n\n- `kubectl --namespace openkubes get service`\n- `kubectl --namespace openkubes port-forward svc/<console service> <local port>:<service port>`\n\nLeave the command running and open `https://localhost:<local port>` in your browser. Stop the forwarding later with Ctrl-C.\n\n> [!tip]\n> Port-forwarding uses your own Kubernetes credentials. Nobody else can reach the Console this way.\n\n> [!planned]\n> The service name, its port and how your browser comes to trust the Console's certificate are taken from the released chart before this path is published.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "For a first look you need no Ingress and no DNS. `kubectl port-forward` connects a port on your machine to the Console service in the cluster."
+      },
+      {
+       "t": "h",
+       "x": "Do it"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl --namespace openkubes get service`",
+        "`kubectl --namespace openkubes port-forward svc/<console service> <local port>:<service port>`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Leave the command running and open `https://localhost:<local port>` in your browser. Stop the forwarding later with Ctrl-C."
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Port-forwarding uses your own Kubernetes credentials. Nobody else can reach the Console this way."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "The service name, its port and how your browser comes to trust the Console's certificate are taken from the released chart before this path is published."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "title": "Console 4: Create the first Super Admin",
+     "minutes": 4,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "A new Console has no accounts and no default password. You claim it once: with a one-time setup code you create the first Super Admin and protect the account with TOTP.\n\n### What you will do\n\n- Get the one-time setup code from the installation.\n- Enter it in the Console and choose the Super Admin's username and password.\n- Scan the TOTP QR code with an authenticator app and confirm with the six-digit code.\n- Sign out and sign in again: password plus TOTP code.\n\n> [!tip]\n> Treat the setup code like a password: do not paste it into chats or tickets. TOTP codes depend on time, so keep your phone's clock set automatically.\n\n> [!planned]\n> How you get the setup code, how long it stays valid and the exact screens come from the released Console. The commands for this step are added before this path is published.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "A new Console has no accounts and no default password. You claim it once: with a one-time setup code you create the first Super Admin and protect the account with TOTP."
+      },
+      {
+       "t": "h",
+       "x": "What you will do"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Get the one-time setup code from the installation.",
+        "Enter it in the Console and choose the Super Admin's username and password.",
+        "Scan the TOTP QR code with an authenticator app and confirm with the six-digit code.",
+        "Sign out and sign in again: password plus TOTP code."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Treat the setup code like a password: do not paste it into chats or tickets. TOTP codes depend on time, so keep your phone's clock set automatically."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "How you get the setup code, how long it stays valid and the exact screens come from the released Console. The commands for this step are added before this path is published."
+      }
+     ]
+    },
+    {
+     "id": "10.5",
+     "title": "Console 5: See your Local Cluster",
+     "minutes": 3,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "You never register the cluster the Console runs in. The Producer installed with the chart observes it, and the Console shows it as your Local Cluster.\n\n### What you will do\n\n- Open the clusters view after signing in and find the Local Cluster.\n- Check its status.\n- Compare the number of nodes with `kubectl get nodes`.\n\nIf the Local Cluster does not appear, continue with lesson 10.7.\n\n> [!planned]\n> Automatic Local Cluster discovery is announced as default behaviour of the first Console release. Its exact names and states are taken from the release before this path is published.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "You never register the cluster the Console runs in. The Producer installed with the chart observes it, and the Console shows it as your Local Cluster."
+      },
+      {
+       "t": "h",
+       "x": "What you will do"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Open the clusters view after signing in and find the Local Cluster.",
+        "Check its status.",
+        "Compare the number of nodes with `kubectl get nodes`."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "If the Local Cluster does not appear, continue with lesson 10.7."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "Automatic Local Cluster discovery is announced as default behaviour of the first Console release. Its exact names and states are taken from the release before this path is published."
+      }
+     ]
+    },
+    {
+     "id": "10.6",
+     "title": "Console 6: Explore live resources",
+     "minutes": 3,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "The Resource Explorer shows the Kubernetes resources of your Local Cluster as they are now.\n\n### What you will do\n\n- Open the Resource Explorer for the Local Cluster.\n- Find your nodes, the `openkubes` namespace and the Console's own pods.\n- Compare them with `kubectl --namespace openkubes get pods`. Both should show the same pods.\n\n> [!planned]\n> The Resource Explorer is announced for the first Console release. Which resource kinds it shows and how it refreshes are taken from the release before this path is published.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "The Resource Explorer shows the Kubernetes resources of your Local Cluster as they are now."
+      },
+      {
+       "t": "h",
+       "x": "What you will do"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Open the Resource Explorer for the Local Cluster.",
+        "Find your nodes, the `openkubes` namespace and the Console's own pods.",
+        "Compare them with `kubectl --namespace openkubes get pods`. Both should show the same pods."
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "The Resource Explorer is announced for the first Console release. Which resource kinds it shows and how it refreshes are taken from the release before this path is published."
+      }
+     ]
+    },
+    {
+     "id": "10.7",
+     "title": "Console 7: Verify and troubleshoot",
+     "minutes": 4,
+     "sources": [
+      "ok-console-chart-preview"
+     ],
+     "markdown": "Your installation is complete when every pod is ready, you can sign in with TOTP and the Local Cluster shows live resources. If something is missing, Kubernetes usually tells you why.\n\n### Do it\n\n- `helm status ok-console --namespace openkubes`\n- `kubectl --namespace openkubes get pods,pvc`\n- `kubectl --namespace openkubes get events --sort-by=.lastTimestamp`\n- `kubectl --namespace openkubes describe pod <pod>`\n- `kubectl --namespace openkubes logs <pod>`\n\n### Typical causes\n\n- A pod stays `Pending` and its PVC is not `Bound`: the cluster has no default StorageClass (lesson 10.1).\n- `port-forward` fails: the Console pod is not ready yet. Check its events and logs.\n- The setup code is rejected: see the release notes for how to get a new one.\n\nTo remove a test installation: `helm uninstall ok-console --namespace openkubes`.\n\n> [!planned]\n> What happens to the database volume on uninstall and the Console-specific checks are taken from the released chart before this path is published.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Your installation is complete when every pod is ready, you can sign in with TOTP and the Local Cluster shows live resources. If something is missing, Kubernetes usually tells you why."
+      },
+      {
+       "t": "h",
+       "x": "Do it"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`helm status ok-console --namespace openkubes`",
+        "`kubectl --namespace openkubes get pods,pvc`",
+        "`kubectl --namespace openkubes get events --sort-by=.lastTimestamp`",
+        "`kubectl --namespace openkubes describe pod <pod>`",
+        "`kubectl --namespace openkubes logs <pod>`"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typical causes"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "A pod stays `Pending` and its PVC is not `Bound`: the cluster has no default StorageClass (lesson 10.1).",
+        "`port-forward` fails: the Console pod is not ready yet. Check its events and logs.",
+        "The setup code is rejected: see the release notes for how to get a new one."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "To remove a test installation: `helm uninstall ok-console --namespace openkubes`."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "What happens to the database volume on uninstall and the Console-specific checks are taken from the released chart before this path is published."
+      }
+     ]
+    }
+   ]
   }
  ],
  "practice": {
@@ -2153,6 +2481,56 @@
     ],
     "answer": "b",
     "explanation": "The commands are published in v1.2.0 and mapped. The release notes report a live qualification for one topology, but the trainer does not yet record the release as qualified."
+   },
+   {
+    "id": "q26",
+    "chapter": 10,
+    "question": "Why do you run kubectl config current-context before installing the Console?",
+    "options": [
+     {
+      "id": "a",
+      "text": "To start the Console's database"
+     },
+     {
+      "id": "b",
+      "text": "To download the Helm chart"
+     },
+     {
+      "id": "c",
+      "text": "To make sure Helm and kubectl act on the cluster you mean"
+     },
+     {
+      "id": "d",
+      "text": "To create the openkubes namespace"
+     }
+    ],
+    "answer": "c",
+    "explanation": "Helm and kubectl use the current kubeconfig context. Checking it first prevents an installation in the wrong cluster."
+   },
+   {
+    "id": "q27",
+    "chapter": 10,
+    "question": "Which cluster setting does the Console's bundled database need, so that its data volume can be created?",
+    "options": [
+     {
+      "id": "a",
+      "text": "A default StorageClass"
+     },
+     {
+      "id": "b",
+      "text": "An Ingress controller"
+     },
+     {
+      "id": "c",
+      "text": "A LoadBalancer service"
+     },
+     {
+      "id": "d",
+      "text": "A second namespace"
+     }
+    ],
+    "answer": "a",
+    "explanation": "The database keeps its data on a persistent volume. Without a default StorageClass its claim stays unbound and the pod stays Pending."
    }
   ],
   "scenarios": [
@@ -2363,6 +2741,32 @@
     ],
     "answer": "b",
     "explanation": "Fail closed: until the fix for S-1 lands, operations on a scaled workload stop in preflight, before any change."
+   },
+   {
+    "id": "s09",
+    "chapter": 10,
+    "title": "The Console does not start",
+    "situation": "After helm install, the Console's database pod has been Pending for ten minutes. kubectl get pvc shows its claim as Pending, and kubectl get storageclass shows no class marked (default).",
+    "options": [
+     {
+      "id": "a",
+      "text": "Delete the pod until it starts"
+     },
+     {
+      "id": "b",
+      "text": "Uninstall and install again with the same command"
+     },
+     {
+      "id": "c",
+      "text": "Give the cluster a default StorageClass (or have its administrator do so), then check that the claim becomes Bound"
+     },
+     {
+      "id": "d",
+      "text": "Wait for the Console to fix it by itself"
+     }
+    ],
+    "answer": "c",
+    "explanation": "The persistent volume claim cannot be bound without a StorageClass. Fix the cause in the cluster; restarting or reinstalling changes nothing."
    }
   ]
  },
@@ -3512,6 +3916,46 @@
    "area": "Operations",
    "name": "Clean-state acceptance incl. infrastructure",
    "note": "Mandatory acceptance criterion; goal is a supported teardown without ad-hoc changes"
+  },
+  {
+   "id": "console-helm-install",
+   "maturity": "planned",
+   "sources": [
+    "ok-console-chart-preview"
+   ],
+   "area": "Console",
+   "name": "Standard Helm installation with bundled PostgreSQL and automatic certificates",
+   "note": "Announced for the first Console release; chart, version and defaults are verified against the release"
+  },
+  {
+   "id": "console-first-admin",
+   "maturity": "planned",
+   "sources": [
+    "ok-console-chart-preview"
+   ],
+   "area": "Console",
+   "name": "First Super Admin with a one-time setup code and TOTP",
+   "note": "Announced for the first Console release; the setup flow is verified against the release"
+  },
+  {
+   "id": "console-local-cluster",
+   "maturity": "planned",
+   "sources": [
+    "ok-console-chart-preview"
+   ],
+   "area": "Console",
+   "name": "Automatic Local Cluster discovery (same-cluster Producer)",
+   "note": "Announced as default behaviour of the first Console release; verified against the release"
+  },
+  {
+   "id": "console-resource-explorer",
+   "maturity": "planned",
+   "sources": [
+    "ok-console-chart-preview"
+   ],
+   "area": "Console",
+   "name": "Live Kubernetes resources and Resource Explorer",
+   "note": "Announced for the first Console release; verified against the release"
   }
  ],
  "releases": [
@@ -3651,6 +4095,14 @@
    "location": "openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok",
    "asOf": "2026-12-20",
    "note": "Published, not a prerelease. OKLab runtime source openkubes/ok-lab@291b9998d3f037bb148a3497f9c37a048c145316. Live qualification per the release notes used a workload with three control planes and one worker."
+  },
+  {
+   "id": "ok-console-chart-preview",
+   "kind": "repository",
+   "title": "OpenKubes Console Helm chart (pre-release snapshot, preparation only)",
+   "location": "https://github.com/openkubes/ok-console/blob/3a8c8b46d70c87c417363390ae72cc09b31835dc/deploy/helm/openkubes-console/README.md",
+   "asOf": "2026-12-26",
+   "note": "Not a release. Used to prepare the Console learning path; every executable step is taken from the released chart and validated before publication."
   },
   {
    "id": "ok-homebrew-tap-ok-1.2.0",
