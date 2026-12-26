@@ -1,78 +1,58 @@
-# Console learning path – release dependencies and acceptance checklist
+# Console learning path – acceptance checklist
 
 Learning path **Install Your OpenKubes Console** (chapter 10, lessons 10.1–10.7, quiz q26–q27, scenario s09).
+It is independent of the BYOH quickstart and works on Kind or on an existing Kubernetes cluster.
 Target: Web Edition 0.7.0, curriculum 0.4.0, MCP server with curriculum 0.4.0.
 
-**Status:** prepared (Phase 1, draft PR). Not merged, not published. Lessons 10.2–10.7 carry `[!planned]`
-callouts. Their Console-specific steps are placeholders until the released chart is verified.
+**Status:** lessons rewritten against OpenKubes Console 0.1.0 and the Product Owner's hands-on findings. The PR is a
+draft: not merged, not published.
 
-## Publication gate
+## Sources
 
-The path is published only when all of the following are true:
+| Item | Value |
+| --- | --- |
+| Console | signed tag `console-v0.1.0` = `bc3775be3bd168f4908a091d66bc7dce21192fbc`; chart `ok-console` 0.1.0 (appVersion 0.1.0, `kubeVersion >=1.27.0-0`) |
+| Install | `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --namespace openkubes --create-namespace --wait --timeout 10m`, no values |
+| Defaults used by the lessons | bundled PostgreSQL 16 on a 5 Gi PVC (default StorageClass, deleted on uninstall); Local identity with a chart CA certificate; observer on (`clusterName: local`); Resource Explorer add-on on; TOTP off (`security.localTotp: disabled`) |
+| Names for release `ok-console` | Deployment and Service `ok-console-console`, port 8787 |
+| Storage for development | Rancher Local Path Provisioner v0.0.31 (`local-path-storage.yaml`, sha256 `bed8d03e…b432f78d`), StorageClass `local-path`, not default until patched |
 
-1. A released Console chart and image exist (tag, chart version, OCI reference and digest).
-2. Every Console-specific step in 10.1–10.7 has been replaced with the released values (section 2).
-3. Both validation runs in section 3 have passed with recorded evidence.
-4. The capabilities `console-helm-install`, `console-first-admin`, `console-local-cluster` and
-   `console-resource-explorer` move from `planned` only as far as the evidence supports.
-5. The Product Owner approves the merge and the coordinated Web 0.7.0 / MCP 0.4.0 release.
+## Findings for the Console workstream (no Console change made here)
 
-## 1. Release dependencies (Console workstream)
+| # | Finding | Effect on the Trainer |
+| --- | --- | --- |
+| F-1 | The chart README uses `deploy/console-console` for the setup code. For release `ok-console` the chart creates `deploy/ok-console-console`, as `NOTES.txt` prints | Lessons use `ok-console-console` |
+| F-2 | The README values table still marks `image.*` and `console.origin` as required, although the install section says no values are required | Lessons follow the install section; no values |
+| F-3 | TOTP is off on a fresh installation; the Super Admin enables it in Settings → Security | Lesson 10.5 has an explicit TOTP step |
+| F-4 | Without a default StorageClass, PostgreSQL stays `Pending` and `helm install --wait` waits until its timeout | Lesson 10.2 checks storage first; scenario s09 |
 
-These items were observed read-only on `openkubes/ok-console` main `3a8c8b46d70c87c417363390ae72cc09b31835dc`
-(2026-12-26). They are preparation notes, not release facts. The Console repository was not changed.
+## Acceptance runs
 
-| # | Topic | Intended behaviour (PO) | Observed at `3a8c8b4` | Needed from the release |
+Follow the lessons word for word, without help from Claude or Codex. Record date, operator, tool versions and the
+result of every step. Store logs or screenshots in the evidence store, without setup codes, passwords or TOTP seeds.
+
+| Run | Cluster | Operator |
+| --- | --- | --- |
+| A-1 | Kind, created from scratch on a clean machine | Independent operator |
+| A-2 | OpenKubes RC6 BYOH cluster: BYOH quickstart, then the Console path | Founder (Product Owner) |
+
+| Step | Check | Expected | A-1 | A-2 |
 | --- | --- | --- | --- | --- |
-| D-1 | Chart reference | `oci://ghcr.io/openkubes/charts/ok-console` | Chart `openkubes-console` 0.1.0 in `deploy/helm/openkubes-console`, installed from the repository path; no published OCI chart | Published OCI reference, chart version, digest |
-| D-2 | Image | Usable with no values | `image.digest` or `image.tag` required; README: "No Console image is published for this chart yet" | Published image, pinned by the chart default |
-| D-3 | Required values | Plain `helm install` | `console.origin` (external HTTPS origin) required | Defaults that make the documented command work, or the exact values to set |
-| D-4 | First Super Admin | One-time setup code, then TOTP | `kubectl exec … bootstrapAdmin.mjs`, attended TTY prompt; README says "no setup URL"; TOTP enrolled at first sign-in | How the setup code is issued, where it is shown, how long it is valid, how to get a new one |
-| D-5 | Local Cluster | Same-cluster Producer on by default | `producer.enabled: false`; without a Producer the Console shows a built-in sample observation | Default Producer, its name and status as shown in the UI |
-| D-6 | Certificates | Automatic provisioning | Chart CA generated in the cluster; the Console serves HTTPS with it when Local identity is on | How the browser trusts the certificate for `port-forward` (CA export or other) |
-| D-7 | Database | Bundled PostgreSQL | PostgreSQL 16 StatefulSet with a PVC; `retainOnUninstall: false` | Storage size, StorageClass requirement, uninstall behaviour |
-| D-8 | Browser access | `port-forward` | Service `<release>-console`, port 8787; without Ingress only `port-forward` reaches it (NetworkPolicy) | Service name and port for the documented release name |
-| D-9 | Resource Explorer | Live resources | Add-on `resource-explorer` enabled by default | Resource kinds shown, refresh behaviour |
-| D-10 | Requirements | — | `kubeVersion: ">=1.27.0-0"` | Minimum Kubernetes version, CPU, memory, required RBAC |
+| 10.1 | `kind create cluster --name ok-console` (A-1) or kubeconfig (A-2); `get nodes`, `auth can-i create namespace`, `helm version` | context correct; nodes `Ready`; `yes`; Helm ≥ 3.8 | | |
+| 10.2 | `kubectl get storageclass`; local-path steps if needed | one `(default)` class (Kind: `standard`; BYOH: `local-path` after the patch) | | |
+| 10.3 | `helm install …` without values | returns within 10 minutes; all pods `Running`; PVC `Bound` | | |
+| 10.4 | `port-forward svc/ok-console-console 8443:8787` | `https://localhost:8443` opens the first-time setup page after the certificate warning | | |
+| 10.5 | setup code, Super Admin, TOTP in Settings → Security | account created; code cannot be reused; sign-in with password + TOTP works | | |
+| 10.6 | Clusters → `local`; Resource Explorer | `local` appears without registration; nodes and `openkubes` pods match `kubectl` | | |
+| 10.7 | verification commands; `helm uninstall`; `kind delete cluster` (A-1) | no failing pods; uninstall removes the release and its PVC | | |
+| s09 | optional: cluster without default StorageClass | PostgreSQL `Pending`, PVC not `Bound` | | |
+| Language | EN and DE texts | every step understandable without outside help | | |
 
-D-4 and D-5 differ from the intended behaviour, so they need the most attention at validation time.
+**Pass:** every step reaches its expected result from the lessons alone, with no undocumented command or value.
 
-## 2. Lesson update checklist (at release)
+## Before publication
 
-- [ ] 10.1: add minimum Kubernetes version, resources and RBAC (D-10); keep the generic checks.
-- [ ] 10.2: confirm the install command; add `--version <released>`; list any required value (D-1–D-3).
-- [ ] 10.3: replace `<console service>` and ports; add the certificate-trust step (D-6, D-8).
-- [ ] 10.4: replace the planned steps with the released setup-code and TOTP flow (D-4).
-- [ ] 10.5: confirm the Local Cluster name and states (D-5).
-- [ ] 10.6: confirm the Resource Explorer scope (D-9).
-- [ ] 10.7: add uninstall and volume behaviour and Console-specific checks (D-7).
-- [ ] Replace `ok-console-chart-preview` with a release source entry (tag, chart digest, image digest).
-- [ ] Remove or narrow every `[!planned]` callout that the evidence covers; EN and DE in the same commit.
+- [ ] A-1 and A-2 passed; evidence stored.
+- [ ] Deviations fixed in the lessons (EN and DE together), or in the Console through its own workstream.
 - [ ] `sh tests/run.sh`, MCP `npm test` and `npm run test:worker` green.
-
-## 3. Acceptance runs
-
-Both runs follow the published lessons word for word. Record date, operator, versions and the outcome of every
-step. Keep screenshots or terminal logs in the evidence store, without secrets, setup codes or TOTP seeds.
-
-| Run | Cluster | Operator | Purpose |
-| --- | --- | --- | --- |
-| A-1 | Existing compatible cluster with a default StorageClass (reference cluster) | Independent operator | Path works on a non-OpenKubes cluster |
-| A-2 | OpenKubes-provisioned RC6 BYOH cluster | Founder (Product Owner) | Part of the founder end-to-end acceptance: BYOH quickstart followed by the Console path |
-
-### Checklist per run
-
-| Step | Check | Expected | Result |
-| --- | --- | --- | --- |
-| 10.1 | `kubectl config current-context`, `get nodes`, `get storageclass`, `auth can-i create namespace`, `helm version` | right context; nodes Ready; one default StorageClass; `yes`; Helm ≥ 3.8 | |
-| 10.2 | Released `helm install` command | release deployed; all pods Running and ready | |
-| 10.3 | `port-forward` to the Console service | sign-in page opens over HTTPS without an unexplained warning | |
-| 10.4 | First Super Admin with setup code and TOTP | account created; sign-out and sign-in with password + TOTP work; setup code cannot be reused | |
-| 10.5 | Local Cluster | Local Cluster shown without registration; node count matches `kubectl get nodes` | |
-| 10.6 | Resource Explorer | nodes, `openkubes` namespace and Console pods visible; pods match `kubectl get pods` | |
-| 10.7 | Verification commands; `helm uninstall` | no failing pods or warning events; uninstall behaves as the lesson says | |
-| s09 | Optional: cluster without a default StorageClass | database pod Pending, PVC not Bound, as the scenario describes | |
-| Wording | EN and DE lesson texts | each step understandable without outside help; findings recorded | |
-
-**Pass criterion:** every step reaches its expected result by following the lessons alone, with no undocumented
-command or value. Any deviation is fixed in the lessons, or in the Console via its own workstream, before publication.
+- [ ] Product Owner approves merge and the coordinated Web 0.7.0 / MCP 0.4.0 release.

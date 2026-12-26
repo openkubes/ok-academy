@@ -103,10 +103,17 @@ sources:
   location: openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md)
   asOf: '2026-12-20'
   note: The four bundle SHA-256 values in the formula equal those published in the v1.2.0 release notes.
-- id: ok-console-chart-preview
-  kind: repository
-  title: OpenKubes Console Helm chart (pre-release snapshot, preparation only)
-  location: https://github.com/openkubes/ok-console/blob/3a8c8b46d70c87c417363390ae72cc09b31835dc/deploy/helm/openkubes-console/README.md
+- id: ok-console-v0.1.0
+  kind: release
+  title: OpenKubes Console 0.1.0 (Helm chart ok-console 0.1.0)
+  location: https://github.com/openkubes/ok-console/tree/console-v0.1.0/deploy/helm/openkubes-console
   asOf: '2026-12-26'
-  note: Not a release. Used to prepare the Console learning path; every executable step is taken from the released
-    chart and validated before publication.
+  note: Signed tag console-v0.1.0 = commit bc3775be3bd168f4908a091d66bc7dce21192fbc. Chart README, NOTES.txt and
+    values.yaml; standard installation without values confirmed in the Product Owner's hands-on installation.
+- id: local-path-provisioner-v0.0.31
+  kind: release
+  title: Rancher Local Path Provisioner v0.0.31
+  location: https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml
+  asOf: '2026-12-26'
+  note: Creates StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not marked as default. Tested by the
+    Product Owner for development clusters without a default StorageClass.

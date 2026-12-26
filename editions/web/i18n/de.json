@@ -28,7 +28,7 @@
  "qsContinue": "Quickstart fortsetzen",
  "csEyebrow": "Lernpfad · OpenKubes Console",
  "csTitle": "Ihre OpenKubes Console installieren",
- "csLead": "Sieben kurze Praxislektionen: Cluster prüfen, die Console mit Helm installieren, im Browser öffnen, den ersten Super Admin anlegen und dann den eigenen Cluster mit seinen Live-Ressourcen sehen.",
+ "csLead": "Sieben kurze Praxislektionen auf Kind oder einem bestehenden Cluster: Cluster und Speicher vorbereiten, die Console mit einem Helm-Befehl installieren, im Browser öffnen, den ersten Super Admin anlegen und den eigenen Cluster live sehen.",
  "csStart": "Console-Pfad starten",
  "csContinue": "Console-Pfad fortsetzen",
  "today": "Heute",

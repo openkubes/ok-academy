@@ -80,18 +80,18 @@ capabilities:
   sources:
   - po-2026-12-10
 - id: console-helm-install
-  maturity: planned
+  maturity: implemented
   sources:
-  - ok-console-chart-preview
+  - ok-console-v0.1.0
 - id: console-first-admin
-  maturity: planned
+  maturity: implemented
   sources:
-  - ok-console-chart-preview
+  - ok-console-v0.1.0
 - id: console-local-cluster
-  maturity: planned
+  maturity: implemented
   sources:
-  - ok-console-chart-preview
+  - ok-console-v0.1.0
 - id: console-resource-explorer
-  maturity: planned
+  maturity: implemented
   sources:
-  - ok-console-chart-preview
+  - ok-console-v0.1.0

@@ -279,36 +279,37 @@ chapters:
   lessons:
   - id: '10.1'
     minutes: 4
-    file: 10.1-check-your-cluster.md
+    file: 10.1-prepare-a-cluster.md
     sources:
-    - ok-console-chart-preview
+    - ok-console-v0.1.0
   - id: '10.2'
-    minutes: 4
-    file: 10.2-install-with-helm.md
+    minutes: 3
+    file: 10.2-check-persistent-storage.md
     sources:
-    - ok-console-chart-preview
+    - ok-console-v0.1.0
+    - local-path-provisioner-v0.0.31
   - id: '10.3'
     minutes: 3
-    file: 10.3-open-the-console.md
+    file: 10.3-install-with-helm.md
     sources:
-    - ok-console-chart-preview
+    - ok-console-v0.1.0
   - id: '10.4'
-    minutes: 4
-    file: 10.4-create-the-first-super-admin.md
-    sources:
-    - ok-console-chart-preview
-  - id: '10.5'
     minutes: 3
-    file: 10.5-see-your-local-cluster.md
+    file: 10.4-open-the-console.md
     sources:
-    - ok-console-chart-preview
+    - ok-console-v0.1.0
+  - id: '10.5'
+    minutes: 4
+    file: 10.5-create-the-first-super-admin.md
+    sources:
+    - ok-console-v0.1.0
   - id: '10.6'
     minutes: 3
-    file: 10.6-explore-live-resources.md
+    file: 10.6-see-your-local-cluster.md
     sources:
-    - ok-console-chart-preview
+    - ok-console-v0.1.0
   - id: '10.7'
     minutes: 4
     file: 10.7-verify-and-troubleshoot.md
     sources:
-    - ok-console-chart-preview
+    - ok-console-v0.1.0

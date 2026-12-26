@@ -73,17 +73,17 @@ ops-clean-state:
   note: Mandatory acceptance criterion; goal is a supported teardown without ad-hoc changes
 console-helm-install:
   area: Console
-  name: Standard Helm installation with bundled PostgreSQL and automatic certificates
-  note: Announced for the first Console release; chart, version and defaults are verified against the release
+  name: 'Standard Helm installation with bundled PostgreSQL and generated certificates'
+  note: 'OpenKubes Console 0.1.0: no values required; needs a default StorageClass'
 console-first-admin:
   area: Console
-  name: First Super Admin with a one-time setup code and TOTP
-  note: Announced for the first Console release; the setup flow is verified against the release
+  name: 'First Super Admin with a one-time setup code; optional TOTP'
+  note: 'Console 0.1.0: setup code via kubectl exec, valid once for 15 minutes; TOTP off by default, enabled in Settings → Security'
 console-local-cluster:
   area: Console
-  name: Automatic Local Cluster discovery (same-cluster Producer)
-  note: Announced as default behaviour of the first Console release; verified against the release
+  name: 'Automatic Local Cluster discovery (bundled observer)'
+  note: 'Console 0.1.0: observer enabled by default; this cluster appears as local'
 console-resource-explorer:
   area: Console
-  name: Live Kubernetes resources and Resource Explorer
-  note: Announced for the first Console release; verified against the release
+  name: 'Live Kubernetes resources and Resource Explorer'
+  note: 'Console 0.1.0: Resource Explorer add-on enabled by default'
