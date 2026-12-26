@@ -103,3 +103,17 @@ sources:
   location: openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md)
   asOf: '2026-12-20'
   note: The four bundle SHA-256 values in the formula equal those published in the v1.2.0 release notes.
+- id: ok-console-v0.1.1
+  kind: release
+  title: OpenKubes Console 0.1.1 (Helm chart ok-console 0.1.1)
+  location: https://github.com/openkubes/ok-console/tree/console-v0.1.1/deploy/helm/openkubes-console
+  asOf: '2026-12-26'
+  note: Tag console-v0.1.1 = commit fa1765863acecd8a5d1f022ee249941219adeaa1. Chart README, NOTES.txt and values.yaml;
+    standard installation without values. Default origin https://localhost:8443 matches the port-forward.
+- id: local-path-provisioner-v0.0.32
+  kind: release
+  title: Rancher Local Path Provisioner v0.0.32
+  location: https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml
+  asOf: '2026-12-26'
+  note: Creates namespace local-path-storage and StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not
+    marked as default. Installation tested by the Product Owner for development and learning clusters.

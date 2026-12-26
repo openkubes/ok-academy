@@ -2,12 +2,12 @@
  "format": "openkubes.academy/bundle/v1",
  "lang": "de",
  "versions": {
-  "curriculum": "0.3.0",
+  "curriculum": "0.4.0",
   "bundleFormat": 1,
   "progressSchema": 1,
   "evidenceSchema": 0
  },
- "asOf": "2026-12-20",
+ "asOf": "2026-12-26",
  "license": {
   "content": "CC-BY-4.0",
   "code": "Apache-2.0"
@@ -1048,9 +1048,10 @@
      "title": "Quickstart 5: Nachweisen, dass der Cluster funktioniert",
      "minutes": 3,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-cli-v1.2.0",
+      "local-path-provisioner-v0.0.32"
      ],
-     "markdown": "Ein abgeschlossenes `ok up` ist nicht das Ende. Weisen Sie das Ergebnis selbst nach.\n\n### Selbst machen\n\n- `ok up` (erneut: eine fertige Installation wird geprüft, nichts ändert sich)\n- `ok status`\n- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`\n- `kubectl --kubeconfig <name>.kubeconfig get nodes`\n\nVerwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugang und schreibt eine neue private Datei. `ok kubeconfig --cluster management --output management.kubeconfig` macht dasselbe für das Management.\n\n> [!tip]\n> Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet.",
+     "markdown": "Ein abgeschlossenes `ok up` ist nicht das Ende. Weisen Sie das Ergebnis selbst nach.\n\n### Selbst machen\n\n- `ok up` (erneut: eine fertige Installation wird geprüft, nichts ändert sich)\n- `ok status`\n- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`\n- `kubectl --kubeconfig <name>.kubeconfig get nodes`\n\nVerwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugang und schreibt eine neue private Datei. `ok kubeconfig --cluster management --output management.kubeconfig` macht dasselbe für das Management.\n\n> [!tip]\n> Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet.\n\n### Persistenten Speicher prüfen\n\nAnwendungen mit Datenbank, etwa die OpenKubes Console, brauchen persistenten Speicher. Ein neuer BYOH-Cluster hat meist noch keine StorageClass.\n\n- `export KUBECONFIG=$PWD/<name>.kubeconfig`\n- `kubectl get storageclass`\n\nIst eine Klasse mit `(default)` markiert, sind Sie fertig. Gibt es keine, installieren Sie für Entwicklung und Lernen den Rancher Local Path Provisioner:\n\n- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`\n- `kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)\n- `kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`\n- `kubectl get storageclass` → `local-path (default)`\n\nLocal Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.\n\n> [!planned]\n> Automatische Local-Path-Bereitstellung ist für OK CLI v1.2.2 geplant. Bis dahin installieren Sie ihn wie hier gezeigt selbst.",
      "blocks": [
       {
        "t": "p",
@@ -1077,6 +1078,43 @@
        "t": "note",
        "kind": "tip",
        "x": "Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet."
+      },
+      {
+       "t": "h",
+       "x": "Persistenten Speicher prüfen"
+      },
+      {
+       "t": "p",
+       "x": "Anwendungen mit Datenbank, etwa die OpenKubes Console, brauchen persistenten Speicher. Ein neuer BYOH-Cluster hat meist noch keine StorageClass."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`export KUBECONFIG=$PWD/<name>.kubeconfig`",
+        "`kubectl get storageclass`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Ist eine Klasse mit `(default)` markiert, sind Sie fertig. Gibt es keine, installieren Sie für Entwicklung und Lernen den Rancher Local Path Provisioner:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`",
+        "`kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)",
+        "`kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`",
+        "`kubectl get storageclass` → `local-path (default)`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "Automatische Local-Path-Bereitstellung ist für OK CLI v1.2.2 geplant. Bis dahin installieren Sie ihn wie hier gezeigt selbst."
       }
      ]
     }
@@ -1322,6 +1360,363 @@
        "t": "note",
        "kind": "implemented",
        "x": "Die Release Notes melden, dass Multi-Cluster-Isolation und unabhängiger Abbau gezeigt wurden. Eine neue unbeaufsichtigte Multi-Cluster-Bereitstellung über die öffentliche CLI ist nicht qualifiziert; deshalb bleibt dieser Quickstart bei einem Workload."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "ch10",
+   "status": "placeholder",
+   "title": "OpenKubes Console",
+   "objectives": [
+    {
+     "id": "ch10.o1",
+     "text": "Prüfen, ob ein Kubernetes-Cluster für die Console bereit ist"
+    },
+    {
+     "id": "ch10.o2",
+     "text": "Die Console mit Helm installieren und im Browser öffnen"
+    },
+    {
+     "id": "ch10.o3",
+     "text": "Den ersten Super Admin mit TOTP anlegen"
+    },
+    {
+     "id": "ch10.o4",
+     "text": "Den Local Cluster und seine Live-Ressourcen sehen und die Installation prüfen"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch10.t1",
+     "text": "Cluster-Voraussetzungen"
+    },
+    {
+     "id": "ch10.t2",
+     "text": "Helm-Installation"
+    },
+    {
+     "id": "ch10.t3",
+     "text": "Erster Administrator"
+    },
+    {
+     "id": "ch10.t4",
+     "text": "Local Cluster und Resource Explorer"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "10.1",
+     "title": "Console 1: Einen Kubernetes-Cluster vorbereiten",
+     "minutes": 4,
+     "sources": [
+      "ok-console-v0.1.1"
+     ],
+     "markdown": "Die OpenKubes Console läuft in einem Kubernetes-Cluster und beobachtet genau diesen Cluster. Dieser Pfad steht für sich: Sie brauchen keine BYOH-Installation. Probieren Sie ihn mit einem lokalen Kind-Cluster aus oder verwenden Sie einen bestehenden Cluster, etwa den aus dem BYOH-Quickstart.\n\nWenig Zeit? Der Quick Install auf der Startseite führt alle Schritte dieses Pfads mit einem Befehl aus (`make quick-install`). Dieser Pfad erklärt jeden Schritt.\n\nSie brauchen Docker (für Kind), `kubectl` und Helm v3.8 oder neuer. Mit Homebrew: `brew install kind kubectl helm`.\n\n### Selbst machen: Kind auf Ihrem Rechner\n\n- `kind create cluster --name ok-console`\n- `kubectl config current-context` → `kind-ok-console`\n\n### Oder: ein bestehender Cluster\n\nRichten Sie `kubectl` auf seine kubeconfig aus. Für einen BYOH-Cluster: `ok kubeconfig --cluster <name> --output <name>.kubeconfig` (Lektion 6.1), dann `export KUBECONFIG=$PWD/<name>.kubeconfig`. Die Console braucht Kubernetes 1.27 oder neuer.\n\n### Prüfen\n\n- `kubectl get nodes` → alle Nodes `Ready`\n- `kubectl auth can-i create namespace` → `yes`\n- `helm version` → v3.8 oder neuer",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Die OpenKubes Console läuft in einem Kubernetes-Cluster und beobachtet genau diesen Cluster. Dieser Pfad steht für sich: Sie brauchen keine BYOH-Installation. Probieren Sie ihn mit einem lokalen Kind-Cluster aus oder verwenden Sie einen bestehenden Cluster, etwa den aus dem BYOH-Quickstart."
+      },
+      {
+       "t": "p",
+       "x": "Wenig Zeit? Der Quick Install auf der Startseite führt alle Schritte dieses Pfads mit einem Befehl aus (`make quick-install`). Dieser Pfad erklärt jeden Schritt."
+      },
+      {
+       "t": "p",
+       "x": "Sie brauchen Docker (für Kind), `kubectl` und Helm v3.8 oder neuer. Mit Homebrew: `brew install kind kubectl helm`."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen: Kind auf Ihrem Rechner"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kind create cluster --name ok-console`",
+        "`kubectl config current-context` → `kind-ok-console`"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Oder: ein bestehender Cluster"
+      },
+      {
+       "t": "p",
+       "x": "Richten Sie `kubectl` auf seine kubeconfig aus. Für einen BYOH-Cluster: `ok kubeconfig --cluster <name> --output <name>.kubeconfig` (Lektion 6.1), dann `export KUBECONFIG=$PWD/<name>.kubeconfig`. Die Console braucht Kubernetes 1.27 oder neuer."
+      },
+      {
+       "t": "h",
+       "x": "Prüfen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl get nodes` → alle Nodes `Ready`",
+        "`kubectl auth can-i create namespace` → `yes`",
+        "`helm version` → v3.8 oder neuer"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "10.2",
+     "title": "Console 2: Persistenten Speicher prüfen",
+     "minutes": 3,
+     "sources": [
+      "ok-console-v0.1.1",
+      "local-path-provisioner-v0.0.32"
+     ],
+     "markdown": "Die Console bringt ihre eigene PostgreSQL-Datenbank mit. Sie speichert ihre Daten auf einem persistenten Volume mit 5 GiB aus der Standard-StorageClass des Clusters. Fehlt diese, bleibt der Datenbank-Pod `Pending`, und die Console startet nie.\n\n### Selbst machen\n\n- `kubectl get storageclass`\n\nIst eine Klasse mit `(default)` markiert, überspringen Sie den Rest dieser Lektion. Kind bringt eine mit (`standard`).\n\n### Keine Standard-StorageClass? (Entwicklung und Lernen)\n\nInstallieren Sie den Rancher Local Path Provisioner:\n\n- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`\n- `kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)\n- `kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`\n- `kubectl get storageclass` → `local-path (default)`\n\n> [!tip]\n> Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Die Console bringt ihre eigene PostgreSQL-Datenbank mit. Sie speichert ihre Daten auf einem persistenten Volume mit 5 GiB aus der Standard-StorageClass des Clusters. Fehlt diese, bleibt der Datenbank-Pod `Pending`, und die Console startet nie."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl get storageclass`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Ist eine Klasse mit `(default)` markiert, überspringen Sie den Rest dieser Lektion. Kind bringt eine mit (`standard`)."
+      },
+      {
+       "t": "h",
+       "x": "Keine Standard-StorageClass? (Entwicklung und Lernen)"
+      },
+      {
+       "t": "p",
+       "x": "Installieren Sie den Rancher Local Path Provisioner:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`",
+        "`kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)",
+        "`kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`",
+        "`kubectl get storageclass` → `local-path (default)`"
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher."
+      }
+     ]
+    },
+    {
+     "id": "10.3",
+     "title": "Console 3: Mit Helm installieren",
+     "minutes": 3,
+     "sources": [
+      "ok-console-v0.1.1"
+     ],
+     "markdown": "Ein Standard-Helm-Befehl installiert die Console. Werte sind nicht nötig: Das Chart holt das passende Console-Image, betreibt PostgreSQL, erzeugt alle Passwörter, Schlüssel und Zertifikate im Cluster und beobachtet diesen Cluster.\n\n### Selbst machen\n\n- `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 0.1.1 --namespace openkubes --create-namespace --wait --timeout 10m`\n- `kubectl -n openkubes get pods,pvc`\n\n`helm install` kehrt zurück, sobald die Console bereit ist, und zeigt die nächsten Schritte an. Jeder Pod sollte `Running` sein und der PVC `Bound`.\n\n> [!tip]\n> Wartet `helm install` und bleibt der Datenbank-Pod `Pending`, hat der Cluster keine funktionierende Standard-StorageClass. Gehen Sie zurück zu Lektion 10.2.\n\n> [!implemented]\n> OpenKubes Console 0.1.1 (Chart `ok-console` 0.1.1).",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Ein Standard-Helm-Befehl installiert die Console. Werte sind nicht nötig: Das Chart holt das passende Console-Image, betreibt PostgreSQL, erzeugt alle Passwörter, Schlüssel und Zertifikate im Cluster und beobachtet diesen Cluster."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 0.1.1 --namespace openkubes --create-namespace --wait --timeout 10m`",
+        "`kubectl -n openkubes get pods,pvc`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "`helm install` kehrt zurück, sobald die Console bereit ist, und zeigt die nächsten Schritte an. Jeder Pod sollte `Running` sein und der PVC `Bound`."
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Wartet `helm install` und bleibt der Datenbank-Pod `Pending`, hat der Cluster keine funktionierende Standard-StorageClass. Gehen Sie zurück zu Lektion 10.2."
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "OpenKubes Console 0.1.1 (Chart `ok-console` 0.1.1)."
+      }
+     ]
+    },
+    {
+     "id": "10.4",
+     "title": "Console 4: Die Console im Browser öffnen",
+     "minutes": 3,
+     "sources": [
+      "ok-console-v0.1.1"
+     ],
+     "markdown": "Für einen ersten Blick brauchen Sie weder Ingress noch DNS. `kubectl port-forward` verbindet einen Port auf Ihrem Rechner mit der Console.\n\n### Selbst machen\n\n- `kubectl -n openkubes port-forward svc/ok-console-console 8443:8787`\n\nLassen Sie den Befehl laufen und öffnen Sie `https://localhost:8443`. Ihr Browser warnt einmal vor dem Zertifikat: Das Chart hat es im Cluster erzeugt. Akzeptieren Sie es, um fortzufahren. Beenden Sie die Weiterleitung später mit Ctrl-C.\n\n> [!tip]\n> Port-Forwarding verwendet Ihre eigenen Kubernetes-Zugangsdaten; niemand sonst erreicht die Console auf diesem Weg. Für eine öffentliche Adresse mit vertrauenswürdigem Zertifikat unterstützt das Chart einen Ingress.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Für einen ersten Blick brauchen Sie weder Ingress noch DNS. `kubectl port-forward` verbindet einen Port auf Ihrem Rechner mit der Console."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl -n openkubes port-forward svc/ok-console-console 8443:8787`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Lassen Sie den Befehl laufen und öffnen Sie `https://localhost:8443`. Ihr Browser warnt einmal vor dem Zertifikat: Das Chart hat es im Cluster erzeugt. Akzeptieren Sie es, um fortzufahren. Beenden Sie die Weiterleitung später mit Ctrl-C."
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Port-Forwarding verwendet Ihre eigenen Kubernetes-Zugangsdaten; niemand sonst erreicht die Console auf diesem Weg. Für eine öffentliche Adresse mit vertrauenswürdigem Zertifikat unterstützt das Chart einen Ingress."
+      }
+     ]
+    },
+    {
+     "id": "10.5",
+     "title": "Console 5: Den ersten Super Admin anlegen",
+     "minutes": 4,
+     "sources": [
+      "ok-console-v0.1.1"
+     ],
+     "markdown": "Eine neue Console hat kein Konto und kein Standardpasswort. Sie öffnet eine Ersteinrichtungsseite. Sie übernehmen sie mit einem einmaligen Setup-Code, den nur jemand mit Zugriff auf den Cluster erzeugen kann.\n\n### Selbst machen\n\n- `kubectl -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs`\n\nGeben Sie den Code auf der Einrichtungsseite zusammen mit Benutzername und Passwort Ihrer Wahl ein. Sie sind jetzt der Super Admin. Melden Sie sich an.\n\nDer Code gilt einmal und läuft nach 15 Minuten ab. Wenn Sie den Befehl erneut ausführen, ersetzt er den alten Code.\n\n### Empfohlen: das Konto mit TOTP schützen\n\nTOTP ist optional und für den Abschluss der Installation nicht nötig. Eine neue Installation startet mit ausgeschaltetem TOTP. Wir empfehlen, es einzuschalten: Öffnen Sie **Settings → Security**, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Danach melden Sie sich mit Passwort plus Code an.\n\n> [!tip]\n> Behandeln Sie den Setup-Code wie ein Passwort: Fügen Sie ihn nie in Chats oder Tickets ein.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Eine neue Console hat kein Konto und kein Standardpasswort. Sie öffnet eine Ersteinrichtungsseite. Sie übernehmen sie mit einem einmaligen Setup-Code, den nur jemand mit Zugriff auf den Cluster erzeugen kann."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Geben Sie den Code auf der Einrichtungsseite zusammen mit Benutzername und Passwort Ihrer Wahl ein. Sie sind jetzt der Super Admin. Melden Sie sich an."
+      },
+      {
+       "t": "p",
+       "x": "Der Code gilt einmal und läuft nach 15 Minuten ab. Wenn Sie den Befehl erneut ausführen, ersetzt er den alten Code."
+      },
+      {
+       "t": "h",
+       "x": "Empfohlen: das Konto mit TOTP schützen"
+      },
+      {
+       "t": "p",
+       "x": "TOTP ist optional und für den Abschluss der Installation nicht nötig. Eine neue Installation startet mit ausgeschaltetem TOTP. Wir empfehlen, es einzuschalten: Öffnen Sie **Settings → Security**, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Danach melden Sie sich mit Passwort plus Code an."
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Behandeln Sie den Setup-Code wie ein Passwort: Fügen Sie ihn nie in Chats oder Tickets ein."
+      }
+     ]
+    },
+    {
+     "id": "10.6",
+     "title": "Console 6: Local Cluster und Live-Ressourcen sehen",
+     "minutes": 3,
+     "sources": [
+      "ok-console-v0.1.1"
+     ],
+     "markdown": "Den Cluster, in dem die Console läuft, registrieren Sie nie selbst. Der mit dem Chart installierte Observer beobachtet ihn, und die Console zeigt ihn als Ihren Local Cluster: unter **Clusters** mit dem Namen `local`.\n\n### Selbst machen\n\n- Nach der Anmeldung **Clusters** öffnen und `local` finden.\n- Den **Resource Explorer** für diesen Cluster öffnen.\n- Ihre Nodes, den Namespace `openkubes` und die Pods der Console finden.\n- Mit `kubectl get nodes` und `kubectl -n openkubes get pods` vergleichen. Beide Ansichten sollten übereinstimmen.\n\nFehlt der Local Cluster, machen Sie mit Lektion 10.7 weiter.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Den Cluster, in dem die Console läuft, registrieren Sie nie selbst. Der mit dem Chart installierte Observer beobachtet ihn, und die Console zeigt ihn als Ihren Local Cluster: unter **Clusters** mit dem Namen `local`."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Nach der Anmeldung **Clusters** öffnen und `local` finden.",
+        "Den **Resource Explorer** für diesen Cluster öffnen.",
+        "Ihre Nodes, den Namespace `openkubes` und die Pods der Console finden.",
+        "Mit `kubectl get nodes` und `kubectl -n openkubes get pods` vergleichen. Beide Ansichten sollten übereinstimmen."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Fehlt der Local Cluster, machen Sie mit Lektion 10.7 weiter."
+      }
+     ]
+    },
+    {
+     "id": "10.7",
+     "title": "Console 7: Prüfen und Fehler beheben",
+     "minutes": 4,
+     "sources": [
+      "ok-console-v0.1.1"
+     ],
+     "markdown": "Ihre Installation ist fertig, wenn jeder Pod bereit ist, Sie sich anmelden können und der Local Cluster Live-Ressourcen zeigt. Fehlt etwas, sagt Kubernetes Ihnen meist, warum.\n\n### Selbst machen\n\n- `helm status ok-console -n openkubes`\n- `kubectl -n openkubes get pods,pvc`\n- `kubectl -n openkubes get events --sort-by=.lastTimestamp`\n- `kubectl -n openkubes logs deploy/ok-console-console`\n\n### Typische Ursachen\n\n- PostgreSQL-Pod `Pending`, PVC nicht `Bound`: keine Standard-StorageClass (Lektion 10.2).\n- `port-forward` schlägt fehl: Der Console-Pod ist noch nicht bereit. Prüfen Sie Events und Logs.\n- Setup-Code abgelehnt: Er wurde schon verwendet oder ist abgelaufen. Erzeugen Sie einen neuen (Lektion 10.5).\n\n### Neu beginnen\n\n**Warnung:** Diese Befehle löschen Daten, die sich nicht wiederherstellen lassen. `helm uninstall` löscht auch das Datenbank-Volume (PVC) der Console mit allen Konten und Einstellungen. `kind delete cluster` löscht den ganzen Kind-Cluster. Führen Sie sie nur für eine Testinstallation aus, die Sie entfernen möchten.\n\n- `helm uninstall ok-console -n openkubes`\n- `kind delete cluster --name ok-console` (nur Kind)",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "Ihre Installation ist fertig, wenn jeder Pod bereit ist, Sie sich anmelden können und der Local Cluster Live-Ressourcen zeigt. Fehlt etwas, sagt Kubernetes Ihnen meist, warum."
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`helm status ok-console -n openkubes`",
+        "`kubectl -n openkubes get pods,pvc`",
+        "`kubectl -n openkubes get events --sort-by=.lastTimestamp`",
+        "`kubectl -n openkubes logs deploy/ok-console-console`"
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Typische Ursachen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "PostgreSQL-Pod `Pending`, PVC nicht `Bound`: keine Standard-StorageClass (Lektion 10.2).",
+        "`port-forward` schlägt fehl: Der Console-Pod ist noch nicht bereit. Prüfen Sie Events und Logs.",
+        "Setup-Code abgelehnt: Er wurde schon verwendet oder ist abgelaufen. Erzeugen Sie einen neuen (Lektion 10.5)."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Neu beginnen"
+      },
+      {
+       "t": "p",
+       "x": "**Warnung:** Diese Befehle löschen Daten, die sich nicht wiederherstellen lassen. `helm uninstall` löscht auch das Datenbank-Volume (PVC) der Console mit allen Konten und Einstellungen. `kind delete cluster` löscht den ganzen Kind-Cluster. Führen Sie sie nur für eine Testinstallation aus, die Sie entfernen möchten."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`helm uninstall ok-console -n openkubes`",
+        "`kind delete cluster --name ok-console` (nur Kind)"
+       ]
       }
      ]
     }
@@ -2153,6 +2548,56 @@
     ],
     "answer": "b",
     "explanation": "Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert."
+   },
+   {
+    "id": "q26",
+    "chapter": 10,
+    "question": "Warum führen Sie vor der Installation der Console kubectl config current-context aus?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Um die Datenbank der Console zu starten"
+     },
+     {
+      "id": "b",
+      "text": "Um das Helm-Chart herunterzuladen"
+     },
+     {
+      "id": "c",
+      "text": "Um sicherzustellen, dass Helm und kubectl auf dem gemeinten Cluster arbeiten"
+     },
+     {
+      "id": "d",
+      "text": "Um den Namespace openkubes anzulegen"
+     }
+    ],
+    "answer": "c",
+    "explanation": "Helm und kubectl verwenden den aktuellen kubeconfig-Kontext. Ihn vorher zu prüfen, verhindert eine Installation im falschen Cluster."
+   },
+   {
+    "id": "q27",
+    "chapter": 10,
+    "question": "Welche Cluster-Einstellung braucht die gebündelte Datenbank der Console, damit ihr Daten-Volume angelegt werden kann?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Eine Standard-StorageClass"
+     },
+     {
+      "id": "b",
+      "text": "Einen Ingress-Controller"
+     },
+     {
+      "id": "c",
+      "text": "Einen LoadBalancer-Service"
+     },
+     {
+      "id": "d",
+      "text": "Einen zweiten Namespace"
+     }
+    ],
+    "answer": "a",
+    "explanation": "Die Datenbank speichert ihre Daten auf einem persistenten Volume. Ohne Standard-StorageClass bleibt ihr Claim ungebunden und der Pod bleibt Pending."
    }
   ],
   "scenarios": [
@@ -2363,6 +2808,32 @@
     ],
     "answer": "b",
     "explanation": "Fail closed: Bis die Lösung für S-1 umgesetzt ist, stoppen Operationen auf einem skalierten Workload im Preflight, vor jeder Änderung."
+   },
+   {
+    "id": "s09",
+    "chapter": 10,
+    "title": "Die Console startet nicht",
+    "situation": "Nach helm install ist der Datenbank-Pod der Console seit zehn Minuten Pending. kubectl get pvc zeigt seinen Claim als Pending, und kubectl get storageclass zeigt keine Klasse mit der Markierung (default).",
+    "options": [
+     {
+      "id": "a",
+      "text": "Den Pod löschen, bis er startet"
+     },
+     {
+      "id": "b",
+      "text": "Deinstallieren und mit demselben Befehl neu installieren"
+     },
+     {
+      "id": "c",
+      "text": "Dem Cluster eine Standard-StorageClass geben (oder das vom Administrator erledigen lassen) und prüfen, ob der Claim Bound wird"
+     },
+     {
+      "id": "d",
+      "text": "Warten, bis die Console das selbst behebt"
+     }
+    ],
+    "answer": "c",
+    "explanation": "Der Persistent Volume Claim kann ohne StorageClass nicht gebunden werden. Beheben Sie die Ursache im Cluster; Neustarten oder Neuinstallieren ändert nichts."
    }
   ]
  },
@@ -3512,6 +3983,46 @@
    "area": "Betrieb",
    "name": "Clean-State-Abnahme inkl. Infrastruktur",
    "note": "Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel"
+  },
+  {
+   "id": "console-helm-install",
+   "maturity": "implemented",
+   "sources": [
+    "ok-console-v0.1.1"
+   ],
+   "area": "Console",
+   "name": "Standard-Helm-Installation mit gebündeltem PostgreSQL und erzeugten Zertifikaten",
+   "note": "OpenKubes Console 0.1.1: keine Werte nötig; braucht eine Standard-StorageClass"
+  },
+  {
+   "id": "console-first-admin",
+   "maturity": "implemented",
+   "sources": [
+    "ok-console-v0.1.1"
+   ],
+   "area": "Console",
+   "name": "Erster Super Admin mit einmaligem Setup-Code; TOTP optional",
+   "note": "Console 0.1.1: Setup-Code per kubectl exec, einmal 15 Minuten gültig; TOTP standardmäßig aus, unter Settings → Security einschaltbar"
+  },
+  {
+   "id": "console-local-cluster",
+   "maturity": "implemented",
+   "sources": [
+    "ok-console-v0.1.1"
+   ],
+   "area": "Console",
+   "name": "Automatische Erkennung des Local Cluster (gebündelter Observer)",
+   "note": "Console 0.1.1: Observer standardmäßig aktiv; dieser Cluster erscheint als local"
+  },
+  {
+   "id": "console-resource-explorer",
+   "maturity": "implemented",
+   "sources": [
+    "ok-console-v0.1.1"
+   ],
+   "area": "Console",
+   "name": "Live-Kubernetes-Ressourcen und Resource Explorer",
+   "note": "Console 0.1.1: Resource-Explorer-Add-on standardmäßig aktiv"
   }
  ],
  "releases": [
@@ -3645,12 +4156,28 @@
    "note": "This limit describes lifecycle operations after a scale-out in the pinned Make interface."
   },
   {
+   "id": "local-path-provisioner-v0.0.32",
+   "kind": "release",
+   "title": "Rancher Local Path Provisioner v0.0.32",
+   "location": "https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml",
+   "asOf": "2026-12-26",
+   "note": "Creates namespace local-path-storage and StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not marked as default. Installation tested by the Product Owner for development and learning clusters."
+  },
+  {
    "id": "ok-cli-v1.2.0",
    "kind": "release",
    "title": "OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide)",
    "location": "openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok",
    "asOf": "2026-12-20",
    "note": "Published, not a prerelease. OKLab runtime source openkubes/ok-lab@291b9998d3f037bb148a3497f9c37a048c145316. Live qualification per the release notes used a workload with three control planes and one worker."
+  },
+  {
+   "id": "ok-console-v0.1.1",
+   "kind": "release",
+   "title": "OpenKubes Console 0.1.1 (Helm chart ok-console 0.1.1)",
+   "location": "https://github.com/openkubes/ok-console/tree/console-v0.1.1/deploy/helm/openkubes-console",
+   "asOf": "2026-12-26",
+   "note": "Tag console-v0.1.1 = commit fa1765863acecd8a5d1f022ee249941219adeaa1. Chart README, NOTES.txt and values.yaml; standard installation without values. Default origin https://localhost:8443 matches the port-forward."
   },
   {
    "id": "ok-homebrew-tap-ok-1.2.0",

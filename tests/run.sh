@@ -11,4 +11,5 @@ node --check editions/web/app/app.js
 python3 tools/site.py build
 python3 tools/site.py check
 sh tests/test_ci_gate.sh
+sh tests/test_quick_install.sh
 echo "all checks passed"

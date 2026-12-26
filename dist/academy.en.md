@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (en)
 
-Curriculum 0.3.0 · As of 2026-12-20 · bundle format 1 · Content CC BY 4.0
+Curriculum 0.4.0 · As of 2026-12-26 · bundle format 1 · Content CC BY 4.0
 
 > Machine-readable source: academy.en.json. This file is a reading copy for AI tutors and people. Use commands only from the “Actions” section; the ok CLI has no command mappings yet.
 
@@ -402,7 +402,25 @@ Use the workload name you entered in `ok init`. `ok kubeconfig` verifies access 
 
 > **Remember:** Your cluster is ready when the repeated `ok up` asks for no approval, `ok status` reports no problem, and `kubectl` lists the control-plane and worker nodes.
 
-*Sources: ok-cli-v1.2.0*
+#### Check persistent storage
+
+Apps with a database, such as the OpenKubes Console, need persistent storage. A new BYOH cluster usually has no StorageClass yet.
+
+- `export KUBECONFIG=$PWD/<name>.kubeconfig`
+- `kubectl get storageclass`
+
+If one class is marked `(default)`, you are done. If there is none, install the Rancher Local Path Provisioner for development and learning:
+
+- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`
+- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` (only if no other class is marked `(default)`)
+- `kubectl get pods -n local-path-storage` → the provisioner pod is `Running`
+- `kubectl get storageclass` → `local-path (default)`
+
+Local Path keeps each volume on the disk of one node. It is not replicated: if that node fails, its data is lost. Use replicated storage for production.
+
+> **Maturity: Planned:** Automatic Local Path provisioning is planned for OK CLI v1.2.2. Until then, install it yourself as shown here.
+
+*Sources: ok-cli-v1.2.0, local-path-provisioner-v0.0.32*
 
 ## Chapter 7: Day-2 operations (placeholder)
 
@@ -485,6 +503,155 @@ Wait for the teardown success message before the next step. The teardown plan sh
 > **Maturity: Implemented:** The release notes report that multicluster isolation and independent teardown were demonstrated. A fresh unattended multicluster deployment through the public CLI is not qualified, so this quickstart stays with one workload.
 
 *Sources: ok-cli-v1.2.0*
+
+## Chapter 10: OpenKubes Console (placeholder)
+
+**Learning objectives:**
+
+- Check that a Kubernetes cluster is ready for the Console
+- Install the Console with Helm and open it in the browser
+- Create the first Super Admin with TOTP
+- See the Local Cluster and its live resources, and verify the installation
+
+### 10.1 Console 1: Prepare a Kubernetes cluster
+
+The OpenKubes Console runs in a Kubernetes cluster and observes that same cluster. This path works on its own: you need no BYOH installation. Use a local Kind cluster to try it, or an existing cluster such as the one from the BYOH quickstart.
+
+In a hurry? The Quick Install on the Start page runs all steps of this path with one command (`make quick-install`). This path explains each step.
+
+You need Docker (for Kind), `kubectl` and Helm v3.8 or later. With Homebrew: `brew install kind kubectl helm`.
+
+#### Do it: Kind on your machine
+
+- `kind create cluster --name ok-console`
+- `kubectl config current-context` → `kind-ok-console`
+
+#### Or: an existing cluster
+
+Point `kubectl` at its kubeconfig. For a BYOH cluster: `ok kubeconfig --cluster <name> --output <name>.kubeconfig` (lesson 6.1), then `export KUBECONFIG=$PWD/<name>.kubeconfig`. The Console needs Kubernetes 1.27 or later.
+
+#### Check
+
+- `kubectl get nodes` → all nodes `Ready`
+- `kubectl auth can-i create namespace` → `yes`
+- `helm version` → v3.8 or later
+
+*Sources: ok-console-v0.1.1*
+
+### 10.2 Console 2: Check persistent storage
+
+The Console brings its own PostgreSQL database, which keeps its data on a 5 GiB persistent volume from the cluster's default StorageClass. Without one, the database pod stays `Pending` and the Console never starts.
+
+#### Do it
+
+- `kubectl get storageclass`
+
+If one class is marked `(default)`, skip the rest of this lesson. Kind brings one (`standard`).
+
+#### No default StorageClass? (development and learning)
+
+Install the Rancher Local Path Provisioner:
+
+- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`
+- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` (only if no other class is marked `(default)`)
+- `kubectl get pods -n local-path-storage` → the provisioner pod is `Running`
+- `kubectl get storageclass` → `local-path (default)`
+
+> **Remember:** Local Path keeps each volume on the disk of one node. It is not replicated: if that node fails, its data is lost. Use replicated storage for production.
+
+*Sources: ok-console-v0.1.1, local-path-provisioner-v0.0.32*
+
+### 10.3 Console 3: Install with Helm
+
+One standard Helm command installs the Console. No values are needed: the chart pulls the matching Console image, runs PostgreSQL, generates every password, key and certificate inside the cluster, and observes this cluster.
+
+#### Do it
+
+- `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 0.1.1 --namespace openkubes --create-namespace --wait --timeout 10m`
+- `kubectl -n openkubes get pods,pvc`
+
+`helm install` returns when the Console is ready and prints the next steps. Every pod should be `Running` and the PVC `Bound`.
+
+> **Remember:** If `helm install` waits and the database pod stays `Pending`, the cluster has no working default StorageClass. Go back to lesson 10.2.
+
+> **Maturity: Implemented:** OpenKubes Console 0.1.1 (chart `ok-console` 0.1.1).
+
+*Sources: ok-console-v0.1.1*
+
+### 10.4 Console 4: Open the Console in your browser
+
+For a first look you need no Ingress and no DNS. `kubectl port-forward` connects a port on your machine to the Console.
+
+#### Do it
+
+- `kubectl -n openkubes port-forward svc/ok-console-console 8443:8787`
+
+Leave it running and open `https://localhost:8443`. Your browser warns once about the certificate: the chart created it inside the cluster. Accept it to continue. Stop the forwarding later with Ctrl-C.
+
+> **Remember:** Port-forwarding uses your own Kubernetes credentials, so nobody else can reach the Console this way. For a public address with a trusted certificate, the chart supports an Ingress.
+
+*Sources: ok-console-v0.1.1*
+
+### 10.5 Console 5: Create the first Super Admin
+
+A new Console has no account and no default password. It opens a first-time setup page. You claim it with a one-time setup code that only someone with access to the cluster can create.
+
+#### Do it
+
+- `kubectl -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs`
+
+Enter the code on the setup page together with the username and password you choose. You are now the Super Admin. Sign in.
+
+The code works once and expires after 15 minutes. Running the command again replaces it.
+
+#### Recommended: protect your account with TOTP
+
+TOTP is optional and not needed to finish the installation. A new installation starts with it switched off. We recommend turning it on: open **Settings → Security**, scan the QR code with an authenticator app and confirm with the six-digit code. From then on you sign in with password plus code.
+
+> **Remember:** Treat the setup code like a password: never paste it into chats or tickets.
+
+*Sources: ok-console-v0.1.1*
+
+### 10.6 Console 6: See your Local Cluster and live resources
+
+You never register the cluster the Console runs in. The observer installed with the chart watches it, and the Console shows it as your Local Cluster: under **Clusters**, named `local`.
+
+#### Do it
+
+- After signing in, open **Clusters** and find `local`.
+- Open the **Resource Explorer** for it.
+- Find your nodes, the `openkubes` namespace and the Console's own pods.
+- Compare with `kubectl get nodes` and `kubectl -n openkubes get pods`. Both views should match.
+
+If the Local Cluster is missing, continue with lesson 10.7.
+
+*Sources: ok-console-v0.1.1*
+
+### 10.7 Console 7: Verify and troubleshoot
+
+Your installation is done when every pod is ready, you can sign in, and the Local Cluster shows live resources. If something is missing, Kubernetes usually tells you why.
+
+#### Do it
+
+- `helm status ok-console -n openkubes`
+- `kubectl -n openkubes get pods,pvc`
+- `kubectl -n openkubes get events --sort-by=.lastTimestamp`
+- `kubectl -n openkubes logs deploy/ok-console-console`
+
+#### Typical causes
+
+- PostgreSQL pod `Pending`, PVC not `Bound`: no default StorageClass (lesson 10.2).
+- `port-forward` fails: the Console pod is not ready yet. Check events and logs.
+- Setup code rejected: it was used or has expired. Create a new one (lesson 10.5).
+
+#### Start over
+
+**Warning:** these commands delete data that cannot be restored. `helm uninstall` also deletes the Console's database volume (PVC) with every account and setting. `kind delete cluster` deletes the whole Kind cluster. Run them only for a test installation you want to remove.
+
+- `helm uninstall ok-console -n openkubes`
+- `kind delete cluster --name ok-console` (Kind only)
+
+*Sources: ok-console-v0.1.1*
 
 ## Flashcards
 
@@ -744,6 +911,24 @@ Answer: (b). Workload and management destroy never remove hosts or infrastructur
 
 Answer: (b). The commands are published in v1.2.0 and mapped. The release notes report a live qualification for one topology, but the trainer does not yet record the release as qualified.
 
+**q26** (ch. 10) Why do you run kubectl config current-context before installing the Console?
+
+- (a) To start the Console's database
+- (b) To download the Helm chart
+- (c) To make sure Helm and kubectl act on the cluster you mean
+- (d) To create the openkubes namespace
+
+Answer: (c). Helm and kubectl use the current kubeconfig context. Checking it first prevents an installation in the wrong cluster.
+
+**q27** (ch. 10) Which cluster setting does the Console's bundled database need, so that its data volume can be created?
+
+- (a) A default StorageClass
+- (b) An Ingress controller
+- (c) A LoadBalancer service
+- (d) A second namespace
+
+Answer: (a). The database keeps its data on a persistent volume. Without a default StorageClass its claim stays unbound and the pod stays Pending.
+
 ## Scenarios
 
 **s01 – STOP during upgrade** (ch. 0) You start a workload upgrade on a workload whose host tooling lacks direct API verification. The output ends with: “STOP: workload upgrade is not available yet for this workload (GA blocker B-1); nothing was changed.”
@@ -817,6 +1002,15 @@ Safe response: (b). The trainer – and all materials – follow product maturit
 - (d) Remove the worker manually
 
 Safe response: (b). Fail closed: until the fix for S-1 lands, operations on a scaled workload stop in preflight, before any change.
+
+**s09 – The Console does not start** (ch. 10) After helm install, the Console's database pod has been Pending for ten minutes. kubectl get pvc shows its claim as Pending, and kubectl get storageclass shows no class marked (default).
+
+- (a) Delete the pod until it starts
+- (b) Uninstall and install again with the same command
+- (c) Give the cluster a default StorageClass (or have its administrator do so), then check that the claim becomes Bound
+- (d) Wait for the Console to fix it by itself
+
+Safe response: (c). The persistent volume claim cannot be bound without a StorageClass. Fix the cause in the cluster; restarting or reinstalling changes nothing.
 
 ## Actions
 
@@ -1274,6 +1468,10 @@ Invariants:
 | CLI | Universal Installer (signed OCI release) | Implemented | Shipped with OK CLI v1.2.0; trust root with a release key; ok init verifies the signed runtime by digest |
 | Operations | Audit with off-host collector | Implemented | Mandatory for GA |
 | Operations | Clean-state acceptance incl. infrastructure | Planned | Mandatory acceptance criterion; goal is a supported teardown without ad-hoc changes |
+| Console | Standard Helm installation with bundled PostgreSQL and generated certificates | Implemented | OpenKubes Console 0.1.1: no values required; needs a default StorageClass |
+| Console | First Super Admin with a one-time setup code; optional TOTP | Implemented | Console 0.1.1: setup code via kubectl exec, valid once for 15 minutes; TOTP off by default, enabled in Settings → Security |
+| Console | Automatic Local Cluster discovery (bundled observer) | Implemented | Console 0.1.1: observer enabled by default; this cluster appears as local |
+| Console | Live Kubernetes resources and Resource Explorer | Implemented | Console 0.1.1: Resource Explorer add-on enabled by default |
 
 ## Lab levels
 
@@ -1286,7 +1484,9 @@ Invariants:
 
 - **ga-blocker-b1** – Workload upgrade limit in the reviewed Make interface (B-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ga-blocker-s1** – Scale-out follow-up limit in the reviewed Make interface (S-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
+- **local-path-provisioner-v0.0.32** – Rancher Local Path Provisioner v0.0.32 (https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml, 2026-12-26)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
+- **ok-console-v0.1.1** – OpenKubes Console 0.1.1 (Helm chart ok-console 0.1.1) (https://github.com/openkubes/ok-console/tree/console-v0.1.1/deploy/helm/openkubes-console, 2026-12-26)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OKLab operator contract for the reviewed Make interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md, 2026-12-12)

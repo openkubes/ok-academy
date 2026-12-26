@@ -49,7 +49,20 @@ function streak() {
 const lessons = () => D.chapters.flatMap(c => (c.lessons || []).map(l => ({ ...l, ch: c.n })));
 /* CLI quickstart: lessons in the order you do them (hosts before ok init). */
 const QUICKSTART = ['2.1', '4.1', '3.1', '5.1', '6.1', '8.1', '7.1', '9.1'];
-const quickstart = () => QUICKSTART.map(id => lessons().find(l => l.id === id)).filter(Boolean);
+/* Console learning path: chapter 10 in reading order. */
+const CONSOLE_PATH = ['10.1', '10.2', '10.3', '10.4', '10.5', '10.6', '10.7'];
+/* Quick Install: one command for OpenKubes Console on a local Kind cluster (quick-install/Makefile). */
+const QUICK_INSTALL = 'mkdir ok-quick-install && cd ok-quick-install\ncurl -fsSLO https://raw.githubusercontent.com/openkubes/ok-academy/main/quick-install/Makefile\nmake quick-install';
+const pathLessons = ids => ids.map(id => lessons().find(l => l.id === id)).filter(Boolean);
+const quickstart = () => pathLessons(QUICKSTART);
+/* One Start-page panel per learning path; p = i18n/DOM prefix (qs = BYOH quickstart, cs = Console). */
+const pathPanel = (p, ls) => ls.length ? `<section class="panel qs" aria-labelledby="h-${p}">
+    <div class="qshead">
+      <div><p class="eyebrow">${te(p + 'Eyebrow')}</p><h2 id="h-${p}">${te(p + 'Title')}</h2><p class="muted">${te(p + 'Lead')}</p></div>
+      <button class="pri" id="${p}go" type="button">${te(ls.some(l => S.read[l.id]) ? p + 'Continue' : p + 'Start')}</button>
+    </div>
+    <ol class="qssteps">${ls.map((l, i) => `<li class="${S.read[l.id] ? 'done' : ''}"><button type="button" data-${p}="${esc(l.id)}"><span class="n" aria-hidden="true">${i + 1}</span>${esc(l.title.replace(/^(Quickstart|Console) \d+: /, ''))}</button></li>`).join('')}</ol>
+  </section>` : '';
 function dueCards() {
   const d = today();
   return D.cards.filter(c => { const s = S.cards[c.id]; return !s || s.due <= d; });
@@ -156,7 +169,7 @@ function start() {
   const wd = new Date().toLocaleDateString(U.locale, { weekday: 'short', day: 'numeric', month: 'short' });
   const heroTitle = te('heroTitle').replace('OpenKubes', '<span class="hl">OpenKubes</span>');
   const qs = quickstart(), qsNext = qs.find(l => !S.read[l.id]) || qs[0];
-  const qsStarted = qs.some(l => S.read[l.id]);
+  const cs = pathLessons(CONSOLE_PATH), csNext = cs.find(l => !S.read[l.id]) || cs[0];
   main.innerHTML = `
   <section class="hero" aria-labelledby="h-hero">
     <div>
@@ -167,13 +180,16 @@ function start() {
     </div>
     <img class="ill" src="assets/hero-cube.svg" alt="" width="480" height="360">
   </section>
-  ${qs.length ? `<section class="panel qs" aria-labelledby="h-qs">
+  ${cs.length ? `<section class="panel qs qi" aria-labelledby="h-qi">
     <div class="qshead">
-      <div><p class="eyebrow">${te('qsEyebrow')}</p><h2 id="h-qs">${te('qsTitle')}</h2><p class="muted">${te('qsLead')}</p></div>
-      <button class="pri" id="qsgo" type="button">${te(qsStarted ? 'qsContinue' : 'qsStart')}</button>
+      <div><p class="eyebrow">${te('qiEyebrow')}</p><h2 id="h-qi">${te('qiTitle')}</h2><p class="muted">${te('qiLead')}</p></div>
+      <button id="qidetail" type="button">${te('qiDetail')}</button>
     </div>
-    <ol class="qssteps">${qs.map((l, i) => `<li class="${S.read[l.id] ? 'done' : ''}"><button type="button" data-qs="${esc(l.id)}"><span class="n" aria-hidden="true">${i + 1}</span>${esc(l.title.replace(/^Quickstart \d+: /, ''))}</button></li>`).join('')}</ol>
+    <pre class="qicmd"><code>${esc(QUICK_INSTALL)}</code></pre>
+    <p class="muted">${te('qiNote')}</p>
   </section>` : ''}
+  ${pathPanel('qs', qs)}
+  ${pathPanel('cs', cs)}
   <div class="today">
     <section class="panel" aria-labelledby="h-today">
       <div class="dayhead">${ring(p)}
@@ -199,6 +215,11 @@ function start() {
   if (qs.length) {
     document.getElementById('qshero').onclick = document.getElementById('qsgo').onclick = () => openLesson(qsNext.id);
     main.querySelectorAll('[data-qs]').forEach(b => b.onclick = () => openLesson(b.dataset.qs));
+  }
+  if (cs.length) {
+    document.getElementById('qidetail').onclick = () => openLesson(cs[0].id);
+    document.getElementById('csgo').onclick = () => openLesson(csNext.id);
+    main.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => openLesson(b.dataset.cs));
   }
   document.getElementById('explore').onclick = () => { const h = document.getElementById('h-ch'); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); };
   main.querySelectorAll('[data-task]').forEach(b => b.onclick = () => {

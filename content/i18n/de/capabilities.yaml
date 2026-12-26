@@ -72,3 +72,19 @@ ops-clean-state:
   area: Betrieb
   name: Clean-State-Abnahme inkl. Infrastruktur
   note: Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel
+console-helm-install:
+  area: Console
+  name: 'Standard-Helm-Installation mit gebündeltem PostgreSQL und erzeugten Zertifikaten'
+  note: 'OpenKubes Console 0.1.1: keine Werte nötig; braucht eine Standard-StorageClass'
+console-first-admin:
+  area: Console
+  name: 'Erster Super Admin mit einmaligem Setup-Code; TOTP optional'
+  note: 'Console 0.1.1: Setup-Code per kubectl exec, einmal 15 Minuten gültig; TOTP standardmäßig aus, unter Settings → Security einschaltbar'
+console-local-cluster:
+  area: Console
+  name: 'Automatische Erkennung des Local Cluster (gebündelter Observer)'
+  note: 'Console 0.1.1: Observer standardmäßig aktiv; dieser Cluster erscheint als local'
+console-resource-explorer:
+  area: Console
+  name: 'Live-Kubernetes-Ressourcen und Resource Explorer'
+  note: 'Console 0.1.1: Resource-Explorer-Add-on standardmäßig aktiv'

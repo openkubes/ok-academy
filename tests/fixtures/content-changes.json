@@ -11,7 +11,8 @@
   "F-07": "Reset (clean, verified, reusable hosts) distinguished from reservation release (only workload destroy)",
   "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)",
   "WE-0.5.0": "AI Tutor view: navigation entry 'AI Tutor' after Learn (Product Owner, 2026-12-12; Web Edition 0.5.0, UI text only)",
-  "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)"
+  "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)",
+  "CONSOLE-PATH": "Console learning path (chapter 10, lessons 10.1-10.7, q26, q27, s09, four planned Console capabilities, Start page learning paths); Web Edition 0.7.0, curriculum 0.4.0"
  },
  "changed": {
   "action.authorize": {
@@ -509,13 +510,13 @@
    }
   },
   "meta.scalars": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, CONSOLE-PATH",
    "fields": [
     "value"
    ],
    "sha256": {
-    "en": "056cfd4e12f76aa8b6a3147285b754df292e0c92e68ab5a12c20a89483063c49",
-    "de": "517ae8f6d3b51893a267dc5d881a6ead3726e7042b4333119be94fbcb3dab1e7"
+    "en": "fe187f0c7e7ef93e6fc422da052ef4636abb20dfef9c44da341f19148b395dda",
+    "de": "4d99b538dd59fe0e48026fb8487a7cf00daf78a397c97e9bbae24fd37530453f"
    }
   },
   "quiz.q04": {
@@ -708,6 +709,34 @@
     "de": "c0f6ac46e2b8915f2f4df359261a6471b71eb7058296ef54ffe0ed0c17688885"
    }
   },
+  "capability.console-first-admin": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "238f6f5672feb76c7a0beeee02c6b8707a91db105ad268f2d8f579c7c3525716",
+    "de": "a9f31cf0fba5e83523527b907c74756d7ecdce076d3bcce6ef731c72e4aeafec"
+   }
+  },
+  "capability.console-helm-install": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "760937ce945021990975353690f60ce8436a484799849df92363d20039bcf46f",
+    "de": "f9def36e07719bacc56d0ead956019d6188aface475476dedd440a31449f981c"
+   }
+  },
+  "capability.console-local-cluster": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "35f5180e6081c306a815a4c7df4b410c29c30734390fb29384cabbd55a3c4342",
+    "de": "9aedd6ddffa85de4adc411ebbd65865090d1f03bbde7630f94481e6941461f3b"
+   }
+  },
+  "capability.console-resource-explorer": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "27a2c7653845811e04b1185678199c096524a4126b58be1c68d0afe5d2655347",
+    "de": "c7e6af948fba53ec2b3df0892892e3a4926600052464b813ab0ad37ca888bb48"
+   }
+  },
   "card.c37": {
    "finding": "F-06",
    "sha256": {
@@ -720,6 +749,27 @@
    "sha256": {
     "en": "c0a3a3e065f3eb7ef6eca26817a6e3a54ee507be500da78d4f4e10dae1c8e685",
     "de": "5ab0b6679c5b94a86ddfedeb797e7b103e1118be2ef46f3b09a3d9335b818349"
+   }
+  },
+  "quiz.q26": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "34d098b00651b7fa40ee6dca7eeeb75b53f780fe74f801fc5c444b45d93de5d8",
+    "de": "79fe82e05eff1841620cb47850e492010e449c1264328ea4df4c4a118e7ce7c1"
+   }
+  },
+  "quiz.q27": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "e1e3663290ae5e0b2dcd44e1bf04b2caeced57728754bc99e3418cab941195f5",
+    "de": "1580228776902e3b57c0583db7107d1385d7c95cf2d65ec08662f5ba05aaecdb"
+   }
+  },
+  "scenario.s09": {
+   "finding": "CONSOLE-PATH",
+   "sha256": {
+    "en": "e0d1469a32a51aa39397a5e8ea37b4f53e7068c995d32eaf4bd78467142784ee",
+    "de": "95ce0ea341e848b2c07027df9ebf359367486fb25843dd062e7cedde929263ee"
    }
   }
  },

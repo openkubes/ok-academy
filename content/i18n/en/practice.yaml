@@ -325,6 +325,24 @@ quiz:
       d: Planned
     explanation: The commands are published in v1.2.0 and mapped. The release notes report a live qualification for
       one topology, but the trainer does not yet record the release as qualified.
+  q26:
+    question: Why do you run kubectl config current-context before installing the Console?
+    options:
+      a: To start the Console's database
+      b: To download the Helm chart
+      c: To make sure Helm and kubectl act on the cluster you mean
+      d: To create the openkubes namespace
+    explanation: Helm and kubectl use the current kubeconfig context. Checking it first prevents an installation in the
+      wrong cluster.
+  q27:
+    question: Which cluster setting does the Console's bundled database need, so that its data volume can be created?
+    options:
+      a: A default StorageClass
+      b: An Ingress controller
+      c: A LoadBalancer service
+      d: A second namespace
+    explanation: The database keeps its data on a persistent volume. Without a default StorageClass its claim stays
+      unbound and the pod stays Pending.
 scenarios:
   s01:
     title: STOP during upgrade
@@ -412,3 +430,15 @@ scenarios:
       d: Remove the worker manually
     explanation: 'Fail closed: until the fix for S-1 lands, operations on a scaled workload stop in preflight, before
       any change.'
+  s09:
+    title: The Console does not start
+    situation: After helm install, the Console's database pod has been Pending for ten minutes. kubectl get pvc shows its
+      claim as Pending, and kubectl get storageclass shows no class marked (default).
+    options:
+      a: Delete the pod until it starts
+      b: Uninstall and install again with the same command
+      c: Give the cluster a default StorageClass (or have its administrator do so), then check that the claim becomes
+        Bound
+      d: Wait for the Console to fix it by itself
+    explanation: The persistent volume claim cannot be bound without a StorageClass. Fix the cause in the cluster;
+      restarting or reinstalling changes nothing.
