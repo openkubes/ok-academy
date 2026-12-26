@@ -51,6 +51,8 @@ const lessons = () => D.chapters.flatMap(c => (c.lessons || []).map(l => ({ ...l
 const QUICKSTART = ['2.1', '4.1', '3.1', '5.1', '6.1', '8.1', '7.1', '9.1'];
 /* Console learning path: chapter 10 in reading order. */
 const CONSOLE_PATH = ['10.1', '10.2', '10.3', '10.4', '10.5', '10.6', '10.7'];
+/* Quick Install: one command for OpenKubes Console on a local Kind cluster (quick-install/Makefile). */
+const QUICK_INSTALL = 'mkdir ok-quick-install && cd ok-quick-install\ncurl -fsSLO https://raw.githubusercontent.com/openkubes/ok-academy/main/quick-install/Makefile\nmake quick-install';
 const pathLessons = ids => ids.map(id => lessons().find(l => l.id === id)).filter(Boolean);
 const quickstart = () => pathLessons(QUICKSTART);
 /* One Start-page panel per learning path; p = i18n/DOM prefix (qs = BYOH quickstart, cs = Console). */
@@ -178,6 +180,14 @@ function start() {
     </div>
     <img class="ill" src="assets/hero-cube.svg" alt="" width="480" height="360">
   </section>
+  ${cs.length ? `<section class="panel qs qi" aria-labelledby="h-qi">
+    <div class="qshead">
+      <div><p class="eyebrow">${te('qiEyebrow')}</p><h2 id="h-qi">${te('qiTitle')}</h2><p class="muted">${te('qiLead')}</p></div>
+      <button id="qidetail" type="button">${te('qiDetail')}</button>
+    </div>
+    <pre class="qicmd"><code>${esc(QUICK_INSTALL)}</code></pre>
+    <p class="muted">${te('qiNote')}</p>
+  </section>` : ''}
   ${pathPanel('qs', qs)}
   ${pathPanel('cs', cs)}
   <div class="today">
@@ -207,6 +217,7 @@ function start() {
     main.querySelectorAll('[data-qs]').forEach(b => b.onclick = () => openLesson(b.dataset.qs));
   }
   if (cs.length) {
+    document.getElementById('qidetail').onclick = () => openLesson(cs[0].id);
     document.getElementById('csgo').onclick = () => openLesson(csNext.id);
     main.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => openLesson(b.dataset.cs));
   }

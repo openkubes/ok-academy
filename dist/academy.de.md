@@ -517,6 +517,8 @@ Warten Sie vor dem nächsten Schritt auf die Erfolgsmeldung des Abbaus. Der Abba
 
 Die OpenKubes Console läuft in einem Kubernetes-Cluster und beobachtet genau diesen Cluster. Dieser Pfad steht für sich: Sie brauchen keine BYOH-Installation. Probieren Sie ihn mit einem lokalen Kind-Cluster aus oder verwenden Sie einen bestehenden Cluster, etwa den aus dem BYOH-Quickstart.
 
+Wenig Zeit? Der Quick Install auf der Startseite führt alle Schritte dieses Pfads mit einem Befehl aus (`make quick-install`). Dieser Pfad erklärt jeden Schritt.
+
 Sie brauchen Docker (für Kind), `kubectl` und Helm v3.8 oder neuer. Mit Homebrew: `brew install kind kubectl helm`.
 
 #### Selbst machen: Kind auf Ihrem Rechner
@@ -534,7 +536,7 @@ Richten Sie `kubectl` auf seine kubeconfig aus. Für einen BYOH-Cluster: `ok kub
 - `kubectl auth can-i create namespace` → `yes`
 - `helm version` → v3.8 oder neuer
 
-*Quellen: ok-console-v0.1.0*
+*Quellen: ok-console-v0.1.1*
 
 ### 10.2 Console 2: Persistenten Speicher prüfen
 
@@ -557,7 +559,7 @@ Installieren Sie den Rancher Local Path Provisioner:
 
 > **Merksatz:** Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.
 
-*Quellen: ok-console-v0.1.0, local-path-provisioner-v0.0.32*
+*Quellen: ok-console-v0.1.1, local-path-provisioner-v0.0.32*
 
 ### 10.3 Console 3: Mit Helm installieren
 
@@ -565,16 +567,16 @@ Ein Standard-Helm-Befehl installiert die Console. Werte sind nicht nötig: Das C
 
 #### Selbst machen
 
-- `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --namespace openkubes --create-namespace --wait --timeout 10m`
+- `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 0.1.1 --namespace openkubes --create-namespace --wait --timeout 10m`
 - `kubectl -n openkubes get pods,pvc`
 
 `helm install` kehrt zurück, sobald die Console bereit ist, und zeigt die nächsten Schritte an. Jeder Pod sollte `Running` sein und der PVC `Bound`.
 
 > **Merksatz:** Wartet `helm install` und bleibt der Datenbank-Pod `Pending`, hat der Cluster keine funktionierende Standard-StorageClass. Gehen Sie zurück zu Lektion 10.2.
 
-> **Reife: Implementiert:** OpenKubes Console 0.1.0 (Chart `ok-console` 0.1.0).
+> **Reife: Implementiert:** OpenKubes Console 0.1.1 (Chart `ok-console` 0.1.1).
 
-*Quellen: ok-console-v0.1.0*
+*Quellen: ok-console-v0.1.1*
 
 ### 10.4 Console 4: Die Console im Browser öffnen
 
@@ -588,7 +590,7 @@ Lassen Sie den Befehl laufen und öffnen Sie `https://localhost:8443`. Ihr Brows
 
 > **Merksatz:** Port-Forwarding verwendet Ihre eigenen Kubernetes-Zugangsdaten; niemand sonst erreicht die Console auf diesem Weg. Für eine öffentliche Adresse mit vertrauenswürdigem Zertifikat unterstützt das Chart einen Ingress.
 
-*Quellen: ok-console-v0.1.0*
+*Quellen: ok-console-v0.1.1*
 
 ### 10.5 Console 5: Den ersten Super Admin anlegen
 
@@ -608,7 +610,7 @@ TOTP ist optional und für den Abschluss der Installation nicht nötig. Eine neu
 
 > **Merksatz:** Behandeln Sie den Setup-Code wie ein Passwort: Fügen Sie ihn nie in Chats oder Tickets ein.
 
-*Quellen: ok-console-v0.1.0*
+*Quellen: ok-console-v0.1.1*
 
 ### 10.6 Console 6: Local Cluster und Live-Ressourcen sehen
 
@@ -623,7 +625,7 @@ Den Cluster, in dem die Console läuft, registrieren Sie nie selbst. Der mit dem
 
 Fehlt der Local Cluster, machen Sie mit Lektion 10.7 weiter.
 
-*Quellen: ok-console-v0.1.0*
+*Quellen: ok-console-v0.1.1*
 
 ### 10.7 Console 7: Prüfen und Fehler beheben
 
@@ -649,7 +651,7 @@ Ihre Installation ist fertig, wenn jeder Pod bereit ist, Sie sich anmelden könn
 - `helm uninstall ok-console -n openkubes`
 - `kind delete cluster --name ok-console` (nur Kind)
 
-*Quellen: ok-console-v0.1.0*
+*Quellen: ok-console-v0.1.1*
 
 ## Karteikarten
 
@@ -1466,10 +1468,10 @@ Invarianten:
 | CLI | Universal Installer (signiertes OCI-Release) | Implementiert | Ausgeliefert mit OK CLI v1.2.0; Vertrauensanker mit Release-Schlüssel; ok init prüft die signierte Runtime per Digest |
 | Betrieb | Audit mit Collector außerhalb des Hosts | Implementiert | Für GA verpflichtend |
 | Betrieb | Clean-State-Abnahme inkl. Infrastruktur | Geplant | Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel |
-| Console | Standard-Helm-Installation mit gebündeltem PostgreSQL und erzeugten Zertifikaten | Implementiert | OpenKubes Console 0.1.0: keine Werte nötig; braucht eine Standard-StorageClass |
-| Console | Erster Super Admin mit einmaligem Setup-Code; TOTP optional | Implementiert | Console 0.1.0: Setup-Code per kubectl exec, einmal 15 Minuten gültig; TOTP standardmäßig aus, unter Settings → Security einschaltbar |
-| Console | Automatische Erkennung des Local Cluster (gebündelter Observer) | Implementiert | Console 0.1.0: Observer standardmäßig aktiv; dieser Cluster erscheint als local |
-| Console | Live-Kubernetes-Ressourcen und Resource Explorer | Implementiert | Console 0.1.0: Resource-Explorer-Add-on standardmäßig aktiv |
+| Console | Standard-Helm-Installation mit gebündeltem PostgreSQL und erzeugten Zertifikaten | Implementiert | OpenKubes Console 0.1.1: keine Werte nötig; braucht eine Standard-StorageClass |
+| Console | Erster Super Admin mit einmaligem Setup-Code; TOTP optional | Implementiert | Console 0.1.1: Setup-Code per kubectl exec, einmal 15 Minuten gültig; TOTP standardmäßig aus, unter Settings → Security einschaltbar |
+| Console | Automatische Erkennung des Local Cluster (gebündelter Observer) | Implementiert | Console 0.1.1: Observer standardmäßig aktiv; dieser Cluster erscheint als local |
+| Console | Live-Kubernetes-Ressourcen und Resource Explorer | Implementiert | Console 0.1.1: Resource-Explorer-Add-on standardmäßig aktiv |
 
 ## Lab-Stufen
 
@@ -1484,7 +1486,7 @@ Invarianten:
 - **ga-blocker-s1** – Scale-out follow-up limit in the reviewed Make interface (S-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **local-path-provisioner-v0.0.32** – Rancher Local Path Provisioner v0.0.32 (https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml, 2026-12-26)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
-- **ok-console-v0.1.0** – OpenKubes Console 0.1.0 (Helm chart ok-console 0.1.0) (https://github.com/openkubes/ok-console/tree/console-v0.1.0/deploy/helm/openkubes-console, 2026-12-26)
+- **ok-console-v0.1.1** – OpenKubes Console 0.1.1 (Helm chart ok-console 0.1.1) (https://github.com/openkubes/ok-console/tree/console-v0.1.1/deploy/helm/openkubes-console, 2026-12-26)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OKLab operator contract for the reviewed Make interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md, 2026-12-12)

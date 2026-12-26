@@ -82,16 +82,16 @@ capabilities:
 - id: console-helm-install
   maturity: implemented
   sources:
-  - ok-console-v0.1.0
+  - ok-console-v0.1.1
 - id: console-first-admin
   maturity: implemented
   sources:
-  - ok-console-v0.1.0
+  - ok-console-v0.1.1
 - id: console-local-cluster
   maturity: implemented
   sources:
-  - ok-console-v0.1.0
+  - ok-console-v0.1.1
 - id: console-resource-explorer
   maturity: implemented
   sources:
-  - ok-console-v0.1.0
+  - ok-console-v0.1.1

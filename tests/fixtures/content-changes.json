@@ -712,29 +712,29 @@
   "capability.console-first-admin": {
    "finding": "CONSOLE-PATH",
    "sha256": {
-    "en": "56b8b91a263f9641d5a824d5037dd43dad854576eba719369bdd020c176a83f3",
-    "de": "597d0bbdec3a1892fad51efe47b173f9ab6dec578447fc2958708c4d0478bc21"
+    "en": "238f6f5672feb76c7a0beeee02c6b8707a91db105ad268f2d8f579c7c3525716",
+    "de": "a9f31cf0fba5e83523527b907c74756d7ecdce076d3bcce6ef731c72e4aeafec"
    }
   },
   "capability.console-helm-install": {
    "finding": "CONSOLE-PATH",
    "sha256": {
-    "en": "426b4f9b63118233e5526e81e8f17d62e9936f2cadb9555381d5b4cac33ce017",
-    "de": "a5278a9813575755b46c267b9208ba2a5f15798303b8fd46e2d304b2c353e31b"
+    "en": "760937ce945021990975353690f60ce8436a484799849df92363d20039bcf46f",
+    "de": "f9def36e07719bacc56d0ead956019d6188aface475476dedd440a31449f981c"
    }
   },
   "capability.console-local-cluster": {
    "finding": "CONSOLE-PATH",
    "sha256": {
-    "en": "1459fd349ca353f3d00b73193916d1f3e87ca712dd72f2dfdcc2bdf5e9db4277",
-    "de": "aba8b6a432f14d131c94a8989b61947b57feb74d116fd84100585546f853fa58"
+    "en": "35f5180e6081c306a815a4c7df4b410c29c30734390fb29384cabbd55a3c4342",
+    "de": "9aedd6ddffa85de4adc411ebbd65865090d1f03bbde7630f94481e6941461f3b"
    }
   },
   "capability.console-resource-explorer": {
    "finding": "CONSOLE-PATH",
    "sha256": {
-    "en": "5bbb23413572e56992c2dc6e7194b021cadbb6cf2d6489a2afcc1e7cea02321b",
-    "de": "6ec57d88d50c78405fe9f601dfee616cd164b12c64445159de7b2d058ceae828"
+    "en": "27a2c7653845811e04b1185678199c096524a4126b58be1c68d0afe5d2655347",
+    "de": "c7e6af948fba53ec2b3df0892892e3a4926600052464b813ab0ad37ca888bb48"
    }
   },
   "card.c37": {
