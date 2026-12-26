@@ -1551,7 +1551,7 @@
      "sources": [
       "ok-console-v0.1.0"
      ],
-     "markdown": "Eine neue Console hat kein Konto und kein Standardpasswort. Sie öffnet eine Ersteinrichtungsseite. Sie übernehmen sie mit einem einmaligen Setup-Code, den nur jemand mit Zugriff auf den Cluster erzeugen kann.\n\n### Selbst machen\n\n- `kubectl -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs`\n\nGeben Sie den Code auf der Einrichtungsseite zusammen mit Benutzername und Passwort Ihrer Wahl ein. Sie sind jetzt der Super Admin. Melden Sie sich an.\n\nDer Code gilt einmal und läuft nach 15 Minuten ab. Wenn Sie den Befehl erneut ausführen, ersetzt er den alten Code.\n\n### Das Konto mit TOTP schützen\n\nEine neue Installation startet mit ausgeschaltetem TOTP. Schalten Sie es unter **Settings → Security** ein, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Melden Sie sich dann ab und wieder an: Passwort plus Code.\n\n> [!tip]\n> Behandeln Sie den Setup-Code wie ein Passwort: Fügen Sie ihn nie in Chats oder Tickets ein.",
+     "markdown": "Eine neue Console hat kein Konto und kein Standardpasswort. Sie öffnet eine Ersteinrichtungsseite. Sie übernehmen sie mit einem einmaligen Setup-Code, den nur jemand mit Zugriff auf den Cluster erzeugen kann.\n\n### Selbst machen\n\n- `kubectl -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs`\n\nGeben Sie den Code auf der Einrichtungsseite zusammen mit Benutzername und Passwort Ihrer Wahl ein. Sie sind jetzt der Super Admin. Melden Sie sich an.\n\nDer Code gilt einmal und läuft nach 15 Minuten ab. Wenn Sie den Befehl erneut ausführen, ersetzt er den alten Code.\n\n### Empfohlen: das Konto mit TOTP schützen\n\nTOTP ist optional und für den Abschluss der Installation nicht nötig. Eine neue Installation startet mit ausgeschaltetem TOTP. Wir empfehlen, es einzuschalten: Öffnen Sie **Settings → Security**, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Danach melden Sie sich mit Passwort plus Code an.\n\n> [!tip]\n> Behandeln Sie den Setup-Code wie ein Passwort: Fügen Sie ihn nie in Chats oder Tickets ein.",
      "blocks": [
       {
        "t": "p",
@@ -1577,11 +1577,11 @@
       },
       {
        "t": "h",
-       "x": "Das Konto mit TOTP schützen"
+       "x": "Empfohlen: das Konto mit TOTP schützen"
       },
       {
        "t": "p",
-       "x": "Eine neue Installation startet mit ausgeschaltetem TOTP. Schalten Sie es unter **Settings → Security** ein, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Melden Sie sich dann ab und wieder an: Passwort plus Code."
+       "x": "TOTP ist optional und für den Abschluss der Installation nicht nötig. Eine neue Installation startet mit ausgeschaltetem TOTP. Wir empfehlen, es einzuschalten: Öffnen Sie **Settings → Security**, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Danach melden Sie sich mit Passwort plus Code an."
       },
       {
        "t": "note",
@@ -1629,7 +1629,7 @@
      "sources": [
       "ok-console-v0.1.0"
      ],
-     "markdown": "Ihre Installation ist fertig, wenn jeder Pod bereit ist, Sie sich anmelden können und der Local Cluster Live-Ressourcen zeigt. Fehlt etwas, sagt Kubernetes Ihnen meist, warum.\n\n### Selbst machen\n\n- `helm status ok-console -n openkubes`\n- `kubectl -n openkubes get pods,pvc`\n- `kubectl -n openkubes get events --sort-by=.lastTimestamp`\n- `kubectl -n openkubes logs deploy/ok-console-console`\n\n### Typische Ursachen\n\n- PostgreSQL-Pod `Pending`, PVC nicht `Bound`: keine Standard-StorageClass (Lektion 10.2).\n- `port-forward` schlägt fehl: Der Console-Pod ist noch nicht bereit. Prüfen Sie Events und Logs.\n- Setup-Code abgelehnt: Er wurde schon verwendet oder ist abgelaufen. Erzeugen Sie einen neuen (Lektion 10.5).\n\n### Neu beginnen\n\n- `helm uninstall ok-console -n openkubes` (löscht auch das Datenbank-Volume)\n- `kind delete cluster --name ok-console` (nur Kind)",
+     "markdown": "Ihre Installation ist fertig, wenn jeder Pod bereit ist, Sie sich anmelden können und der Local Cluster Live-Ressourcen zeigt. Fehlt etwas, sagt Kubernetes Ihnen meist, warum.\n\n### Selbst machen\n\n- `helm status ok-console -n openkubes`\n- `kubectl -n openkubes get pods,pvc`\n- `kubectl -n openkubes get events --sort-by=.lastTimestamp`\n- `kubectl -n openkubes logs deploy/ok-console-console`\n\n### Typische Ursachen\n\n- PostgreSQL-Pod `Pending`, PVC nicht `Bound`: keine Standard-StorageClass (Lektion 10.2).\n- `port-forward` schlägt fehl: Der Console-Pod ist noch nicht bereit. Prüfen Sie Events und Logs.\n- Setup-Code abgelehnt: Er wurde schon verwendet oder ist abgelaufen. Erzeugen Sie einen neuen (Lektion 10.5).\n\n### Neu beginnen\n\n**Warnung:** Diese Befehle löschen Daten, die sich nicht wiederherstellen lassen. `helm uninstall` löscht auch das Datenbank-Volume (PVC) der Console mit allen Konten und Einstellungen. `kind delete cluster` löscht den ganzen Kind-Cluster. Führen Sie sie nur für eine Testinstallation aus, die Sie entfernen möchten.\n\n- `helm uninstall ok-console -n openkubes`\n- `kind delete cluster --name ok-console` (nur Kind)",
      "blocks": [
       {
        "t": "p",
@@ -1665,9 +1665,13 @@
        "x": "Neu beginnen"
       },
       {
+       "t": "p",
+       "x": "**Warnung:** Diese Befehle löschen Daten, die sich nicht wiederherstellen lassen. `helm uninstall` löscht auch das Datenbank-Volume (PVC) der Console mit allen Konten und Einstellungen. `kind delete cluster` löscht den ganzen Kind-Cluster. Führen Sie sie nur für eine Testinstallation aus, die Sie entfernen möchten."
+      },
+      {
        "t": "ul",
        "x": [
-        "`helm uninstall ok-console -n openkubes` (löscht auch das Datenbank-Volume)",
+        "`helm uninstall ok-console -n openkubes`",
         "`kind delete cluster --name ok-console` (nur Kind)"
        ]
       }

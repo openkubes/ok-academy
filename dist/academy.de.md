@@ -583,9 +583,9 @@ Geben Sie den Code auf der Einrichtungsseite zusammen mit Benutzername und Passw
 
 Der Code gilt einmal und läuft nach 15 Minuten ab. Wenn Sie den Befehl erneut ausführen, ersetzt er den alten Code.
 
-#### Das Konto mit TOTP schützen
+#### Empfohlen: das Konto mit TOTP schützen
 
-Eine neue Installation startet mit ausgeschaltetem TOTP. Schalten Sie es unter **Settings → Security** ein, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Melden Sie sich dann ab und wieder an: Passwort plus Code.
+TOTP ist optional und für den Abschluss der Installation nicht nötig. Eine neue Installation startet mit ausgeschaltetem TOTP. Wir empfehlen, es einzuschalten: Öffnen Sie **Settings → Security**, scannen Sie den QR-Code mit einer Authenticator-App und bestätigen Sie mit dem sechsstelligen Code. Danach melden Sie sich mit Passwort plus Code an.
 
 > **Merksatz:** Behandeln Sie den Setup-Code wie ein Passwort: Fügen Sie ihn nie in Chats oder Tickets ein.
 
@@ -625,7 +625,9 @@ Ihre Installation ist fertig, wenn jeder Pod bereit ist, Sie sich anmelden könn
 
 #### Neu beginnen
 
-- `helm uninstall ok-console -n openkubes` (löscht auch das Datenbank-Volume)
+**Warnung:** Diese Befehle löschen Daten, die sich nicht wiederherstellen lassen. `helm uninstall` löscht auch das Datenbank-Volume (PVC) der Console mit allen Konten und Einstellungen. `kind delete cluster` löscht den ganzen Kind-Cluster. Führen Sie sie nur für eine Testinstallation aus, die Sie entfernen möchten.
+
+- `helm uninstall ok-console -n openkubes`
 - `kind delete cluster --name ok-console` (nur Kind)
 
 *Quellen: ok-console-v0.1.0*

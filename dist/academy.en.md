@@ -583,9 +583,9 @@ Enter the code on the setup page together with the username and password you cho
 
 The code works once and expires after 15 minutes. Running the command again replaces it.
 
-#### Protect your account with TOTP
+#### Recommended: protect your account with TOTP
 
-A new installation starts with TOTP switched off. Turn it on in **Settings → Security**, scan the QR code with an authenticator app and confirm with the six-digit code. Then sign out and in again: password plus code.
+TOTP is optional and not needed to finish the installation. A new installation starts with it switched off. We recommend turning it on: open **Settings → Security**, scan the QR code with an authenticator app and confirm with the six-digit code. From then on you sign in with password plus code.
 
 > **Remember:** Treat the setup code like a password: never paste it into chats or tickets.
 
@@ -625,7 +625,9 @@ Your installation is done when every pod is ready, you can sign in, and the Loca
 
 #### Start over
 
-- `helm uninstall ok-console -n openkubes` (this also deletes the database volume)
+**Warning:** these commands delete data that cannot be restored. `helm uninstall` also deletes the Console's database volume (PVC) with every account and setting. `kind delete cluster` deletes the whole Kind cluster. Run them only for a test installation you want to remove.
+
+- `helm uninstall ok-console -n openkubes`
 - `kind delete cluster --name ok-console` (Kind only)
 
 *Sources: ok-console-v0.1.0*
