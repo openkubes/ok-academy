@@ -402,7 +402,25 @@ Verwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugan
 
 > **Merksatz:** Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet.
 
-*Quellen: ok-cli-v1.2.0*
+#### Persistenten Speicher prüfen
+
+Anwendungen mit Datenbank, etwa die OpenKubes Console, brauchen persistenten Speicher. Ein neuer BYOH-Cluster hat meist noch keine StorageClass.
+
+- `export KUBECONFIG=$PWD/<name>.kubeconfig`
+- `kubectl get storageclass`
+
+Ist eine Klasse mit `(default)` markiert, sind Sie fertig. Gibt es keine, installieren Sie für Entwicklung und Lernen den Rancher Local Path Provisioner:
+
+- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`
+- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)
+- `kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`
+- `kubectl get storageclass` → `local-path (default)`
+
+Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.
+
+> **Reife: Geplant:** Automatische Local-Path-Bereitstellung ist für OK CLI v1.2.2 geplant. Bis dahin installieren Sie ihn wie hier gezeigt selbst.
+
+*Quellen: ok-cli-v1.2.0, local-path-provisioner-v0.0.32*
 
 ## Kapitel 7: Day-2-Betrieb (Platzhalter)
 
@@ -526,19 +544,20 @@ Die Console bringt ihre eigene PostgreSQL-Datenbank mit. Sie speichert ihre Date
 
 - `kubectl get storageclass`
 
-Eine Klasse muss mit `(default)` markiert sein. Kind bringt eine mit (`standard`). Dann geht es mit Lektion 10.3 weiter.
+Ist eine Klasse mit `(default)` markiert, überspringen Sie den Rest dieser Lektion. Kind bringt eine mit (`standard`).
 
-#### Keine Standard-StorageClass? (Entwicklungscluster)
+#### Keine Standard-StorageClass? (Entwicklung und Lernen)
 
-Installieren Sie den Rancher Local Path Provisioner v0.0.31 und machen Sie ihn zum Standard:
+Installieren Sie den Rancher Local Path Provisioner:
 
-- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml`
-- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'`
+- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`
+- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)
+- `kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`
 - `kubectl get storageclass` → `local-path (default)`
 
-> **Merksatz:** Local Path legt Volumes auf der lokalen Platte des Nodes ab. Das passt für Entwicklung und Tests, nicht für Produktionsdaten. In Produktion verwenden Sie den Speicher Ihrer Plattform.
+> **Merksatz:** Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.
 
-*Quellen: ok-console-v0.1.0, local-path-provisioner-v0.0.31*
+*Quellen: ok-console-v0.1.0, local-path-provisioner-v0.0.32*
 
 ### 10.3 Console 3: Mit Helm installieren
 
@@ -1463,7 +1482,7 @@ Invarianten:
 
 - **ga-blocker-b1** – Workload upgrade limit in the reviewed Make interface (B-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ga-blocker-s1** – Scale-out follow-up limit in the reviewed Make interface (S-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
-- **local-path-provisioner-v0.0.31** – Rancher Local Path Provisioner v0.0.31 (https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml, 2026-12-26)
+- **local-path-provisioner-v0.0.32** – Rancher Local Path Provisioner v0.0.32 (https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml, 2026-12-26)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
 - **ok-console-v0.1.0** – OpenKubes Console 0.1.0 (Helm chart ok-console 0.1.0) (https://github.com/openkubes/ok-console/tree/console-v0.1.0/deploy/helm/openkubes-console, 2026-12-26)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)

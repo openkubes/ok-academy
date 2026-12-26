@@ -110,10 +110,10 @@ sources:
   asOf: '2026-12-26'
   note: Signed tag console-v0.1.0 = commit bc3775be3bd168f4908a091d66bc7dce21192fbc. Chart README, NOTES.txt and
     values.yaml; standard installation without values confirmed in the Product Owner's hands-on installation.
-- id: local-path-provisioner-v0.0.31
+- id: local-path-provisioner-v0.0.32
   kind: release
-  title: Rancher Local Path Provisioner v0.0.31
-  location: https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml
+  title: Rancher Local Path Provisioner v0.0.32
+  location: https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml
   asOf: '2026-12-26'
-  note: Creates StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not marked as default. Tested by the
-    Product Owner for development clusters without a default StorageClass.
+  note: Creates namespace local-path-storage and StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not
+    marked as default. Installation tested by the Product Owner for development and learning clusters.

@@ -402,7 +402,25 @@ Use the workload name you entered in `ok init`. `ok kubeconfig` verifies access 
 
 > **Remember:** Your cluster is ready when the repeated `ok up` asks for no approval, `ok status` reports no problem, and `kubectl` lists the control-plane and worker nodes.
 
-*Sources: ok-cli-v1.2.0*
+#### Check persistent storage
+
+Apps with a database, such as the OpenKubes Console, need persistent storage. A new BYOH cluster usually has no StorageClass yet.
+
+- `export KUBECONFIG=$PWD/<name>.kubeconfig`
+- `kubectl get storageclass`
+
+If one class is marked `(default)`, you are done. If there is none, install the Rancher Local Path Provisioner for development and learning:
+
+- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`
+- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` (only if no other class is marked `(default)`)
+- `kubectl get pods -n local-path-storage` → the provisioner pod is `Running`
+- `kubectl get storageclass` → `local-path (default)`
+
+Local Path keeps each volume on the disk of one node. It is not replicated: if that node fails, its data is lost. Use replicated storage for production.
+
+> **Maturity: Planned:** Automatic Local Path provisioning is planned for OK CLI v1.2.2. Until then, install it yourself as shown here.
+
+*Sources: ok-cli-v1.2.0, local-path-provisioner-v0.0.32*
 
 ## Chapter 7: Day-2 operations (placeholder)
 
@@ -520,25 +538,26 @@ Point `kubectl` at its kubeconfig. For a BYOH cluster: `ok kubeconfig --cluster 
 
 ### 10.2 Console 2: Check persistent storage
 
-The Console brings its own PostgreSQL database. It stores its data on a 5 GiB persistent volume from the cluster's default StorageClass. Without one, the database pod stays `Pending` and the Console never starts.
+The Console brings its own PostgreSQL database, which keeps its data on a 5 GiB persistent volume from the cluster's default StorageClass. Without one, the database pod stays `Pending` and the Console never starts.
 
 #### Do it
 
 - `kubectl get storageclass`
 
-One class must be marked `(default)`. Kind brings one (`standard`). Then go on with lesson 10.3.
+If one class is marked `(default)`, skip the rest of this lesson. Kind brings one (`standard`).
 
-#### No default StorageClass? (development clusters)
+#### No default StorageClass? (development and learning)
 
-Install the Rancher Local Path Provisioner v0.0.31 and make it the default:
+Install the Rancher Local Path Provisioner:
 
-- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml`
-- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'`
+- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`
+- `kubectl patch storageclass local-path -p '{"metadata":{"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'` (only if no other class is marked `(default)`)
+- `kubectl get pods -n local-path-storage` → the provisioner pod is `Running`
 - `kubectl get storageclass` → `local-path (default)`
 
-> **Remember:** Local Path stores volumes on the node's own disk. It suits development and tests, not production data. In production, use your platform's storage.
+> **Remember:** Local Path keeps each volume on the disk of one node. It is not replicated: if that node fails, its data is lost. Use replicated storage for production.
 
-*Sources: ok-console-v0.1.0, local-path-provisioner-v0.0.31*
+*Sources: ok-console-v0.1.0, local-path-provisioner-v0.0.32*
 
 ### 10.3 Console 3: Install with Helm
 
@@ -1463,7 +1482,7 @@ Invariants:
 
 - **ga-blocker-b1** – Workload upgrade limit in the reviewed Make interface (B-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ga-blocker-s1** – Scale-out follow-up limit in the reviewed Make interface (S-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
-- **local-path-provisioner-v0.0.31** – Rancher Local Path Provisioner v0.0.31 (https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml, 2026-12-26)
+- **local-path-provisioner-v0.0.32** – Rancher Local Path Provisioner v0.0.32 (https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml, 2026-12-26)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
 - **ok-console-v0.1.0** – OpenKubes Console 0.1.0 (Helm chart ok-console 0.1.0) (https://github.com/openkubes/ok-console/tree/console-v0.1.0/deploy/helm/openkubes-console, 2026-12-26)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)

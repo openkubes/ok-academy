@@ -209,6 +209,7 @@ chapters:
     file: 6.1-status-and-kubeconfig.md
     sources:
     - ok-cli-v1.2.0
+    - local-path-provisioner-v0.0.32
 - n: 7
   id: ch7
   status: placeholder
@@ -287,7 +288,7 @@ chapters:
     file: 10.2-check-persistent-storage.md
     sources:
     - ok-console-v0.1.0
-    - local-path-provisioner-v0.0.31
+    - local-path-provisioner-v0.0.32
   - id: '10.3'
     minutes: 3
     file: 10.3-install-with-helm.md

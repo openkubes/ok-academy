@@ -15,7 +15,7 @@ targets OK CLI v1.2.1 and Console v0.1.1, both still in preparation. The PR is a
 | Install | `helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --namespace openkubes --create-namespace --wait --timeout 10m`, no values |
 | Defaults used by the lessons | bundled PostgreSQL 16 on a 5 Gi PVC (default StorageClass, deleted on uninstall); Local identity with a chart CA certificate; observer on (`clusterName: local`); Resource Explorer add-on on; TOTP off (`security.localTotp: disabled`) |
 | Names for release `ok-console` | Deployment and Service `ok-console-console`, port 8787 |
-| Storage for development | Rancher Local Path Provisioner v0.0.31 (`local-path-storage.yaml`, sha256 `bed8d03e…b432f78d`), StorageClass `local-path`, not default until patched |
+| Storage for development | Rancher Local Path Provisioner v0.0.32 (`local-path-storage.yaml`, sha256 `1389a68e…0e30a38c`), StorageClass `local-path`, not default until patched; patched only when no other default exists. Also in BYOH lesson 6.1. Automatic provisioning is planned for OK CLI v1.2.2 |
 
 ## Findings (no Console change made here)
 
@@ -41,7 +41,7 @@ result of every step. Store logs or screenshots in the evidence store, without s
 | Step | Check | Expected | A-1 | A-2 |
 | --- | --- | --- | --- | --- |
 | 10.1 | `kind create cluster --name ok-console` (A-1) or kubeconfig of `ok-v121` (A-2); `get nodes`, `auth can-i create namespace`, `helm version` | context correct; nodes `Ready`; `yes`; Helm ≥ 3.8 | | |
-| 10.2 | `kubectl get storageclass`; local-path steps if needed | one `(default)` class (Kind: `standard`; BYOH: `local-path` after the patch) | | |
+| 6.1 / 10.2 | `kubectl get storageclass`; if none: local-path apply, patch, `get pods -n local-path-storage` | one `(default)` class (Kind: `standard`, step skipped; BYOH: `local-path` after the patch); provisioner pod `Running` | | |
 | 10.3 | `helm install …` without values | returns within 10 minutes; all pods `Running`; PVC `Bound` | | |
 | 10.4 | `port-forward svc/ok-console-console 8443:8787` | `https://localhost:8443` opens the first-time setup page after the certificate warning | | |
 | 10.5 | setup code, Super Admin; optional: TOTP in Settings → Security | account created and sign-in works; code cannot be reused; if TOTP is enabled, sign-in with password + code works | | |

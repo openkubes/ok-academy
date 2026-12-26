@@ -1048,9 +1048,10 @@
      "title": "Quickstart 5: Nachweisen, dass der Cluster funktioniert",
      "minutes": 3,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-cli-v1.2.0",
+      "local-path-provisioner-v0.0.32"
      ],
-     "markdown": "Ein abgeschlossenes `ok up` ist nicht das Ende. Weisen Sie das Ergebnis selbst nach.\n\n### Selbst machen\n\n- `ok up` (erneut: eine fertige Installation wird geprüft, nichts ändert sich)\n- `ok status`\n- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`\n- `kubectl --kubeconfig <name>.kubeconfig get nodes`\n\nVerwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugang und schreibt eine neue private Datei. `ok kubeconfig --cluster management --output management.kubeconfig` macht dasselbe für das Management.\n\n> [!tip]\n> Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet.",
+     "markdown": "Ein abgeschlossenes `ok up` ist nicht das Ende. Weisen Sie das Ergebnis selbst nach.\n\n### Selbst machen\n\n- `ok up` (erneut: eine fertige Installation wird geprüft, nichts ändert sich)\n- `ok status`\n- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`\n- `kubectl --kubeconfig <name>.kubeconfig get nodes`\n\nVerwenden Sie den Workload-Namen aus `ok init`. `ok kubeconfig` prüft den Zugang und schreibt eine neue private Datei. `ok kubeconfig --cluster management --output management.kubeconfig` macht dasselbe für das Management.\n\n> [!tip]\n> Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet.\n\n### Persistenten Speicher prüfen\n\nAnwendungen mit Datenbank, etwa die OpenKubes Console, brauchen persistenten Speicher. Ein neuer BYOH-Cluster hat meist noch keine StorageClass.\n\n- `export KUBECONFIG=$PWD/<name>.kubeconfig`\n- `kubectl get storageclass`\n\nIst eine Klasse mit `(default)` markiert, sind Sie fertig. Gibt es keine, installieren Sie für Entwicklung und Lernen den Rancher Local Path Provisioner:\n\n- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`\n- `kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)\n- `kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`\n- `kubectl get storageclass` → `local-path (default)`\n\nLocal Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.\n\n> [!planned]\n> Automatische Local-Path-Bereitstellung ist für OK CLI v1.2.2 geplant. Bis dahin installieren Sie ihn wie hier gezeigt selbst.",
      "blocks": [
       {
        "t": "p",
@@ -1077,6 +1078,43 @@
        "t": "note",
        "kind": "tip",
        "x": "Ihr Cluster ist bereit, wenn das wiederholte `ok up` keine Freigabe verlangt, `ok status` kein Problem meldet und `kubectl` die Control-Plane- und Worker-Nodes auflistet."
+      },
+      {
+       "t": "h",
+       "x": "Persistenten Speicher prüfen"
+      },
+      {
+       "t": "p",
+       "x": "Anwendungen mit Datenbank, etwa die OpenKubes Console, brauchen persistenten Speicher. Ein neuer BYOH-Cluster hat meist noch keine StorageClass."
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`export KUBECONFIG=$PWD/<name>.kubeconfig`",
+        "`kubectl get storageclass`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Ist eine Klasse mit `(default)` markiert, sind Sie fertig. Gibt es keine, installieren Sie für Entwicklung und Lernen den Rancher Local Path Provisioner:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`",
+        "`kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)",
+        "`kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`",
+        "`kubectl get storageclass` → `local-path (default)`"
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher."
+      },
+      {
+       "t": "note",
+       "kind": "planned",
+       "x": "Automatische Local-Path-Bereitstellung ist für OK CLI v1.2.2 geplant. Bis dahin installieren Sie ihn wie hier gezeigt selbst."
       }
      ]
     }
@@ -1425,9 +1463,9 @@
      "minutes": 3,
      "sources": [
       "ok-console-v0.1.0",
-      "local-path-provisioner-v0.0.31"
+      "local-path-provisioner-v0.0.32"
      ],
-     "markdown": "Die Console bringt ihre eigene PostgreSQL-Datenbank mit. Sie speichert ihre Daten auf einem persistenten Volume mit 5 GiB aus der Standard-StorageClass des Clusters. Fehlt diese, bleibt der Datenbank-Pod `Pending`, und die Console startet nie.\n\n### Selbst machen\n\n- `kubectl get storageclass`\n\nEine Klasse muss mit `(default)` markiert sein. Kind bringt eine mit (`standard`). Dann geht es mit Lektion 10.3 weiter.\n\n### Keine Standard-StorageClass? (Entwicklungscluster)\n\nInstallieren Sie den Rancher Local Path Provisioner v0.0.31 und machen Sie ihn zum Standard:\n\n- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml`\n- `kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'`\n- `kubectl get storageclass` → `local-path (default)`\n\n> [!tip]\n> Local Path legt Volumes auf der lokalen Platte des Nodes ab. Das passt für Entwicklung und Tests, nicht für Produktionsdaten. In Produktion verwenden Sie den Speicher Ihrer Plattform.",
+     "markdown": "Die Console bringt ihre eigene PostgreSQL-Datenbank mit. Sie speichert ihre Daten auf einem persistenten Volume mit 5 GiB aus der Standard-StorageClass des Clusters. Fehlt diese, bleibt der Datenbank-Pod `Pending`, und die Console startet nie.\n\n### Selbst machen\n\n- `kubectl get storageclass`\n\nIst eine Klasse mit `(default)` markiert, überspringen Sie den Rest dieser Lektion. Kind bringt eine mit (`standard`).\n\n### Keine Standard-StorageClass? (Entwicklung und Lernen)\n\nInstallieren Sie den Rancher Local Path Provisioner:\n\n- `kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`\n- `kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)\n- `kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`\n- `kubectl get storageclass` → `local-path (default)`\n\n> [!tip]\n> Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher.",
      "blocks": [
       {
        "t": "p",
@@ -1445,28 +1483,29 @@
       },
       {
        "t": "p",
-       "x": "Eine Klasse muss mit `(default)` markiert sein. Kind bringt eine mit (`standard`). Dann geht es mit Lektion 10.3 weiter."
+       "x": "Ist eine Klasse mit `(default)` markiert, überspringen Sie den Rest dieser Lektion. Kind bringt eine mit (`standard`)."
       },
       {
        "t": "h",
-       "x": "Keine Standard-StorageClass? (Entwicklungscluster)"
+       "x": "Keine Standard-StorageClass? (Entwicklung und Lernen)"
       },
       {
        "t": "p",
-       "x": "Installieren Sie den Rancher Local Path Provisioner v0.0.31 und machen Sie ihn zum Standard:"
+       "x": "Installieren Sie den Rancher Local Path Provisioner:"
       },
       {
        "t": "ul",
        "x": [
-        "`kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml`",
-        "`kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'`",
+        "`kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml`",
+        "`kubectl patch storageclass local-path -p '{\"metadata\":{\"annotations\":{\"storageclass.kubernetes.io/is-default-class\":\"true\"}}}'` (nur wenn keine andere Klasse mit `(default)` markiert ist)",
+        "`kubectl get pods -n local-path-storage` → der Provisioner-Pod ist `Running`",
         "`kubectl get storageclass` → `local-path (default)`"
        ]
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "Local Path legt Volumes auf der lokalen Platte des Nodes ab. Das passt für Entwicklung und Tests, nicht für Produktionsdaten. In Produktion verwenden Sie den Speicher Ihrer Plattform."
+       "x": "Local Path legt jedes Volume auf der Platte eines einzelnen Nodes ab. Es wird nicht repliziert: Fällt dieser Node aus, sind seine Daten verloren. Verwenden Sie in Produktion replizierten Speicher."
       }
      ]
     },
@@ -4113,12 +4152,12 @@
    "note": "This limit describes lifecycle operations after a scale-out in the pinned Make interface."
   },
   {
-   "id": "local-path-provisioner-v0.0.31",
+   "id": "local-path-provisioner-v0.0.32",
    "kind": "release",
-   "title": "Rancher Local Path Provisioner v0.0.31",
-   "location": "https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.31/deploy/local-path-storage.yaml",
+   "title": "Rancher Local Path Provisioner v0.0.32",
+   "location": "https://raw.githubusercontent.com/rancher/local-path-provisioner/v0.0.32/deploy/local-path-storage.yaml",
    "asOf": "2026-12-26",
-   "note": "Creates StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not marked as default. Tested by the Product Owner for development clusters without a default StorageClass."
+   "note": "Creates namespace local-path-storage and StorageClass local-path (WaitForFirstConsumer, reclaim Delete), not marked as default. Installation tested by the Product Owner for development and learning clusters."
   },
   {
    "id": "ok-cli-v1.2.0",
