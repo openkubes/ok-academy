@@ -79,6 +79,13 @@ for (const lang of ['en', 'de']) {
   }
   byId(V.cards, fx('cards'), 'card', lang);
   byId(V.quiz, fx('quiz'), 'quiz', lang);
+  // q25 shipped after the v0.2.0 baseline, so byId cannot detect its loss.
+  for (const id of ['q25']) {
+    const key = 'quiz.' + id;
+    if (!allow.retired?.[key]?.trim() || V.quiz.some(q => q.id === id)) {
+      fail++; console.error('MISSING RETIREMENT OR REUSED QUIZ ID', lang, key);
+    } else usedRetired.add(key);
+  }
   byId(V.scenarios, fx('scenarios'), 'scenario', lang);
   const fa = fx('actions');
   byId(V.actions.adapters, fa.adapters.map(a => ({ ...a, id: AD[a.id], status: MAT[a.status] })), 'adapter', lang);

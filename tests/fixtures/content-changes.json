@@ -742,6 +742,7 @@
  "retired": {
   "quiz.q02": "CLI-1.2.0: the correct answer changed from Experimental to Implemented; replaced by q25. The id stays reserved and learner progress keeps it.",
   "quiz.q04": "BYOH-1.2.4: BYOH v1.2.4 is qualified, so the correct answer changed; replaced by q28. The id stays reserved and learner progress keeps it.",
-  "quiz.q19": "BYOH-1.2.4: BYOH v1.2.4 is qualified, so the correct answer changed; replaced by q29. The id stays reserved and learner progress keeps it."
+  "quiz.q19": "BYOH-1.2.4: BYOH v1.2.4 is qualified, so the correct answer changed; replaced by q29. The id stays reserved and learner progress keeps it.",
+  "quiz.q25": "BYOH-1.2.4: q25 was introduced after v0.2.0 for the v1.2.0 CLI. Its Implemented answer no longer describes the qualified HA scope. q30 covers that scope under a new ID. Keep q25 reserved for existing progress."
  }
 }

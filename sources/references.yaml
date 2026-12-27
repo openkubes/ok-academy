@@ -119,4 +119,4 @@ sources:
     v1.36.6 to v1.36.7 and teardown, with five Ubuntu 24.04 hosts (management, three control planes, one worker), an
     external private TCP 6443 frontend, and Linux amd64/arm64 or Apple Silicon operator computers. Outside the scope:
     recovery (ok recover), continuous API availability during upgrades, separate SSH/internal/API addressing and the
-    direct macOS VPN lifecycle (deferred to v1.2.5). Apple notarization pending.'
+    direct macOS VPN lifecycle (both deferred to v1.3.1). Apple notarization pending.'

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Negative tests: each mutation of a repository copy must make `validate` fail."""
-import pathlib, re, shutil, subprocess, sys, tempfile
+import json, pathlib, re, shutil, subprocess, sys, tempfile
+import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def mutate(path, old, new):
@@ -30,6 +31,12 @@ CASES = {
     'command mappings without a commit reference': mutate('contracts/adapters/make-oklab.yaml', 'ref: a651bf345744df148cfb7f6dc88de6dc4e3e4f59', 'ref: OK-241 candidate'),
     'edition texts out of parity': mutate('editions/web/i18n/de.json', '"tip":', '"tipp":'),
 }
+# Retired questions must remain reserved in the source even though exports omit them.
+practice = yaml.safe_load((ROOT / 'content/practice/practice.yaml').read_text(encoding='utf-8'))
+reserved = {'quiz.' + q['id'] for q in practice['quiz'] if q.get('retired')}
+fixture = json.loads((ROOT / 'tests/fixtures/content-changes.json').read_text(encoding='utf-8'))
+if reserved != {k for k in fixture['retired'] if k.startswith('quiz.')}:
+    sys.exit('Retired quiz IDs differ between practice and the retirement fixture')
 failed = 0
 for name, fn in CASES.items():
     with tempfile.TemporaryDirectory() as td:
