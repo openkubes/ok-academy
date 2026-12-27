@@ -35,10 +35,9 @@ adapters:
       scale-in: 'make scale-in (stoppt: nach GA)'
   ok-cli:
     name: ok-CLI (BYOH)
-    version: v1.2.0
-    note: Zugeordnet zum veröffentlichten Quellstand v1.2.0 (Installationskontext). Die Live-Qualifizierung laut
-      Release Notes umfasst einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release
-      noch nicht als qualifiziert.
+    version: v1.2.4
+    note: Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im
+      dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
     display:
       mgmt-init: ok init (ein Assistent für Management und Workload)
       mgmt-bootstrap: ok up (ein geprüfter Plan für Management und Workload)

@@ -139,8 +139,7 @@ chapters:
     minutes: 4
     file: 2.1-install-the-ok-cli.md
     sources:
-    - ok-cli-v1.2.0
-    - ok-homebrew-tap-ok-1.2.0
+    - ok-byoh-v1.2.4
 - n: 3
   id: ch3
   status: placeholder
@@ -156,7 +155,7 @@ chapters:
     minutes: 4
     file: 3.1-configure-with-ok-init.md
     sources:
-    - ok-cli-v1.2.0
+    - ok-byoh-v1.2.4
 - n: 4
   id: ch4
   status: placeholder
@@ -173,7 +172,7 @@ chapters:
     minutes: 5
     file: 4.1-prepare-your-hosts.md
     sources:
-    - ok-cli-v1.2.0
+    - ok-byoh-v1.2.4
 - n: 5
   id: ch5
   status: placeholder
@@ -191,7 +190,7 @@ chapters:
     minutes: 4
     file: 5.1-deploy-with-ok-up.md
     sources:
-    - ok-cli-v1.2.0
+    - ok-byoh-v1.2.4
 - n: 6
   id: ch6
   status: placeholder
@@ -208,7 +207,7 @@ chapters:
     minutes: 3
     file: 6.1-status-and-kubeconfig.md
     sources:
-    - ok-cli-v1.2.0
+    - ok-byoh-v1.2.4
 - n: 7
   id: ch7
   status: placeholder
@@ -226,8 +225,7 @@ chapters:
     minutes: 4
     file: 7.1-protected-upgrade.md
     sources:
-    - ok-cli-v1.2.0
-    - ga-blocker-b1
+    - ok-byoh-v1.2.4
 - n: 8
   id: ch8
   status: placeholder
@@ -245,7 +243,7 @@ chapters:
     minutes: 3
     file: 8.1-recover-an-interrupted-operation.md
     sources:
-    - ok-cli-v1.2.0
+    - ok-byoh-v1.2.4
 - n: 9
   id: ch9
   status: placeholder
@@ -262,4 +260,4 @@ chapters:
     minutes: 4
     file: 9.1-tear-down-cleanly.md
     sources:
-    - ok-cli-v1.2.0
+    - ok-byoh-v1.2.4

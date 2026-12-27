@@ -2,12 +2,12 @@
  "format": "openkubes.academy/bundle/v1",
  "lang": "en",
  "versions": {
-  "curriculum": "0.3.0",
+  "curriculum": "0.3.1",
   "bundleFormat": 1,
   "progressSchema": 1,
   "evidenceSchema": 0
  },
- "asOf": "2026-12-20",
+ "asOf": "2026-12-27",
  "license": {
   "content": "CC-BY-4.0",
   "code": "Apache-2.0"
@@ -60,7 +60,7 @@
    "status": "Deferred"
   }
  ],
- "releaseBinding": "Practical labs are bound only to OpenKubes releases this trainer records as qualified. OK CLI v1.2.0 is published, and the CLI quickstart (chapters 2–9) follows it on your own hosts. The trainer does not yet record a release as qualified, so it hosts no live labs.",
+ "releaseBinding": "Practical labs are bound only to OpenKubes releases this trainer records as qualified. OpenKubes BYOH v1.2.4 is qualified for its documented HA Quickstart lifecycle, which chapters 2–9 follow on your own hosts. Recovery, zero-downtime upgrades and other platforms or topologies are outside that scope. The trainer hosts no live labs.",
  "chapters": [
   {
    "n": 0,
@@ -150,7 +150,7 @@
       "po-2026-12-11",
       "ok241-ux-contract"
      ],
-     "markdown": "OpenKubes currently knows two ways to provide clusters. Both are meant to run through the same CLI in future, but they differ fundamentally in where the hosts come from.\n\n### Talos/KubeVirt Same-Plane\n\nClusters are created as virtual machines (KubeVirt) running the Talos operating system on an existing platform. Operation: `ok up` or `ok up -f cluster.yaml`. The management cluster is always selected explicitly, never taken from the currently active kube context.\n\n> [!experimental]\n> CLI v1.0.1 is an internal technical preview for macOS ARM64 and Linux AMD64. It becomes an official release once all acceptance gates have passed.\n\n### Bring Your Own Host (BYOH)\n\nThe team brings existing Ubuntu hosts. A management cluster enrols these hosts and builds workload clusters from them. OpenKubes does not create the hosts itself – that is a separate step outside OpenKubes.\n\n> [!implemented]\n> BYOH is implemented in OKLab, which serves as the engine. Since OK CLI v1.2.0 you operate it with `ok init` → `ok up`. The release notes report live qualification for a workload with three control planes and one worker; this trainer does not record the release as qualified yet. Chapters 2–9 show the CLI path step by step.\n\nThis trainer focuses on **BYOH**. Talos/KubeVirt will follow later as its own infrastructure profile.",
+     "markdown": "OpenKubes currently knows two ways to provide clusters. Both are meant to run through the same CLI in future, but they differ fundamentally in where the hosts come from.\n\n### Talos/KubeVirt Same-Plane\n\nClusters are created as virtual machines (KubeVirt) running the Talos operating system on an existing platform. Operation: `ok up` or `ok up -f cluster.yaml`. The management cluster is always selected explicitly, never taken from the currently active kube context.\n\n> [!experimental]\n> CLI v1.0.1 is an internal technical preview for macOS ARM64 and Linux AMD64. It becomes an official release once all acceptance gates have passed.\n\n### Bring Your Own Host (BYOH)\n\nThe team brings existing Ubuntu hosts. A management cluster enrols these hosts and builds workload clusters from them. OpenKubes does not create the hosts itself – that is a separate step outside OpenKubes.\n\n> [!qualified]\n> BYOH is implemented in OKLab, which serves as the engine. With OpenKubes BYOH v1.2.4 you operate it with `ok init` → `ok up`. The v1.2.4 HA Quickstart is qualified for its documented lifecycle scope: five Ubuntu 24.04 hosts (management, three control planes, one worker). Chapters 2–9 show it step by step.\n\nThis trainer focuses on **BYOH**. Talos/KubeVirt will follow later as its own infrastructure profile.",
      "blocks": [
       {
        "t": "p",
@@ -179,8 +179,8 @@
       },
       {
        "t": "note",
-       "kind": "implemented",
-       "x": "BYOH is implemented in OKLab, which serves as the engine. Since OK CLI v1.2.0 you operate it with `ok init` → `ok up`. The release notes report live qualification for a workload with three control planes and one worker; this trainer does not record the release as qualified yet. Chapters 2–9 show the CLI path step by step."
+       "kind": "qualified",
+       "x": "BYOH is implemented in OKLab, which serves as the engine. With OpenKubes BYOH v1.2.4 you operate it with `ok init` → `ok up`. The v1.2.4 HA Quickstart is qualified for its documented lifecycle scope: five Ubuntu 24.04 hosts (management, three control planes, one worker). Chapters 2–9 show it step by step."
       },
       {
        "t": "p",
@@ -440,7 +440,7 @@
       "ok241-wp4",
       "ok241-wp5"
      ],
-     "markdown": "All work happens in **workspaces**: private directories that are created explicitly. There are two kinds:\n\n- **Management workspace:** belongs to the management cluster. Administrator steps run here too.\n- **Workload workspace:** belongs to exactly one workload cluster and is bound to a management workspace.\n\nA workload workspace does not take its connection data from the environment; it derives it from the completed receipt of the management bootstrap. If these pins later no longer match the real management cluster, OpenKubes stops.\n\n### What isolation means in practice\n\n- Inputs come **only from the workspace's own files**, not from environment variables or command-line settings.\n- Workspace files are readable by their owner only.\n- Tools such as kubectl and kustomize live in the workspace, pinned and verified; an arbitrary kubectl from PATH is not used.\n- A workspace cannot silently use another workspace's files.\n\n> [!implemented]\n> With OK CLI v1.2.0, `ok init` creates the workspaces for you and keeps them per installation context (lesson 3.1). The underlying OKLab interface is `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload.",
+     "markdown": "All work happens in **workspaces**: private directories that are created explicitly. There are two kinds:\n\n- **Management workspace:** belongs to the management cluster. Administrator steps run here too.\n- **Workload workspace:** belongs to exactly one workload cluster and is bound to a management workspace.\n\nA workload workspace does not take its connection data from the environment; it derives it from the completed receipt of the management bootstrap. If these pins later no longer match the real management cluster, OpenKubes stops.\n\n### What isolation means in practice\n\n- Inputs come **only from the workspace's own files**, not from environment variables or command-line settings.\n- Workspace files are readable by their owner only.\n- Tools such as kubectl and kustomize live in the workspace, pinned and verified; an arbitrary kubectl from PATH is not used.\n- A workspace cannot silently use another workspace's files.\n\n> [!implemented]\n> With OK CLI v1.2.4, `ok init` creates the workspaces for you and keeps them per installation context (lesson 3.1). The underlying OKLab interface is `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload.",
      "blocks": [
       {
        "t": "p",
@@ -473,7 +473,7 @@
       {
        "t": "note",
        "kind": "implemented",
-       "x": "With OK CLI v1.2.0, `ok init` creates the workspaces for you and keeps them per installation context (lesson 3.1). The underlying OKLab interface is `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload."
+       "x": "With OK CLI v1.2.4, `ok init` creates the workspaces for you and keeps them per installation context (lesson 3.1). The underlying OKLab interface is `make init WORKSPACE=…`, or with `MANAGEMENT=…` for a workload."
       }
      ]
     },
@@ -574,7 +574,7 @@
       "ok241-wp4",
       "po-2026-12-11"
      ],
-     "markdown": "A secure cluster is of little use if the tools and components it relies on could have been tampered with. Two concepts belong here:\n\n### Artifact supply chain\n\n- Tools are verified against published checksums before they are used.\n- The workspace's Python environment is built only from a lock file with hashes.\n- Components come from a release lock and are checked by bundle verifiers. A development source cache is meant for development only and is visibly flagged in status.\n\n> [!implemented]\n> Universal Installer: OK CLI v1.2.0 carries a trust root with a release signing key. `ok init` selects the exact signed runtime shipped with the CLI, verifies it by digest and reuses or fetches it. This trainer does not record the release as qualified yet.\n\n### Git provenance\n\n- Work is done from a reviewed, tagged state – not from an arbitrary working copy.\n- Git history is signed; merges and pushes happen only after approval.",
+     "markdown": "A secure cluster is of little use if the tools and components it relies on could have been tampered with. Two concepts belong here:\n\n### Artifact supply chain\n\n- Tools are verified against published checksums before they are used.\n- The workspace's Python environment is built only from a lock file with hashes.\n- Components come from a release lock and are checked by bundle verifiers. A development source cache is meant for development only and is visibly flagged in status.\n\n> [!qualified]\n> Universal Installer: OpenKubes BYOH v1.2.4 ships the CLI with its signed runtime. `ok installer verify` checks the runtime by digest against the CLI's trust root, and `ok init` uses exactly that runtime. Qualified within the v1.2.4 HA Quickstart scope. Apple notarization is pending.\n\n### Git provenance\n\n- Work is done from a reviewed, tagged state – not from an arbitrary working copy.\n- Git history is signed; merges and pushes happen only after approval.",
      "blocks": [
       {
        "t": "p",
@@ -594,8 +594,8 @@
       },
       {
        "t": "note",
-       "kind": "implemented",
-       "x": "Universal Installer: OK CLI v1.2.0 carries a trust root with a release signing key. `ok init` selects the exact signed runtime shipped with the CLI, verifies it by digest and reuses or fetches it. This trainer does not record the release as qualified yet."
+       "kind": "qualified",
+       "x": "Universal Installer: OpenKubes BYOH v1.2.4 ships the CLI with its signed runtime. `ok installer verify` checks the runtime by digest against the CLI's trust root, and `ok init` uses exactly that runtime. Qualified within the v1.2.4 HA Quickstart scope. Apple notarization is pending."
       },
       {
        "t": "h",
@@ -651,7 +651,7 @@
       "ga-blocker-s1",
       "ga-blocker-b1"
      ],
-     "markdown": "![diagram](diagram:flow)\n\nThe flow has three parts: the management part, the administrator steps and the workload part. Operations and Day-2 follow afterwards.\n\n- **Management:** create workspace → build management cluster.\n- **Administrator:** create reservation authority → authorize workload.\n- **Workload:** create workspace → prepare workload scope → reserve → enrol hosts → provision → register with Guard → protect → check status.\n- **Decommissioning:** tear down each workload in its workload workspace; only then, if needed, tear down management in the management workspace. `make destroy` means something different in each of the two workspaces.\n\nEvery step has prerequisites, an expected outcome and safety invariants. You will find them in the **Actions** section, together with the concrete commands for Make and for the `ok` CLI.\n\n> [!experimental]\n> Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade stops for workloads whose host tooling lacks direct API verification (GA blocker B-1; the protected `ok upgrade` of v1.2.0 covers the others), and scale-in comes after GA.",
+     "markdown": "![diagram](diagram:flow)\n\nThe flow has three parts: the management part, the administrator steps and the workload part. Operations and Day-2 follow afterwards.\n\n- **Management:** create workspace → build management cluster.\n- **Administrator:** create reservation authority → authorize workload.\n- **Workload:** create workspace → prepare workload scope → reserve → enrol hosts → provision → register with Guard → protect → check status.\n- **Decommissioning:** tear down each workload in its workload workspace; only then, if needed, tear down management in the management workspace. `make destroy` means something different in each of the two workspaces.\n\nEvery step has prerequisites, an expected outcome and safety invariants. You will find them in the **Actions** section, together with the concrete commands for Make and for the `ok` CLI.\n\n> [!experimental]\n> Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade stops for workloads whose host tooling lacks direct API verification (GA blocker B-1; the protected `ok upgrade` of v1.2.4 covers the others), and scale-in comes after GA.",
      "blocks": [
       {
        "t": "fig",
@@ -677,7 +677,7 @@
       {
        "t": "note",
        "kind": "experimental",
-       "x": "Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade stops for workloads whose host tooling lacks direct API verification (GA blocker B-1; the protected `ok upgrade` of v1.2.0 covers the others), and scale-in comes after GA."
+       "x": "Some Day-2 capabilities are still blocked: a workload stops deliberately after a scale-out (GA blocker S-1), workload upgrade stops for workloads whose host tooling lacks direct API verification (GA blocker B-1; the protected `ok upgrade` of v1.2.4 covers the others), and scale-in comes after GA."
       }
      ]
     }
@@ -719,48 +719,58 @@
    "lessons": [
     {
      "id": "2.1",
-     "title": "Quickstart 1: Install the OK CLI",
+     "title": "Quickstart 1: Download and install",
      "minutes": 4,
      "sources": [
-      "ok-cli-v1.2.0",
-      "ok-homebrew-tap-ok-1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "This quickstart takes you from an empty workstation to a running, verified Kubernetes cluster on your own hosts, and back to a clean state. You use one tool throughout: the `ok` CLI v1.2.0. Do the steps in this order: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, then 8.1, 7.1 and 9.1 when you need them.\n\nYou need macOS ARM64 or Linux AMD64/ARM64 with OpenSSH and `jq` on your `PATH`.\n\n### Do it: install with Homebrew\n\n- `brew tap openkubes/tap`\n- `brew trust openkubes/tap` (Homebrew 7 and later only)\n- `brew install openkubes/tap/ok`\n- `ok version`\n\n`ok version` must report v1.2.0. If an older `ok` comes first on your `PATH`, check the Homebrew copy with `\"$(brew --prefix)/bin/ok\" version`. Update later with `brew upgrade openkubes/tap/ok`. A CLI upgrade keeps the runtime that existing installations are bound to.\n\n> [!tip]\n> The formula installs the official v1.2.0 bundle pinned by SHA-256; the four pinned values match the release notes. The official installation guide also offers a stricter route: download the bundle, check its SHA-256 against a value you obtained independently, verify its build attestation with `gh attestation verify`, then run `sh ./install-ok.sh --archive \"$ARCHIVE\" --sha256 \"$SHA256\" --link`.\n\n> [!implemented]\n> OK CLI v1.2.0 is a published release. The signed BYOH runtime is provided for macOS ARM64, Linux AMD64 and Linux ARM64.",
+     "markdown": "This quickstart takes you from the release download to a highly available Kubernetes cluster on your own hosts, then through a protected upgrade and teardown. It follows the qualified OpenKubes BYOH v1.2.4 HA Quickstart exactly. Do the steps in this order: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, then 7.1 and 9.1 when you need them.\n\n### What you need\n\n- An operator computer with Bash and a route to the hosts: Git, Make, Python 3.9+, Ruby/Psych, OpenSSH, jq, curl, tar, shasum and kubectl. Use a clean user account.\n- Five Ubuntu 24.04 hosts: one management host, three control planes and one worker. Direct SSH, approved sudo, and private TCP 6443 access to management and to an HA API frontend that you provide.\n- Package and image downloads allowed on the hosts.\n\nRun each block of this quickstart in the same shell. On failure, stop and keep the private log.\n\n### Do it\n\nFrom the v1.2.4 release at `https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4`, copy the URL of `openkubes-byoh-v1.2.4-PLATFORM.tar.gz` for `linux-amd64`, `linux-arm64` or `darwin-arm64`. Obtain its SHA-256 independently, not from the same download page.\n\n```sh\nset -eo pipefail\numask 077\nread -rp 'Archive URL: ' url\nread -rp 'Trusted SHA-256: ' sha\n[[ \"$sha\" =~ ^[0-9a-f]{64}$ ]]\ncurl -fLSs --proto '=https' --proto-redir '=https' \"$url\" -o byoh.tar.gz\nprintf '%s  byoh.tar.gz\\n' \"$sha\" | shasum -a 256 -c -\nmkdir byoh\ntar -xzf byoh.tar.gz -C byoh --strip-components=1\ncd byoh\n./install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nok version\nok installer verify \"$(cat release.digest)\"\n```\n\nRequire v1.2.4 and a verified runtime. The package contains the CLI, the signed runtime and the Quickstart files.\n\n> [!tip]\n> macOS: Apple notarization is still pending. Keep Gatekeeper enabled.\n\n> [!qualified]\n> OpenKubes BYOH v1.2.4 HA Quickstart, for its documented lifecycle: download and verification, configuration, make ready, ok init, ok up, kubeconfig, protected upgrade and teardown. Scope: Linux amd64/arm64 or Apple Silicon operator computers, five Ubuntu 24.04 hosts and an external TCP 6443 frontend. Recovery, continuous API availability during upgrades and other platforms or topologies are outside the qualified scope.",
      "blocks": [
       {
        "t": "p",
-       "x": "This quickstart takes you from an empty workstation to a running, verified Kubernetes cluster on your own hosts, and back to a clean state. You use one tool throughout: the `ok` CLI v1.2.0. Do the steps in this order: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, then 8.1, 7.1 and 9.1 when you need them."
-      },
-      {
-       "t": "p",
-       "x": "You need macOS ARM64 or Linux AMD64/ARM64 with OpenSSH and `jq` on your `PATH`."
+       "x": "This quickstart takes you from the release download to a highly available Kubernetes cluster on your own hosts, then through a protected upgrade and teardown. It follows the qualified OpenKubes BYOH v1.2.4 HA Quickstart exactly. Do the steps in this order: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, then 7.1 and 9.1 when you need them."
       },
       {
        "t": "h",
-       "x": "Do it: install with Homebrew"
+       "x": "What you need"
       },
       {
        "t": "ul",
        "x": [
-        "`brew tap openkubes/tap`",
-        "`brew trust openkubes/tap` (Homebrew 7 and later only)",
-        "`brew install openkubes/tap/ok`",
-        "`ok version`"
+        "An operator computer with Bash and a route to the hosts: Git, Make, Python 3.9+, Ruby/Psych, OpenSSH, jq, curl, tar, shasum and kubectl. Use a clean user account.",
+        "Five Ubuntu 24.04 hosts: one management host, three control planes and one worker. Direct SSH, approved sudo, and private TCP 6443 access to management and to an HA API frontend that you provide.",
+        "Package and image downloads allowed on the hosts."
        ]
       },
       {
        "t": "p",
-       "x": "`ok version` must report v1.2.0. If an older `ok` comes first on your `PATH`, check the Homebrew copy with `\"$(brew --prefix)/bin/ok\" version`. Update later with `brew upgrade openkubes/tap/ok`. A CLI upgrade keeps the runtime that existing installations are bound to."
+       "x": "Run each block of this quickstart in the same shell. On failure, stop and keep the private log."
+      },
+      {
+       "t": "h",
+       "x": "Do it"
+      },
+      {
+       "t": "p",
+       "x": "From the v1.2.4 release at `https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4`, copy the URL of `openkubes-byoh-v1.2.4-PLATFORM.tar.gz` for `linux-amd64`, `linux-arm64` or `darwin-arm64`. Obtain its SHA-256 independently, not from the same download page."
+      },
+      {
+       "t": "code",
+       "x": "set -eo pipefail\numask 077\nread -rp 'Archive URL: ' url\nread -rp 'Trusted SHA-256: ' sha\n[[ \"$sha\" =~ ^[0-9a-f]{64}$ ]]\ncurl -fLSs --proto '=https' --proto-redir '=https' \"$url\" -o byoh.tar.gz\nprintf '%s  byoh.tar.gz\\n' \"$sha\" | shasum -a 256 -c -\nmkdir byoh\ntar -xzf byoh.tar.gz -C byoh --strip-components=1\ncd byoh\n./install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nok version\nok installer verify \"$(cat release.digest)\""
+      },
+      {
+       "t": "p",
+       "x": "Require v1.2.4 and a verified runtime. The package contains the CLI, the signed runtime and the Quickstart files."
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "The formula installs the official v1.2.0 bundle pinned by SHA-256; the four pinned values match the release notes. The official installation guide also offers a stricter route: download the bundle, check its SHA-256 against a value you obtained independently, verify its build attestation with `gh attestation verify`, then run `sh ./install-ok.sh --archive \"$ARCHIVE\" --sha256 \"$SHA256\" --link`."
+       "x": "macOS: Apple notarization is still pending. Keep Gatekeeper enabled."
       },
       {
        "t": "note",
-       "kind": "implemented",
-       "x": "OK CLI v1.2.0 is a published release. The signed BYOH runtime is provided for macOS ARM64, Linux AMD64 and Linux ARM64."
+       "kind": "qualified",
+       "x": "OpenKubes BYOH v1.2.4 HA Quickstart, for its documented lifecycle: download and verification, configuration, make ready, ok init, ok up, kubeconfig, protected upgrade and teardown. Scope: Linux amd64/arm64 or Apple Silicon operator computers, five Ubuntu 24.04 hosts and an external TCP 6443 frontend. Recovery, continuous API availability during upgrades and other platforms or topologies are outside the qualified scope."
       }
      ]
     }
@@ -798,48 +808,33 @@
    "lessons": [
     {
      "id": "3.1",
-     "title": "Quickstart 3: Configure with ok init",
+     "title": "Quickstart 3: Initialize with ok init",
      "minutes": 4,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "`ok init` is a wizard. It asks for your hosts and the audit collector, saves the answers in an installation context and verifies the signed runtime that belongs to your CLI.\n\n### Do it\n\n- `ok init` (on a Linux operator host that keeps the audit archive itself: `ok init --audit-local`)\n- `ok context`\n- `ok context paths`\n\nEnter the hosts and fingerprints you collected in lesson 4.1. If `ok init` is interrupted, run it again: it shows the saved answers, or continues with the confirmed configuration. `ok context` lists your contexts; `ok context paths` shows where the saved inputs, runtime, logs and evidence live.\n\n### Repeatable setup\n\n- `ok init --context edge --inventory hosts.yaml` reads hosts from a native OKLab inventory.\n- `ok init --file installation.json` reads the wizard answers from a private JSON file.\n\n> [!tip]\n> A saved installation always keeps its original runtime binding. Upgrading the CLI does not move it.",
+     "markdown": "`ok init` reads the prepared inventory and installation file and saves them as an installation context.\n\n### Do it\n\n```sh\nout=\"./out/$cluster\"\nok init --context \"$cluster\" --inventory \"$out/hosts.yaml\" --file \"$out/installation.json\"\nok context\n```\n\n`ok context` shows the active context. It must be your cluster.\n\n> [!tip]\n> A saved installation always keeps its runtime binding. Upgrading the CLI does not move it.",
      "blocks": [
       {
        "t": "p",
-       "x": "`ok init` is a wizard. It asks for your hosts and the audit collector, saves the answers in an installation context and verifies the signed runtime that belongs to your CLI."
+       "x": "`ok init` reads the prepared inventory and installation file and saves them as an installation context."
       },
       {
        "t": "h",
        "x": "Do it"
       },
       {
-       "t": "ul",
-       "x": [
-        "`ok init` (on a Linux operator host that keeps the audit archive itself: `ok init --audit-local`)",
-        "`ok context`",
-        "`ok context paths`"
-       ]
+       "t": "code",
+       "x": "out=\"./out/$cluster\"\nok init --context \"$cluster\" --inventory \"$out/hosts.yaml\" --file \"$out/installation.json\"\nok context"
       },
       {
        "t": "p",
-       "x": "Enter the hosts and fingerprints you collected in lesson 4.1. If `ok init` is interrupted, run it again: it shows the saved answers, or continues with the confirmed configuration. `ok context` lists your contexts; `ok context paths` shows where the saved inputs, runtime, logs and evidence live."
-      },
-      {
-       "t": "h",
-       "x": "Repeatable setup"
-      },
-      {
-       "t": "ul",
-       "x": [
-        "`ok init --context edge --inventory hosts.yaml` reads hosts from a native OKLab inventory.",
-        "`ok init --file installation.json` reads the wizard answers from a private JSON file."
-       ]
+       "x": "`ok context` shows the active context. It must be your cluster."
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "A saved installation always keeps its original runtime binding. Upgrading the CLI does not move it."
+       "x": "A saved installation always keeps its runtime binding. Upgrading the CLI does not move it."
       }
      ]
     }
@@ -881,46 +876,45 @@
    "lessons": [
     {
      "id": "4.1",
-     "title": "Quickstart 2: Prepare your hosts",
+     "title": "Quickstart 2: Configure and prepare your hosts",
      "minutes": 5,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "OpenKubes does not create machines. You bring them, and you prove to OpenKubes which machines they are.\n\n### What you need\n\n- One Ubuntu 24.04 AMD64 VM for management.\n- One Ubuntu VM for the control plane and one for the worker. AMD64 is the supported host architecture.\n- Noninteractive root SSH from your workstation to all three, and access to their private Kubernetes API addresses.\n- A Linux host for the audit archive, outside the management and workload VMs. Either a separate Linux operator host with systemd and root SSH to localhost (then `ok init --audit-local`), or an existing Linux collector.\n\n### Do it: pin each host key\n\nFor every host, and for the audit collector, write down the hostname, address and ED25519 SHA-256 fingerprint. Obtain the fingerprint independently: from the VM console, the provisioning console or an approved inventory. On the host's console, `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` prints it.\n\n> [!tip]\n> Do not copy the fingerprint from your first SSH connection. That would trust whatever answered, which is exactly what pinning is meant to rule out.\n\nIf you reuse a former management VM, check that its old containers and volumes are gone first.",
+     "markdown": "OpenKubes does not create machines. You describe your five hosts, verify who they are, and prepare them.\n\n### Do it: configure\n\nSet the addresses of the management host, the three control planes and the worker, plus the API frontend. Keep the template's cluster name. Verify each SSH fingerprint independently before you accept it.\n\n```sh\ncluster=first-byoh\ncp -n hosts.yaml.tpl hosts.yaml\nchmod 600 hosts.yaml\nvi hosts.yaml\nmake discover\n```\n\n### Do it: prepare\n\nConfirm all five identities. Approve root access only as reviewed.\n\n```sh\nmake ready\n```\n\n> [!tip]\n> The `without-backup` policy in the example permits later irreversible deletion. Know this before you go on.",
      "blocks": [
       {
        "t": "p",
-       "x": "OpenKubes does not create machines. You bring them, and you prove to OpenKubes which machines they are."
+       "x": "OpenKubes does not create machines. You describe your five hosts, verify who they are, and prepare them."
       },
       {
        "t": "h",
-       "x": "What you need"
-      },
-      {
-       "t": "ul",
-       "x": [
-        "One Ubuntu 24.04 AMD64 VM for management.",
-        "One Ubuntu VM for the control plane and one for the worker. AMD64 is the supported host architecture.",
-        "Noninteractive root SSH from your workstation to all three, and access to their private Kubernetes API addresses.",
-        "A Linux host for the audit archive, outside the management and workload VMs. Either a separate Linux operator host with systemd and root SSH to localhost (then `ok init --audit-local`), or an existing Linux collector."
-       ]
-      },
-      {
-       "t": "h",
-       "x": "Do it: pin each host key"
+       "x": "Do it: configure"
       },
       {
        "t": "p",
-       "x": "For every host, and for the audit collector, write down the hostname, address and ED25519 SHA-256 fingerprint. Obtain the fingerprint independently: from the VM console, the provisioning console or an approved inventory. On the host's console, `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` prints it."
+       "x": "Set the addresses of the management host, the three control planes and the worker, plus the API frontend. Keep the template's cluster name. Verify each SSH fingerprint independently before you accept it."
+      },
+      {
+       "t": "code",
+       "x": "cluster=first-byoh\ncp -n hosts.yaml.tpl hosts.yaml\nchmod 600 hosts.yaml\nvi hosts.yaml\nmake discover"
+      },
+      {
+       "t": "h",
+       "x": "Do it: prepare"
+      },
+      {
+       "t": "p",
+       "x": "Confirm all five identities. Approve root access only as reviewed."
+      },
+      {
+       "t": "code",
+       "x": "make ready"
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "Do not copy the fingerprint from your first SSH connection. That would trust whatever answered, which is exactly what pinning is meant to rule out."
-      },
-      {
-       "t": "p",
-       "x": "If you reuse a former management VM, check that its old containers and volumes are gone first."
+       "x": "The `without-backup` policy in the example permits later irreversible deletion. Know this before you go on."
       }
      ]
     }
@@ -966,44 +960,33 @@
    "lessons": [
     {
      "id": "5.1",
-     "title": "Quickstart 4: Deploy with ok up",
+     "title": "Quickstart 4: Provision with ok up",
      "minutes": 4,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "`ok up` installs the management cluster and your first workload. For a fresh installation it shows one plan for both roles: management administrator and workload operator.\n\n### Do it\n\n- `ok up`\n\nRead the plan before you approve. Check the pinned hosts, the audit destination and the operations. Then type `ok`. A reboot, a recovery or a changed scope gets its own approval.\n\nBehind the plan, the engine bootstraps management, reserves and enrols the hosts, provisions the workload, registers it with the No-Replacement Guard and protects it.\n\n> [!tip]\n> Add `--verbose` for more detail or `--json` for machine-readable events. Run evidence goes to `$XDG_STATE_HOME/ok/runs`, the full technical log to `$XDG_STATE_HOME/ok/logs`.\n\n> [!implemented]\n> The release notes report live qualification for a workload with three control planes and one worker. This quickstart's two-host workload follows the official quickstart but is not named in that qualification.",
+     "markdown": "`ok up` provisions the management cluster and the highly available workload as one reviewed plan.\n\n### Do it\n\nConfirm the active target and review the plan before you approve it.\n\n```sh\nok up\nok status --cluster \"$cluster\"\n```\n\n> [!tip]\n> Add `--verbose` for more detail or `--json` for machine-readable events.",
      "blocks": [
       {
        "t": "p",
-       "x": "`ok up` installs the management cluster and your first workload. For a fresh installation it shows one plan for both roles: management administrator and workload operator."
+       "x": "`ok up` provisions the management cluster and the highly available workload as one reviewed plan."
       },
       {
        "t": "h",
        "x": "Do it"
       },
       {
-       "t": "ul",
-       "x": [
-        "`ok up`"
-       ]
+       "t": "p",
+       "x": "Confirm the active target and review the plan before you approve it."
       },
       {
-       "t": "p",
-       "x": "Read the plan before you approve. Check the pinned hosts, the audit destination and the operations. Then type `ok`. A reboot, a recovery or a changed scope gets its own approval."
-      },
-      {
-       "t": "p",
-       "x": "Behind the plan, the engine bootstraps management, reserves and enrols the hosts, provisions the workload, registers it with the No-Replacement Guard and protects it."
+       "t": "code",
+       "x": "ok up\nok status --cluster \"$cluster\""
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "Add `--verbose` for more detail or `--json` for machine-readable events. Run evidence goes to `$XDG_STATE_HOME/ok/runs`, the full technical log to `$XDG_STATE_HOME/ok/logs`."
-      },
-      {
-       "t": "note",
-       "kind": "implemented",
-       "x": "The release notes report live qualification for a workload with three control planes and one worker. This quickstart's two-host workload follows the official quickstart but is not named in that qualification."
+       "x": "Add `--verbose` for more detail or `--json` for machine-readable events."
       }
      ]
     }
@@ -1045,38 +1028,28 @@
    "lessons": [
     {
      "id": "6.1",
-     "title": "Quickstart 5: Prove that your cluster works",
+     "title": "Quickstart 5: Connect and verify",
      "minutes": 3,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "A finished `ok up` is not the end. Prove the result yourself.\n\n### Do it\n\n- `ok up` (again: a completed installation is verified, nothing changes)\n- `ok status`\n- `ok kubeconfig --cluster <name> --output <name>.kubeconfig`\n- `kubectl --kubeconfig <name>.kubeconfig get nodes`\n\nUse the workload name you entered in `ok init`. `ok kubeconfig` verifies access and writes a new private file. `ok kubeconfig --cluster management --output management.kubeconfig` does the same for management.\n\n> [!tip]\n> Your cluster is ready when the repeated `ok up` asks for no approval, `ok status` reports no problem, and `kubectl` lists the control-plane and worker nodes.",
+     "markdown": "Export access to your workload and prove that it works.\n\n### Do it\n\n```sh\nok kubeconfig --cluster \"$cluster\" --output \"$out/workload.kubeconfig\"\nexport KUBECONFIG=\"$PWD/$out/workload.kubeconfig\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide\n```\n\nRequire Guard protection and four `Ready` nodes at v1.36.6 with the intended internal IPs.",
      "blocks": [
       {
        "t": "p",
-       "x": "A finished `ok up` is not the end. Prove the result yourself."
+       "x": "Export access to your workload and prove that it works."
       },
       {
        "t": "h",
        "x": "Do it"
       },
       {
-       "t": "ul",
-       "x": [
-        "`ok up` (again: a completed installation is verified, nothing changes)",
-        "`ok status`",
-        "`ok kubeconfig --cluster <name> --output <name>.kubeconfig`",
-        "`kubectl --kubeconfig <name>.kubeconfig get nodes`"
-       ]
+       "t": "code",
+       "x": "ok kubeconfig --cluster \"$cluster\" --output \"$out/workload.kubeconfig\"\nexport KUBECONFIG=\"$PWD/$out/workload.kubeconfig\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide"
       },
       {
        "t": "p",
-       "x": "Use the workload name you entered in `ok init`. `ok kubeconfig` verifies access and writes a new private file. `ok kubeconfig --cluster management --output management.kubeconfig` does the same for management."
-      },
-      {
-       "t": "note",
-       "kind": "tip",
-       "x": "Your cluster is ready when the repeated `ok up` asks for no approval, `ok status` reports no problem, and `kubectl` lists the control-plane and worker nodes."
+       "x": "Require Guard protection and four `Ready` nodes at v1.36.6 with the intended internal IPs."
       }
      ]
     }
@@ -1122,39 +1095,53 @@
    "lessons": [
     {
      "id": "7.1",
-     "title": "Quickstart 7: Protected Kubernetes upgrade",
+     "title": "Quickstart 6: Protected Kubernetes upgrade",
      "minutes": 4,
      "sources": [
-      "ok-cli-v1.2.0",
-      "ga-blocker-b1"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "`ok upgrade` performs a protected direct in-place Kubernetes upgrade of a workload. It keeps the No-Replacement Guard, TLS identity checks, per-host safety gates and a final verification.\n\n### Do it\n\n- `ok upgrade check --cluster <name> --kubernetes-version vX.Y.Z`\n- `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z`\n- `ok upgrade status --cluster <name>`\n- `ok upgrade verify --cluster <name>`\n\nAlways start with `check`. Then review the one bound plan of `run` and approve it. The CLI shows five numbered phases and groups each node under its phase. After successful verification and cleanup, the temporary upgrade grants are closed. Use only an approved target version.\n\n> [!implemented]\n> The release notes report live qualification for a workload with three control planes and one worker. The upgrade stops when effective Cilium Secret access is unsafe or cannot be verified. Workloads whose host tooling lacks direct API verification still stop (GA blocker B-1). There is no general rollback or snapshot restore.",
+     "markdown": "`ok upgrade` performs a protected in-place Kubernetes upgrade from v1.36.6 to v1.36.7.\n\n### Optional: persistence check\n\nCreate a test namespace with a small workload and record a marker before the upgrade.\n\n```sh\nns=ok-upgrade-check\nkubectl create namespace \"$ns\"\nkubectl apply -f upgrade-check.yaml\nkubectl -n \"$ns\" rollout status deployment/upgrade-check --timeout=120s\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sh -ec 'set -C; cat /proc/sys/kernel/random/uuid > /data/marker; sync'\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sha256sum /data/marker > pre-upgrade.sha256\n```\n\n### Do it\n\nConfirm backups, healthy quorum, disruption budgets and a maintenance window. Review the protected plan.\n\n```sh\nok upgrade run --cluster \"$cluster\" --kubernetes-version v1.36.7\nok status --cluster \"$cluster\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide\n```\n\nRequire four `Ready` nodes at v1.36.7, verified protection, closed grants and intact application data. If you created the test workload, require `/data/marker: OK`:\n\n```sh\nkubectl -n \"$ns\" exec -i deployment/upgrade-check -- sha256sum -c - < pre-upgrade.sha256\n```\n\n> [!tip]\n> A single worker can mean application downtime during the upgrade. Continuous API availability is not qualified.",
      "blocks": [
       {
        "t": "p",
-       "x": "`ok upgrade` performs a protected direct in-place Kubernetes upgrade of a workload. It keeps the No-Replacement Guard, TLS identity checks, per-host safety gates and a final verification."
+       "x": "`ok upgrade` performs a protected in-place Kubernetes upgrade from v1.36.6 to v1.36.7."
+      },
+      {
+       "t": "h",
+       "x": "Optional: persistence check"
+      },
+      {
+       "t": "p",
+       "x": "Create a test namespace with a small workload and record a marker before the upgrade."
+      },
+      {
+       "t": "code",
+       "x": "ns=ok-upgrade-check\nkubectl create namespace \"$ns\"\nkubectl apply -f upgrade-check.yaml\nkubectl -n \"$ns\" rollout status deployment/upgrade-check --timeout=120s\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sh -ec 'set -C; cat /proc/sys/kernel/random/uuid > /data/marker; sync'\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sha256sum /data/marker > pre-upgrade.sha256"
       },
       {
        "t": "h",
        "x": "Do it"
       },
       {
-       "t": "ul",
-       "x": [
-        "`ok upgrade check --cluster <name> --kubernetes-version vX.Y.Z`",
-        "`ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z`",
-        "`ok upgrade status --cluster <name>`",
-        "`ok upgrade verify --cluster <name>`"
-       ]
+       "t": "p",
+       "x": "Confirm backups, healthy quorum, disruption budgets and a maintenance window. Review the protected plan."
+      },
+      {
+       "t": "code",
+       "x": "ok upgrade run --cluster \"$cluster\" --kubernetes-version v1.36.7\nok status --cluster \"$cluster\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide"
       },
       {
        "t": "p",
-       "x": "Always start with `check`. Then review the one bound plan of `run` and approve it. The CLI shows five numbered phases and groups each node under its phase. After successful verification and cleanup, the temporary upgrade grants are closed. Use only an approved target version."
+       "x": "Require four `Ready` nodes at v1.36.7, verified protection, closed grants and intact application data. If you created the test workload, require `/data/marker: OK`:"
+      },
+      {
+       "t": "code",
+       "x": "kubectl -n \"$ns\" exec -i deployment/upgrade-check -- sha256sum -c - < pre-upgrade.sha256"
       },
       {
        "t": "note",
-       "kind": "implemented",
-       "x": "The release notes report live qualification for a workload with three control planes and one worker. The upgrade stops when effective Cilium Secret access is unsafe or cannot be verified. Workloads whose host tooling lacks direct API verification still stop (GA blocker B-1). There is no general rollback or snapshot restore."
+       "kind": "tip",
+       "x": "A single worker can mean application downtime during the upgrade. Continuous API availability is not qualified."
       }
      ]
     }
@@ -1200,16 +1187,16 @@
    "lessons": [
     {
      "id": "8.1",
-     "title": "Quickstart 6: Recover an interrupted operation",
+     "title": "Recovery: when something stops",
      "minutes": 3,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "Network drops, closed laptops and Ctrl-C happen. OpenKubes records every lifecycle step, so you continue instead of starting over.\n\n### Do it\n\n- `ok status`\n- `ok recover`\n\n`ok recover` continues the recorded interrupted operation. Use it only after an interruption. If `ok init` itself was interrupted, run `ok init` again instead.\n\n### Read a STOP correctly\n\nA STOP is not a crash. OpenKubes found a condition it cannot prove safe and stopped. Read the message, fix the cause, then run the command again.\n\n> [!tip]\n> Keep the original receipts and logs. Never delete workspace files to \"start fresh\"; that removes the record recovery depends on. There is no general rollback.",
+     "markdown": "OpenKubes stops when it cannot prove that a step is safe. A STOP is not a crash.\n\n### Do it\n\n- Stop and keep the private log. Do not delete workspace files.\n- Read the message and fix the cause.\n- `ok status --cluster \"$cluster\"`\n- For an interrupted lifecycle operation: `ok recover --cluster \"$cluster\"`\n\n> [!implemented]\n> This lesson is outside the qualified HA Quickstart scope. `ok recover` is part of the v1.2.4 CLI but was not qualified. Guarded cleanup can resume a verified interrupted teardown after authorization. There is no general rollback.",
      "blocks": [
       {
        "t": "p",
-       "x": "Network drops, closed laptops and Ctrl-C happen. OpenKubes records every lifecycle step, so you continue instead of starting over."
+       "x": "OpenKubes stops when it cannot prove that a step is safe. A STOP is not a crash."
       },
       {
        "t": "h",
@@ -1218,26 +1205,16 @@
       {
        "t": "ul",
        "x": [
-        "`ok status`",
-        "`ok recover`"
+        "Stop and keep the private log. Do not delete workspace files.",
+        "Read the message and fix the cause.",
+        "`ok status --cluster \"$cluster\"`",
+        "For an interrupted lifecycle operation: `ok recover --cluster \"$cluster\"`"
        ]
       },
       {
-       "t": "p",
-       "x": "`ok recover` continues the recorded interrupted operation. Use it only after an interruption. If `ok init` itself was interrupted, run `ok init` again instead."
-      },
-      {
-       "t": "h",
-       "x": "Read a STOP correctly"
-      },
-      {
-       "t": "p",
-       "x": "A STOP is not a crash. OpenKubes found a condition it cannot prove safe and stopped. Read the message, fix the cause, then run the command again."
-      },
-      {
        "t": "note",
-       "kind": "tip",
-       "x": "Keep the original receipts and logs. Never delete workspace files to \"start fresh\"; that removes the record recovery depends on. There is no general rollback."
+       "kind": "implemented",
+       "x": "This lesson is outside the qualified HA Quickstart scope. `ok recover` is part of the v1.2.4 CLI but was not qualified. Guarded cleanup can resume a verified interrupted teardown after authorization. There is no general rollback."
       }
      ]
     }
@@ -1279,49 +1256,36 @@
    "lessons": [
     {
      "id": "9.1",
-     "title": "Quickstart 8: Tear down cleanly",
+     "title": "Quickstart 7: Teardown only when intended",
      "minutes": 4,
      "sources": [
-      "ok-cli-v1.2.0"
+      "ok-byoh-v1.2.4"
      ],
-     "markdown": "Tear down in the reverse order: workloads first, management last. Each teardown has its own approval.\n\n### Do it\n\n- `ok down --cluster <name>`\n- `ok status --cluster management`\n- `ok down --cluster management`\n\nWait for the teardown success message before the next step. The teardown plan shows the recorded backup policy; read its data-loss warning before you approve.\n\n### Afterwards\n\n- Keep the audit archive when you retire a cluster.\n- Your hosts still exist. Reuse them, or have their owner remove them: OpenKubes never deletes infrastructure.\n- To start again with the current CLI: `ok init --context <new-name>`.\n\n> [!implemented]\n> The release notes report that multicluster isolation and independent teardown were demonstrated. A fresh unattended multicluster deployment through the public CLI is not qualified, so this quickstart stays with one workload.",
+     "markdown": "**Warning:** teardown deletes workload data, including local volumes. Verify backups and scope first.\n\n### Do it\n\n```sh\nok context\nok down --cluster \"$cluster\"\n```\n\n### Management cluster\n\nOnly after verified cleanup and a separate approval to remove an exclusively owned, empty management cluster:\n\n```sh\nok status --cluster management\nok down --cluster management\n```",
      "blocks": [
       {
        "t": "p",
-       "x": "Tear down in the reverse order: workloads first, management last. Each teardown has its own approval."
+       "x": "**Warning:** teardown deletes workload data, including local volumes. Verify backups and scope first."
       },
       {
        "t": "h",
        "x": "Do it"
       },
       {
-       "t": "ul",
-       "x": [
-        "`ok down --cluster <name>`",
-        "`ok status --cluster management`",
-        "`ok down --cluster management`"
-       ]
-      },
-      {
-       "t": "p",
-       "x": "Wait for the teardown success message before the next step. The teardown plan shows the recorded backup policy; read its data-loss warning before you approve."
+       "t": "code",
+       "x": "ok context\nok down --cluster \"$cluster\""
       },
       {
        "t": "h",
-       "x": "Afterwards"
+       "x": "Management cluster"
       },
       {
-       "t": "ul",
-       "x": [
-        "Keep the audit archive when you retire a cluster.",
-        "Your hosts still exist. Reuse them, or have their owner remove them: OpenKubes never deletes infrastructure.",
-        "To start again with the current CLI: `ok init --context <new-name>`."
-       ]
+       "t": "p",
+       "x": "Only after verified cleanup and a separate approval to remove an exclusively owned, empty management cluster:"
       },
       {
-       "t": "note",
-       "kind": "implemented",
-       "x": "The release notes report that multicluster isolation and independent teardown were demonstrated. A fresh unattended multicluster deployment through the public CLI is not qualified, so this quickstart stays with one workload."
+       "t": "code",
+       "x": "ok status --cluster management\nok down --cluster management"
       }
      ]
     }
@@ -1352,7 +1316,7 @@
     "id": "c04",
     "chapter": 0,
     "front": "How is the BYOH lifecycle operated today?",
-    "back": "Through the ok CLI v1.2.0 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains available underneath."
+    "back": "Through the ok CLI v1.2.4 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains available underneath."
    },
    {
     "id": "c05",
@@ -1514,7 +1478,7 @@
     "id": "c31",
     "chapter": 1,
     "front": "What is the status of the Universal Installer?",
-    "back": "Implemented: published with OK CLI v1.2.0. ok init verifies the signed runtime by digest against the CLI's trust root. Not yet recorded as qualified in this trainer."
+    "back": "Qualified within the OpenKubes BYOH v1.2.4 HA Quickstart scope: ok installer verify checks the signed runtime by digest against the CLI's trust root. Apple notarization pending."
    },
    {
     "id": "c32",
@@ -1603,31 +1567,6 @@
     ],
     "answer": "b",
     "explanation": "commission and authorize are administrator steps with their own confirmation."
-   },
-   {
-    "id": "q04",
-    "chapter": 0,
-    "question": "Why does this version contain no live labs?",
-    "options": [
-     {
-      "id": "a",
-      "text": "Because the trainer only runs in the browser"
-     },
-     {
-      "id": "b",
-      "text": "Because labs are bound only to releases the trainer records as qualified, and none is recorded yet"
-     },
-     {
-      "id": "c",
-      "text": "Because Multipass does not run on Macs"
-     },
-     {
-      "id": "d",
-      "text": "Because the sandbox is too expensive"
-     }
-    ],
-    "answer": "b",
-    "explanation": "The trainer follows product maturity. Practical labs come with a qualified release."
    },
    {
     "id": "q05",
@@ -1980,31 +1919,6 @@
     "explanation": "Only objects whose UID comes from the flow's own create response are resumed. Anything else stops."
    },
    {
-    "id": "q19",
-    "chapter": 1,
-    "question": "Which statement about the Universal Installer is true today?",
-    "options": [
-     {
-      "id": "a",
-      "text": "It is qualified and published"
-     },
-     {
-      "id": "b",
-      "text": "It is published with OK CLI v1.2.0 and verifies the signed runtime by digest; the trainer does not record it as qualified yet"
-     },
-     {
-      "id": "c",
-      "text": "It is only planned"
-     },
-     {
-      "id": "d",
-      "text": "It fully replaces OKLab"
-     }
-    ],
-    "answer": "b",
-    "explanation": "Implemented: published with v1.2.0; qualification is recorded separately."
-   },
-   {
     "id": "q20",
     "chapter": 1,
     "question": "What belongs to Git provenance?",
@@ -2130,29 +2044,79 @@
     "explanation": "Workload and management destroy never remove hosts or infrastructure. Cleaned hosts can be reused; removing the infrastructure is decided and done by its owner."
    },
    {
-    "id": "q25",
+    "id": "q28",
     "chapter": 0,
-    "question": "Which maturity level does this trainer give operating BYOH through ok init → ok up in OK CLI v1.2.0?",
+    "question": "OpenKubes BYOH v1.2.4 is qualified. Why does the trainer still offer no hosted live labs?",
     "options": [
      {
       "id": "a",
-      "text": "Qualified"
+      "text": "Because the qualification is not valid"
      },
      {
       "id": "b",
-      "text": "Implemented"
+      "text": "Because you run the qualified Quickstart on your own hosts; hosted lab environments are deferred"
      },
      {
       "id": "c",
-      "text": "Experimental"
+      "text": "Because Multipass does not run on Macs"
      },
      {
       "id": "d",
-      "text": "Planned"
+      "text": "Because the Quickstart needs no hosts"
      }
     ],
     "answer": "b",
-    "explanation": "The commands are published in v1.2.0 and mapped. The release notes report a live qualification for one topology, but the trainer does not yet record the release as qualified."
+    "explanation": "The trainer follows product maturity. The qualified Quickstart runs on your own five hosts; hosted sandboxes (lab level D) are deferred."
+   },
+   {
+    "id": "q29",
+    "chapter": 1,
+    "question": "Which statement about the Universal Installer is true today?",
+    "options": [
+     {
+      "id": "a",
+      "text": "It is only planned"
+     },
+     {
+      "id": "b",
+      "text": "It ships with OpenKubes BYOH v1.2.4, and ok installer verify checks the signed runtime by digest"
+     },
+     {
+      "id": "c",
+      "text": "It fully replaces OKLab"
+     },
+     {
+      "id": "d",
+      "text": "It needs no verification"
+     }
+    ],
+    "answer": "b",
+    "explanation": "Qualified within the v1.2.4 HA Quickstart scope. Apple notarization is still pending."
+   },
+   {
+    "id": "q30",
+    "chapter": 0,
+    "question": "What does the qualification of OpenKubes BYOH v1.2.4 cover?",
+    "options": [
+     {
+      "id": "a",
+      "text": "Every platform and topology, with zero-downtime upgrades"
+     },
+     {
+      "id": "b",
+      "text": "The documented HA Quickstart lifecycle, from download to teardown, on the stated hosts and platforms"
+     },
+     {
+      "id": "c",
+      "text": "Only the recovery lesson"
+     },
+     {
+      "id": "d",
+      "text": "Nothing yet; it is planned"
+     }
+    ],
+    "answer": "b",
+    "explanation": "The qualification is limited to the documented lifecycle. Recovery, continuous API availability during upgrades and other platforms or topologies are outside it."
    }
   ],
   "scenarios": [
@@ -2403,14 +2367,14 @@
    {
     "id": "ok-cli",
     "name": "ok CLI (BYOH)",
-    "version": "v1.2.0",
-    "note": "Mapped to the published v1.2.0 source (installation context). Live qualification in the release notes covers a workload with three control planes and one worker; this trainer does not yet record the release as qualified.",
-    "adapterVersion": "1.2.0",
+    "version": "v1.2.4",
+    "note": "Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle scope only; ok recover is outside it).",
+    "adapterVersion": "1.2.4",
     "maturity": "implemented",
     "interface": {
      "repository": "openkubes/ok-cluster",
-     "ref": "595c21d44c33ab36cc65107601cd12471ef3fae6",
-     "qualifiedRelease": null
+     "ref": "1f38b2da92275930a4aea453ae4cfb96a0e95d36",
+     "qualifiedRelease": "ok-byoh-v1.2.4"
     }
    }
   ],
@@ -2456,10 +2420,10 @@
       "display": "ok init (one wizard for management and workload)",
       "command": "ok init",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -2511,10 +2475,10 @@
       "display": "ok up (one reviewed plan for management and workload)",
       "command": "ok up",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -2557,10 +2521,10 @@
       "display": "ok status",
       "command": "ok status",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -2613,10 +2577,10 @@
       "display": "ok down --cluster management (only after every workload is gone)",
       "command": "ok down --cluster management",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -2756,10 +2720,10 @@
       "display": "ok init (one wizard for management and workload)",
       "command": "ok init",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -2809,10 +2773,10 @@
       "display": "ok up (one reviewed plan for management and workload)",
       "command": "ok up",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -3085,10 +3049,10 @@
       "display": "ok status --cluster <name>",
       "command": "ok status --cluster <name>",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -3181,10 +3145,10 @@
       "display": "ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (after ok upgrade check)",
       "command": "ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -3281,10 +3245,10 @@
       "display": "ok down --cluster <name>",
       "command": "ok down --cluster <name>",
       "verified": true,
-      "verifiedRelease": null,
-      "labEligible": false,
+      "verifiedRelease": "ok-byoh-v1.2.4",
+      "labEligible": true,
       "sources": [
-       "ok-cli-v1.2.0"
+       "ok-byoh-v1.2.4"
       ]
      }
     }
@@ -3355,34 +3319,39 @@
   },
   {
    "id": "byoh-standalone-management",
-   "maturity": "implemented",
+   "maturity": "qualified",
    "sources": [
-    "ok241-plan"
+    "ok241-plan",
+    "po-2026-12-27-byoh-v1.2.4",
+    "ok-byoh-v1.2.4"
    ],
    "area": "BYOH",
    "name": "Standalone management bootstrap",
-   "note": "Dedicated management host"
+   "note": "Qualified in the BYOH v1.2.4 HA Quickstart: dedicated management host"
   },
   {
    "id": "byoh-day0-workload",
-   "maturity": "implemented",
+   "maturity": "qualified",
    "sources": [
     "ok241-plan",
-    "ok-cli-v1.2.0"
+    "ok-byoh-v1.2.4",
+    "po-2026-12-27-byoh-v1.2.4"
    ],
    "area": "BYOH",
    "name": "Reserve, enrol, provision, Guard, protect",
-   "note": "Runs inside ok up (OK CLI v1.2.0); live-qualified per the release notes for three control planes and one worker"
+   "note": "Qualified in the BYOH v1.2.4 HA Quickstart (ok up): three control planes and one worker"
   },
   {
    "id": "byoh-host-preparation",
-   "maturity": "implemented",
+   "maturity": "qualified",
    "sources": [
-    "po-2026-12-11"
+    "po-2026-12-11",
+    "po-2026-12-27-byoh-v1.2.4",
+    "ok-byoh-v1.2.4"
    ],
    "area": "BYOH",
    "name": "Provider-neutral host preparation",
-   "note": "IG-13; live qualification pending"
+   "note": "Qualified in the BYOH v1.2.4 HA Quickstart (make discover, make ready) on five Ubuntu 24.04 hosts"
   },
   {
    "id": "byoh-scale-out",
@@ -3396,14 +3365,15 @@
   },
   {
    "id": "byoh-workload-upgrade",
-   "maturity": "implemented",
+   "maturity": "qualified",
    "sources": [
     "ga-blocker-b1",
-    "ok-cli-v1.2.0"
+    "ok-byoh-v1.2.4",
+    "po-2026-12-27-byoh-v1.2.4"
    ],
    "area": "BYOH",
    "name": "Workload upgrade",
-   "note": "Protected direct in-place upgrade with ok upgrade (v1.2.0), live-qualified per the release notes for three control planes and one worker; workloads without direct API verification still stop (GA blocker B-1)"
+   "note": "Qualified in the BYOH v1.2.4 HA Quickstart: protected in-place upgrade v1.36.6 to v1.36.7. Not zero-downtime: a single worker can mean application downtime; continuous API availability is not qualified. Older workloads without direct API verification still stop (GA blocker B-1)"
   },
   {
    "id": "byoh-scale-in",
@@ -3471,27 +3441,29 @@
   },
   {
    "id": "cli-byoh-commands",
-   "maturity": "implemented",
+   "maturity": "qualified",
    "sources": [
     "po-2026-12-11",
     "po-2026-12-12-content-review",
-    "ok-cli-v1.2.0"
+    "ok-byoh-v1.2.4",
+    "po-2026-12-27-byoh-v1.2.4"
    ],
    "area": "CLI",
    "name": "ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down for BYOH",
-   "note": "Published in OK CLI v1.2.0 and mapped in the ok-cli adapter; not yet recorded as qualified in this trainer"
+   "note": "Qualified in the BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover is outside the qualified scope"
   },
   {
    "id": "cli-universal-installer",
-   "maturity": "implemented",
+   "maturity": "qualified",
    "sources": [
     "po-2026-12-11",
     "po-2026-12-12-content-review",
-    "ok-cli-v1.2.0"
+    "ok-byoh-v1.2.4",
+    "po-2026-12-27-byoh-v1.2.4"
    ],
    "area": "CLI",
    "name": "Universal Installer (signed OCI release)",
-   "note": "Shipped with OK CLI v1.2.0; trust root with a release key; ok init verifies the signed runtime by digest"
+   "note": "Qualified in the BYOH v1.2.4 HA Quickstart: ok installer verify checks the signed runtime by digest. Apple notarization pending"
   },
   {
    "id": "ops-audit-collector",
@@ -3542,11 +3514,22 @@
    "product": "OpenKubes CLI v1.2.0 (BYOH)",
    "ref": "tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6; runtime ok-lab 291b9998d3f037bb148a3497f9c37a048c145316",
    "qualified": false,
+   "adapters": [],
+   "sources": [
+    "ok-cli-v1.2.0"
+   ]
+  },
+  {
+   "id": "ok-byoh-v1.2.4",
+   "product": "OpenKubes BYOH v1.2.4 (HA Quickstart; qualified for the documented lifecycle scope only)",
+   "ref": "tag v1.2.4 = commit 1f38b2da92275930a4aea453ae4cfb96a0e95d36",
+   "qualified": true,
    "adapters": [
     "ok-cli"
    ],
    "sources": [
-    "ok-cli-v1.2.0"
+    "ok-byoh-v1.2.4",
+    "po-2026-12-27-byoh-v1.2.4"
    ]
   }
  ],
@@ -3643,6 +3626,14 @@
    "location": "https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands",
    "asOf": "2026-12-12",
    "note": "This limit describes lifecycle operations after a scale-out in the pinned Make interface."
+  },
+  {
+   "id": "ok-byoh-v1.2.4",
+   "kind": "release",
+   "title": "OpenKubes BYOH v1.2.4 (release and qualified HA Quickstart)",
+   "location": "https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4",
+   "asOf": "2026-12-27",
+   "note": "Tag v1.2.4 = commit 1f38b2da92275930a4aea453ae4cfb96a0e95d36, published 2026-12-27. Commands taken verbatim from the qualified HA Quickstart (Trainer page byoh-v1.2.4.html, ok-academy c6bfde4). Apple notarization pending."
   },
   {
    "id": "ok-cli-v1.2.0",
@@ -3748,6 +3739,14 @@
    "title": "Curriculum 0.2.1 content review findings F-01 to F-06",
    "location": "https://github.com/openkubes/ok-academy/pull/4",
    "asOf": "2026-12-12"
+  },
+  {
+   "id": "po-2026-12-27-byoh-v1.2.4",
+   "kind": "po-decision",
+   "title": "Product Owner decision: BYOH v1.2.4 HA Quickstart qualified for its documented lifecycle scope",
+   "location": "openkubes/ok-academy PR",
+   "asOf": "2026-12-27",
+   "note": "Scope: download and verification, configuration, make ready, ok init, ok up, kubeconfig, protected upgrade v1.36.6 to v1.36.7 and teardown, with five Ubuntu 24.04 hosts (management, three control planes, one worker), an external private TCP 6443 frontend, and Linux amd64/arm64 or Apple Silicon operator computers. Outside the scope: recovery (ok recover), continuous API availability during upgrades, separate SSH/internal/API addressing and the direct macOS VPN lifecycle (both deferred to v1.3.1). Apple notarization pending."
   },
   {
    "id": "po-academy-2026-12-12",

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Negative tests: each mutation of a repository copy must make `validate` fail."""
-import pathlib, re, shutil, subprocess, sys, tempfile
+import json, pathlib, re, shutil, subprocess, sys, tempfile
+import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def mutate(path, old, new):
@@ -17,7 +18,7 @@ def add(path, text):
 CASES = {
     'invented ok-cli command shown as executable': mutate('content/i18n/en/contracts.yaml', '    scale-out: not part of the beginner CLI path', '    scale-out: ok scale-out'),
     'command mappings on an experimental adapter': mutate('contracts/adapters/ok-cli.yaml', 'maturity: implemented', 'maturity: experimental'),
-    'ok-cli mapping bound to an unqualified release': mutate('contracts/adapters/ok-cli.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-cli-v1.2.0'),
+    'ok-cli mapping bound to an unqualified release': mutate('contracts/adapters/ok-cli.yaml', 'verifiedRelease: ok-byoh-v1.2.4', 'verifiedRelease: ok-cli-v1.2.0'),
     'mapping bound to an unqualified release': mutate('contracts/adapters/make-oklab.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-lab-a651bf3'),
     'missing German practice text': mutate('content/i18n/de/practice.yaml', '  c36:', '  c99:'),
     'missing lesson translation file': lambda r: (r / 'content/lessons/de/1.9-the-byoh-lifecycle-at-a-glance.md').unlink(),
@@ -30,6 +31,12 @@ CASES = {
     'command mappings without a commit reference': mutate('contracts/adapters/make-oklab.yaml', 'ref: a651bf345744df148cfb7f6dc88de6dc4e3e4f59', 'ref: OK-241 candidate'),
     'edition texts out of parity': mutate('editions/web/i18n/de.json', '"tip":', '"tipp":'),
 }
+# Retired questions must remain reserved in the source even though exports omit them.
+practice = yaml.safe_load((ROOT / 'content/practice/practice.yaml').read_text(encoding='utf-8'))
+reserved = {'quiz.' + q['id'] for q in practice['quiz'] if q.get('retired')}
+fixture = json.loads((ROOT / 'tests/fixtures/content-changes.json').read_text(encoding='utf-8'))
+if reserved != {k for k in fixture['retired'] if k.startswith('quiz.')}:
+    sys.exit('Retired quiz IDs differ between practice and the retirement fixture')
 failed = 0
 for name, fn in CASES.items():
     with tempfile.TemporaryDirectory() as td:

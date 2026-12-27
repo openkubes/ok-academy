@@ -9,16 +9,15 @@ byoh-lifecycle-make:
 byoh-standalone-management:
   area: BYOH
   name: Eigenständiger Management-Bootstrap
-  note: Dedizierter Management-Host
+  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart: eigener Management-Host'
 byoh-day0-workload:
   area: BYOH
   name: Reservieren, Aufnehmen, Provisionieren, Guard, Schutz
-  note: Läuft in ok up (OK CLI v1.2.0); laut Release Notes live qualifiziert für drei Control Planes und einen
-    Worker
+  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart (ok up): drei Control Planes und ein Worker'
 byoh-host-preparation:
   area: BYOH
   name: Anbieterneutrale Host-Vorbereitung
-  note: IG-13; Live-Qualifizierung ausstehend
+  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart (make discover, make ready) auf fünf Hosts mit Ubuntu 24.04'
 byoh-scale-out:
   area: BYOH
   name: Scale-out
@@ -26,8 +25,7 @@ byoh-scale-out:
 byoh-workload-upgrade:
   area: BYOH
   name: Workload Upgrade
-  note: Geschütztes direktes In-place-Upgrade mit ok upgrade (v1.2.0), laut Release Notes live qualifiziert für drei
-    Control Planes und einen Worker; Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1)
+  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart: geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7. Nicht unterbrechungsfrei: Mit nur einem Worker kann es zu Anwendungsausfällen kommen; durchgehende API-Verfügbarkeit ist nicht qualifiziert. Ältere Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1)'
 byoh-scale-in:
   area: BYOH
   name: Scale-in
@@ -57,13 +55,11 @@ byoh-arm64-hosts:
 cli-byoh-commands:
   area: CLI
   name: ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH
-  note: Veröffentlicht in OK CLI v1.2.0 und im ok-cli-Adapter zugeordnet; in diesem Trainer noch nicht als qualifiziert
-    geführt
+  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs'
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signiertes OCI-Release)
-  note: Ausgeliefert mit OK CLI v1.2.0; Vertrauensanker mit Release-Schlüssel; ok init prüft die signierte Runtime
-    per Digest
+  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart: ok installer verify prüft die signierte Runtime per Digest. Apple-Notarisierung ausstehend'
 ops-audit-collector:
   area: Betrieb
   name: Audit mit Collector außerhalb des Hosts
