@@ -22,5 +22,7 @@ labels:
   archCap: Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; AMD64 ist
     die unterstützte BYOH-Host-Architektur; ARM64-Hosts sind nicht qualifiziert.
   flowAria: BYOH-Ablauf
-  flowCap: 'Engine-Schritte als Make-Ziele von OKLab; die ok-CLI führt sie in ok up aus. Gestrichelt: Administrator-Schritte mit eigener Bestätigung. Day-2 ist
-    teilweise noch blockiert.'
+  flowCap: 'Bereitstellung: ok init, danach führt ok up diese Engine-Schritte (als Make-Ziele von OKLab dargestellt)
+    in einem geprüften Plan aus. Lifecycle-Operationen: ok upgrade und ok down. Gestrichelt: Administrator-Schritte,
+    im Plan von ok up freigegeben; nur die historische Make-Schnittstelle bestätigt sie einzeln. Day-2 ist teilweise
+    noch blockiert.'

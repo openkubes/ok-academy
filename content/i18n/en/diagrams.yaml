@@ -22,5 +22,6 @@ labels:
   archCap: Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is
     the supported BYOH host architecture; ARM64 hosts are not qualified.
   flowAria: BYOH flow
-  flowCap: 'Engine steps as OKLab Make targets; the ok CLI runs them within ok up. Dashed: administrator steps with their own confirmation. Day-2 is partly
-    still blocked.'
+  flowCap: 'Provisioning: ok init, then ok up runs these engine steps (shown as OKLab Make targets) in one reviewed
+    plan. Lifecycle operations: ok upgrade and ok down. Dashed: administrator steps, approved within the ok up plan;
+    only the historical Make interface confirms them separately. Day-2 is partly still blocked.'

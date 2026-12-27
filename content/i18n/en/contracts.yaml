@@ -12,7 +12,8 @@ adapters:
   make-oklab:
     name: OKLab (Make)
     version: 'Interface reference: ok-lab commit a651bf3 (not a qualified release)'
-    note: Today's way to operate the BYOH lifecycle. Commands verified against ok-lab commit a651bf3.
+    note: Historical OKLab engine interface, documented separately and not qualified. Commands verified against
+      ok-lab commit a651bf3.
     display:
       mgmt-init: make init WORKSPACE=~/openkubes/mgmt
       mgmt-bootstrap: make bootstrap
@@ -36,8 +37,8 @@ adapters:
   ok-cli:
     name: ok CLI (BYOH)
     version: v1.2.4
-    note: Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle
-      scope only; ok recover is outside it).
+    note: Released ok CLI v1.2.4, the qualified operational interface within the documented HA Quickstart scope.
+      ok recover is outside that scope.
     display:
       mgmt-init: ok init (one wizard; saves the installation context and prepares the management workspace)
       mgmt-bootstrap: ok up (one reviewed plan for management and workload)

@@ -2354,7 +2354,7 @@
     "id": "make-oklab",
     "name": "OKLab (Make)",
     "version": "Interface reference: ok-lab commit a651bf3 (not a qualified release)",
-    "note": "Today's way to operate the BYOH lifecycle. Commands verified against ok-lab commit a651bf3.",
+    "note": "Historical OKLab engine interface, documented separately and not qualified. Commands verified against ok-lab commit a651bf3.",
     "adapterVersion": "0.2.0",
     "maturity": "implemented",
     "interface": {
@@ -2368,7 +2368,7 @@
     "id": "ok-cli",
     "name": "ok CLI (BYOH)",
     "version": "v1.2.4",
-    "note": "Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle scope only; ok recover is outside it).",
+    "note": "Released ok CLI v1.2.4, the qualified operational interface within the documented HA Quickstart scope. ok recover is outside that scope.",
     "adapterVersion": "1.2.4",
     "maturity": "qualified",
     "interface": {
@@ -3595,7 +3595,7 @@
     "archAria": "Architecture: the operator workstation drives the management cluster on the management host, which drives the control plane and worker of the workload cluster on BYOH hosts.",
     "archCap": "Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is the supported BYOH host architecture; ARM64 hosts are not qualified.",
     "flowAria": "BYOH flow",
-    "flowCap": "Engine steps as OKLab Make targets; the ok CLI runs them within ok up. Dashed: administrator steps with their own confirmation. Day-2 is partly still blocked."
+    "flowCap": "Provisioning: ok init, then ok up runs these engine steps (shown as OKLab Make targets) in one reviewed plan. Lifecycle operations: ok upgrade and ok down. Dashed: administrator steps, approved within the ok up plan; only the historical Make interface confirms them separately. Day-2 is partly still blocked."
    }
   },
   "flow": {

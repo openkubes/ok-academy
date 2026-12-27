@@ -214,14 +214,14 @@
    }
   },
   "adapter.make-oklab": {
-   "finding": "F-05",
+   "finding": "F-05, ALIGN-1.2.4",
    "fields": [
     "note",
     "version"
    ],
    "sha256": {
-    "en": "5cae74bcf6125f580b8ae340b755d0f9b37d20d9a4d2b6fffb8b8b4ddd1ef453",
-    "de": "8d3b00f62636ff83ec8811576abae186de176a52f0f68a866b31b2ae0ef54512"
+    "en": "c30389743639f28f725674fe5dc66e5396ccd03a9681f57de0ce0889e4ba095c",
+    "de": "751ba417f79790a1dd0c6e1d835387dfc6174db9c8f088175370c2c8115afbb4"
    }
   },
   "adapter.ok-cli": {
@@ -232,8 +232,8 @@
     "version"
    ],
    "sha256": {
-    "en": "6c5045d0d7d294667aa4fc9dfd79880952c5a8b124398f41e52549dd0cbec1aa",
-    "de": "54cdd244fa7b14bc9b0eb77e0e4f24d7046f328c8ea9c89e753dc4a24d5524aa"
+    "en": "415dde07f8adbb0c655de3e07d4c09d8c15e3f41f7a75450236f7e565ecaf190",
+    "de": "168665d1af1df7847446250610804227eb4677547584e872281bc5f7d8e34e75"
    }
   },
   "capability.byoh-arm64-hosts": {
@@ -706,8 +706,8 @@
     "value"
    ],
    "sha256": {
-    "en": "1248110c249864094a37ed28aa0c3e8ae44ff2154518b31b69ba741dee7a804c",
-    "de": "1c0cf47e126a2ba6b505326119a7dd7bd16770c949850061c70b8caaf6448b7e"
+    "en": "548115af63e5c18ef988b4b570bdb4ca8980e82ee167a8a5c04c43b489af502f",
+    "de": "a508985b273c3f9d5e478fae8896d58860fbf0c65f53686e6ea4a0db4ad4bc55"
    }
   },
   "ui.fig.wsMake": {

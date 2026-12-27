@@ -860,8 +860,8 @@ Safe response: (b). Fail closed: until the fix for S-1 lands, operations on a sc
 
 ## Actions
 
-- **OKLab (Make)** – Implemented, Interface reference: ok-lab commit a651bf3 (not a qualified release). Today's way to operate the BYOH lifecycle. Commands verified against ok-lab commit a651bf3.
-- **ok CLI (BYOH)** – Qualified, v1.2.4. Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle scope only; ok recover is outside it).
+- **OKLab (Make)** – Implemented, Interface reference: ok-lab commit a651bf3 (not a qualified release). Historical OKLab engine interface, documented separately and not qualified. Commands verified against ok-lab commit a651bf3.
+- **ok CLI (BYOH)** – Qualified, v1.2.4. Released ok CLI v1.2.4, the qualified operational interface within the documented HA Quickstart scope. ok recover is outside that scope.
 
 ### Create management workspace (mgmt-init)
 

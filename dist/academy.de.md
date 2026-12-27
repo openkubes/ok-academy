@@ -860,8 +860,8 @@ Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stop
 
 ## Aktionen
 
-- **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
-- **ok-CLI (BYOH)** – Qualifiziert, v1.2.4. Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
+- **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Historische Engine-Schnittstelle von OKLab, getrennt dokumentiert und nicht qualifiziert. Befehle geprüft gegen ok-lab-Commit a651bf3.
+- **ok-CLI (BYOH)** – Qualifiziert, v1.2.4. Veröffentlichte ok-CLI v1.2.4, die qualifizierte Bedienschnittstelle im dokumentierten Umfang des HA Quickstarts. ok recover liegt außerhalb dieses Umfangs.
 
 ### Management-Workspace anlegen (mgmt-init)
 

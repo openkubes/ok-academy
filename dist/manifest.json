@@ -10,20 +10,20 @@
  },
  "files": {
   "academy.de.json": {
-   "sha256": "0b47345567facc9483cb5b27e7ff4d3ab1f14a01f9beadd7db66dabaa60a96a6",
-   "bytes": 144427
+   "sha256": "e35e55367ee1bc0226bd8c57459661957de45c716281c273079c2078e67da6bd",
+   "bytes": 144641
   },
   "academy.de.md": {
-   "sha256": "edc063e6f716ce6b8f99c4d06c888b1b6ddc6b63f9efbefe05ddfa65f88bc4c0",
-   "bytes": 73994
+   "sha256": "2561bb39c18fc701a0af70ca00c9a2f8236abe16c56cf57bdb69cce6574c140d",
+   "bytes": 74034
   },
   "academy.en.json": {
-   "sha256": "91c038c1d6e09d403f50c9b6e5b14fbcc58a54306792a3e3b0b028f5014b34e6",
-   "bytes": 137309
+   "sha256": "bfab8b550632582461868b98e780c42a8b7e37e8948395aea2527d090da8ca8d",
+   "bytes": 137484
   },
   "academy.en.md": {
-   "sha256": "e65253fa64370da33c6a801ee3bdee5722a8f1815e3f41af6cfac48ff9439541",
-   "bytes": 68763
+   "sha256": "88beaff86d5b70f6e4b7dcd2f7ea9537c2bd751de03f59782060342bc4538bba",
+   "bytes": 68788
   }
  }
 }

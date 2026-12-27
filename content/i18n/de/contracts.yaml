@@ -12,7 +12,8 @@ adapters:
   make-oklab:
     name: OKLab (Make)
     version: 'Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release)'
-    note: Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
+    note: Historische Engine-Schnittstelle von OKLab, getrennt dokumentiert und nicht qualifiziert. Befehle geprüft
+      gegen ok-lab-Commit a651bf3.
     display:
       mgmt-init: make init WORKSPACE=~/openkubes/mgmt
       mgmt-bootstrap: make bootstrap
@@ -36,8 +37,8 @@ adapters:
   ok-cli:
     name: ok-CLI (BYOH)
     version: v1.2.4
-    note: Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im
-      dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
+    note: Veröffentlichte ok-CLI v1.2.4, die qualifizierte Bedienschnittstelle im dokumentierten Umfang des HA
+      Quickstarts. ok recover liegt außerhalb dieses Umfangs.
     display:
       mgmt-init: ok init (ein Assistent; speichert den Installationskontext und bereitet den Management-Workspace vor)
       mgmt-bootstrap: ok up (ein geprüfter Plan für Management und Workload)
