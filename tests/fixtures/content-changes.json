@@ -11,7 +11,8 @@
   "F-07": "Reset (clean, verified, reusable hosts) distinguished from reservation release (only workload destroy)",
   "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)",
   "WE-0.5.0": "AI Tutor view: navigation entry 'AI Tutor' after Learn (Product Owner, 2026-12-12; Web Edition 0.5.0, UI text only)",
-  "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)"
+  "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)",
+  "BYOH-1.2.4": "OpenKubes BYOH v1.2.4: qualified HA Quickstart integrated natively (lessons 2.1-9.1, exact commands as code blocks), v1.2.0 references updated, ok-cli adapter bound to v1.2.4 (1f38b2d); Web Edition 0.6.1, curriculum 0.3.1"
  },
  "changed": {
   "action.authorize": {
@@ -192,15 +193,15 @@
    }
   },
   "adapter.ok-cli": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "note",
     "status",
     "version"
    ],
    "sha256": {
-    "en": "3c33d529983dc10e76c66c882645b6627ffe974192f3105ef3e50189f5226df1",
-    "de": "a3b8fef64b8b867c1733a4ba3de68f7f85dd50e2918393937d5e4af5af0d049e"
+    "en": "3a431d1e808ce3bede9d15afe3890cada66a1a36e5c21cba679e9b2f0974c782",
+    "de": "30a284194028da97211c2d2303b442100a3bd4994b7d0af719b97ef5065f18a1"
    }
   },
   "capability.byoh-arm64-hosts": {
@@ -214,13 +215,13 @@
    }
   },
   "capability.byoh-day0-workload": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "note"
    ],
    "sha256": {
-    "en": "55d71562d1f124f12f30d7536cf47868f9601fc221bc5c76b1e3f966a8488007",
-    "de": "c6526c1cc15e877d447ccca552277ca4a81274faa6e64884c17152397b745a41"
+    "en": "92d484d4c025b6e6b6cb63fae32b26837bf028ab402d13f19ed264776674f8da",
+    "de": "1fd2ab639e282687a80cc998e3a63a65516859d4ad2c0de53c1bcc9b2e5f2608"
    }
   },
   "capability.byoh-lifecycle-make": {
@@ -255,47 +256,47 @@
    }
   },
   "capability.byoh-workload-upgrade": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "m",
     "note"
    ],
    "sha256": {
-    "en": "a3b54969b26437d3e6a1f7187351e2f18d9156e47d2c19acfe4e20017a8704a2",
-    "de": "59b473efb7a3fd2a03a1de07843620eed135f57b3010860aa8dad987d9029432"
+    "en": "e2529fa75d589e1d6d75b4a5b706f96512520f02be786254c53543c532408073",
+    "de": "e5f9a9d3407c62f1a425f1ce815dfbab49fb89b63835b301af405c7a21d6f215"
    }
   },
   "capability.cli-byoh-commands": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "m",
     "name",
     "note"
    ],
    "sha256": {
-    "en": "8c53afda1757a60f0ff334d9273e0b26c3b46e9cd7cddbba0bc9cc248d8ea787",
-    "de": "347b5eabf9360c633fde4a25495807b7683f57df04b5bc806ec71dc272827726"
+    "en": "86245630d8521ca84979ec5a0cd82cc5542666fc690d2ec9887bbf977cc28354",
+    "de": "8c0107844eea90bbb6458037941930277520242236f00bb27b61812990dd1059"
    }
   },
   "capability.cli-universal-installer": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "m",
     "note"
    ],
    "sha256": {
-    "en": "26f3552ac28c1a51041cd8499382107b41e282683a632b565223569e6d5d6e10",
-    "de": "29acd14c9805ef220abc2fb79b4ac17e180684a8050d8c678849c23c530c6a2d"
+    "en": "46e7690e318b0d5bb1761bd7a894b5fcf2d81ed0d44dfd921ae2b13c4367bb4b",
+    "de": "5d1e5cafd14939317b0593200027b52ffc7cbe10ef0255e2155081493054c06d"
    }
   },
   "card.c04": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "b"
    ],
    "sha256": {
-    "en": "8668f16ea9ca1ba76be3294058d0eaa336b5847a6e80eb7253660a183c1093f6",
-    "de": "4ee1b29bd730e048282d8d1ff87fa29e9f03525ce287cc9b3eacb48713f23b10"
+    "en": "d5c21a958bb0e06560de48c2ed6eae0742e6c164d14c6b8bbecb329f8c997d16",
+    "de": "6f480217706c1cec293279549f288a819c2481f55622c1c2153aafb290dc8bc7"
    }
   },
   "card.c08": {
@@ -309,13 +310,13 @@
    }
   },
   "card.c31": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "b"
    ],
    "sha256": {
-    "en": "8841aa7e9ce772656c3ed3c6566aa911dda5f105a032689575f2aeb00ae11201",
-    "de": "66539930152974cfd928c5843429afc1dcaf224940ba2b018e1b92612f29ce56"
+    "en": "6eda6dededcb03210ff7ff23ac72e509337011238065f7600579d120ef440638",
+    "de": "ddaaec35723aefae2f60e83a278412b4e8e319131218aaa549d32a08e069322a"
    }
   },
   "card.c33": {
@@ -419,13 +420,13 @@
    }
   },
   "lesson.0.2": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "b00dfce1e1eae18abb71346815b582f4f4183a9594efef2f5fcdbee35eee5093",
-    "de": "bf1489bf4ee5f5d0443a2c51708786fde90029806bbb28a6941b1bbdedd71a6c"
+    "en": "cc2ff3fe1e3d4f3c3e9c048a4ffce3482d3d98365e2485f8ff4a37c62a0c31e1",
+    "de": "83e004367823c1802566f0594da470534db5622d242736e9daf527b67dd411cf"
    }
   },
   "lesson.0.3": {
@@ -469,23 +470,23 @@
    }
   },
   "lesson.1.3": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "2ef3083c37159d045745977c58f2f8c1ee779912f208534340d7121cf31d791a",
-    "de": "40070eda56756a744bf3277b5c95fc675a89666c89a436b8ab5f0e84a66dca73"
+    "en": "29d735b632681dc93fc9cc81a4a4f4e5ad0bec8b81427ba86506e28ea1f1669e",
+    "de": "26d3079584e68b04c23bc2394ac81089c038b5f5c23d05855ada2ce4e3d46854"
    }
   },
   "lesson.1.7": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "0f9bc1d49edfc57a26b862129c81def941eea4e96fddc66c2ae6a599b75cfc1a",
-    "de": "fe2474be0315cbea16d5bee0e95e261d1d032c99559d77ec7ea548d46fcb70db"
+    "en": "28cc7bd82a52701907100c0803c761ea349dcccb45cec1f260d3dd18df9e4553",
+    "de": "6860610218e160b24c2ccc6ee5115bec352a809045a7fc2acaeb446b2b8ab1cf"
    }
   },
   "lesson.1.8": {
@@ -499,23 +500,23 @@
    }
   },
   "lesson.1.9": {
-   "finding": "F-06, F-05, CLI-1.2.0",
+   "finding": "F-06, F-05, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "e71cbdbb7bbd6717f9cd14aea00820797fd7e66e2f55c529e86e4d2b080a1d19",
-    "de": "380e0557a06c28ebccdfdc11e07819cf0cb6faf964405916aab56a827eb30746"
+    "en": "b5e527af01a2b962513d4e7eac9cebcd4cfba5703856cc1875eede4d6e9fd16d",
+    "de": "d4adc52df2b78bf78e17f8f538b592d5cfb489548118247769ccc6409236eff6"
    }
   },
   "meta.scalars": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "value"
    ],
    "sha256": {
-    "en": "056cfd4e12f76aa8b6a3147285b754df292e0c92e68ab5a12c20a89483063c49",
-    "de": "517ae8f6d3b51893a267dc5d881a6ead3726e7042b4333119be94fbcb3dab1e7"
+    "en": "cdbfd4fb62ac573facc723e14b8a0244f6f29cd47bb1dfac0454cabe54b74818",
+    "de": "b77b6f17e90a1935700687aee5518f44c550403638be4b36abf7a6e7c514e178"
    }
   },
   "quiz.q04": {
@@ -540,14 +541,14 @@
    }
   },
   "quiz.q19": {
-   "finding": "F-04, CLI-1.2.0",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "e",
     "o"
    ],
    "sha256": {
-    "en": "fbd674995c31e1ec8f27bb3609eb1f9ca4baa2d1eee64ce29792aebab80cfe1d",
-    "de": "4202058b137859d8f874966843da4c4b5e07dce4f26bc7b64354148f9639568f"
+    "en": "dfef653067726c5468537ef364e2b176addbbc5cf67b8447cf2e0c142c28d716",
+    "de": "a46ed125679d7cb965dd083dbc28057e2516b684ce78360d82df178811f2c22d"
    }
   },
   "quiz.q21": {
@@ -656,13 +657,13 @@
    }
   },
   "ui.heroLead": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
     "value"
    ],
    "sha256": {
-    "en": "556e3c28e1dc448e13ddb60edc605ce895c51b014412297d86ed7e3aa7611373",
-    "de": "ac93e8d9262aef0cf3eea4703b472ebd3b5bc4d25bd7393f679721de359db401"
+    "en": "4d473c5ed9ee5ef49c407d3e3828009f078939fb3e206bcdd437da86cbe9d091",
+    "de": "3c99c8e41546b4507a332cc770551246dd88c32852cd770cb873ef97b443995f"
    }
   },
   "ui.heroTitle": {
@@ -716,10 +717,10 @@
    }
   },
   "quiz.q25": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, BYOH-1.2.4",
    "sha256": {
-    "en": "c0a3a3e065f3eb7ef6eca26817a6e3a54ee507be500da78d4f4e10dae1c8e685",
-    "de": "5ab0b6679c5b94a86ddfedeb797e7b103e1118be2ef46f3b09a3d9335b818349"
+    "en": "88f05f12ed56bc3eebb7dfb032d4d97856fa2d29caa1c78f26ea16f381bf38cc",
+    "de": "9f8687f80920ec9959a4596701e69c80fcaf4b2ae6545b2bf57cc20e338cc1c4"
    }
   }
  },

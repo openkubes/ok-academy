@@ -13,7 +13,7 @@ byoh-standalone-management:
 byoh-day0-workload:
   area: BYOH
   name: Reservieren, Aufnehmen, Provisionieren, Guard, Schutz
-  note: Läuft in ok up (OK CLI v1.2.0); laut Release Notes live qualifiziert für drei Control Planes und einen
+  note: Läuft in ok up (OK CLI v1.2.4); laut Release Notes live qualifiziert für drei Control Planes und einen
     Worker
 byoh-host-preparation:
   area: BYOH
@@ -26,7 +26,7 @@ byoh-scale-out:
 byoh-workload-upgrade:
   area: BYOH
   name: Workload Upgrade
-  note: Geschütztes direktes In-place-Upgrade mit ok upgrade (v1.2.0), laut Release Notes live qualifiziert für drei
+  note: Geschütztes direktes In-place-Upgrade mit ok upgrade (v1.2.4), laut Release Notes live qualifiziert für drei
     Control Planes und einen Worker; Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1)
 byoh-scale-in:
   area: BYOH
@@ -57,12 +57,12 @@ byoh-arm64-hosts:
 cli-byoh-commands:
   area: CLI
   name: ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH
-  note: Veröffentlicht in OK CLI v1.2.0 und im ok-cli-Adapter zugeordnet; in diesem Trainer noch nicht als qualifiziert
+  note: Veröffentlicht in OK CLI v1.2.4 und im ok-cli-Adapter zugeordnet; in diesem Trainer noch nicht als qualifiziert
     geführt
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signiertes OCI-Release)
-  note: Ausgeliefert mit OK CLI v1.2.0; Vertrauensanker mit Release-Schlüssel; ok init prüft die signierte Runtime
+  note: Ausgeliefert mit OK CLI v1.2.4; Vertrauensanker mit Release-Schlüssel; ok init prüft die signierte Runtime
     per Digest
 ops-audit-collector:
   area: Betrieb

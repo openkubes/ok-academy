@@ -61,6 +61,17 @@ def lesson_file(lang, fname):
 
 
 def parse_blocks(md, where):
+    # Fenced ```sh blocks hold exact commands; they are kept verbatim (blank lines included).
+    blocks = []
+    for i, part in enumerate(re.split(r'^```[a-z]*\n(.*?)^```$', md.strip(), flags=re.S | re.M)):
+        if i % 2:
+            blocks.append({'t': 'code', 'x': part.rstrip('\n')})
+        elif part.strip():
+            blocks += parse_text_blocks(part, where)
+    return blocks
+
+
+def parse_text_blocks(md, where):
     blocks = []
     for chunk in re.split(r'\n\s*\n', md.strip()):
         lines = chunk.split('\n')
@@ -342,6 +353,8 @@ def md_export(B):
                     out += [f'> **{lab}:** {b["x"]}', '']
                 elif b['t'] == 'fig':
                     out += diagram_text(B, b['x']) + ['']
+                elif b['t'] == 'code':
+                    out += ['```sh', b['x'], '```', '']
             out += [f'*{L("Quellen", "Sources")}: {", ".join(l["sources"])}*', '']
     P = B['practice']
     out += [f'## {L("Karteikarten", "Flashcards")}', ''] + [f'- **{x["id"]}** ({L("Kap.", "ch.")} {x["chapter"]}) {x["front"]} → {x["back"]}' for x in P['cards']] + ['']

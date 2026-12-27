@@ -35,8 +35,8 @@ adapters:
       scale-in: 'make scale-in (stoppt: nach GA)'
   ok-cli:
     name: ok-CLI (BYOH)
-    version: v1.2.0
-    note: Zugeordnet zum veröffentlichten Quellstand v1.2.0 (Installationskontext). Die Live-Qualifizierung laut
+    version: v1.2.4
+    note: Zugeordnet zum veröffentlichten Quellstand v1.2.4 (Installationskontext). Die Live-Qualifizierung laut
       Release Notes umfasst einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release
       noch nicht als qualifiziert.
     display:

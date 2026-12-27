@@ -103,3 +103,10 @@ sources:
   location: openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md)
   asOf: '2026-12-20'
   note: The four bundle SHA-256 values in the formula equal those published in the v1.2.0 release notes.
+- id: ok-byoh-v1.2.4
+  kind: release
+  title: OpenKubes BYOH v1.2.4 (release and qualified HA Quickstart)
+  location: https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4
+  asOf: '2026-12-27'
+  note: Tag v1.2.4 = commit 1f38b2da92275930a4aea453ae4cfb96a0e95d36, published 2026-12-27. Commands taken verbatim from
+    the qualified HA Quickstart (Trainer page byoh-v1.2.4.html, ok-academy c6bfde4). Apple notarization pending.

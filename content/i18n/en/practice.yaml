@@ -10,7 +10,7 @@ cards:
     back: Not OpenKubes. The hosts already exist or are created in a separate infrastructure step.
   c04:
     front: How is the BYOH lifecycle operated today?
-    back: Through the ok CLI v1.2.0 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains
+    back: Through the ok CLI v1.2.4 (ok init → ok up), with OKLab as its engine. The OKLab Make interface remains
       available underneath.
   c05:
     front: Which two steps are reserved for the administrator?
@@ -95,7 +95,7 @@ cards:
     back: Working from a reviewed, tagged state; signed Git history; merges only after approval.
   c31:
     front: What is the status of the Universal Installer?
-    back: 'Implemented: published with OK CLI v1.2.0. ok init verifies the signed runtime by digest against the CLI''s trust root. Not yet recorded as qualified in this trainer.'
+    back: 'Implemented: published with OK CLI v1.2.4. ok init verifies the signed runtime by digest against the CLI''s trust root. Not yet recorded as qualified in this trainer.'
   c32:
     front: What does infrastructure decoupling mean?
     back: Infrastructure and the Kubernetes lifecycle are separate; BYOH assumes existing hosts.
@@ -270,11 +270,11 @@ quiz:
     question: Which statement about the Universal Installer is true today?
     options:
       a: It is qualified and published
-      b: It is published with OK CLI v1.2.0 and verifies the signed runtime by digest; the trainer does not record it
+      b: It is published with OK CLI v1.2.4 and verifies the signed runtime by digest; the trainer does not record it
         as qualified yet
       c: It is only planned
       d: It fully replaces OKLab
-    explanation: 'Implemented: published with v1.2.0; qualification is recorded separately.'
+    explanation: 'Implemented: published with v1.2.4; qualification is recorded separately.'
   q20:
     question: What belongs to Git provenance?
     options:
@@ -317,13 +317,13 @@ quiz:
     explanation: Workload and management destroy never remove hosts or infrastructure. Cleaned hosts can be reused;
       removing the infrastructure is decided and done by its owner.
   q25:
-    question: Which maturity level does this trainer give operating BYOH through ok init → ok up in OK CLI v1.2.0?
+    question: Which maturity level does this trainer give operating BYOH through ok init → ok up in OK CLI v1.2.4?
     options:
       a: Qualified
       b: Implemented
       c: Experimental
       d: Planned
-    explanation: The commands are published in v1.2.0 and mapped. The release notes report a live qualification for
+    explanation: The commands are published in v1.2.4 and mapped. The release notes report a live qualification for
       one topology, but the trainer does not yet record the release as qualified.
 scenarios:
   s01:

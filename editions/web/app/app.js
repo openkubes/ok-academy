@@ -47,8 +47,8 @@ function streak() {
   return n;
 }
 const lessons = () => D.chapters.flatMap(c => (c.lessons || []).map(l => ({ ...l, ch: c.n })));
-/* CLI quickstart: lessons in the order you do them (hosts before ok init). */
-const QUICKSTART = ['2.1', '4.1', '3.1', '5.1', '6.1', '8.1', '7.1', '9.1'];
+/* BYOH v1.2.4 HA Quickstart: lessons in the order you do them (hosts before ok init); recovery last. */
+const QUICKSTART = ['2.1', '4.1', '3.1', '5.1', '6.1', '7.1', '9.1', '8.1'];
 const quickstart = () => QUICKSTART.map(id => lessons().find(l => l.id === id)).filter(Boolean);
 function dueCards() {
   const d = today();
@@ -246,6 +246,7 @@ function block(b) {
   if (b.t === 'ul') return `<ul>${b.x.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`;
   if (b.t === 'note') return `<div class="note">${b.m ? mBadge(b.m) : `<b>${te('tip')}</b> `}${fmt(b.x)}</div>`;
   if (b.t === 'fig') return b.x === 'arch' ? figArch() : figFlow();
+  if (b.t === 'code') return `<pre class="cmd"><code>${esc(b.x)}</code></pre>`;
   return '';
 }
 function lernen() {

@@ -10,7 +10,7 @@ cards:
     back: Nicht OpenKubes. Die Hosts existieren bereits bzw. werden in einem eigenen Infrastrukturschritt angelegt.
   c04:
     front: Wie wird der BYOH-Lebenszyklus heute bedient?
-    back: Über die ok-CLI v1.2.0 (ok init → ok up) mit OKLab als Engine. Die Make-Schnittstelle von OKLab bleibt
+    back: Über die ok-CLI v1.2.4 (ok init → ok up) mit OKLab als Engine. Die Make-Schnittstelle von OKLab bleibt
       darunter verfügbar.
   c05:
     front: Welche zwei Schritte sind dem Administrator vorbehalten?
@@ -96,7 +96,7 @@ cards:
     back: Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
   c31:
     front: Wie steht es um den Universal Installer?
-    back: 'Implementiert: veröffentlicht mit OK CLI v1.2.0. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.'
+    back: 'Implementiert: veröffentlicht mit OK CLI v1.2.4. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.'
   c32:
     front: Was bedeutet Infrastructure Decoupling?
     back: Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
@@ -274,11 +274,11 @@ quiz:
     question: Welche Aussage zum Universal Installer stimmt heute?
     options:
       a: Er ist qualifiziert und veröffentlicht
-      b: Er ist mit OK CLI v1.2.0 veröffentlicht und prüft die signierte Runtime per Digest; der Trainer führt ihn
+      b: Er ist mit OK CLI v1.2.4 veröffentlicht und prüft die signierte Runtime per Digest; der Trainer führt ihn
         noch nicht als qualifiziert
       c: Er ist nur geplant
       d: Er ersetzt OKLab vollständig
-    explanation: 'Implementiert: mit v1.2.0 veröffentlicht; die Qualifizierung wird getrennt geführt.'
+    explanation: 'Implementiert: mit v1.2.4 veröffentlicht; die Qualifizierung wird getrennt geführt.'
   q20:
     question: Was gehört zu Git Provenance?
     options:
@@ -321,13 +321,13 @@ quiz:
     explanation: Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können
       wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
   q25:
-    question: Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.0?
+    question: Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.4?
     options:
       a: Qualifiziert
       b: Implementiert
       c: Experimentell
       d: Geplant
-    explanation: Die Befehle sind in v1.2.0 veröffentlicht und zugeordnet. Die Release Notes melden eine
+    explanation: Die Befehle sind in v1.2.4 veröffentlicht und zugeordnet. Die Release Notes melden eine
       Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
 scenarios:
   s01:
