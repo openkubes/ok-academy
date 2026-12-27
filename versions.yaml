@@ -1,7 +1,7 @@
 # Independent versions. Bump each one only when its own thing changes.
-curriculum: 0.3.0        # content: lessons, practice, contracts texts, maturity register
+curriculum: 0.4.0        # content: lessons, practice, contracts texts, maturity register
 bundleFormat: 1          # shape of dist/academy.<lang>.json
 progressSchema: 1        # schemas/progress.schema.json  (openkubes.academy/progress/v1)
 evidenceSchema: 0        # schemas/evidence.schema.json  (draft, not implemented)
-webEdition: 0.6.0        # editions/web: the static app (Claude Artifact = Web Edition)
-asOf: 2026-12-20         # content as-of date shown to learners
+webEdition: 0.7.0        # editions/web: the static app (Claude Artifact = Web Edition)
+asOf: 2026-12-26         # content as-of date shown to learners

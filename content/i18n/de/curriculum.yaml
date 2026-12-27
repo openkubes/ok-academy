@@ -113,3 +113,15 @@ ch9:
     ch9.t1: Clean State
     ch9.t2: Infrastructure Decoupling
     ch9.t3: Kostenkontrolle
+ch10:
+  title: OpenKubes Console
+  objectives:
+    ch10.o1: Prüfen, ob ein Kubernetes-Cluster für die Console bereit ist
+    ch10.o2: Die Console mit Helm installieren und im Browser öffnen
+    ch10.o3: Den ersten Super Admin mit TOTP anlegen
+    ch10.o4: Den Local Cluster und seine Live-Ressourcen sehen und die Installation prüfen
+  topics:
+    ch10.t1: Cluster-Voraussetzungen
+    ch10.t2: Helm-Installation
+    ch10.t3: Erster Administrator
+    ch10.t4: Local Cluster und Resource Explorer

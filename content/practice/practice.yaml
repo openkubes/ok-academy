@@ -276,6 +276,22 @@ quiz:
   - c
   - d
   answer: b
+- id: q26
+  chapter: 10
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c
+- id: q27
+  chapter: 10
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: a
 scenarios:
 - id: s01
   chapter: 0
@@ -341,3 +357,11 @@ scenarios:
   - c
   - d
   answer: b
+- id: s09
+  chapter: 10
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: c

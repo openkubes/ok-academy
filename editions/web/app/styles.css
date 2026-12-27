@@ -70,6 +70,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .qssteps li{display:flex}.qssteps button{width:100%;text-align:left;display:flex;align-items:center;gap:var(--s-2)}
 .qssteps .n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid currentColor;font-size:13px}
 .qssteps .done .n{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.qicmd{margin:var(--s-4) 0 var(--s-2);padding:var(--s-3) var(--s-4);overflow-x:auto;border-radius:10px;background:#0f172a;color:#e2e8f0;font:13px/1.6 'JetBrains Mono',ui-monospace,monospace}
+.qicmd code{background:none;color:inherit;padding:0;border:0;font:inherit;white-space:pre}
+.qi .muted:last-child{margin:0}
 .today{display:grid;gap:var(--s-5);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
 @media(max-width:900px){.today{grid-template-columns:minmax(0,1fr)}}
 .today>.panel{background:var(--tint)}

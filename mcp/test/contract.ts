@@ -73,7 +73,7 @@ export function suite(label: string, setup: () => Promise<{ client: Client; clos
       const b = () => dist[lang];
       test(`${lang}: get_curriculum_info matches dist and manifest`, async () => {
         const r = await data(client, 'get_curriculum_info', { lang });
-        assert.equal(r.curriculum, '0.3.0');
+        assert.equal(r.curriculum, '0.4.0');
         assert.equal(r.lang, lang);
         assert.deepEqual(r.versions, b().versions);
         assert.deepEqual(r.maturityLevels, b().maturityLevels);
@@ -149,7 +149,7 @@ export function suite(label: string, setup: () => Promise<{ client: Client; clos
     });
 
     test('pinned curriculum version is accepted', async () => {
-      assert.equal((await data(client, 'list_chapters', { lang: 'de', curriculumVersion: '0.3.0' })).curriculum, '0.3.0');
+      assert.equal((await data(client, 'list_chapters', { lang: 'de', curriculumVersion: '0.4.0' })).curriculum, '0.4.0');
     });
 
     const negatives: [string, Record<string, unknown>, RegExp][] = [

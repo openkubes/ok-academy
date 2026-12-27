@@ -209,6 +209,7 @@ chapters:
     file: 6.1-status-and-kubeconfig.md
     sources:
     - ok-cli-v1.2.0
+    - local-path-provisioner-v0.0.32
 - n: 7
   id: ch7
   status: placeholder
@@ -263,3 +264,53 @@ chapters:
     file: 9.1-tear-down-cleanly.md
     sources:
     - ok-cli-v1.2.0
+- n: 10
+  id: ch10
+  status: placeholder
+  objectives:
+  - ch10.o1
+  - ch10.o2
+  - ch10.o3
+  - ch10.o4
+  topics:
+  - ch10.t1
+  - ch10.t2
+  - ch10.t3
+  - ch10.t4
+  lessons:
+  - id: '10.1'
+    minutes: 4
+    file: 10.1-prepare-a-cluster.md
+    sources:
+    - ok-console-v0.1.1
+  - id: '10.2'
+    minutes: 3
+    file: 10.2-check-persistent-storage.md
+    sources:
+    - ok-console-v0.1.1
+    - local-path-provisioner-v0.0.32
+  - id: '10.3'
+    minutes: 3
+    file: 10.3-install-with-helm.md
+    sources:
+    - ok-console-v0.1.1
+  - id: '10.4'
+    minutes: 3
+    file: 10.4-open-the-console.md
+    sources:
+    - ok-console-v0.1.1
+  - id: '10.5'
+    minutes: 4
+    file: 10.5-create-the-first-super-admin.md
+    sources:
+    - ok-console-v0.1.1
+  - id: '10.6'
+    minutes: 3
+    file: 10.6-see-your-local-cluster.md
+    sources:
+    - ok-console-v0.1.1
+  - id: '10.7'
+    minutes: 4
+    file: 10.7-verify-and-troubleshoot.md
+    sources:
+    - ok-console-v0.1.1
