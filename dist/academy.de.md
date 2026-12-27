@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.3.3 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.3.4 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -277,6 +277,15 @@ Jeder Schritt hat Voraussetzungen, ein erwartetes Ergebnis und Sicherheitsinvari
 
 Dieser Quickstart baut mit dem veröffentlichten OpenKubes BYOH v1.2.4 einen hochverfügbaren Kubernetes-Cluster auf Ihren eigenen Hosts. Gehen Sie die Schritte der Reihe nach durch und nutzen Sie am Ende jedes Schritts „Weiter“. Alle Befehle geben Sie auf Ihrem **Admin Node** ein, dem Rechner, von dem aus Sie arbeiten. Auf den Hosts melden Sie sich nie von Hand an, außer um in Schritt 3 ihre SSH-Fingerprints abzulesen.
 
+#### Der ganze Weg im Überblick
+
+- Schritt 1: Paket herunterladen und die ok-CLI installieren (diese Seite).
+- Schritt 2: in den Workspace wechseln und `hosts.yaml.tpl` nach `hosts.yaml` kopieren.
+- Schritt 3: die IP-Adressen Ihrer Server eintragen, dann `make discover` und `make ready` ausführen.
+- Schritt 4: `ok init` speichert Ihre Installation.
+- Schritt 5: `ok up` baut den Cluster.
+- Schritt 6: `ok kubeconfig` und `kubectl get nodes`.
+
 #### Was Sie brauchen
 
 - Einen Admin Node: Linux amd64, Linux arm64 oder einen Mac mit Apple Silicon, mit normalem Benutzerkonto (nicht root) und einer Netzwerkroute zu Ihren Hosts.
@@ -289,7 +298,7 @@ Admin Node mit Ubuntu oder Debian:
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y git make python3 ruby openssh-client jq curl tar
+sudo apt-get install -y git make python3 ruby openssh-client jq curl tar iproute2
 ```
 
 kubectl, der Kubernetes-Client, nur für Ihren Benutzer installiert:
@@ -303,6 +312,20 @@ echo "$(cat /tmp/kubectl.sha256)  /tmp/kubectl" | sha256sum -c - && install -m 0
 ```
 
 Auf einem Mac führen Sie `xcode-select --install` für Git, Make und Python 3 aus, danach `brew install jq kubectl`. Ruby, OpenSSH, curl und tar sind in macOS bereits enthalten.
+
+#### Option: ok-CLI mit Homebrew installieren
+
+Homebrew funktioniert auf macOS und auf Linux. `brew trust` brauchen Sie ab Homebrew 7.
+
+```sh
+brew tap openkubes/tap
+brew update
+brew trust openkubes/tap
+brew install openkubes/tap/ok
+ok version
+```
+
+Für den Quickstart brauchen Sie trotzdem das Paket unten: Es enthält die Host-Werkzeuge, die Vorlage für `hosts.yaml` und die signierte Runtime. `./install.sh` legt zusätzlich dieselbe CLI v1.2.4 in `~/.local/bin` ab; beide sind identisch.
 
 #### Paket herunterladen und prüfen
 
@@ -339,7 +362,7 @@ ok installer verify "$(cat release.digest)"
 
 `./install.sh` prüft jede Datei des Pakets, installiert die CLI ohne root nach `~/.local` und lädt die signierte Runtime. `ok version` muss `v1.2.4 1f38b2da92275930a4aea453ae4cfb96a0e95d36` ausgeben, und `ok installer verify` muss erfolgreich sein.
 
-> **Merksatz:** Homebrew-Nutzer: `brew install openkubes/tap/ok` installiert dieselbe CLI v1.2.4. Paket und `./install.sh` von oben brauchen Sie trotzdem, denn sie enthalten die Host-Werkzeuge und die signierte Runtime. Auf einem Mac steht die Apple-Notarisierung noch aus: Lassen Sie Gatekeeper eingeschaltet.
+> **Merksatz:** Auf einem Mac steht die Apple-Notarisierung noch aus: Lassen Sie Gatekeeper eingeschaltet.
 
 > **Reife: Qualifiziert:** OpenKubes BYOH v1.2.4 HA Quickstart, für seinen dokumentierten Lebenszyklus: Download und Prüfung, Konfiguration, make ready, ok init, ok up, kubeconfig, geschütztes Upgrade und Abbau. Umfang: Operator-Rechner mit Linux amd64/arm64 oder Apple Silicon, fünf Hosts mit Ubuntu 24.04 und ein externes TCP-6443-Frontend. Recovery, durchgehende API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb des qualifizierten Umfangs.
 
@@ -371,6 +394,10 @@ ok version
 
 #### Was im Workspace liegt
 
+```sh
+ls
+```
+
 - `hosts.yaml.tpl`: die Vorlage für Ihre Host-Liste. Sie kopieren sie nach `hosts.yaml` und bearbeiten nur diese Kopie.
 - `Makefile`, `quickstart.py`, `prepare_host.py`: die Host-Prüfungen, die Sie in Schritt 3 mit `make discover` und `make ready` ausführen.
 - `out/first-byoh/`: entsteht in Schritt 3. Er enthält `hosts.yaml` und `installation.json`, erzeugt aus Ihren geprüften Hosts. Bearbeiten Sie diese beiden Dateien nie.
@@ -381,7 +408,7 @@ ok version
 #### Host-Datei anlegen
 
 ```sh
-cp -n hosts.yaml.tpl hosts.yaml
+test -f hosts.yaml || cp hosts.yaml.tpl hosts.yaml
 chmod 600 hosts.yaml
 ls -l hosts.yaml
 ```
@@ -404,7 +431,7 @@ In Schritt 4 speichert `ok init` in Ihrer Benutzerkonfiguration auf dem Admin No
 
 ### 4.1 Schritt 3: Hosts, SSH-Zugang und Voraussetzungen
 
-OpenKubes legt keine Maschinen an. In diesem Schritt beschreiben Sie Ihre fünf Hosts, geben dem Admin Node SSH-Zugang und lassen das Paket alles prüfen und vorbereiten. Am Ende existieren zwei erzeugte Dateien; installiert ist noch nichts.
+OpenKubes legt keine Maschinen an. In diesem Schritt tragen Sie die IP-Adressen Ihrer fünf Server ein, geben dem Admin Node SSH-Zugang und lassen `make discover` und `make ready` alles prüfen und vorbereiten. Am Ende existieren zwei erzeugte Dateien; installiert ist noch nichts.
 
 #### Hier beginnen
 
@@ -414,6 +441,37 @@ export PATH="$HOME/.local/bin:$PATH"
 cluster=first-byoh
 out="./out/$cluster"
 ```
+
+#### IP-Adressen eintragen
+
+`hosts.yaml` ist zu Beginn eine Kopie dieser Vorlage:
+
+```sh
+# Copy to hosts.yaml. Replace these examples with your own addresses and keep host-local audit by default.
+format: ok-byoh-quickstart/v1
+cluster: first-byoh
+ssh_user: ubuntu
+management:
+  guest_ip: 10.40.0.10
+  # ssh_endpoint: management-vpn.example.test
+api_ip: 10.40.0.30
+control_plane:
+  - guest_ip: 10.40.0.11
+  - guest_ip: 10.40.0.12
+  - guest_ip: 10.40.0.13
+worker:
+  guest_ip: 10.40.0.14
+```
+
+Ändern Sie nur die IP-Adressen: Management-Host, `api_ip` (das API-Frontend, unten erklärt), die drei Control Planes und den Worker. Alles andere bleibt. `ssh_user` ändern Sie nur, wenn sich Ihre Server mit einem anderen Login als `ubuntu` anmelden.
+
+```sh
+nano hosts.yaml
+```
+
+- Verwenden Sie die private IPv4-Adresse jedes Servers.
+- `api_ip` darf nicht die Adresse eines Servers sein.
+- Lassen Sie die Zeile `ssh_endpoint` auskommentiert; getrennte SSH-Adressen liegen außerhalb des qualifizierten Umfangs.
 
 #### Was Ihre Hosts brauchen
 
@@ -427,17 +485,6 @@ out="./out/$cluster"
 #### Das API-Frontend
 
 Die drei Control Planes teilen sich eine Kubernetes-API-Adresse, `api_ip`. Sie stellen sie bereit: einen TCP-Load-Balancer auf einer eigenen privaten IPv4-Adresse, der Port 6443 an Port 6443 der drei Control-Plane-Adressen weiterleitet. Ein Cloud-Load-Balancer oder eine kleine HAProxy-Maschine genügt. Er muss vor Schritt 5 bereitstehen; solange die Control Planes noch nicht laufen, erscheinen seine Backends als nicht verfügbar, das ist erwartet.
-
-#### hosts.yaml ausfüllen
-
-Öffnen Sie die Datei mit einem beliebigen Editor, zum Beispiel `nano hosts.yaml`, und ersetzen Sie die Beispieladressen:
-
-- `cluster: first-byoh`: behalten. Die Befehle in jedem Schritt verwenden diesen Namen.
-- `ssh_user: ubuntu`: das Konto auf Ihren Hosts, mit dem Sie sich anmelden.
-- `management: guest_ip`: die private Adresse des Management-Hosts. Lassen Sie die Zeile `ssh_endpoint` auskommentiert; getrennte SSH-Adressen liegen außerhalb des qualifizierten Umfangs.
-- `api_ip`: die private Adresse des API-Frontends. Sie darf nicht die Adresse eines Hosts sein.
-- `control_plane`: die drei Control-Plane-Adressen.
-- `worker: guest_ip`: die Worker-Adresse.
 
 #### Dem Admin Node SSH-Zugang geben
 
