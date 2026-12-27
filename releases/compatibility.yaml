@@ -9,12 +9,13 @@ runtime:
   sources:
   - ok-lab-a651bf3
 - id: ok-cli-1.0.1-preview
-  product: OpenKubes CLI, Talos/KubeVirt Same-Plane
-  ref: v1.0.1 internal technical preview
-  qualified: false
+  product: OpenKubes CLI v1.0.1, Talos/KubeVirt Same-Plane (First Community Release; id kept for compatibility)
+  ref: tag v1.0.1 = commit 16f9c1be03cfb83688ba6aef7d1350d9f25cde7f
+  qualified: true
   adapters: []
   sources:
   - po-2026-11-release
+  - ok-cli-v1.0.1
 - id: ok-cli-v1.2.0
   product: OpenKubes CLI v1.2.0 (BYOH)
   ref: tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6; runtime ok-lab 291b9998d3f037bb148a3497f9c37a048c145316

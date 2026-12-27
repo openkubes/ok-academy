@@ -1,11 +1,13 @@
 cli-talos-kubevirt-up:
   area: CLI
   name: ok up für Talos/KubeVirt Same-Plane
-  note: v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates
+  note: Qualifiziert im Community Release v1.0.1 auf einem bereits vorbereiteten Management-Cluster (macOS ARM64, macOS
+    AMD64, Linux AMD64); ein vollständiger Lebenszyklus abgenommen. Multi-Cluster-Lebenszyklus nicht qualifiziert; nicht
+    für Produktion zertifiziert; Artefakte nicht signiert, notarisiert oder attestiert
 byoh-lifecycle-make:
   area: BYOH
   name: Lebenszyklus über OKLab (Make)
-  note: Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft
+  note: Operator UX Contract; historische Schnittstellen-Referenz ok-lab a651bf3; nicht qualifiziert. Der qualifizierte BYOH-Weg ist die ok-CLI v1.2.4
 byoh-standalone-management:
   area: BYOH
   name: Eigenständiger Management-Bootstrap
@@ -33,8 +35,9 @@ byoh-scale-in:
 byoh-management-reinstall:
   area: BYOH
   name: Rückbau und Neuaufbau des Management-Clusters
-  note: Abbau (make destroy im Management-Workspace) und Neuaufbau mit Tests implementiert; nicht qualifiziert;
-    formaler Abschluss von IG-14 nicht bestätigt
+  note: Neuaufbau nach dem Abbau (make destroy im Management-Workspace, danach make bootstrap) mit Tests
+    implementiert; nicht qualifiziert; formaler Abschluss von IG-14 nicht bestätigt. Der Abbau mit ok down --cluster
+    management ist Teil des qualifizierten v1.2.4 Quickstarts
 byoh-multi-workload:
   area: BYOH
   name: Mehrere Workloads an einem Management-Cluster
@@ -54,8 +57,10 @@ byoh-arm64-hosts:
     die inkompatible Komponente ist noch zu bestimmen
 cli-byoh-commands:
   area: CLI
-  name: ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH
-  note: 'Qualifiziert im BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs'
+  name: OpenKubes CLI für BYOH (ok init / up / status / kubeconfig / recover / upgrade / down)
+  note: 'Die OpenKubes CLI v1.2.4 ist veröffentlicht und im qualifizierten Umfang des BYOH v1.2.4 HA Quickstarts
+    produktionsreif: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des
+    qualifizierten Umfangs'
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signiertes OCI-Release)

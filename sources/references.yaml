@@ -120,3 +120,22 @@ sources:
     external private TCP 6443 frontend, and Linux amd64/arm64 or Apple Silicon operator computers. Outside the scope:
     recovery (ok recover), continuous API availability during upgrades, separate SSH/internal/API addressing and the
     direct macOS VPN lifecycle (both deferred to v1.3.1). Apple notarization pending.'
+- id: ok-cli-v1.0.1
+  kind: release
+  title: OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI)
+  location: https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1
+  asOf: '2026-11-15'
+  note: 'Tag v1.0.1 = commit 16f9c1be03cfb83688ba6aef7d1350d9f25cde7f, published 2026-11-15, not a prerelease. Release
+    acceptance: native build, installation and acceptance checks on macOS ARM64, macOS AMD64 and Linux AMD64; one
+    complete Same-Plane lifecycle independently verified on an already prepared management cluster. The second cluster
+    lifecycle was waived, so multi-cluster lifecycle is not accepted. Not production-certified; artifacts not signed,
+    notarized or attested.'
+- id: po-2026-12-27-cli-v1.2.4
+  kind: po-decision
+  title: 'Product Owner decision: OpenKubes CLI v1.2.4 released and production-ready within its qualified scope'
+  location: openkubes/ok-academy follow-up to PR #22 (2026-12-27); release https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4
+  asOf: '2026-12-27'
+  note: The CLI is production-ready only within the documented scope of the qualified BYOH v1.2.4 HA Quickstart
+    (po-2026-12-27-byoh-v1.2.4). Talos/KubeVirt Same-Plane is tracked separately from its own release evidence and
+    stays qualified within its v1.0.1 acceptance boundaries. Direct macOS VPN and multi-network lifecycle support target
+    v1.3.1; the v1.2.5 target in the v1.2.4 release notes is superseded. Historical v1.2.0 records are preserved.

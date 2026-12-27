@@ -1,9 +1,10 @@
 # Maturity register. Changes require Product Owner approval (CODEOWNERS).
 capabilities:
 - id: cli-talos-kubevirt-up
-  maturity: experimental
+  maturity: qualified
   sources:
   - po-2026-11-release
+  - ok-cli-v1.0.1
 - id: byoh-lifecycle-make
   maturity: implemented
   sources:
@@ -72,6 +73,7 @@ capabilities:
   - po-2026-12-12-content-review
   - ok-byoh-v1.2.4
   - po-2026-12-27-byoh-v1.2.4
+  - po-2026-12-27-cli-v1.2.4
 - id: cli-universal-installer
   maturity: qualified
   sources:

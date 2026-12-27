@@ -2,7 +2,7 @@
  "format": "openkubes.academy/bundle/v1",
  "lang": "en",
  "versions": {
-  "curriculum": "0.3.1",
+  "curriculum": "0.3.2",
   "bundleFormat": 1,
   "progressSchema": 1,
   "evidenceSchema": 0
@@ -115,7 +115,7 @@
      "sources": [
       "po-2026-12-11"
      ],
-     "markdown": "OpenKubes is a platform that lets teams build and run their own Kubernetes clusters on infrastructure of their choice. The goal is **sovereign Kubernetes**: clusters run on hosts the team controls, and every step of the lifecycle is traceable and protected.\n\nThe product vision puts it in one line: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**\n\n- **Any Infrastructure:** bare metal, cloud VMs or your own data centre – not tied to one provider.\n- **One Command:** a single CLI (`ok`) is meant to serve several infrastructure models.\n- **Sovereign Kubernetes:** the team keeps control of hosts, access and data.\n- **Protected by Design:** security is built in, not bolted on.\n\n> [!experimental]\n> “One Command” is the direction. For BYOH, the lifecycle is still operated through Make today; operation through the `ok` CLI is being integrated and qualified (experimental).",
+     "markdown": "OpenKubes is a platform that lets teams build and run their own Kubernetes clusters on infrastructure of their choice. The goal is **sovereign Kubernetes**: clusters run on hosts the team controls, and every step of the lifecycle is traceable and protected.\n\nThe product vision puts it in one line: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**\n\n- **Any Infrastructure:** bare metal, cloud VMs or your own data centre – not tied to one provider.\n- **One Command:** a single CLI (`ok`) is meant to serve several infrastructure models.\n- **Sovereign Kubernetes:** the team keeps control of hosts, access and data.\n- **Protected by Design:** security is built in, not bolted on.\n\n> [!qualified]\n> “One Command” is the direction. For BYOH, OpenKubes CLI v1.2.4 (`ok init` → `ok up`) is released and production-ready within the qualified HA Quickstart scope. Capabilities outside that scope keep their own maturity level.",
      "blocks": [
       {
        "t": "p",
@@ -136,8 +136,8 @@
       },
       {
        "t": "note",
-       "kind": "experimental",
-       "x": "“One Command” is the direction. For BYOH, the lifecycle is still operated through Make today; operation through the `ok` CLI is being integrated and qualified (experimental)."
+       "kind": "qualified",
+       "x": "“One Command” is the direction. For BYOH, OpenKubes CLI v1.2.4 (`ok init` → `ok up`) is released and production-ready within the qualified HA Quickstart scope. Capabilities outside that scope keep their own maturity level."
       }
      ]
     },
@@ -150,7 +150,7 @@
       "po-2026-12-11",
       "ok241-ux-contract"
      ],
-     "markdown": "OpenKubes currently knows two ways to provide clusters. Both are meant to run through the same CLI in future, but they differ fundamentally in where the hosts come from.\n\n### Talos/KubeVirt Same-Plane\n\nClusters are created as virtual machines (KubeVirt) running the Talos operating system on an existing platform. Operation: `ok up` or `ok up -f cluster.yaml`. The management cluster is always selected explicitly, never taken from the currently active kube context.\n\n> [!experimental]\n> CLI v1.0.1 is an internal technical preview for macOS ARM64 and Linux AMD64. It becomes an official release once all acceptance gates have passed.\n\n### Bring Your Own Host (BYOH)\n\nThe team brings existing Ubuntu hosts. A management cluster enrols these hosts and builds workload clusters from them. OpenKubes does not create the hosts itself – that is a separate step outside OpenKubes.\n\n> [!qualified]\n> BYOH is implemented in OKLab, which serves as the engine. With OpenKubes BYOH v1.2.4 you operate it with `ok init` → `ok up`. The v1.2.4 HA Quickstart is qualified for its documented lifecycle scope: five Ubuntu 24.04 hosts (management, three control planes, one worker). Chapters 2–9 show it step by step.\n\nThis trainer focuses on **BYOH**. Talos/KubeVirt will follow later as its own infrastructure profile.",
+     "markdown": "OpenKubes currently knows two ways to provide clusters. Both are meant to run through the same CLI in future, but they differ fundamentally in where the hosts come from.\n\n### Talos/KubeVirt Same-Plane\n\nClusters are created as virtual machines (KubeVirt) running the Talos operating system on an existing platform. Operation: `ok up` or `ok up -f cluster.yaml`. The management cluster is always selected explicitly, never taken from the currently active kube context.\n\n> [!qualified]\n> CLI v1.0.1 is the first Community Release for macOS ARM64, macOS AMD64 and Linux AMD64. Its acceptance covers one complete Same-Plane lifecycle on an already prepared management cluster. The multi-cluster lifecycle is not qualified, v1.0.1 is not production-certified, and its artifacts are not signed, notarized or attested.\n\n### Bring Your Own Host (BYOH)\n\nThe team brings existing Ubuntu hosts. A management cluster enrols these hosts and builds workload clusters from them. OpenKubes does not create the hosts itself – that is a separate step outside OpenKubes.\n\n> [!qualified]\n> BYOH is implemented in OKLab, which serves as the engine. With OpenKubes BYOH v1.2.4 you operate it with `ok init` → `ok up`. The v1.2.4 HA Quickstart is qualified for its documented lifecycle scope: five Ubuntu 24.04 hosts (management, three control planes, one worker). Chapters 2–9 show it step by step.\n\nThis trainer focuses on **BYOH**. Talos/KubeVirt will follow later as its own infrastructure profile.",
      "blocks": [
       {
        "t": "p",
@@ -166,8 +166,8 @@
       },
       {
        "t": "note",
-       "kind": "experimental",
-       "x": "CLI v1.0.1 is an internal technical preview for macOS ARM64 and Linux AMD64. It becomes an official release once all acceptance gates have passed."
+       "kind": "qualified",
+       "x": "CLI v1.0.1 is the first Community Release for macOS ARM64, macOS AMD64 and Linux AMD64. Its acceptance covers one complete Same-Plane lifecycle on an already prepared management cluster. The multi-cluster lifecycle is not qualified, v1.0.1 is not production-certified, and its artifacts are not signed, notarized or attested."
       },
       {
        "t": "h",
@@ -372,7 +372,7 @@
       "ok241-plan",
       "scaleway-ops-gap"
      ],
-     "markdown": "![diagram](diagram:arch)\n\n- **Operator workstation:** the machine the operator works on. Make – and in future the `ok` CLI – runs from here.\n- **Management host:** a dedicated host that runs the management cluster.\n- **Management cluster:** controls the lifecycle of the workload clusters.\n- **Workload hosts:** the Ubuntu hosts you bring, which become the control plane and workers of a workload cluster.\n- **Workload cluster:** the Kubernetes cluster your applications will run on.\n\nImportant: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while AMD64 is the supported BYOH host architecture – release qualification of the full lifecycle is still pending, and ARM64 is not qualified. Workstation, management and host architecture are three separate questions.",
+     "markdown": "![diagram](diagram:arch)\n\n- **Operator workstation:** the machine the operator works on. The released `ok` CLI v1.2.4 runs from here; its `ok init` → `ok up` workflow is qualified within the documented HA Quickstart scope. The OKLab Make interface is the engine's historical interface reference, documented separately and not qualified.\n- **Management host:** a dedicated host that runs the management cluster.\n- **Management cluster:** controls the lifecycle of the workload clusters.\n- **Workload hosts:** the Ubuntu hosts you bring, which become the control plane and workers of a workload cluster.\n- **Workload cluster:** the Kubernetes cluster your applications will run on.\n\nImportant: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while AMD64 is the supported BYOH host architecture and ARM64 hosts are not qualified. Workstation, management and host architecture are three separate questions.",
      "blocks": [
       {
        "t": "fig",
@@ -381,7 +381,7 @@
       {
        "t": "ul",
        "x": [
-        "**Operator workstation:** the machine the operator works on. Make – and in future the `ok` CLI – runs from here.",
+        "**Operator workstation:** the machine the operator works on. The released `ok` CLI v1.2.4 runs from here; its `ok init` → `ok up` workflow is qualified within the documented HA Quickstart scope. The OKLab Make interface is the engine's historical interface reference, documented separately and not qualified.",
         "**Management host:** a dedicated host that runs the management cluster.",
         "**Management cluster:** controls the lifecycle of the workload clusters.",
         "**Workload hosts:** the Ubuntu hosts you bring, which become the control plane and workers of a workload cluster.",
@@ -390,7 +390,7 @@
       },
       {
        "t": "p",
-       "x": "Important: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while AMD64 is the supported BYOH host architecture – release qualification of the full lifecycle is still pending, and ARM64 is not qualified. Workstation, management and host architecture are three separate questions."
+       "x": "Important: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while AMD64 is the supported BYOH host architecture and ARM64 hosts are not qualified. Workstation, management and host architecture are three separate questions."
       }
      ]
     },
@@ -403,7 +403,7 @@
       "ok241-wp3",
       "po-2026-12-11"
      ],
-     "markdown": "In the BYOH model, the management cluster is **inherently** responsible for the lifecycle of the workload clusters. It is built standalone on a dedicated management host, independent of any workload.\n\nBootstrapping the management cluster includes, among other things:\n\n- The management host's key is pinned from the configuration.\n- The host is prepared (container runtime, system settings).\n- Required artifacts are acquired and verified.\n- A kind cluster with Cluster API and the BYOH provider is created.\n- Guard is installed with an empty registry.\n- API audit and an off-host collector are set up.\n\n> [!implemented]\n> Teardown and reinstall of the standalone management cluster are implemented: `make destroy` in the management workspace (only once every workload is torn down), then `make bootstrap` builds a fresh management cluster with a new identity. Not yet qualified.",
+     "markdown": "In the BYOH model, the management cluster is **inherently** responsible for the lifecycle of the workload clusters. It is built standalone on a dedicated management host, independent of any workload.\n\nBootstrapping the management cluster includes, among other things:\n\n- The management host's key is pinned from the configuration.\n- The host is prepared (container runtime, system settings).\n- Required artifacts are acquired and verified.\n- A kind cluster with Cluster API and the BYOH provider is created.\n- Guard is installed with an empty registry.\n- Kubernetes API audit is set up; logs stay on the audited hosts by default, and an external collector is optional.\n\n> [!implemented]\n> Tearing down an exclusively owned, empty management cluster with `ok down --cluster management` is part of the qualified v1.2.4 Quickstart. Rebuilding a fresh management cluster afterwards (OKLab: `make destroy` in the management workspace, then `make bootstrap`, with a new identity) is implemented but not qualified.",
      "blocks": [
       {
        "t": "p",
@@ -421,13 +421,13 @@
         "Required artifacts are acquired and verified.",
         "A kind cluster with Cluster API and the BYOH provider is created.",
         "Guard is installed with an empty registry.",
-        "API audit and an off-host collector are set up."
+        "Kubernetes API audit is set up; logs stay on the audited hosts by default, and an external collector is optional."
        ]
       },
       {
        "t": "note",
        "kind": "implemented",
-       "x": "Teardown and reinstall of the standalone management cluster are implemented: `make destroy` in the management workspace (only once every workload is torn down), then `make bootstrap` builds a fresh management cluster with a new identity. Not yet qualified."
+       "x": "Tearing down an exclusively owned, empty management cluster with `ok down --cluster management` is part of the qualified v1.2.4 Quickstart. Rebuilding a fresh management cluster afterwards (OKLab: `make destroy` in the management workspace, then `make bootstrap`, with a new identity) is implemented but not qualified."
       }
      ]
     },
@@ -618,7 +618,7 @@
       "po-2026-12-10",
       "po-2026-12-11"
      ],
-     "markdown": "OpenKubes separates infrastructure from Kubernetes. In the Scaleway lab this is visible in two separate repositories: one builds the infrastructure, the other (OKLab) operates Kubernetes through Make and YAML.\n\n- BYOH assumes that hosts already exist. Who creates them is not the job of the Kubernetes lifecycle.\n- Host preparation is meant to be provider-neutral, so the same steps work at Scaleway, Hetzner or in your own data centre.\n- Decommissioning in OpenKubes covers Kubernetes only. Workload destroy and management destroy remove clusters, enrollments, reservations and the management runtime, never the hosts or the infrastructure.\n- **Host reuse:** a reset (native reset, hard clean, clean-host verification) leaves the hosts clean and verified, so they can serve a new workload. A reset does not release their reservations: recorded reservations are released only by workload destroy, after the Cluster and its enrollments are gone.\n- **Enrollment retirement:** ends a host's BYOH enrollment. It is part of workload destroy and does not in principle prevent enrolling the same host again later through a new reservation and enrollment.\n- Whether the underlying infrastructure is removed is a separate decision and responsibility of whoever operates it. A full clean-state acceptance then covers both layers, with evidence.\n\n> [!implemented]\n> Provider-neutral host preparation is implemented in OKLab (IG-13); live qualification is still pending.",
+     "markdown": "OpenKubes separates infrastructure from Kubernetes. In the Scaleway lab this is visible in two separate repositories: one builds the infrastructure, the other (OKLab) operates Kubernetes through Make and YAML.\n\n- BYOH assumes that hosts already exist. Who creates them is not the job of the Kubernetes lifecycle.\n- Host preparation is meant to be provider-neutral, so the same steps work at Scaleway, Hetzner or in your own data centre.\n- Decommissioning in OpenKubes covers Kubernetes only. Workload destroy and management destroy remove clusters, enrollments, reservations and the management runtime, never the hosts or the infrastructure.\n- **Host reuse:** a reset (native reset, hard clean, clean-host verification) leaves the hosts clean and verified, so they can serve a new workload. A reset does not release their reservations: recorded reservations are released only by workload destroy, after the Cluster and its enrollments are gone.\n- **Enrollment retirement:** ends a host's BYOH enrollment. It is part of workload destroy and does not in principle prevent enrolling the same host again later through a new reservation and enrollment.\n- Whether the underlying infrastructure is removed is a separate decision and responsibility of whoever operates it. A full clean-state acceptance then covers both layers, with evidence.\n\n> [!qualified]\n> Provider-neutral host preparation (OKLab, IG-13) is qualified in the BYOH v1.2.4 HA Quickstart (`make discover`, `make ready`) on five Ubuntu 24.04 hosts.",
      "blocks": [
       {
        "t": "p",
@@ -637,8 +637,8 @@
       },
       {
        "t": "note",
-       "kind": "implemented",
-       "x": "Provider-neutral host preparation is implemented in OKLab (IG-13); live qualification is still pending."
+       "kind": "qualified",
+       "x": "Provider-neutral host preparation (OKLab, IG-13) is qualified in the BYOH v1.2.4 HA Quickstart (`make discover`, `make ready`) on five Ubuntu 24.04 hosts."
       }
      ]
     },
@@ -1376,7 +1376,7 @@
     "id": "c14",
     "chapter": 1,
     "front": "Which components does the management bootstrap set up?",
-    "back": "Cluster API with the BYOH provider, Guard with an empty registry, API audit with an off-host collector."
+    "back": "Cluster API with the BYOH provider, Guard with an empty registry, Kubernetes API audit (host-local by default; external collector optional)."
    },
    {
     "id": "c15",
@@ -1508,7 +1508,7 @@
     "id": "c36",
     "chapter": 1,
     "front": "Why are workstation and host architecture separate questions?",
-    "back": "The CLI runs e.g. on ARM64 Macs, while AMD64 is the supported BYOH host architecture (release qualification still pending)."
+    "back": "The CLI runs e.g. on ARM64 Macs, while AMD64 is the supported BYOH host architecture (ARM64 hosts are not qualified)."
    },
    {
     "id": "c37",
@@ -2354,7 +2354,7 @@
     "id": "make-oklab",
     "name": "OKLab (Make)",
     "version": "Interface reference: ok-lab commit a651bf3 (not a qualified release)",
-    "note": "Today's way to operate the BYOH lifecycle. Commands verified against ok-lab commit a651bf3.",
+    "note": "Historical OKLab engine interface, documented separately and not qualified. Commands verified against ok-lab commit a651bf3.",
     "adapterVersion": "0.2.0",
     "maturity": "implemented",
     "interface": {
@@ -2368,9 +2368,9 @@
     "id": "ok-cli",
     "name": "ok CLI (BYOH)",
     "version": "v1.2.4",
-    "note": "Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle scope only; ok recover is outside it).",
+    "note": "Released ok CLI v1.2.4, the qualified operational interface within the documented HA Quickstart scope. ok recover is outside that scope.",
     "adapterVersion": "1.2.4",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "interface": {
      "repository": "openkubes/ok-cluster",
      "ref": "1f38b2da92275930a4aea453ae4cfb96a0e95d36",
@@ -2384,26 +2384,27 @@
     "phase": "management",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Create management workspace",
     "prerequisites": [
-     "Reviewed, tagged OKLab checkout",
-     "Python to build the workspace environment"
+     "Verified ok CLI and its signed runtime",
+     "Prepared inventory and installation file"
     ],
     "outcome": [
-     "Private workspace with a hash-verified Python environment",
-     "kubectl and kustomize in pinned versions inside the workspace"
+     "Saved installation context with the reviewed inputs and its runtime binding"
     ],
     "invariants": [
      "Nothing is written if the workspace is not trusted",
      "Foreign files in the workspace are not overwritten"
     ],
     "validation": [
-     "Re-running init in the same workspace only validates and repairs the scaffolding"
+     "Re-running ok init reviews the saved answers or continues with the confirmed configuration"
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2417,7 +2418,7 @@
       ]
      },
      "ok-cli": {
-      "display": "ok init (one wizard for management and workload)",
+      "display": "ok init (one wizard; saves the installation context and prepares the management workspace)",
       "command": "ok init",
       "verified": true,
       "verifiedRelease": "ok-byoh-v1.2.4",
@@ -2433,21 +2434,21 @@
     "phase": "management",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Build management cluster",
     "prerequisites": [
-     "Management workspace created",
-     "Management host reachable, host key in the configuration"
+     "Installation context selected (ok context)",
+     "Management host reachable, host key pinned from the reviewed inputs"
     ],
     "outcome": [
      "kind cluster with Cluster API and BYOH provider",
      "Guard with an empty registry",
-     "API audit with an off-host collector",
+     "Kubernetes API audit, retained on the audited hosts by default; an external collector is optional",
      "Completed management receipt"
     ],
     "invariants": [
      "No write to the host before a matching host key pin",
-     "Approval applies only to the checked inputs",
+     "One reviewed plan and one approval cover management and workload; a material change stops the operation",
      "Guard objects are only resumed with the UID they were created with, never adopted"
     ],
     "validation": [
@@ -2458,7 +2459,9 @@
      "ok241-plan",
      "ok241-wp2",
      "ok241-wp3",
-     "ok241-wp4"
+     "ok241-wp4",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2488,7 +2491,7 @@
     "phase": "management",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Check management status",
     "prerequisites": [
      "Management cluster built"
@@ -2504,7 +2507,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2534,23 +2539,23 @@
     "phase": "management",
     "role": "operator-management",
     "roleLabel": "Operator (Management)",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Tear down management",
     "prerequisites": [
      "Run in the standalone management workspace, with SSH access to the management host",
      "Every workload torn down first: no clusters, machines, enrollments, pending BYOH certificate requests or bootstrap credentials, Guard registrations, reservations or unrelated workloads on management (checked live)",
      "Lifecycle slot idle; live management identity matches the completed bootstrap",
-     "Typed confirmation of the exact host, API endpoint, management UID and container"
+     "Separate approval of the reviewed teardown plan for the exclusively owned, empty management cluster"
     ],
     "outcome": [
      "Owned Kind runtime, its anonymous volumes and the management API listener removed",
      "Evidence archived on the host and in the workspace (teardown/<UID>)",
-     "make bootstrap in the same workspace can build a fresh management cluster (new UID, new commissioning, new workload workspaces)"
+     "A fresh management cluster can be built later (new UID, new commissioning, new workload workspaces)"
     ],
     "invariants": [
      "A fence blocks new lifecycle operations during teardown",
      "Host, networking, named volumes, images, system packages and SSH stay",
-     "While a teardown is unresolved only destroy and lifecycle-status run; re-running make destroy reconciles the same checkpoint and never removes twice",
+     "While a teardown is unresolved only teardown and status run; re-running the teardown reconciles the same checkpoint and never removes twice",
      "Changed inputs or sources lead to STOP",
      "Run by whoever has access to the management workspace and host: separating this from daily operation is an organizational rule, not a technical check"
     ],
@@ -2560,7 +2565,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "po-2026-12-12-content-review"
+     "po-2026-12-12-content-review",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2590,12 +2597,11 @@
     "phase": "administrator",
     "role": "administrator",
     "roleLabel": "Administrator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Create reservation authority",
     "prerequisites": [
      "Management cluster ready",
-     "authority.json in the management workspace",
-     "Independently verified digest of the authority"
+     "Reservation authority built from the reviewed inventory within the ok up plan"
     ],
     "outcome": [
      "Immutable catalogue of hosts and endpoints"
@@ -2603,14 +2609,16 @@
     "invariants": [
      "Once only; never recreated",
      "Path must be inside the management workspace",
-     "Separate administrator confirmation"
+     "Administrator approval is part of the reviewed ok up plan, in which the operator acts in both roles"
     ],
     "validation": [
      "Digest matches the approved value"
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2638,7 +2646,7 @@
     "phase": "administrator",
     "role": "administrator",
     "roleLabel": "Administrator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Authorize workload",
     "prerequisites": [
      "Reservation authority created",
@@ -2646,18 +2654,20 @@
     ],
     "outcome": [
      "Sealed administrator binding for exactly this workload",
-     "Digest to enter in the workload's day0.yaml"
+     "Administrator digest recorded for the workload"
     ],
     "invariants": [
      "Binds inventory and intent hashes",
-     "Separate administrator confirmation"
+     "Administrator approval is part of the reviewed ok up plan, in which the operator acts in both roles"
     ],
     "validation": [
-     "Digest in the workload's day0.yaml matches the binding"
+     "The workload's recorded administrator digest matches the binding"
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2685,10 +2695,10 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Create workload workspace",
     "prerequisites": [
-     "Completed management receipt with ready: true"
+     "Management bootstrap completed with a ready receipt; with the ok CLI this happens earlier in the same ok up run, and ok init does not require it"
     ],
     "outcome": [
      "Workload workspace with pins from the management receipt"
@@ -2703,7 +2713,9 @@
     "sources": [
      "ok-lab-a651bf3",
      "ok241-plan",
-     "ok241-wp1"
+     "ok241-wp1",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2717,8 +2729,8 @@
       ]
      },
      "ok-cli": {
-      "display": "ok init (one wizard for management and workload)",
-      "command": "ok init",
+      "display": "ok up (prepares the workload workspace after the management bootstrap, inside the reviewed plan)",
+      "command": "ok up",
       "verified": true,
       "verifiedRelease": "ok-byoh-v1.2.4",
       "labEligible": true,
@@ -2733,11 +2745,11 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Prepare workload scope",
     "prerequisites": [
      "Workload workspace bound to the completed management receipt",
-     "Workload authorized from management; its administrator digest recorded in day0.yaml",
+     "Workload authorized from management; its administrator digest recorded",
      "Management already hardened (global BYOH RBAC) and Guard ready",
      "Workload namespace new or empty (no Clusters, no host enrollments); lifecycle slot idle when the namespace is created"
     ],
@@ -2746,17 +2758,19 @@
      "Bootstrap receipt recording the verified workload scope"
     ],
     "invariants": [
-     "Typed confirmation of the namespace and its scoped grants",
+     "Namespace and scoped grants are approved within the reviewed ok up plan",
      "A changed scope or management identity leads to STOP",
      "The namespace is created once, through the administrator request path under the lifecycle slot",
      "Inputs only from workspace files"
     ],
     "validation": [
      "Re-running on a ready scope prints BOOTSTRAP PASS and changes nothing",
-     "Required before make reserve"
+     "Required before reservation"
     ],
     "sources": [
-     "ok-lab-a651bf3"
+     "ok-lab-a651bf3",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2786,12 +2800,12 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Reserve",
     "prerequisites": [
      "Workload workspace",
-     "Workload scope prepared (make bootstrap)",
-     "Reservation and administrator digests in day0.yaml"
+     "Workload scope prepared",
+     "Reservation and administrator digests recorded for the workload"
     ],
     "outcome": [
      "Reserved hosts and endpoints"
@@ -2805,7 +2819,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2833,7 +2849,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Enrol hosts",
     "prerequisites": [
      "Reservation complete",
@@ -2853,7 +2869,9 @@
     "sources": [
      "ok-lab-a651bf3",
      "ok241-plan",
-     "ok241-wp3"
+     "ok241-wp3",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2881,14 +2899,14 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Provision",
     "prerequisites": [
      "Hosts enrolled"
     ],
     "outcome": [
      "Workload cluster via ClusterClass",
-     "Workload audit streams joined to the collector"
+     "Workload API audit retained on the audited hosts by default; joined to an external collector only if one is configured"
     ],
     "invariants": [
      "Inputs exclusively from workspace files"
@@ -2898,7 +2916,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2926,7 +2946,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Register with Guard",
     "prerequisites": [
      "Workload provisioned",
@@ -2944,7 +2964,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2972,7 +2994,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Protect",
     "prerequisites": [
      "Registered with Guard"
@@ -2988,7 +3010,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3016,7 +3040,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Check lifecycle status",
     "prerequisites": [
      "Workload workspace"
@@ -3032,7 +3056,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3110,25 +3136,31 @@
     "phase": "day2",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "experimental",
+    "maturity": "qualified",
     "title": "Workload upgrade",
     "prerequisites": [
-     "Target version in day0.yaml"
+     "Backups, healthy quorum, disruption budgets and a maintenance window are confirmed",
+     "The protected upgrade plan is reviewed before its single approval"
     ],
     "outcome": [
-     "For standalone management workspaces currently: STOP without change (GA blocker B-1)"
+     "ok CLI v1.2.4 (qualified HA Quickstart): ok upgrade run checks readiness, prepares, upgrades host by host from v1.36.6 to v1.36.7, verifies and closes temporary grants in one approved workflow; a separate ok upgrade check is not required",
+     "Not zero-downtime; a single worker can mean application downtime, and continuous API availability is not qualified",
+     "Older workloads without direct API verification, including the OKLab interface reference a651bf3: STOP without change (GA blocker B-1)"
     ],
     "invariants": [
-     "Fail closed until the blocker is resolved",
+     "Fail closed where B-1 applies, until the blocker is resolved",
      "Check and status commands remain available read-only"
     ],
     "validation": [
-     "“nothing was changed” in the STOP message"
+     "ok CLI: four Ready nodes at v1.36.7, verified protection, closed grants and intact application data",
+     "Where B-1 applies: “nothing was changed” in the STOP message"
     ],
     "sources": [
      "ga-blocker-b1",
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3142,7 +3174,7 @@
       ]
      },
      "ok-cli": {
-      "display": "ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (after ok upgrade check)",
+      "display": "ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (one approved workflow with its own readiness checks)",
       "command": "ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z",
       "verified": true,
       "verifiedRelease": "ok-byoh-v1.2.4",
@@ -3202,11 +3234,11 @@
     "phase": "day2",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Tear down workload",
     "prerequisites": [
-     "Run in the target workload workspace",
-     "Typed confirmation; each step asks again",
+     "Target workload selected (ok context)",
+     "One approval of the reviewed teardown plan, including its data-loss warning and the recorded backup policy",
      "Backup receipt or a deliberate decision to proceed without backup",
      "For a commissioned workload: original provision complete, lifecycle slot idle, every sibling workload registered, protected and stable"
     ],
@@ -3219,7 +3251,7 @@
      "Management cluster, sibling workloads, namespace and its receipts and infrastructure remain untouched",
      "Reservations are released only after the Cluster and its enrollments are gone",
      "One management-wide lifecycle claim covers the whole run; sibling workloads must stay unchanged",
-     "Interrupted: claim and checkpoints are kept; before the Cluster delete make recover restores the target, make destroy continues the same claim. There is no universal rollback"
+     "Interrupted: claim and checkpoints are kept; recovery is outside the qualified scope. There is no universal rollback"
     ],
     "validation": [
      "DESTROYED: <lab>",
@@ -3228,7 +3260,9 @@
     "sources": [
      "ok-lab-a651bf3",
      "ok241-plan",
-     "po-2026-12-12-content-review"
+     "po-2026-12-12-content-review",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3298,13 +3332,14 @@
  "capabilities": [
   {
    "id": "cli-talos-kubevirt-up",
-   "maturity": "experimental",
+   "maturity": "qualified",
    "sources": [
-    "po-2026-11-release"
+    "po-2026-11-release",
+    "ok-cli-v1.0.1"
    ],
    "area": "CLI",
    "name": "ok up for Talos/KubeVirt Same-Plane",
-   "note": "v1.0.1 internal technical preview (macOS ARM64, Linux AMD64); official release after all acceptance gates pass"
+   "note": "Qualified in the v1.0.1 Community Release on an already prepared management cluster (macOS ARM64, macOS AMD64, Linux AMD64); one complete lifecycle accepted. Multi-cluster lifecycle not qualified; not production-certified; artifacts not signed, notarized or attested pass"
   },
   {
    "id": "byoh-lifecycle-make",
@@ -3315,7 +3350,7 @@
    ],
    "area": "BYOH",
    "name": "Lifecycle via OKLab (Make)",
-   "note": "Operator UX Contract; interface reference ok-lab a651bf3; GA qualification in progress"
+   "note": "Operator UX Contract; historical interface reference ok-lab a651bf3; not qualified. The qualified BYOH path is ok CLI v1.2.4"
   },
   {
    "id": "byoh-standalone-management",
@@ -3394,7 +3429,7 @@
    ],
    "area": "BYOH",
    "name": "Management cluster teardown and reinstall",
-   "note": "Teardown (make destroy in the management workspace) and reinstall implemented with tests; not qualified; formal IG-14 closure not confirmed"
+   "note": "Rebuild after teardown (make destroy in the management workspace, then make bootstrap) implemented with tests; not qualified; formal IG-14 closure not confirmed. Teardown with ok down --cluster management is in the qualified v1.2.4 Quickstart"
   },
   {
    "id": "byoh-multi-workload",
@@ -3446,11 +3481,12 @@
     "po-2026-12-11",
     "po-2026-12-12-content-review",
     "ok-byoh-v1.2.4",
-    "po-2026-12-27-byoh-v1.2.4"
+    "po-2026-12-27-byoh-v1.2.4",
+    "po-2026-12-27-cli-v1.2.4"
    ],
    "area": "CLI",
-   "name": "ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down for BYOH",
-   "note": "Qualified in the BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover is outside the qualified scope"
+   "name": "OpenKubes CLI for BYOH (ok init / up / status / kubeconfig / recover / upgrade / down)",
+   "note": "OpenKubes CLI v1.2.4 is released and production-ready within the qualified BYOH v1.2.4 HA Quickstart scope: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover is outside the qualified scope"
   },
   {
    "id": "cli-universal-installer",
@@ -3501,12 +3537,13 @@
   },
   {
    "id": "ok-cli-1.0.1-preview",
-   "product": "OpenKubes CLI, Talos/KubeVirt Same-Plane",
-   "ref": "v1.0.1 internal technical preview",
-   "qualified": false,
+   "product": "OpenKubes CLI v1.0.1, Talos/KubeVirt Same-Plane (First Community Release; id kept for compatibility)",
+   "ref": "tag v1.0.1 = commit 16f9c1be03cfb83688ba6aef7d1350d9f25cde7f",
+   "qualified": true,
    "adapters": [],
    "sources": [
-    "po-2026-11-release"
+    "po-2026-11-release",
+    "ok-cli-v1.0.1"
    ]
   },
   {
@@ -3538,8 +3575,8 @@
    "kind": "architecture",
    "labels": {
     "ws": "Operator workstation",
-    "wsMake": "Make (today)",
-    "wsOk": "ok CLI (in qualification)",
+    "wsMake": "Make (OKLab interface)",
+    "wsOk": "ok CLI v1.2.4",
     "wsWs": "Workspaces",
     "mgmtHost": "Management host",
     "mgmtCluster": "Management cluster (kind)",
@@ -3556,9 +3593,9 @@
     "ssh": "SSH, pinned",
     "life": "Lifecycle",
     "archAria": "Architecture: the operator workstation drives the management cluster on the management host, which drives the control plane and worker of the workload cluster on BYOH hosts.",
-    "archCap": "Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is the supported BYOH host architecture, release qualification is still pending.",
+    "archCap": "Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is the supported BYOH host architecture; ARM64 hosts are not qualified.",
     "flowAria": "BYOH flow",
-    "flowCap": "Today's Make targets in OKLab. Dashed: administrator steps with their own confirmation. Day-2 is partly still blocked."
+    "flowCap": "Provisioning: ok init, then ok up runs these engine steps (shown as OKLab Make targets) in one reviewed plan. Lifecycle operations: ok upgrade and ok down. Dashed: administrator steps, approved within the ok up plan; only the historical Make interface confirms them separately. Day-2 is partly still blocked."
    }
   },
   "flow": {
@@ -3634,6 +3671,14 @@
    "location": "https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4",
    "asOf": "2026-12-27",
    "note": "Tag v1.2.4 = commit 1f38b2da92275930a4aea453ae4cfb96a0e95d36, published 2026-12-27. Commands taken verbatim from the qualified HA Quickstart (Trainer page byoh-v1.2.4.html, ok-academy c6bfde4). Apple notarization pending."
+  },
+  {
+   "id": "ok-cli-v1.0.1",
+   "kind": "release",
+   "title": "OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI)",
+   "location": "https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1",
+   "asOf": "2026-11-15",
+   "note": "Tag v1.0.1 = commit 16f9c1be03cfb83688ba6aef7d1350d9f25cde7f, published 2026-11-15, not a prerelease. Release acceptance: native build, installation and acceptance checks on macOS ARM64, macOS AMD64 and Linux AMD64; one complete Same-Plane lifecycle independently verified on an already prepared management cluster. The second cluster lifecycle was waived, so multi-cluster lifecycle is not accepted. Not production-certified; artifacts not signed, notarized or attested."
   },
   {
    "id": "ok-cli-v1.2.0",
@@ -3747,6 +3792,14 @@
    "location": "openkubes/ok-academy PR",
    "asOf": "2026-12-27",
    "note": "Scope: download and verification, configuration, make ready, ok init, ok up, kubeconfig, protected upgrade v1.36.6 to v1.36.7 and teardown, with five Ubuntu 24.04 hosts (management, three control planes, one worker), an external private TCP 6443 frontend, and Linux amd64/arm64 or Apple Silicon operator computers. Outside the scope: recovery (ok recover), continuous API availability during upgrades, separate SSH/internal/API addressing and the direct macOS VPN lifecycle (both deferred to v1.3.1). Apple notarization pending."
+  },
+  {
+   "id": "po-2026-12-27-cli-v1.2.4",
+   "kind": "po-decision",
+   "title": "Product Owner decision: OpenKubes CLI v1.2.4 released and production-ready within its qualified scope",
+   "location": "openkubes/ok-academy follow-up to PR",
+   "asOf": "2026-12-27",
+   "note": "The CLI is production-ready only within the documented scope of the qualified BYOH v1.2.4 HA Quickstart (po-2026-12-27-byoh-v1.2.4). Talos/KubeVirt Same-Plane is tracked separately from its own release evidence and stays qualified within its v1.0.1 acceptance boundaries. Direct macOS VPN and multi-network lifecycle support target v1.3.1; the v1.2.5 target in the v1.2.4 release notes is superseded. Historical v1.2.0 records are preserved."
   },
   {
    "id": "po-academy-2026-12-12",

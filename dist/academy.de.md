@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.3.1 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.3.2 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -33,7 +33,7 @@ Die Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Co
 - **Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.
 - **Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt.
 
-> **Reife: Experimentell:** „One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI wird integriert und qualifiziert (experimentell).
+> **Reife: Qualifiziert:** „One Command“ ist die Zielrichtung. Für BYOH ist die OpenKubes CLI v1.2.4 (`ok init` → `ok up`) veröffentlicht und im qualifizierten Umfang des HA Quickstarts produktionsreif. Funktionen außerhalb dieses Umfangs behalten ihre eigene Reifestufe.
 
 *Quellen: po-2026-12-11*
 
@@ -45,7 +45,7 @@ OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künfti
 
 Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen.
 
-> **Reife: Experimentell:** Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind.
+> **Reife: Qualifiziert:** Die CLI v1.0.1 ist das erste Community Release für macOS ARM64, macOS AMD64 und Linux AMD64. Die Abnahme umfasst einen vollständigen Same-Plane-Lebenszyklus auf einem bereits vorbereiteten Management-Cluster. Der Multi-Cluster-Lebenszyklus ist nicht qualifiziert, v1.0.1 ist nicht für Produktion zertifiziert, und die Artefakte sind weder signiert noch notarisiert oder attestiert.
 
 #### Bring Your Own Host (BYOH)
 
@@ -116,20 +116,20 @@ Einige Prinzipien ziehen sich durch den gesamten Lebenszyklus. Wer sie verstande
 ### 1.1 Die Bausteine
 
 ```text
-Operator-Arbeitsplatz (Make (heute), ok-CLI (in Qualifizierung), Workspaces)
+Operator-Arbeitsplatz (Make (OKLab-Schnittstelle), ok-CLI v1.2.4, Workspaces)
   ── SSH, gepinnt ──► Management-Host: Management-Cluster (kind) = Cluster API, BYOH-Provider, Guard, API-Audit
                     └─► Audit-Collector (außerhalb des Management-Hosts)
   ── Lebenszyklus ──► Workload-Cluster: Host 1: Control Plane, Host 2: Worker (Ubuntu · AMD64, BYOH-Agent)
 ```
-*Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; AMD64 ist die unterstützte BYOH-Host-Architektur, die Release-Qualifizierung steht noch aus.*
+*Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; AMD64 ist die unterstützte BYOH-Host-Architektur; ARM64-Hosts sind nicht qualifiziert.*
 
-- **Operator-Arbeitsplatz:** der Rechner, auf dem der Operator arbeitet. Von hier laufen Make bzw. künftig die `ok`-CLI.
+- **Operator-Arbeitsplatz:** der Rechner, auf dem der Operator arbeitet. Von hier läuft die veröffentlichte `ok`-CLI v1.2.4; ihr Ablauf `ok init` → `ok up` ist im dokumentierten Umfang des HA Quickstarts qualifiziert. Die Make-Schnittstelle von OKLab ist die historische Schnittstellen-Referenz der Engine, wird getrennt dokumentiert und ist nicht qualifiziert.
 - **Management-Host:** ein eigener Host, auf dem der Management-Cluster läuft.
 - **Management-Cluster:** steuert den Lebenszyklus der Workload-Cluster.
 - **Workload-Hosts:** die mitgebrachten Ubuntu-Hosts, aus denen Control Plane und Worker eines Workload-Clusters werden.
 - **Workload-Cluster:** der Kubernetes-Cluster, auf dem später die Anwendungen laufen.
 
-Wichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während AMD64 die unterstützte BYOH-Host-Architektur ist – die Release-Qualifizierung des vollständigen Lebenszyklus steht noch aus, und ARM64 ist nicht qualifiziert. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen.
+Wichtig: Diese Bausteine können unterschiedliche Prozessorarchitekturen haben. Die CLI läuft z. B. auf einem Mac mit ARM64, während AMD64 die unterstützte BYOH-Host-Architektur ist und ARM64-Hosts nicht qualifiziert sind. Arbeitsplatz-, Management- und Host-Architektur sind drei getrennte Fragen.
 
 *Quellen: ok241-plan, scaleway-ops-gap*
 
@@ -144,9 +144,9 @@ Beim Bootstrap des Management-Clusters passiert unter anderem:
 - Benötigte Artefakte werden beschafft und verifiziert.
 - Ein kind-Cluster mit Cluster API und dem BYOH-Provider entsteht.
 - Guard wird mit leerem Register installiert.
-- API-Audit und ein Collector außerhalb des Hosts werden eingerichtet.
+- Kubernetes-API-Audit wird eingerichtet; die Logs bleiben standardmäßig auf den auditierten Hosts, ein externer Collector ist optional.
 
-> **Reife: Implementiert:** Abbau und Neuaufbau des eigenständigen Management-Clusters sind implementiert: `make destroy` im Management-Workspace (erst wenn alle Workloads abgebaut sind), danach baut `make bootstrap` einen neuen Management-Cluster mit neuer Identität auf. Noch nicht qualifiziert.
+> **Reife: Implementiert:** Der Abbau eines exklusiv genutzten, leeren Management-Clusters mit `ok down --cluster management` ist Teil des qualifizierten v1.2.4 Quickstarts. Der anschließende Neuaufbau eines Management-Clusters (OKLab: `make destroy` im Management-Workspace, danach `make bootstrap`, mit neuer Identität) ist implementiert, aber nicht qualifiziert.
 
 *Quellen: ok241-plan, ok241-wp3, po-2026-12-11*
 
@@ -239,7 +239,7 @@ OpenKubes trennt die Infrastruktur von Kubernetes. Im Scaleway-Lab ist das sicht
 - **Stilllegung eines Enrollments:** beendet das BYOH-Enrollment eines Hosts. Sie gehört zum Workload-Abbau und verhindert nicht grundsätzlich, denselben Host später über eine neue Reservierung und ein neues Enrollment wieder aufzunehmen.
 - Ob die darunterliegende Infrastruktur entfernt wird, entscheidet und verantwortet ihr Betreiber getrennt. Eine vollständige Clean-State-Abnahme umfasst dann beide Ebenen, mit Nachweis.
 
-> **Reife: Implementiert:** Anbieterneutrale Host-Vorbereitung ist in OKLab implementiert (IG-13); die Live-Qualifizierung steht noch aus.
+> **Reife: Qualifiziert:** Die anbieterneutrale Host-Vorbereitung (OKLab, IG-13) ist im BYOH v1.2.4 HA Quickstart (`make discover`, `make ready`) auf fünf Hosts mit Ubuntu 24.04 qualifiziert.
 
 *Quellen: po-2026-12-10, po-2026-12-11*
 
@@ -541,7 +541,7 @@ ok down --cluster management
 - **c11** (Kap. 0) Wie wird bei ok up der Management-Cluster gewählt? → Immer ausdrücklich, nie aus dem gerade aktiven Kube-Kontext.
 - **c12** (Kap. 1) Wofür ist der Management-Cluster im BYOH-Modell verantwortlich? → Für den Lebenszyklus der Workload-Cluster.
 - **c13** (Kap. 1) Worauf läuft der Management-Cluster? → Als kind-Cluster auf einem dedizierten Management-Host.
-- **c14** (Kap. 1) Welche Komponenten richtet der Management-Bootstrap ein? → Cluster API mit BYOH-Provider, Guard mit leerem Register, API-Audit mit Collector außerhalb des Hosts.
+- **c14** (Kap. 1) Welche Komponenten richtet der Management-Bootstrap ein? → Cluster API mit BYOH-Provider, Guard mit leerem Register, Kubernetes-API-Audit (standardmäßig hostlokal; externer Collector optional).
 - **c15** (Kap. 1) Welche zwei Workspace-Arten gibt es? → Management-Workspace und Workload-Workspace.
 - **c16** (Kap. 1) Woher bezieht ein Workload-Workspace seine Management-Pins? → Aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps.
 - **c17** (Kap. 1) Woher kommen Eingaben in einem Workspace? → Nur aus den eigenen Dateien des Workspace – nicht aus Umgebungsvariablen oder Make-Einstellungen.
@@ -563,7 +563,7 @@ ok down --cluster management
 - **c33** (Kap. 1) Was gehört zu einer vollständigen Stilllegung? → Kubernetes mit Nachweis stillgelegt (Workload-Abbau, bei Bedarf danach Management-Abbau). Die Infrastruktur entfernt ihr Betreiber in einem eigenen Schritt – oder die bereinigten Hosts werden wiederverwendet.
 - **c34** (Kap. 1) Reihenfolge im Workload-Teil? → init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
 - **c35** (Kap. 1) Was macht make destroy – und was nicht? → Das hängt vom Workspace ab. Workload-Workspace: Abbau und Abmeldung des Workloads; Management, Nachbarn und Infrastruktur bleiben. Management-Workspace: Abbau des Managements, nur wenn es leer ist; der Host bleibt.
-- **c36** (Kap. 1) Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen? → Die CLI läuft z. B. auf ARM64-Macs, während AMD64 die unterstützte BYOH-Host-Architektur ist (Release-Qualifizierung steht noch aus).
+- **c36** (Kap. 1) Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen? → Die CLI läuft z. B. auf ARM64-Macs, während AMD64 die unterstützte BYOH-Host-Architektur ist (ARM64-Hosts sind nicht qualifiziert).
 - **c37** (Kap. 1) Was muss vor make destroy im Management-Workspace gelten? → Alle Workloads sind vorher abgebaut und das Management ist nachweislich leer: keine Cluster, Enrollments, Reservierungen oder Guard-Registrierungen. Der Host bleibt.
 
 ## Quiz
@@ -860,61 +860,60 @@ Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stop
 
 ## Aktionen
 
-- **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
-- **ok-CLI (BYOH)** – Implementiert, v1.2.4. Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
+- **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Historische Engine-Schnittstelle von OKLab, getrennt dokumentiert und nicht qualifiziert. Befehle geprüft gegen ok-lab-Commit a651bf3.
+- **ok-CLI (BYOH)** – Qualifiziert, v1.2.4. Veröffentlichte ok-CLI v1.2.4, die qualifizierte Bedienschnittstelle im dokumentierten Umfang des HA Quickstarts. ok recover liegt außerhalb dieses Umfangs.
 
 ### Management-Workspace anlegen (mgmt-init)
 
-Phase: management · Rolle: Operator · Reife: Implementiert
+Phase: management · Rolle: Operator · Reife: Qualifiziert
 
-Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent für Management und Workload)`
+Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent; speichert den Installationskontext und bereitet den Management-Workspace vor)`
 
 Voraussetzungen:
-- Geprüfter, getaggter Stand von OKLab
-- Python für den Aufbau der Workspace-Umgebung
+- Geprüfte ok-CLI und ihre signierte Runtime
+- Vorbereitetes Inventar und Installationsdatei
 
 Ergebnis:
-- Privater Workspace mit hash-geprüfter Python-Umgebung
-- kubectl und kustomize in gepinnten Versionen im Workspace
+- Gespeicherter Installationskontext mit den geprüften Eingaben und seiner Runtime-Bindung
 
 Invarianten:
 - Nichts wird geschrieben, wenn der Workspace nicht vertrauenswürdig ist
 - Fremde Dateien im Workspace werden nicht überschrieben
 
 Prüfvertrag:
-- Erneutes init im selben Workspace validiert und repariert nur das Gerüst
+- Erneutes ok init zeigt die gespeicherten Antworten zur Prüfung oder setzt mit der bestätigten Konfiguration fort
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Management-Cluster aufbauen (mgmt-bootstrap)
 
-Phase: management · Rolle: Operator · Reife: Implementiert
+Phase: management · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make bootstrap`; ok-cli: `ok up (ein geprüfter Plan für Management und Workload)`
 
 Voraussetzungen:
-- Management-Workspace angelegt
-- Management-Host erreichbar, Host-Schlüssel in der Konfiguration
+- Installationskontext ausgewählt (ok context)
+- Management-Host erreichbar, Host-Schlüssel aus den geprüften Eingaben gepinnt
 
 Ergebnis:
 - kind-Cluster mit Cluster API und BYOH-Provider
 - Guard mit leerem Register
-- API-Audit mit Collector außerhalb des Hosts
+- Kubernetes-API-Audit, standardmäßig auf den auditierten Hosts aufbewahrt; ein externer Collector ist optional
 - Abgeschlossener Management-Nachweis (Receipt)
 
 Invarianten:
 - Kein Schreibzugriff auf den Host vor passendem Host-Key-Pin
-- Freigabe gilt nur für die geprüften Eingaben
+- Ein geprüfter Plan und eine Freigabe decken Management und Workload ab; eine wesentliche Änderung stoppt die Operation
 - Guard-Objekte werden nur mit selbst angelegter UID fortgesetzt, nie übernommen
 
 Prüfvertrag:
 - Status zeigt Management-Identität, Provider, Guard, Register und Audit-Abdeckung
 
-*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Management-Status prüfen (mgmt-status)
 
-Phase: management · Rolle: Operator · Reife: Implementiert
+Phase: management · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make status`; ok-cli: `ok status`
 
@@ -930,11 +929,11 @@ Invarianten:
 Prüfvertrag:
 - Keine Abweichung zwischen Nachweis und Live-Zustand
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Management abbauen (mgmt-destroy)
 
-Phase: management · Rolle: Operator (Management) · Reife: Implementiert
+Phase: management · Rolle: Operator (Management) · Reife: Qualifiziert
 
 Befehle: make-oklab: `make destroy`; ok-cli: `ok down --cluster management (erst wenn kein Workload mehr existiert)`
 
@@ -942,17 +941,17 @@ Voraussetzungen:
 - Ausführung im eigenständigen Management-Workspace, mit SSH-Zugang zum Management-Host
 - Alle Workloads vorher abgebaut: keine Cluster, Maschinen, Enrollments, offenen BYOH-Zertifikatsanfragen oder Bootstrap-Credentials, Guard-Registrierungen, Reservierungen oder fremden Workloads im Management (live geprüft)
 - Lifecycle-Sperre frei; Live-Identität des Managements entspricht dem abgeschlossenen Bootstrap
-- Getippte Bestätigung des genauen Hosts, API-Endpunkts, der Management-UID und des Containers
+- Eigene Freigabe des geprüften Abbauplans für den exklusiv genutzten, leeren Management-Cluster
 
 Ergebnis:
 - Eigene Kind-Laufzeit, ihre anonymen Volumes und der Management-API-Listener entfernt
 - Nachweise auf dem Host und im Workspace archiviert (teardown/<UID>)
-- make bootstrap im selben Workspace kann einen neuen Management-Cluster aufbauen (neue UID, neue Inbetriebnahme, neue Workload-Workspaces)
+- Später kann ein neuer Management-Cluster aufgebaut werden (neue UID, neue Inbetriebnahme, neue Workload-Workspaces)
 
 Invarianten:
 - Eine Sperre blockiert während des Abbaus neue Lifecycle-Operationen
 - Host, Netzwerk, benannte Volumes, Images, Systempakete und SSH bleiben
-- Solange ein Abbau offen ist, laufen nur destroy und lifecycle-status; erneutes make destroy gleicht denselben Checkpoint ab und entfernt nie doppelt
+- Solange ein Abbau offen ist, laufen nur Abbau und Status; ein erneuter Abbau gleicht denselben Checkpoint ab und entfernt nie doppelt
 - Geänderte Eingaben oder Quellen führen zu STOP
 - Ausführen kann, wer Zugang zu Management-Workspace und -Host hat: Die Trennung vom täglichen Betrieb ist eine organisatorische Regel, keine technische Prüfung
 
@@ -960,18 +959,17 @@ Prüfvertrag:
 - MANAGEMENT DESTROYED
 - Ursprünglicher Container, Kind-Cluster und API-Listener nachweislich entfernt
 
-*Quellen: ok-lab-a651bf3, po-2026-12-12-content-review*
+*Quellen: ok-lab-a651bf3, po-2026-12-12-content-review, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Reservierungsautorität anlegen (commission)
 
-Phase: administrator · Rolle: Administrator · Reife: Implementiert
+Phase: administrator · Rolle: Administrator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make commission`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Management-Cluster bereit
-- authority.json im Management-Workspace
-- Unabhängig verifizierter Digest der Autorität
+- Reservierungsautorität aus dem geprüften Inventar im Plan von ok up
 
 Ergebnis:
 - Unveränderlicher Katalog der Hosts und Endpunkte
@@ -979,16 +977,16 @@ Ergebnis:
 Invarianten:
 - Einmalig; wird nicht neu angelegt
 - Pfad muss innerhalb des Management-Workspace liegen
-- Eigene Administrator-Bestätigung
+- Die Administrator-Freigabe ist Teil des geprüften Plans von ok up, in dem der Operator beide Rollen ausübt
 
 Prüfvertrag:
 - Digest stimmt mit dem freigegebenen Wert überein
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Workload autorisieren (authorize)
 
-Phase: administrator · Rolle: Administrator · Reife: Implementiert
+Phase: administrator · Rolle: Administrator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -998,25 +996,25 @@ Voraussetzungen:
 
 Ergebnis:
 - Versiegelte Administrator-Bindung für genau diesen Workload
-- Digest zur Eintragung in die day0.yaml des Workloads
+- Administrator-Digest für den Workload erfasst
 
 Invarianten:
 - Bindet Inventar- und Absichts-Hashes
-- Eigene Administrator-Bestätigung
+- Die Administrator-Freigabe ist Teil des geprüften Plans von ok up, in dem der Operator beide Rollen ausübt
 
 Prüfvertrag:
-- Digest in der Workload-day0.yaml passt zur Bindung
+- Der erfasste Administrator-Digest des Workloads passt zur Bindung
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Workload-Workspace anlegen (wl-init)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
-Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent für Management und Workload)`
+Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok up (bereitet den Workload-Workspace nach dem Management-Bootstrap vor, im geprüften Plan)`
 
 Voraussetzungen:
-- Abgeschlossener Management-Nachweis mit ready: true
+- Management-Bootstrap mit Ready-Nachweis abgeschlossen; mit der ok-CLI geschieht das zuvor im selben Lauf von ok up, und ok init setzt ihn nicht voraus
 
 Ergebnis:
 - Workload-Workspace mit Pins aus dem Management-Nachweis
@@ -1028,17 +1026,17 @@ Invarianten:
 Prüfvertrag:
 - Live-Identität des Management-Clusters entspricht den Pins
 
-*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp1*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp1, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Workload-Bereich vorbereiten (wl-bootstrap)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make bootstrap`; ok-cli: `ok up (ein geprüfter Plan für Management und Workload)`
 
 Voraussetzungen:
 - Workload-Workspace, gebunden an den abgeschlossenen Management-Nachweis
-- Workload vom Management aus autorisiert; Administrator-Digest in day0.yaml eingetragen
+- Workload vom Management aus autorisiert; Administrator-Digest erfasst
 - Management bereits gehärtet (globale BYOH-RBAC) und Guard bereit
 - Workload-Namespace neu oder leer (keine Cluster, keine Host-Enrollments); Lifecycle-Sperre frei, wenn der Namespace angelegt wird
 
@@ -1047,27 +1045,27 @@ Ergebnis:
 - Bootstrap-Nachweis mit dem verifizierten Workload-Bereich
 
 Invarianten:
-- Getippte Bestätigung von Namespace und eingeschränkten Rechten
+- Namespace und eingeschränkte Rechte werden im geprüften Plan von ok up freigegeben
 - Geänderter Bereich oder geänderte Management-Identität führen zu STOP
 - Der Namespace wird einmalig angelegt, über den Administrator-Anfrageweg unter der Lifecycle-Sperre
 - Eingaben ausschließlich aus Workspace-Dateien
 
 Prüfvertrag:
 - Erneutes Ausführen auf einem fertigen Bereich meldet BOOTSTRAP PASS und ändert nichts
-- Vor make reserve erforderlich
+- Vor der Reservierung erforderlich
 
-*Quellen: ok-lab-a651bf3*
+*Quellen: ok-lab-a651bf3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Reservieren (reserve)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make reserve`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
 Voraussetzungen:
 - Workload-Workspace
-- Workload-Bereich vorbereitet (make bootstrap)
-- Reservierungs- und Administrator-Digest in day0.yaml
+- Workload-Bereich vorbereitet
+- Reservierungs- und Administrator-Digest für den Workload erfasst
 
 Ergebnis:
 - Reservierte Hosts und Endpunkte
@@ -1079,11 +1077,11 @@ Invarianten:
 Prüfvertrag:
 - Reservierung passt zum Katalog und zur Bindung
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Hosts aufnehmen (enroll)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make enroll`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1102,11 +1100,11 @@ Invarianten:
 Prüfvertrag:
 - Verifikation nach der Installation bestanden
 
-*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp3*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Provisionieren (provision)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make provision`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1115,7 +1113,7 @@ Voraussetzungen:
 
 Ergebnis:
 - Workload-Cluster über ClusterClass
-- Audit-Streams des Workloads am Collector
+- API-Audit des Workloads standardmäßig auf den auditierten Hosts; nur bei konfiguriertem externem Collector dort angebunden
 
 Invarianten:
 - Eingaben ausschließlich aus Workspace-Dateien
@@ -1123,11 +1121,11 @@ Invarianten:
 Prüfvertrag:
 - Cluster erreichbar, Control Plane bereit
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Bei Guard registrieren (register-guard)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make register-guard`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1145,11 +1143,11 @@ Invarianten:
 Prüfvertrag:
 - Register enthält die UID des Clusters
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Schützen (protect)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make protect`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1165,11 +1163,11 @@ Invarianten:
 Prüfvertrag:
 - Nachgewiesene Guard-Verweigerung
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Lifecycle-Status prüfen (lifecycle-status)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make lifecycle-status`; ok-cli: `ok status --cluster <name>`
 
@@ -1185,7 +1183,7 @@ Invarianten:
 Prüfvertrag:
 - Erwarteter Schritt ist abgeschlossen
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Scale-out (scale-out)
 
@@ -1211,24 +1209,28 @@ Prüfvertrag:
 
 ### Workload Upgrade (upgrade)
 
-Phase: day2 · Rolle: Operator · Reife: Experimentell
+Phase: day2 · Rolle: Operator · Reife: Qualifiziert
 
-Befehle: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (nach ok upgrade check)`
+Befehle: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (ein freigegebener Ablauf mit eigenen Bereitschaftsprüfungen)`
 
 Voraussetzungen:
-- Zielversion in day0.yaml
+- Backups, gesundes Quorum, Disruption Budgets und ein Wartungsfenster sind bestätigt
+- Der geschützte Upgrade-Plan wird vor seiner einzigen Freigabe geprüft
 
 Ergebnis:
-- Bei eigenständigen Management-Workspaces derzeit: STOP ohne Änderung (GA-Blocker B-1)
+- ok-CLI v1.2.4 (qualifizierter HA Quickstart): ok upgrade run prüft die Bereitschaft, bereitet vor, aktualisiert Host für Host von v1.36.6 auf v1.36.7, verifiziert und schließt temporäre Grants in einem freigegebenen Ablauf; ein separates ok upgrade check ist nicht erforderlich
+- Nicht unterbrechungsfrei; mit nur einem Worker kann es zu Anwendungsausfällen kommen, und durchgehende API-Verfügbarkeit ist nicht qualifiziert
+- Ältere Workloads ohne direkte API-Prüfung, einschließlich der OKLab-Schnittstellen-Referenz a651bf3: STOP ohne Änderung (GA-Blocker B-1)
 
 Invarianten:
-- Fail closed bis der Blocker gelöst ist
+- Fail closed, wo B-1 gilt, bis der Blocker gelöst ist
 - Prüf- und Statusbefehle bleiben lesend verfügbar
 
 Prüfvertrag:
-- „nothing was changed“ in der STOP-Meldung
+- ok-CLI: vier Ready-Nodes mit v1.36.7, geprüfter Schutz, geschlossene Grants und intakte Anwendungsdaten
+- Wo B-1 gilt: „nothing was changed“ in der STOP-Meldung
 
-*Quellen: ga-blocker-b1, ok-lab-a651bf3, ok241-plan*
+*Quellen: ga-blocker-b1, ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Zurücksetzen (reset)
 
@@ -1252,13 +1254,13 @@ Prüfvertrag:
 
 ### Workload abbauen (destroy)
 
-Phase: day2 · Rolle: Operator · Reife: Implementiert
+Phase: day2 · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make destroy`; ok-cli: `ok down --cluster <name>`
 
 Voraussetzungen:
-- Ausführung im Workspace des Ziel-Workloads
-- Getippte Bestätigung; jeder Schritt fragt erneut
+- Ziel-Workload ausgewählt (ok context)
+- Eine Freigabe des geprüften Abbauplans, einschließlich Datenverlust-Warnung und erfasster Backup-Richtlinie
 - Backup-Nachweis oder bewusste Entscheidung ohne Backup
 - Bei einem in Betrieb genommenen Workload: ursprüngliche Provisionierung abgeschlossen, Lifecycle-Sperre frei, jeder Nachbar-Workload registriert, geschützt und stabil
 
@@ -1271,13 +1273,13 @@ Invarianten:
 - Management-Cluster, Nachbar-Workloads, Namespace und seine Nachweise sowie die Infrastruktur bleiben unberührt
 - Reservierungen werden erst freigegeben, wenn Cluster und Enrollments weg sind
 - Eine gemeinsame Lifecycle-Sperre deckt den ganzen Ablauf; Nachbar-Workloads dürfen sich nicht verändern
-- Bei Unterbrechung bleiben Sperre und Checkpoints erhalten; vor dem Löschen des Clusters stellt make recover das Ziel wieder her, make destroy setzt dieselbe Sperre fort. Ein universelles Rollback gibt es nicht
+- Bei Unterbrechung bleiben Sperre und Checkpoints erhalten; Recovery liegt außerhalb des qualifizierten Umfangs. Ein universelles Rollback gibt es nicht
 
 Prüfvertrag:
 - DESTROYED: <lab>
 - Workload nicht mehr bei Guard registriert; erfasste Reservierungen freigegeben
 
-*Quellen: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review*
+*Quellen: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Scale-in (scale-in)
 
@@ -1297,20 +1299,20 @@ Invarianten:
 
 | Bereich | Fähigkeit | Reife | Hinweis |
 | --- | --- | --- | --- |
-| CLI | ok up für Talos/KubeVirt Same-Plane | Experimentell | v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates |
-| BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft |
+| CLI | ok up für Talos/KubeVirt Same-Plane | Qualifiziert | Qualifiziert im Community Release v1.0.1 auf einem bereits vorbereiteten Management-Cluster (macOS ARM64, macOS AMD64, Linux AMD64); ein vollständiger Lebenszyklus abgenommen. Multi-Cluster-Lebenszyklus nicht qualifiziert; nicht für Produktion zertifiziert; Artefakte nicht signiert, notarisiert oder attestiert |
+| BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; historische Schnittstellen-Referenz ok-lab a651bf3; nicht qualifiziert. Der qualifizierte BYOH-Weg ist die ok-CLI v1.2.4 |
 | BYOH | Eigenständiger Management-Bootstrap | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: eigener Management-Host |
 | BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart (ok up): drei Control Planes und ein Worker |
 | BYOH | Anbieterneutrale Host-Vorbereitung | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart (make discover, make ready) auf fünf Hosts mit Ubuntu 24.04 |
 | BYOH | Scale-out | Experimentell | Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant) |
 | BYOH | Workload Upgrade | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7. Nicht unterbrechungsfrei: Mit nur einem Worker kann es zu Anwendungsausfällen kommen; durchgehende API-Verfügbarkeit ist nicht qualifiziert. Ältere Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1) |
 | BYOH | Scale-in | Geplant | Nach GA |
-| BYOH | Rückbau und Neuaufbau des Management-Clusters | Implementiert | Abbau (make destroy im Management-Workspace) und Neuaufbau mit Tests implementiert; nicht qualifiziert; formaler Abschluss von IG-14 nicht bestätigt |
+| BYOH | Rückbau und Neuaufbau des Management-Clusters | Implementiert | Neuaufbau nach dem Abbau (make destroy im Management-Workspace, danach make bootstrap) mit Tests implementiert; nicht qualifiziert; formaler Abschluss von IG-14 nicht bestätigt. Der Abbau mit ok down --cluster management ist Teil des qualifizierten v1.2.4 Quickstarts |
 | BYOH | Mehrere Workloads an einem Management-Cluster | Experimentell | Mehrere Workloads an einem Management-Cluster; der Multi-Cluster-Lifecycle insgesamt bleibt experimentell |
 | BYOH | Koordinierter Workload-Abbau | Implementiert | Eine Lifecycle-Sperre; Nachbar-Workloads nachweislich unverändert; mit Tests implementiert, nicht qualifiziert |
 | BYOH | HA-Topologie 3+2 | Geplant | Im ersten Lauf blockiert |
 | BYOH | ARM64-Hosts | Geplant | AMD64 ist die unterstützte Host-Architektur; ARM64 ist für den vollständigen Lifecycle nicht qualifiziert; die inkompatible Komponente ist noch zu bestimmen |
-| CLI | ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs |
+| CLI | OpenKubes CLI für BYOH (ok init / up / status / kubeconfig / recover / upgrade / down) | Qualifiziert | Die OpenKubes CLI v1.2.4 ist veröffentlicht und im qualifizierten Umfang des BYOH v1.2.4 HA Quickstarts produktionsreif: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs |
 | CLI | Universal Installer (signiertes OCI-Release) | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: ok installer verify prüft die signierte Runtime per Digest. Apple-Notarisierung ausstehend |
 | Betrieb | Audit mit Collector außerhalb des Hosts | Implementiert | Für GA verpflichtend |
 | Betrieb | Clean-State-Abnahme inkl. Infrastruktur | Geplant | Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel |
@@ -1327,6 +1329,7 @@ Invarianten:
 - **ga-blocker-b1** – Workload upgrade limit in the reviewed Make interface (B-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ga-blocker-s1** – Scale-out follow-up limit in the reviewed Make interface (S-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ok-byoh-v1.2.4** – OpenKubes BYOH v1.2.4 (release and qualified HA Quickstart) (https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4, 2026-12-27)
+- **ok-cli-v1.0.1** – OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI) (https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1, 2026-11-15)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
@@ -1342,5 +1345,6 @@ Invarianten:
 - **po-2026-12-11** – Infrastructure placements and the signed Installer interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#run-a-signed-installer-release, 2026-12-11)
 - **po-2026-12-12-content-review** – Curriculum 0.2.1 content review findings F-01 to F-06 (https://github.com/openkubes/ok-academy/pull/4, 2026-12-12)
 - **po-2026-12-27-byoh-v1.2.4** – Product Owner decision: BYOH v1.2.4 HA Quickstart qualified for its documented lifecycle scope (openkubes/ok-academy PR, 2026-12-27)
+- **po-2026-12-27-cli-v1.2.4** – Product Owner decision: OpenKubes CLI v1.2.4 released and production-ready within its qualified scope (openkubes/ok-academy follow-up to PR, 2026-12-27)
 - **po-academy-2026-12-12** – OpenKubes Academy curriculum migration and public preview (https://github.com/openkubes/ok-academy/blob/3b089e94c97787d2bf4a9c3e1334ac4b1a5c6eae/docs/releases/2026-12-12-public-preview.md, 2026-12-12)
 - **scaleway-ops-gap** – Infrastructure inventory handoff and operator prerequisites (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#prerequisites, 2026-12-12)

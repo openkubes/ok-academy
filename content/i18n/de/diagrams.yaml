@@ -1,7 +1,7 @@
 labels:
   ws: Operator-Arbeitsplatz
-  wsMake: Make (heute)
-  wsOk: ok-CLI (in Qualifizierung)
+  wsMake: Make (OKLab-Schnittstelle)
+  wsOk: ok-CLI v1.2.4
   wsWs: Workspaces
   mgmtHost: Management-Host
   mgmtCluster: Management-Cluster (kind)
@@ -20,7 +20,9 @@ labels:
   archAria: 'Architektur: Operator-Arbeitsplatz steuert den Management-Cluster auf dem Management-Host; dieser steuert
     Control Plane und Worker des Workload-Clusters auf BYOH-Hosts.'
   archCap: Minimal-Topologie 1+1. Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fragen; AMD64 ist
-    die unterstützte BYOH-Host-Architektur, die Release-Qualifizierung steht noch aus.
+    die unterstützte BYOH-Host-Architektur; ARM64-Hosts sind nicht qualifiziert.
   flowAria: BYOH-Ablauf
-  flowCap: 'Heutige Make-Ziele in OKLab. Gestrichelt: Administrator-Schritte mit eigener Bestätigung. Day-2 ist
-    teilweise noch blockiert.'
+  flowCap: 'Bereitstellung: ok init, danach führt ok up diese Engine-Schritte (als Make-Ziele von OKLab dargestellt)
+    in einem geprüften Plan aus. Lifecycle-Operationen: ok upgrade und ok down. Gestrichelt: Administrator-Schritte,
+    im Plan von ok up freigegeben; nur die historische Make-Schnittstelle bestätigt sie einzeln. Day-2 ist teilweise
+    noch blockiert.'
