@@ -119,11 +119,13 @@ actions:
 - id: upgrade
   phase: day2
   role: operator
-  maturity: experimental
+  maturity: implemented
   sources:
   - ga-blocker-b1
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: reset
   phase: day2
   role: operator

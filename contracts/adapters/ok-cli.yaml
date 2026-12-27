@@ -1,8 +1,8 @@
 # OK CLI adapter, bound to OpenKubes BYOH v1.2.4. The mapped commands are part of the qualified HA Quickstart
-# (Product Owner decision 2026-12-27, documented lifecycle scope only).
+# (Product Owner decisions 2026-12-27, documented lifecycle scope only).
 adapter: ok-cli
 adapterVersion: 1.2.4
-maturity: implemented
+maturity: qualified
 interface:
   repository: openkubes/ok-cluster
   ref: 1f38b2da92275930a4aea453ae4cfb96a0e95d36

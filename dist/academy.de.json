@@ -2,7 +2,7 @@
  "format": "openkubes.academy/bundle/v1",
  "lang": "de",
  "versions": {
-  "curriculum": "0.3.1",
+  "curriculum": "0.3.2",
   "bundleFormat": 1,
   "progressSchema": 1,
   "evidenceSchema": 0
@@ -115,7 +115,7 @@
      "sources": [
       "po-2026-12-11"
      ],
-     "markdown": "OpenKubes ist eine Plattform, mit der Teams eigene Kubernetes-Cluster auf Infrastruktur ihrer Wahl aufbauen und betreiben. Ziel ist **souveränes Kubernetes**: Die Cluster laufen auf Hosts, die das Team selbst kontrolliert, und jeder Schritt im Lebenszyklus ist nachvollziehbar und abgesichert.\n\nDie Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**\n\n- **Any Infrastructure:** Bare Metal, Cloud-VMs oder eigene Rechenzentren, nicht nur ein bestimmter Anbieter.\n- **One Command:** Eine einzige CLI (`ok`) soll mehrere Infrastrukturmodelle bedienen.\n- **Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.\n- **Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt.\n\n> [!experimental]\n> „One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI wird integriert und qualifiziert (experimentell).",
+     "markdown": "OpenKubes ist eine Plattform, mit der Teams eigene Kubernetes-Cluster auf Infrastruktur ihrer Wahl aufbauen und betreiben. Ziel ist **souveränes Kubernetes**: Die Cluster laufen auf Hosts, die das Team selbst kontrolliert, und jeder Schritt im Lebenszyklus ist nachvollziehbar und abgesichert.\n\nDie Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Command. Sovereign Kubernetes. Protected by Design.**\n\n- **Any Infrastructure:** Bare Metal, Cloud-VMs oder eigene Rechenzentren, nicht nur ein bestimmter Anbieter.\n- **One Command:** Eine einzige CLI (`ok`) soll mehrere Infrastrukturmodelle bedienen.\n- **Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.\n- **Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt.\n\n> [!qualified]\n> „One Command“ ist die Zielrichtung. Für BYOH ist die OpenKubes CLI v1.2.4 (`ok init` → `ok up`) veröffentlicht und im qualifizierten Umfang des HA Quickstarts produktionsreif. Funktionen außerhalb dieses Umfangs behalten ihre eigene Reifestufe.",
      "blocks": [
       {
        "t": "p",
@@ -136,8 +136,8 @@
       },
       {
        "t": "note",
-       "kind": "experimental",
-       "x": "„One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI wird integriert und qualifiziert (experimentell)."
+       "kind": "qualified",
+       "x": "„One Command“ ist die Zielrichtung. Für BYOH ist die OpenKubes CLI v1.2.4 (`ok init` → `ok up`) veröffentlicht und im qualifizierten Umfang des HA Quickstarts produktionsreif. Funktionen außerhalb dieses Umfangs behalten ihre eigene Reifestufe."
       }
      ]
     },
@@ -150,7 +150,7 @@
       "po-2026-12-11",
       "ok241-ux-contract"
      ],
-     "markdown": "OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künftig über dieselbe CLI laufen, unterscheiden sich aber grundlegend darin, woher die Hosts kommen.\n\n### Talos/KubeVirt Same-Plane\n\nCluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen.\n\n> [!experimental]\n> Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind.\n\n### Bring Your Own Host (BYOH)\n\nDas Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes.\n\n> [!qualified]\n> BYOH ist in OKLab implementiert, das als Engine dient. Mit OpenKubes BYOH v1.2.4 bedienen Sie es mit `ok init` → `ok up`. Der v1.2.4 HA Quickstart ist für seinen dokumentierten Lebenszyklus-Umfang qualifiziert: fünf Hosts mit Ubuntu 24.04 (Management, drei Control Planes, ein Worker). Die Kapitel 2–9 zeigen ihn Schritt für Schritt.\n\nDieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil.",
+     "markdown": "OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künftig über dieselbe CLI laufen, unterscheiden sich aber grundlegend darin, woher die Hosts kommen.\n\n### Talos/KubeVirt Same-Plane\n\nCluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen.\n\n> [!qualified]\n> Die CLI v1.0.1 ist das erste Community Release für macOS ARM64, macOS AMD64 und Linux AMD64. Die Abnahme umfasst einen vollständigen Same-Plane-Lebenszyklus auf einem bereits vorbereiteten Management-Cluster. Der Multi-Cluster-Lebenszyklus ist nicht qualifiziert, v1.0.1 ist nicht für Produktion zertifiziert, und die Artefakte sind weder signiert noch notarisiert oder attestiert.\n\n### Bring Your Own Host (BYOH)\n\nDas Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes.\n\n> [!qualified]\n> BYOH ist in OKLab implementiert, das als Engine dient. Mit OpenKubes BYOH v1.2.4 bedienen Sie es mit `ok init` → `ok up`. Der v1.2.4 HA Quickstart ist für seinen dokumentierten Lebenszyklus-Umfang qualifiziert: fünf Hosts mit Ubuntu 24.04 (Management, drei Control Planes, ein Worker). Die Kapitel 2–9 zeigen ihn Schritt für Schritt.\n\nDieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil.",
      "blocks": [
       {
        "t": "p",
@@ -166,8 +166,8 @@
       },
       {
        "t": "note",
-       "kind": "experimental",
-       "x": "Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind."
+       "kind": "qualified",
+       "x": "Die CLI v1.0.1 ist das erste Community Release für macOS ARM64, macOS AMD64 und Linux AMD64. Die Abnahme umfasst einen vollständigen Same-Plane-Lebenszyklus auf einem bereits vorbereiteten Management-Cluster. Der Multi-Cluster-Lebenszyklus ist nicht qualifiziert, v1.0.1 ist nicht für Produktion zertifiziert, und die Artefakte sind weder signiert noch notarisiert oder attestiert."
       },
       {
        "t": "h",
@@ -2370,7 +2370,7 @@
     "version": "v1.2.4",
     "note": "Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).",
     "adapterVersion": "1.2.4",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "interface": {
      "repository": "openkubes/ok-cluster",
      "ref": "1f38b2da92275930a4aea453ae4cfb96a0e95d36",
@@ -3110,25 +3110,31 @@
     "phase": "day2",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "experimental",
+    "maturity": "implemented",
     "title": "Workload Upgrade",
     "prerequisites": [
-     "Zielversion in day0.yaml"
+     "ok-CLI: ok upgrade check ist erfolgreich; Backups, gesundes Quorum, Disruption Budgets und ein Wartungsfenster sind bestätigt",
+     "OKLab (Make): Zielversion in day0.yaml"
     ],
     "outcome": [
-     "Bei eigenständigen Management-Workspaces derzeit: STOP ohne Änderung (GA-Blocker B-1)"
+     "ok-CLI v1.2.4 (qualifizierter HA Quickstart): geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7",
+     "Nicht unterbrechungsfrei; mit nur einem Worker kann es zu Anwendungsausfällen kommen, und durchgehende API-Verfügbarkeit ist nicht qualifiziert",
+     "Ältere Workloads ohne direkte API-Prüfung, einschließlich der OKLab-Schnittstellen-Referenz a651bf3: STOP ohne Änderung (GA-Blocker B-1)"
     ],
     "invariants": [
-     "Fail closed bis der Blocker gelöst ist",
+     "Fail closed, wo B-1 gilt, bis der Blocker gelöst ist",
      "Prüf- und Statusbefehle bleiben lesend verfügbar"
     ],
     "validation": [
-     "„nothing was changed“ in der STOP-Meldung"
+     "ok-CLI: vier Ready-Nodes mit v1.36.7, geprüfter Schutz, geschlossene Grants und intakte Anwendungsdaten",
+     "Wo B-1 gilt: „nothing was changed“ in der STOP-Meldung"
     ],
     "sources": [
      "ga-blocker-b1",
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3298,13 +3304,14 @@
  "capabilities": [
   {
    "id": "cli-talos-kubevirt-up",
-   "maturity": "experimental",
+   "maturity": "qualified",
    "sources": [
-    "po-2026-11-release"
+    "po-2026-11-release",
+    "ok-cli-v1.0.1"
    ],
    "area": "CLI",
    "name": "ok up für Talos/KubeVirt Same-Plane",
-   "note": "v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates"
+   "note": "Qualifiziert im Community Release v1.0.1 auf einem bereits vorbereiteten Management-Cluster (macOS ARM64, macOS AMD64, Linux AMD64); ein vollständiger Lebenszyklus abgenommen. Multi-Cluster-Lebenszyklus nicht qualifiziert; nicht für Produktion zertifiziert; Artefakte nicht signiert, notarisiert oder attestiert"
   },
   {
    "id": "byoh-lifecycle-make",
@@ -3446,11 +3453,12 @@
     "po-2026-12-11",
     "po-2026-12-12-content-review",
     "ok-byoh-v1.2.4",
-    "po-2026-12-27-byoh-v1.2.4"
+    "po-2026-12-27-byoh-v1.2.4",
+    "po-2026-12-27-cli-v1.2.4"
    ],
    "area": "CLI",
-   "name": "ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH",
-   "note": "Qualifiziert im BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs"
+   "name": "OpenKubes CLI für BYOH (ok init / up / status / kubeconfig / recover / upgrade / down)",
+   "note": "Die OpenKubes CLI v1.2.4 ist veröffentlicht und im qualifizierten Umfang des BYOH v1.2.4 HA Quickstarts produktionsreif: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs"
   },
   {
    "id": "cli-universal-installer",
@@ -3501,12 +3509,13 @@
   },
   {
    "id": "ok-cli-1.0.1-preview",
-   "product": "OpenKubes CLI, Talos/KubeVirt Same-Plane",
-   "ref": "v1.0.1 internal technical preview",
-   "qualified": false,
+   "product": "OpenKubes CLI v1.0.1, Talos/KubeVirt Same-Plane (First Community Release; id kept for compatibility)",
+   "ref": "tag v1.0.1 = commit 16f9c1be03cfb83688ba6aef7d1350d9f25cde7f",
+   "qualified": true,
    "adapters": [],
    "sources": [
-    "po-2026-11-release"
+    "po-2026-11-release",
+    "ok-cli-v1.0.1"
    ]
   },
   {
@@ -3636,6 +3645,14 @@
    "note": "Tag v1.2.4 = commit 1f38b2da92275930a4aea453ae4cfb96a0e95d36, published 2026-12-27. Commands taken verbatim from the qualified HA Quickstart (Trainer page byoh-v1.2.4.html, ok-academy c6bfde4). Apple notarization pending."
   },
   {
+   "id": "ok-cli-v1.0.1",
+   "kind": "release",
+   "title": "OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI)",
+   "location": "https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1",
+   "asOf": "2026-11-15",
+   "note": "Tag v1.0.1 = commit 16f9c1be03cfb83688ba6aef7d1350d9f25cde7f, published 2026-11-15, not a prerelease. Release acceptance: native build, installation and acceptance checks on macOS ARM64, macOS AMD64 and Linux AMD64; one complete Same-Plane lifecycle independently verified on an already prepared management cluster. The second cluster lifecycle was waived, so multi-cluster lifecycle is not accepted. Not production-certified; artifacts not signed, notarized or attested."
+  },
+  {
    "id": "ok-cli-v1.2.0",
    "kind": "release",
    "title": "OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide)",
@@ -3747,6 +3764,14 @@
    "location": "openkubes/ok-academy PR",
    "asOf": "2026-12-27",
    "note": "Scope: download and verification, configuration, make ready, ok init, ok up, kubeconfig, protected upgrade v1.36.6 to v1.36.7 and teardown, with five Ubuntu 24.04 hosts (management, three control planes, one worker), an external private TCP 6443 frontend, and Linux amd64/arm64 or Apple Silicon operator computers. Outside the scope: recovery (ok recover), continuous API availability during upgrades, separate SSH/internal/API addressing and the direct macOS VPN lifecycle (both deferred to v1.3.1). Apple notarization pending."
+  },
+  {
+   "id": "po-2026-12-27-cli-v1.2.4",
+   "kind": "po-decision",
+   "title": "Product Owner decision: OpenKubes CLI v1.2.4 released and production-ready within its qualified scope",
+   "location": "openkubes/ok-academy follow-up to PR",
+   "asOf": "2026-12-27",
+   "note": "The CLI is production-ready only within the documented scope of the qualified BYOH v1.2.4 HA Quickstart (po-2026-12-27-byoh-v1.2.4). Talos/KubeVirt Same-Plane is tracked separately from its own release evidence."
   },
   {
    "id": "po-academy-2026-12-12",

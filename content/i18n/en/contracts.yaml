@@ -263,14 +263,19 @@ actions:
   upgrade:
     title: Workload upgrade
     prerequisites:
-    - Target version in day0.yaml
+    - 'ok CLI: ok upgrade check passes; backups, healthy quorum, disruption budgets and a maintenance window are confirmed'
+    - 'OKLab (Make): target version in day0.yaml'
     outcome:
-    - 'For standalone management workspaces currently: STOP without change (GA blocker B-1)'
+    - 'ok CLI v1.2.4 (qualified HA Quickstart): protected in-place upgrade from v1.36.6 to v1.36.7'
+    - Not zero-downtime; a single worker can mean application downtime, and continuous API availability is not qualified
+    - 'Older workloads without direct API verification, including the OKLab interface reference a651bf3: STOP without
+      change (GA blocker B-1)'
     invariants:
-    - Fail closed until the blocker is resolved
+    - Fail closed where B-1 applies, until the blocker is resolved
     - Check and status commands remain available read-only
     validation:
-    - “nothing was changed” in the STOP message
+    - 'ok CLI: four Ready nodes at v1.36.7, verified protection, closed grants and intact application data'
+    - 'Where B-1 applies: “nothing was changed” in the STOP message'
   reset:
     title: Reset
     prerequisites:

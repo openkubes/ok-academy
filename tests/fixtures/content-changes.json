@@ -12,7 +12,8 @@
   "WE-0.4.1": "Hero title 'OpenKubes Operator Training' with eyebrow 'OpenKubes Academy' (Product Owner, 2026-12-12; Web Edition 0.4.1, UI text only)",
   "WE-0.5.0": "AI Tutor view: navigation entry 'AI Tutor' after Learn (Product Owner, 2026-12-12; Web Edition 0.5.0, UI text only)",
   "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)",
-  "BYOH-1.2.4": "OpenKubes BYOH v1.2.4: qualified HA Quickstart integrated natively (lessons 2.1-9.1, exact commands as code blocks), v1.2.0 references updated, ok-cli adapter bound to v1.2.4 (1f38b2d); Web Edition 0.6.1, curriculum 0.3.1"
+  "BYOH-1.2.4": "OpenKubes BYOH v1.2.4: qualified HA Quickstart integrated natively (lessons 2.1-9.1, exact commands as code blocks), v1.2.0 references updated, ok-cli adapter bound to v1.2.4 (1f38b2d); Web Edition 0.6.1, curriculum 0.3.1",
+  "ALIGN-1.2.4": "Upgrade action and CLI maturity aligned with the qualified v1.2.4 lifecycle (B-1 kept for older workloads); ok-cli adapter qualified; CLI v1.2.4 production-ready within its qualified scope; Talos/KubeVirt Same-Plane qualified per v1.0.1 release acceptance; obsolete preview wording removed (Curriculum 0.3.2)"
  },
  "changed": {
   "action.authorize": {
@@ -162,13 +163,18 @@
    }
   },
   "action.upgrade": {
-   "finding": "CLI-1.2.0",
+   "finding": "CLI-1.2.0, ALIGN-1.2.4",
    "fields": [
-    "cmd"
+    "cmd",
+    "inv",
+    "maturity",
+    "out",
+    "pre",
+    "val"
    ],
    "sha256": {
-    "en": "d851b79d711d919a9b8097de723f16edd05909eb42007b5bda22fd9a4551e91c",
-    "de": "dcf182f98a4e3a559093e872dc46d92ebc98c1c33a8f09bc70163ddbc593650a"
+    "en": "838048e98a94f563d3eed2635b67ec69077b2f1c7c63350b49c2f182100085e3",
+    "de": "2605cc9706025bd9ac2b60f76a2a4659895bf39af1f342667b5be13afea08e87"
    }
   },
   "action.wl-init": {
@@ -193,15 +199,15 @@
    }
   },
   "adapter.ok-cli": {
-   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4, ALIGN-1.2.4",
    "fields": [
     "note",
     "status",
     "version"
    ],
    "sha256": {
-    "en": "da9ab0b3dceba1811171bd2ab2d76c9088883f70422af617528c7d6d651e0ee1",
-    "de": "fdc15f6d1bb39682e08a69496b5f056651275e1fc357369591d24a4eb674b56a"
+    "en": "6c5045d0d7d294667aa4fc9dfd79880952c5a8b124398f41e52549dd0cbec1aa",
+    "de": "54cdd244fa7b14bc9b0eb77e0e4f24d7046f328c8ea9c89e753dc4a24d5524aa"
    }
   },
   "capability.byoh-arm64-hosts": {
@@ -290,15 +296,26 @@
    }
   },
   "capability.cli-byoh-commands": {
-   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4, ALIGN-1.2.4",
    "fields": [
     "m",
     "name",
     "note"
    ],
    "sha256": {
-    "en": "72157a0dbc7f47b97b32d6d10e600db91b2e2d745808ddc11696ea6ceec14064",
-    "de": "c052c06d0ab218ff67e0ebbe9c71b0f421f73b594311fed7d35a04330313df48"
+    "en": "edbff1b3be1e64da176ecd1580b2c1ab3e3331493b97f59e77f706180caba377",
+    "de": "a5e06f73907aafd2cbaa1fcef8ae2015ab935120ec4cbb5d0b535312b5d74b34"
+   }
+  },
+  "capability.cli-talos-kubevirt-up": {
+   "finding": "ALIGN-1.2.4",
+   "fields": [
+    "m",
+    "note"
+   ],
+   "sha256": {
+    "en": "bb3faac59f87eb076b3623279707dbb8bc78e11f110990b33d10201b1efa747a",
+    "de": "cef804e4ab614f03ef476c0f5bea23f1d7af92d1765ed0ef1efd09621a311ae0"
    }
   },
   "capability.cli-universal-installer": {
@@ -433,23 +450,23 @@
    }
   },
   "lesson.0.1": {
-   "finding": "F-04",
+   "finding": "F-04, ALIGN-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "c8b01a79f0e1a76d54c20c800dfb0116695b49d612c9240b5537536079166ef9",
-    "de": "e47902269ae8a761d5d20bb948f937c8791ac73ee12176d1756a0fefe82314fb"
+    "en": "0bacb1d8e856d43b5dc7be65b1a51fa6729ff5bc0aa94adc34286d4c1e842bc6",
+    "de": "7f8f9bb7cc931aaf6bb93cd8d7e7a456731e78db307ed8f393d92232d2f825a8"
    }
   },
   "lesson.0.2": {
-   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
+   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4, ALIGN-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "b59b81eb5520f0d23a462abd6e5792772f5bbafc0bbe7ef101976f9961ef1d4e",
-    "de": "694abeb89496bb72bb2d942c48f92240a9d070520ba991108973e3b11c658928"
+    "en": "eaac7f8676c1504c92349e7fb4d9ebdb4605351f9979d1917c0275a5598e2ba6",
+    "de": "92706416e82f21127a4e3801b7bc28607ea37a44f949a1426c32fab3dd70dc31"
    }
   },
   "lesson.0.3": {

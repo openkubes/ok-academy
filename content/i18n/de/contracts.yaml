@@ -263,14 +263,21 @@ actions:
   upgrade:
     title: Workload Upgrade
     prerequisites:
-    - Zielversion in day0.yaml
+    - 'ok-CLI: ok upgrade check ist erfolgreich; Backups, gesundes Quorum, Disruption Budgets und ein Wartungsfenster sind
+      bestätigt'
+    - 'OKLab (Make): Zielversion in day0.yaml'
     outcome:
-    - 'Bei eigenständigen Management-Workspaces derzeit: STOP ohne Änderung (GA-Blocker B-1)'
+    - 'ok-CLI v1.2.4 (qualifizierter HA Quickstart): geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7'
+    - Nicht unterbrechungsfrei; mit nur einem Worker kann es zu Anwendungsausfällen kommen, und durchgehende
+      API-Verfügbarkeit ist nicht qualifiziert
+    - 'Ältere Workloads ohne direkte API-Prüfung, einschließlich der OKLab-Schnittstellen-Referenz a651bf3: STOP ohne
+      Änderung (GA-Blocker B-1)'
     invariants:
-    - Fail closed bis der Blocker gelöst ist
+    - Fail closed, wo B-1 gilt, bis der Blocker gelöst ist
     - Prüf- und Statusbefehle bleiben lesend verfügbar
     validation:
-    - „nothing was changed“ in der STOP-Meldung
+    - 'ok-CLI: vier Ready-Nodes mit v1.36.7, geprüfter Schutz, geschlossene Grants und intakte Anwendungsdaten'
+    - 'Wo B-1 gilt: „nothing was changed“ in der STOP-Meldung'
   reset:
     title: Zurücksetzen
     prerequisites:

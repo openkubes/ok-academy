@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.3.1 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.3.2 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -33,7 +33,7 @@ Die Produktvision fasst das in einem Satz zusammen: **Any Infrastructure. One Co
 - **Sovereign Kubernetes:** Das Team behält Kontrolle über Hosts, Zugänge und Daten.
 - **Protected by Design:** Sicherheit ist eingebaut, nicht nachträglich aufgesetzt.
 
-> **Reife: Experimentell:** „One Command“ ist die Zielrichtung. Für BYOH wird der Lebenszyklus heute noch über Make bedient; die Bedienung über die `ok`-CLI wird integriert und qualifiziert (experimentell).
+> **Reife: Qualifiziert:** „One Command“ ist die Zielrichtung. Für BYOH ist die OpenKubes CLI v1.2.4 (`ok init` → `ok up`) veröffentlicht und im qualifizierten Umfang des HA Quickstarts produktionsreif. Funktionen außerhalb dieses Umfangs behalten ihre eigene Reifestufe.
 
 *Quellen: po-2026-12-11*
 
@@ -45,7 +45,7 @@ OpenKubes kennt derzeit zwei Wege, Cluster bereitzustellen. Beide sollen künfti
 
 Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talos auf einer vorhandenen Plattform. Bedienung: `ok up` bzw. `ok up -f cluster.yaml`. Der Management-Cluster wird immer ausdrücklich ausgewählt, nie aus dem gerade aktiven Kube-Kontext übernommen.
 
-> **Reife: Experimentell:** Die CLI v1.0.1 ist eine interne technische Vorschau für macOS ARM64 und Linux AMD64. Sie wird offizielles Release, sobald alle Abnahme-Gates bestanden sind.
+> **Reife: Qualifiziert:** Die CLI v1.0.1 ist das erste Community Release für macOS ARM64, macOS AMD64 und Linux AMD64. Die Abnahme umfasst einen vollständigen Same-Plane-Lebenszyklus auf einem bereits vorbereiteten Management-Cluster. Der Multi-Cluster-Lebenszyklus ist nicht qualifiziert, v1.0.1 ist nicht für Produktion zertifiziert, und die Artefakte sind weder signiert noch notarisiert oder attestiert.
 
 #### Bring Your Own Host (BYOH)
 
@@ -861,7 +861,7 @@ Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stop
 ## Aktionen
 
 - **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
-- **ok-CLI (BYOH)** – Implementiert, v1.2.4. Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
+- **ok-CLI (BYOH)** – Qualifiziert, v1.2.4. Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
 
 ### Management-Workspace anlegen (mgmt-init)
 
@@ -1211,24 +1211,28 @@ Prüfvertrag:
 
 ### Workload Upgrade (upgrade)
 
-Phase: day2 · Rolle: Operator · Reife: Experimentell
+Phase: day2 · Rolle: Operator · Reife: Implementiert
 
 Befehle: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (nach ok upgrade check)`
 
 Voraussetzungen:
-- Zielversion in day0.yaml
+- ok-CLI: ok upgrade check ist erfolgreich; Backups, gesundes Quorum, Disruption Budgets und ein Wartungsfenster sind bestätigt
+- OKLab (Make): Zielversion in day0.yaml
 
 Ergebnis:
-- Bei eigenständigen Management-Workspaces derzeit: STOP ohne Änderung (GA-Blocker B-1)
+- ok-CLI v1.2.4 (qualifizierter HA Quickstart): geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7
+- Nicht unterbrechungsfrei; mit nur einem Worker kann es zu Anwendungsausfällen kommen, und durchgehende API-Verfügbarkeit ist nicht qualifiziert
+- Ältere Workloads ohne direkte API-Prüfung, einschließlich der OKLab-Schnittstellen-Referenz a651bf3: STOP ohne Änderung (GA-Blocker B-1)
 
 Invarianten:
-- Fail closed bis der Blocker gelöst ist
+- Fail closed, wo B-1 gilt, bis der Blocker gelöst ist
 - Prüf- und Statusbefehle bleiben lesend verfügbar
 
 Prüfvertrag:
-- „nothing was changed“ in der STOP-Meldung
+- ok-CLI: vier Ready-Nodes mit v1.36.7, geprüfter Schutz, geschlossene Grants und intakte Anwendungsdaten
+- Wo B-1 gilt: „nothing was changed“ in der STOP-Meldung
 
-*Quellen: ga-blocker-b1, ok-lab-a651bf3, ok241-plan*
+*Quellen: ga-blocker-b1, ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Zurücksetzen (reset)
 
@@ -1297,7 +1301,7 @@ Invarianten:
 
 | Bereich | Fähigkeit | Reife | Hinweis |
 | --- | --- | --- | --- |
-| CLI | ok up für Talos/KubeVirt Same-Plane | Experimentell | v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates |
+| CLI | ok up für Talos/KubeVirt Same-Plane | Qualifiziert | Qualifiziert im Community Release v1.0.1 auf einem bereits vorbereiteten Management-Cluster (macOS ARM64, macOS AMD64, Linux AMD64); ein vollständiger Lebenszyklus abgenommen. Multi-Cluster-Lebenszyklus nicht qualifiziert; nicht für Produktion zertifiziert; Artefakte nicht signiert, notarisiert oder attestiert |
 | BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft |
 | BYOH | Eigenständiger Management-Bootstrap | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: eigener Management-Host |
 | BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart (ok up): drei Control Planes und ein Worker |
@@ -1310,7 +1314,7 @@ Invarianten:
 | BYOH | Koordinierter Workload-Abbau | Implementiert | Eine Lifecycle-Sperre; Nachbar-Workloads nachweislich unverändert; mit Tests implementiert, nicht qualifiziert |
 | BYOH | HA-Topologie 3+2 | Geplant | Im ersten Lauf blockiert |
 | BYOH | ARM64-Hosts | Geplant | AMD64 ist die unterstützte Host-Architektur; ARM64 ist für den vollständigen Lifecycle nicht qualifiziert; die inkompatible Komponente ist noch zu bestimmen |
-| CLI | ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs |
+| CLI | OpenKubes CLI für BYOH (ok init / up / status / kubeconfig / recover / upgrade / down) | Qualifiziert | Die OpenKubes CLI v1.2.4 ist veröffentlicht und im qualifizierten Umfang des BYOH v1.2.4 HA Quickstarts produktionsreif: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs |
 | CLI | Universal Installer (signiertes OCI-Release) | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: ok installer verify prüft die signierte Runtime per Digest. Apple-Notarisierung ausstehend |
 | Betrieb | Audit mit Collector außerhalb des Hosts | Implementiert | Für GA verpflichtend |
 | Betrieb | Clean-State-Abnahme inkl. Infrastruktur | Geplant | Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel |
@@ -1327,6 +1331,7 @@ Invarianten:
 - **ga-blocker-b1** – Workload upgrade limit in the reviewed Make interface (B-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ga-blocker-s1** – Scale-out follow-up limit in the reviewed Make interface (S-1) (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#lifecycle-commands, 2026-12-12)
 - **ok-byoh-v1.2.4** – OpenKubes BYOH v1.2.4 (release and qualified HA Quickstart) (https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4, 2026-12-27)
+- **ok-cli-v1.0.1** – OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI) (https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1, 2026-11-15)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
@@ -1342,5 +1347,6 @@ Invarianten:
 - **po-2026-12-11** – Infrastructure placements and the signed Installer interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#run-a-signed-installer-release, 2026-12-11)
 - **po-2026-12-12-content-review** – Curriculum 0.2.1 content review findings F-01 to F-06 (https://github.com/openkubes/ok-academy/pull/4, 2026-12-12)
 - **po-2026-12-27-byoh-v1.2.4** – Product Owner decision: BYOH v1.2.4 HA Quickstart qualified for its documented lifecycle scope (openkubes/ok-academy PR, 2026-12-27)
+- **po-2026-12-27-cli-v1.2.4** – Product Owner decision: OpenKubes CLI v1.2.4 released and production-ready within its qualified scope (openkubes/ok-academy follow-up to PR, 2026-12-27)
 - **po-academy-2026-12-12** – OpenKubes Academy curriculum migration and public preview (https://github.com/openkubes/ok-academy/blob/3b089e94c97787d2bf4a9c3e1334ac4b1a5c6eae/docs/releases/2026-12-12-public-preview.md, 2026-12-12)
 - **scaleway-ops-gap** – Infrastructure inventory handoff and operator prerequisites (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#prerequisites, 2026-12-12)

@@ -1,7 +1,9 @@
 cli-talos-kubevirt-up:
   area: CLI
   name: ok up for Talos/KubeVirt Same-Plane
-  note: v1.0.1 internal technical preview (macOS ARM64, Linux AMD64); official release after all acceptance gates
+  note: Qualified in the v1.0.1 Community Release on an already prepared management cluster (macOS ARM64, macOS AMD64,
+    Linux AMD64); one complete lifecycle accepted. Multi-cluster lifecycle not qualified; not production-certified;
+    artifacts not signed, notarized or attested
     pass
 byoh-lifecycle-make:
   area: BYOH
@@ -55,8 +57,9 @@ byoh-arm64-hosts:
     component is still to be identified
 cli-byoh-commands:
   area: CLI
-  name: ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down for BYOH
-  note: 'Qualified in the BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover is outside the qualified scope'
+  name: OpenKubes CLI for BYOH (ok init / up / status / kubeconfig / recover / upgrade / down)
+  note: 'OpenKubes CLI v1.2.4 is released and production-ready within the qualified BYOH v1.2.4 HA Quickstart scope:
+    ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover is outside the qualified scope'
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signed OCI release)

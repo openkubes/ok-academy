@@ -17,7 +17,7 @@ def add(path, text):
 
 CASES = {
     'invented ok-cli command shown as executable': mutate('content/i18n/en/contracts.yaml', '    scale-out: not part of the beginner CLI path', '    scale-out: ok scale-out'),
-    'command mappings on an experimental adapter': mutate('contracts/adapters/ok-cli.yaml', 'maturity: implemented', 'maturity: experimental'),
+    'command mappings on an experimental adapter': mutate('contracts/adapters/ok-cli.yaml', 'maturity: qualified', 'maturity: experimental'),
     'ok-cli mapping bound to an unqualified release': mutate('contracts/adapters/ok-cli.yaml', 'verifiedRelease: ok-byoh-v1.2.4', 'verifiedRelease: ok-cli-v1.2.0'),
     'mapping bound to an unqualified release': mutate('contracts/adapters/make-oklab.yaml', 'verifiedRelease: null', 'verifiedRelease: ok-lab-a651bf3'),
     'missing German practice text': mutate('content/i18n/de/practice.yaml', '  c36:', '  c99:'),
@@ -26,7 +26,7 @@ CASES = {
     'unknown provenance source': mutate('contracts/actions.yaml', '  - ga-blocker-b1', '  - nowhere'),
     'answer that is not an option': mutate('content/practice/practice.yaml', 'answer: c', 'answer: z'),
     'duplicate id': mutate('content/practice/practice.yaml', '- id: c02', '- id: c01'),
-    'unknown maturity in lesson callout': mutate('content/lessons/en/0.1-what-is-openkubes.md', '> [!experimental]', '> [!beta]'),
+    'unknown maturity in lesson callout': mutate('content/lessons/en/0.1-what-is-openkubes.md', '> [!qualified]', '> [!beta]'),
     'maturity register without source': mutate('maturity/capabilities.yaml', "  sources:\n  - po-2026-11-release", '  sources: []'),
     'command mappings without a commit reference': mutate('contracts/adapters/make-oklab.yaml', 'ref: a651bf345744df148cfb7f6dc88de6dc4e3e4f59', 'ref: OK-241 candidate'),
     'edition texts out of parity': mutate('editions/web/i18n/de.json', '"tip":', '"tipp":'),
