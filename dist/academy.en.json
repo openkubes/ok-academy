@@ -2384,7 +2384,7 @@
     "phase": "management",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Create management workspace",
     "prerequisites": [
      "Reviewed, tagged OKLab checkout",
@@ -2403,7 +2403,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2433,7 +2435,7 @@
     "phase": "management",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Build management cluster",
     "prerequisites": [
      "Management workspace created",
@@ -2458,7 +2460,9 @@
      "ok241-plan",
      "ok241-wp2",
      "ok241-wp3",
-     "ok241-wp4"
+     "ok241-wp4",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2488,7 +2492,7 @@
     "phase": "management",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Check management status",
     "prerequisites": [
      "Management cluster built"
@@ -2504,7 +2508,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2534,7 +2540,7 @@
     "phase": "management",
     "role": "operator-management",
     "roleLabel": "Operator (Management)",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Tear down management",
     "prerequisites": [
      "Run in the standalone management workspace, with SSH access to the management host",
@@ -2560,7 +2566,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "po-2026-12-12-content-review"
+     "po-2026-12-12-content-review",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2590,7 +2598,7 @@
     "phase": "administrator",
     "role": "administrator",
     "roleLabel": "Administrator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Create reservation authority",
     "prerequisites": [
      "Management cluster ready",
@@ -2610,7 +2618,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2638,7 +2648,7 @@
     "phase": "administrator",
     "role": "administrator",
     "roleLabel": "Administrator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Authorize workload",
     "prerequisites": [
      "Reservation authority created",
@@ -2657,7 +2667,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2685,7 +2697,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Create workload workspace",
     "prerequisites": [
      "Completed management receipt with ready: true"
@@ -2703,7 +2715,9 @@
     "sources": [
      "ok-lab-a651bf3",
      "ok241-plan",
-     "ok241-wp1"
+     "ok241-wp1",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2733,7 +2747,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Prepare workload scope",
     "prerequisites": [
      "Workload workspace bound to the completed management receipt",
@@ -2756,7 +2770,9 @@
      "Required before make reserve"
     ],
     "sources": [
-     "ok-lab-a651bf3"
+     "ok-lab-a651bf3",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2786,7 +2802,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Reserve",
     "prerequisites": [
      "Workload workspace",
@@ -2805,7 +2821,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2833,7 +2851,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Enrol hosts",
     "prerequisites": [
      "Reservation complete",
@@ -2853,7 +2871,9 @@
     "sources": [
      "ok-lab-a651bf3",
      "ok241-plan",
-     "ok241-wp3"
+     "ok241-wp3",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2881,7 +2901,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Provision",
     "prerequisites": [
      "Hosts enrolled"
@@ -2898,7 +2918,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2926,7 +2948,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Register with Guard",
     "prerequisites": [
      "Workload provisioned",
@@ -2944,7 +2966,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -2972,7 +2996,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Protect",
     "prerequisites": [
      "Registered with Guard"
@@ -2988,7 +3012,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3016,7 +3042,7 @@
     "phase": "workload",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Check lifecycle status",
     "prerequisites": [
      "Workload workspace"
@@ -3032,7 +3058,9 @@
     ],
     "sources": [
      "ok-lab-a651bf3",
-     "ok241-plan"
+     "ok241-plan",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {
@@ -3208,7 +3236,7 @@
     "phase": "day2",
     "role": "operator",
     "roleLabel": "Operator",
-    "maturity": "implemented",
+    "maturity": "qualified",
     "title": "Tear down workload",
     "prerequisites": [
      "Run in the target workload workspace",
@@ -3234,7 +3262,9 @@
     "sources": [
      "ok-lab-a651bf3",
      "ok241-plan",
-     "po-2026-12-12-content-review"
+     "po-2026-12-12-content-review",
+     "ok-byoh-v1.2.4",
+     "po-2026-12-27-byoh-v1.2.4"
     ],
     "commands": {
      "make-oklab": {

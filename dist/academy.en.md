@@ -865,7 +865,7 @@ Safe response: (b). Fail closed: until the fix for S-1 lands, operations on a sc
 
 ### Create management workspace (mgmt-init)
 
-Phase: management · Role: Operator · Maturity: Implemented
+Phase: management · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
 
@@ -884,11 +884,11 @@ Invariants:
 Validation:
 - Re-running init in the same workspace only validates and repairs the scaffolding
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Build management cluster (mgmt-bootstrap)
 
-Phase: management · Role: Operator · Maturity: Implemented
+Phase: management · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make bootstrap`; ok-cli: `ok up (one reviewed plan for management and workload)`
 
@@ -910,11 +910,11 @@ Invariants:
 Validation:
 - Status shows management identity, providers, Guard, registry and audit coverage
 
-*Sources: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4*
+*Sources: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Check management status (mgmt-status)
 
-Phase: management · Role: Operator · Maturity: Implemented
+Phase: management · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make status`; ok-cli: `ok status`
 
@@ -930,11 +930,11 @@ Invariants:
 Validation:
 - No difference between receipt and live state
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Tear down management (mgmt-destroy)
 
-Phase: management · Role: Operator (Management) · Maturity: Implemented
+Phase: management · Role: Operator (Management) · Maturity: Qualified
 
 Commands: make-oklab: `make destroy`; ok-cli: `ok down --cluster management (only after every workload is gone)`
 
@@ -960,11 +960,11 @@ Validation:
 - MANAGEMENT DESTROYED
 - Original container, Kind cluster and API listener verified gone
 
-*Sources: ok-lab-a651bf3, po-2026-12-12-content-review*
+*Sources: ok-lab-a651bf3, po-2026-12-12-content-review, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Create reservation authority (commission)
 
-Phase: administrator · Role: Administrator · Maturity: Implemented
+Phase: administrator · Role: Administrator · Maturity: Qualified
 
 Commands: make-oklab: `make commission`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -984,11 +984,11 @@ Invariants:
 Validation:
 - Digest matches the approved value
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Authorize workload (authorize)
 
-Phase: administrator · Role: Administrator · Maturity: Implemented
+Phase: administrator · Role: Administrator · Maturity: Qualified
 
 Commands: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -1007,11 +1007,11 @@ Invariants:
 Validation:
 - Digest in the workload's day0.yaml matches the binding
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Create workload workspace (wl-init)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
 
@@ -1028,11 +1028,11 @@ Invariants:
 Validation:
 - Live identity of the management cluster matches the pins
 
-*Sources: ok-lab-a651bf3, ok241-plan, ok241-wp1*
+*Sources: ok-lab-a651bf3, ok241-plan, ok241-wp1, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Prepare workload scope (wl-bootstrap)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make bootstrap`; ok-cli: `ok up (one reviewed plan for management and workload)`
 
@@ -1056,11 +1056,11 @@ Validation:
 - Re-running on a ready scope prints BOOTSTRAP PASS and changes nothing
 - Required before make reserve
 
-*Sources: ok-lab-a651bf3*
+*Sources: ok-lab-a651bf3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Reserve (reserve)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make reserve`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -1079,11 +1079,11 @@ Invariants:
 Validation:
 - Reservation matches the catalogue and the binding
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Enrol hosts (enroll)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make enroll`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -1102,11 +1102,11 @@ Invariants:
 Validation:
 - Post-install verification passed
 
-*Sources: ok-lab-a651bf3, ok241-plan, ok241-wp3*
+*Sources: ok-lab-a651bf3, ok241-plan, ok241-wp3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Provision (provision)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make provision`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -1123,11 +1123,11 @@ Invariants:
 Validation:
 - Cluster reachable, control plane ready
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Register with Guard (register-guard)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make register-guard`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -1145,11 +1145,11 @@ Invariants:
 Validation:
 - Registry contains the cluster's UID
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Protect (protect)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make protect`; ok-cli: `part of ok up (inside the reviewed plan)` (no verified mapping)
 
@@ -1165,11 +1165,11 @@ Invariants:
 Validation:
 - Proven Guard denial
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Check lifecycle status (lifecycle-status)
 
-Phase: workload · Role: Operator · Maturity: Implemented
+Phase: workload · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make lifecycle-status`; ok-cli: `ok status --cluster <name>`
 
@@ -1185,7 +1185,7 @@ Invariants:
 Validation:
 - Expected step completed
 
-*Sources: ok-lab-a651bf3, ok241-plan*
+*Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Scale-out (scale-out)
 
@@ -1256,7 +1256,7 @@ Validation:
 
 ### Tear down workload (destroy)
 
-Phase: day2 · Role: Operator · Maturity: Implemented
+Phase: day2 · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make destroy`; ok-cli: `ok down --cluster <name>`
 
@@ -1281,7 +1281,7 @@ Validation:
 - DESTROYED: <lab>
 - Workload no longer registered with Guard; recorded reservations released
 
-*Sources: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review*
+*Sources: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Scale-in (scale-in)
 

@@ -865,7 +865,7 @@ Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stop
 
 ### Management-Workspace anlegen (mgmt-init)
 
-Phase: management · Rolle: Operator · Reife: Implementiert
+Phase: management · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent für Management und Workload)`
 
@@ -884,11 +884,11 @@ Invarianten:
 Prüfvertrag:
 - Erneutes init im selben Workspace validiert und repariert nur das Gerüst
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Management-Cluster aufbauen (mgmt-bootstrap)
 
-Phase: management · Rolle: Operator · Reife: Implementiert
+Phase: management · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make bootstrap`; ok-cli: `ok up (ein geprüfter Plan für Management und Workload)`
 
@@ -910,11 +910,11 @@ Invarianten:
 Prüfvertrag:
 - Status zeigt Management-Identität, Provider, Guard, Register und Audit-Abdeckung
 
-*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp2, ok241-wp3, ok241-wp4, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Management-Status prüfen (mgmt-status)
 
-Phase: management · Rolle: Operator · Reife: Implementiert
+Phase: management · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make status`; ok-cli: `ok status`
 
@@ -930,11 +930,11 @@ Invarianten:
 Prüfvertrag:
 - Keine Abweichung zwischen Nachweis und Live-Zustand
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Management abbauen (mgmt-destroy)
 
-Phase: management · Rolle: Operator (Management) · Reife: Implementiert
+Phase: management · Rolle: Operator (Management) · Reife: Qualifiziert
 
 Befehle: make-oklab: `make destroy`; ok-cli: `ok down --cluster management (erst wenn kein Workload mehr existiert)`
 
@@ -960,11 +960,11 @@ Prüfvertrag:
 - MANAGEMENT DESTROYED
 - Ursprünglicher Container, Kind-Cluster und API-Listener nachweislich entfernt
 
-*Quellen: ok-lab-a651bf3, po-2026-12-12-content-review*
+*Quellen: ok-lab-a651bf3, po-2026-12-12-content-review, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Reservierungsautorität anlegen (commission)
 
-Phase: administrator · Rolle: Administrator · Reife: Implementiert
+Phase: administrator · Rolle: Administrator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make commission`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -984,11 +984,11 @@ Invarianten:
 Prüfvertrag:
 - Digest stimmt mit dem freigegebenen Wert überein
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Workload autorisieren (authorize)
 
-Phase: administrator · Rolle: Administrator · Reife: Implementiert
+Phase: administrator · Rolle: Administrator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make authorize WORKLOAD=<workspace>`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1007,11 +1007,11 @@ Invarianten:
 Prüfvertrag:
 - Digest in der Workload-day0.yaml passt zur Bindung
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Workload-Workspace anlegen (wl-init)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (ein Assistent für Management und Workload)`
 
@@ -1028,11 +1028,11 @@ Invarianten:
 Prüfvertrag:
 - Live-Identität des Management-Clusters entspricht den Pins
 
-*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp1*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp1, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Workload-Bereich vorbereiten (wl-bootstrap)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make bootstrap`; ok-cli: `ok up (ein geprüfter Plan für Management und Workload)`
 
@@ -1056,11 +1056,11 @@ Prüfvertrag:
 - Erneutes Ausführen auf einem fertigen Bereich meldet BOOTSTRAP PASS und ändert nichts
 - Vor make reserve erforderlich
 
-*Quellen: ok-lab-a651bf3*
+*Quellen: ok-lab-a651bf3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Reservieren (reserve)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make reserve`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1079,11 +1079,11 @@ Invarianten:
 Prüfvertrag:
 - Reservierung passt zum Katalog und zur Bindung
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Hosts aufnehmen (enroll)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make enroll`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1102,11 +1102,11 @@ Invarianten:
 Prüfvertrag:
 - Verifikation nach der Installation bestanden
 
-*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp3*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok241-wp3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Provisionieren (provision)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make provision`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1123,11 +1123,11 @@ Invarianten:
 Prüfvertrag:
 - Cluster erreichbar, Control Plane bereit
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Bei Guard registrieren (register-guard)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make register-guard`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1145,11 +1145,11 @@ Invarianten:
 Prüfvertrag:
 - Register enthält die UID des Clusters
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Schützen (protect)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make protect`; ok-cli: `Teil von ok up (im geprüften Plan)` (keine verifizierte Zuordnung)
 
@@ -1165,11 +1165,11 @@ Invarianten:
 Prüfvertrag:
 - Nachgewiesene Guard-Verweigerung
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Lifecycle-Status prüfen (lifecycle-status)
 
-Phase: workload · Rolle: Operator · Reife: Implementiert
+Phase: workload · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make lifecycle-status`; ok-cli: `ok status --cluster <name>`
 
@@ -1185,7 +1185,7 @@ Invarianten:
 Prüfvertrag:
 - Erwarteter Schritt ist abgeschlossen
 
-*Quellen: ok-lab-a651bf3, ok241-plan*
+*Quellen: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Scale-out (scale-out)
 
@@ -1256,7 +1256,7 @@ Prüfvertrag:
 
 ### Workload abbauen (destroy)
 
-Phase: day2 · Rolle: Operator · Reife: Implementiert
+Phase: day2 · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make destroy`; ok-cli: `ok down --cluster <name>`
 
@@ -1281,7 +1281,7 @@ Prüfvertrag:
 - DESTROYED: <lab>
 - Workload nicht mehr bei Guard registriert; erfasste Reservierungen freigegeben
 
-*Quellen: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review*
+*Quellen: ok-lab-a651bf3, ok241-plan, po-2026-12-12-content-review, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
 ### Scale-in (scale-in)
 

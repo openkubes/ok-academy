@@ -8,105 +8,133 @@ actions:
 - id: mgmt-init
   phase: management
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: mgmt-bootstrap
   phase: management
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
   - ok241-wp2
   - ok241-wp3
   - ok241-wp4
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: mgmt-status
   phase: management
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: mgmt-destroy
   phase: management
   role: operator-management
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - po-2026-12-12-content-review
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: commission
   phase: administrator
   role: administrator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: authorize
   phase: administrator
   role: administrator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: wl-init
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
   - ok241-wp1
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: wl-bootstrap
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: reserve
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: enroll
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
   - ok241-wp3
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: provision
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: register-guard
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: protect
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: lifecycle-status
   phase: workload
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: scale-out
   phase: day2
   role: operator-and-administrator
@@ -136,11 +164,13 @@ actions:
 - id: destroy
   phase: day2
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ok-lab-a651bf3
   - ok241-plan
   - po-2026-12-12-content-review
+  - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4
 - id: scale-in
   phase: day2
   role: operator
