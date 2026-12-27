@@ -113,8 +113,8 @@ cards:
       und Infrastruktur bleiben. Management-Workspace: Abbau des Managements, nur wenn es leer ist; der Host bleibt.'
   c36:
     front: Warum sind Arbeitsplatz- und Host-Architektur getrennte Fragen?
-    back: Die CLI läuft z. B. auf ARM64-Macs, während AMD64 die unterstützte BYOH-Host-Architektur ist (Release-Qualifizierung
-      steht noch aus).
+    back: Die CLI läuft z. B. auf ARM64-Macs, während AMD64 die unterstützte BYOH-Host-Architektur ist (ARM64-Hosts sind nicht
+      qualifiziert).
   c37:
     front: Was muss vor make destroy im Management-Workspace gelten?
     back: 'Alle Workloads sind vorher abgebaut und das Management ist nachweislich leer: keine Cluster, Enrollments,

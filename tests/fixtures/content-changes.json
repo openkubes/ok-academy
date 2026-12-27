@@ -104,8 +104,8 @@
     "val"
    ],
    "sha256": {
-    "en": "b720b115036b821f9c46a0aca910c6b3ef6e408726d2f9f98791febe373283ff",
-    "de": "36619d6cb7c2a52121cde3b131c822700290f3b46eb8178201a5fd9fe3fc5ac6"
+    "en": "cda4b5d0fb13056ad43262b6431ad451d23f495731b5b13dbb1d40dc095b2498",
+    "de": "00de7ca68f926672471c1802078e268813fbdd13f429be1701ca1c9c7389c264"
    }
   },
   "action.mgmt-status": {
@@ -205,11 +205,12 @@
    "finding": "F-04, CLI-1.2.0, ALIGN-1.2.4",
    "fields": [
     "cmd",
-    "maturity"
+    "maturity",
+    "pre"
    ],
    "sha256": {
-    "en": "558208f8a2b12a907a9e55c02bead043c9cb40543a2bbbab8c6d0e29628e58de",
-    "de": "13d218668fab77d972356e029904e65b54ebe475c629ef046e1829307c968a1e"
+    "en": "25949da7aa85663529167ff7c2d01ba04588c6e307f2907720b383af18eac179",
+    "de": "a6d1c315db68a1ff20f084c3d09aca94a97e8412df1985304c75997f835668f0"
    }
   },
   "adapter.make-oklab": {
@@ -268,24 +269,24 @@
    }
   },
   "capability.byoh-lifecycle-make": {
-   "finding": "F-05",
+   "finding": "F-05, ALIGN-1.2.4",
    "fields": [
     "note"
    ],
    "sha256": {
-    "en": "340e12d5e19a8ece4aa4f187851d4a3b4fc0b69d7c25432d103bfb2456e28389",
-    "de": "d45c20a0eb8c8e96d3147829bcdbd884079cb182dc7c8bcdc5f06077b7740879"
+    "en": "35e8e53022d99c9b7cc18b4c92ce99ffafb89c4020a40280838e4e024d43509a",
+    "de": "e22541b8ec1b74f95293bdf20e6316684f9038cfff65ba63eddd484b1a2e8c5b"
    }
   },
   "capability.byoh-management-reinstall": {
-   "finding": "F-04, F-06",
+   "finding": "F-04, F-06, ALIGN-1.2.4",
    "fields": [
     "m",
     "note"
    ],
    "sha256": {
-    "en": "f64bd67cc9d6076132653a00bcdf63b0777ec02aa14f888c3dd298a949c8c0e9",
-    "de": "67857b202a1938ca563b56965988af17f4198b4c02adcf33d89e1cb261affa30"
+    "en": "e721f8cf2ba386a567157fbf758e77744d2602532d98bdace8169a97c192c69b",
+    "de": "4eda295d894a0b3503790df3273103717cd66cae5f02b9788efe01205d1597e0"
    }
   },
   "capability.byoh-multi-workload": {
@@ -426,13 +427,13 @@
    }
   },
   "card.c36": {
-   "finding": "F-03",
+   "finding": "F-03, ALIGN-1.2.4",
    "fields": [
     "b"
    ],
    "sha256": {
-    "en": "25db6b1377e3e7ec55d548987622dd65eb0100f510eb9d3cc63be5b077771315",
-    "de": "c6618cc1916237a400353f080c9102b2631837d5ca070d2a90190c4d65b5acf7"
+    "en": "f141abebf3b6f72aca3da0298fa2c15054c2955f35424254fd4f8b5c1bf66055",
+    "de": "63e03b544b2e70402f93b7acfeb9ebfbb0c9c5b93dcbffbf95bd113e742b974d"
    }
   },
   "chapter.9.meta": {
@@ -525,13 +526,13 @@
    }
   },
   "lesson.1.1": {
-   "finding": "F-03",
+   "finding": "F-03, ALIGN-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "3e71919db57d1a81a8e27814e6eafa5c521765cc04a314c9a9fce72b95d8b287",
-    "de": "e10d246b8db3f63382364ecfdcbcbbdf12deb16ae5f2875cab3d8a64da269298"
+    "en": "dce72ab4a6f01cc831c2507afb5e6eb42cabf6637427381d47afc4216dbb0daa",
+    "de": "7a0f252e8ad5c98007f17e2bccf07d4c3d71f7f08648f87d0c6b5655e4d95866"
    }
   },
   "lesson.1.2": {
@@ -540,8 +541,8 @@
     "blocks"
    ],
    "sha256": {
-    "en": "7be31425922890bdbb9004a57a1091be2708b73b70dd3156f2f0bd535df2e2b7",
-    "de": "6180ad646a9ce9716fac66818d046b53b60906e36ec427e982abefea26165b3d"
+    "en": "52b54f2851bf78027dd0ed2eb51723921ef44e34dc84dc6b5af14b939473f6e7",
+    "de": "e3a37fd5d7365356361e11d033332b3a5940872606369ad2166d2e22bbce5bb1"
    }
   },
   "lesson.1.3": {
@@ -565,13 +566,13 @@
    }
   },
   "lesson.1.8": {
-   "finding": "F-02, F-07",
+   "finding": "F-02, F-07, ALIGN-1.2.4",
    "fields": [
     "blocks"
    ],
    "sha256": {
-    "en": "ca5b18d26f011b5a0588f391f4f97b9dee55683b18433b1484c90dfa3e5b5046",
-    "de": "4cd6170bc1699639befb918064f8fdcac7dce0b68b4f8f3b98dc12db38ed16db"
+    "en": "a333240bbf11aad360b6aa2da24e9517e5d402fa26a100d67c5f2b677c39a7ea",
+    "de": "d87e9a3cd0e8413788dc6daf2bc1117a74bdb693949492adebce6dcdcdea5927"
    }
   },
   "lesson.1.9": {
@@ -690,23 +691,43 @@
    }
   },
   "ui.fig.archCap": {
-   "finding": "F-03",
+   "finding": "F-03, ALIGN-1.2.4",
    "fields": [
     "value"
    ],
    "sha256": {
-    "en": "bbabe9cdd538b983141f8efec4febe754d4330a321d37829da68a31ec31ce1d3",
-    "de": "8a7d6e60c6cfcebb8791efca9b8f3eea8e95b5440d2c42def2ab2a06234cdaf4"
+    "en": "9dd692526240085682b928b31ee574af9a1b315c96bad14685c14600fafbdd94",
+    "de": "e0979bfbbbe94afbf2e3dfe10d24a3918efb7c32d1c27a05e8e42e79bf7fc935"
+   }
+  },
+  "ui.fig.flowCap": {
+   "finding": "ALIGN-1.2.4",
+   "fields": [
+    "value"
+   ],
+   "sha256": {
+    "en": "1248110c249864094a37ed28aa0c3e8ae44ff2154518b31b69ba741dee7a804c",
+    "de": "1c0cf47e126a2ba6b505326119a7dd7bd16770c949850061c70b8caaf6448b7e"
+   }
+  },
+  "ui.fig.wsMake": {
+   "finding": "ALIGN-1.2.4",
+   "fields": [
+    "value"
+   ],
+   "sha256": {
+    "en": "26944d231a5728519945075bea696c9d02ebc4cd24260c5c2a3837d2062c8983",
+    "de": "34611a36e59782ac7bf90f2fc02e183fb6d1f0c7f8e0ba1ea65a82f28248babf"
    }
   },
   "ui.fig.wsOk": {
-   "finding": "F-04",
+   "finding": "F-04, ALIGN-1.2.4",
    "fields": [
     "value"
    ],
    "sha256": {
-    "en": "946724ff39185fbd82616b36ccde87dc805148f273c4e597f112721a0480eb9d",
-    "de": "99b79ab87ad5020aa70e93f529c92034cd31b4e62e9f54c4cf1fe3d036896568"
+    "en": "8a6867033da726c47bfec227629db5f63fe7749cf353b0847d082b3567a9d093",
+    "de": "bee0737479cf9a5b2e0dfee2e7ebc9030b72b0b4e1df8cc55d3bef2eb8e41899"
    }
   },
   "ui.heroLead": {

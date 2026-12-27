@@ -33,7 +33,7 @@ commands:
     - ok-byoh-v1.2.4
     verifiedRelease: ok-byoh-v1.2.4
   wl-init:
-    command: ok init
+    command: ok up
     interface: ok-cluster cmd/ok @ v1.2.4
     sources:
     - ok-byoh-v1.2.4

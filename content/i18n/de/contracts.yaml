@@ -39,13 +39,13 @@ adapters:
     note: Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im
       dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
     display:
-      mgmt-init: ok init (ein Assistent für Management und Workload)
+      mgmt-init: ok init (ein Assistent; speichert den Installationskontext und bereitet den Management-Workspace vor)
       mgmt-bootstrap: ok up (ein geprüfter Plan für Management und Workload)
       mgmt-status: ok status
       mgmt-destroy: ok down --cluster management (erst wenn kein Workload mehr existiert)
       commission: Teil von ok up (im geprüften Plan)
       authorize: Teil von ok up (im geprüften Plan)
-      wl-init: ok init (ein Assistent für Management und Workload)
+      wl-init: ok up (bereitet den Workload-Workspace nach dem Management-Bootstrap vor, im geprüften Plan)
       wl-bootstrap: ok up (ein geprüfter Plan für Management und Workload)
       reserve: Teil von ok up (im geprüften Plan)
       enroll: Teil von ok up (im geprüften Plan)
@@ -149,7 +149,8 @@ actions:
   wl-init:
     title: Workload-Workspace anlegen
     prerequisites:
-    - 'Abgeschlossener Management-Nachweis mit ready: true'
+    - 'Management-Bootstrap mit Ready-Nachweis abgeschlossen; mit der ok-CLI geschieht das zuvor im selben Lauf von ok
+      up, und ok init setzt ihn nicht voraus'
     outcome:
     - Workload-Workspace mit Pins aus dem Management-Nachweis
     invariants:

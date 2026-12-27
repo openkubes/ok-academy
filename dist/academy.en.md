@@ -116,20 +116,20 @@ A few principles run through the entire lifecycle. Once you understand them, you
 ### 1.1 The building blocks
 
 ```text
-Operator workstation (Make (today), ok CLI (in qualification), Workspaces)
+Operator workstation (Make (OKLab interface), ok CLI v1.2.4, Workspaces)
   ── SSH, pinned ──► Management host: Management cluster (kind) = Cluster API, BYOH provider, Guard, API audit
                     └─► Audit collector (outside the management host)
   ── Lifecycle ──► Workload cluster: Host 1: control plane, Host 2: worker (Ubuntu · AMD64, BYOH agent)
 ```
-*Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is the supported BYOH host architecture, release qualification is still pending.*
+*Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is the supported BYOH host architecture; ARM64 hosts are not qualified.*
 
-- **Operator workstation:** the machine the operator works on. Make – and in future the `ok` CLI – runs from here.
+- **Operator workstation:** the machine the operator works on. The released `ok` CLI v1.2.4 runs from here; its `ok init` → `ok up` workflow is qualified within the documented HA Quickstart scope. The OKLab Make interface is the engine's historical interface reference, documented separately and not qualified.
 - **Management host:** a dedicated host that runs the management cluster.
 - **Management cluster:** controls the lifecycle of the workload clusters.
 - **Workload hosts:** the Ubuntu hosts you bring, which become the control plane and workers of a workload cluster.
 - **Workload cluster:** the Kubernetes cluster your applications will run on.
 
-Important: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while AMD64 is the supported BYOH host architecture – release qualification of the full lifecycle is still pending, and ARM64 is not qualified. Workstation, management and host architecture are three separate questions.
+Important: these building blocks can have different processor architectures. The CLI runs, for example, on an ARM64 Mac, while AMD64 is the supported BYOH host architecture and ARM64 hosts are not qualified. Workstation, management and host architecture are three separate questions.
 
 *Sources: ok241-plan, scaleway-ops-gap*
 
@@ -146,7 +146,7 @@ Bootstrapping the management cluster includes, among other things:
 - Guard is installed with an empty registry.
 - Kubernetes API audit is set up; logs stay on the audited hosts by default, and an external collector is optional.
 
-> **Maturity: Implemented:** Teardown and reinstall of the standalone management cluster are implemented: `make destroy` in the management workspace (only once every workload is torn down), then `make bootstrap` builds a fresh management cluster with a new identity. Not yet qualified.
+> **Maturity: Implemented:** Tearing down an exclusively owned, empty management cluster with `ok down --cluster management` is part of the qualified v1.2.4 Quickstart. Rebuilding a fresh management cluster afterwards (OKLab: `make destroy` in the management workspace, then `make bootstrap`, with a new identity) is implemented but not qualified.
 
 *Sources: ok241-plan, ok241-wp3, po-2026-12-11*
 
@@ -239,7 +239,7 @@ OpenKubes separates infrastructure from Kubernetes. In the Scaleway lab this is 
 - **Enrollment retirement:** ends a host's BYOH enrollment. It is part of workload destroy and does not in principle prevent enrolling the same host again later through a new reservation and enrollment.
 - Whether the underlying infrastructure is removed is a separate decision and responsibility of whoever operates it. A full clean-state acceptance then covers both layers, with evidence.
 
-> **Maturity: Implemented:** Provider-neutral host preparation is implemented in OKLab (IG-13); live qualification is still pending.
+> **Maturity: Qualified:** Provider-neutral host preparation (OKLab, IG-13) is qualified in the BYOH v1.2.4 HA Quickstart (`make discover`, `make ready`) on five Ubuntu 24.04 hosts.
 
 *Sources: po-2026-12-10, po-2026-12-11*
 
@@ -563,7 +563,7 @@ ok down --cluster management
 - **c33** (ch. 1) What belongs to a complete decommissioning? → Kubernetes decommissioned with evidence (workload destroy, then management destroy if needed). Removing the infrastructure is a separate step by its owner – or the cleaned hosts are reused.
 - **c34** (ch. 1) Order of the workload part? → init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
 - **c35** (ch. 1) What does make destroy do – and what not? → Depends on the workspace. Workload workspace: workload teardown and deregistration; management, siblings and infrastructure stay. Management workspace: management teardown, only when it is empty; the host stays.
-- **c36** (ch. 1) Why are workstation and host architecture separate questions? → The CLI runs e.g. on ARM64 Macs, while AMD64 is the supported BYOH host architecture (release qualification still pending).
+- **c36** (ch. 1) Why are workstation and host architecture separate questions? → The CLI runs e.g. on ARM64 Macs, while AMD64 is the supported BYOH host architecture (ARM64 hosts are not qualified).
 - **c37** (ch. 1) What must be true before make destroy in the management workspace? → Every workload is torn down first and management is verified empty: no clusters, enrollments, reservations or Guard registrations. The host stays.
 
 ## Quiz
@@ -867,7 +867,7 @@ Safe response: (b). Fail closed: until the fix for S-1 lands, operations on a sc
 
 Phase: management · Role: Operator · Maturity: Qualified
 
-Commands: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
+Commands: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (one wizard; saves the installation context and prepares the management workspace)`
 
 Prerequisites:
 - Verified ok CLI and its signed runtime
@@ -1011,10 +1011,10 @@ Validation:
 
 Phase: workload · Role: Operator · Maturity: Qualified
 
-Commands: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
+Commands: make-oklab: `make init WORKSPACE=~/openkubes/cluster-a MANAGEMENT=~/openkubes/mgmt`; ok-cli: `ok up (prepares the workload workspace after the management bootstrap, inside the reviewed plan)`
 
 Prerequisites:
-- Completed management receipt with ready: true
+- Management bootstrap completed with a ready receipt; with the ok CLI this happens earlier in the same ok up run, and ok init does not require it
 
 Outcome:
 - Workload workspace with pins from the management receipt
@@ -1300,14 +1300,14 @@ Invariants:
 | Area | Capability | Maturity | Note |
 | --- | --- | --- | --- |
 | CLI | ok up for Talos/KubeVirt Same-Plane | Qualified | Qualified in the v1.0.1 Community Release on an already prepared management cluster (macOS ARM64, macOS AMD64, Linux AMD64); one complete lifecycle accepted. Multi-cluster lifecycle not qualified; not production-certified; artifacts not signed, notarized or attested pass |
-| BYOH | Lifecycle via OKLab (Make) | Implemented | Operator UX Contract; interface reference ok-lab a651bf3; GA qualification in progress |
+| BYOH | Lifecycle via OKLab (Make) | Implemented | Operator UX Contract; historical interface reference ok-lab a651bf3; not qualified. The qualified BYOH path is ok CLI v1.2.4 |
 | BYOH | Standalone management bootstrap | Qualified | Qualified in the BYOH v1.2.4 HA Quickstart: dedicated management host |
 | BYOH | Reserve, enrol, provision, Guard, protect | Qualified | Qualified in the BYOH v1.2.4 HA Quickstart (ok up): three control planes and one worker |
 | BYOH | Provider-neutral host preparation | Qualified | Qualified in the BYOH v1.2.4 HA Quickstart (make discover, make ready) on five Ubuntu 24.04 hosts |
 | BYOH | Scale-out | Experimental | After a scale-out, further operations stop deliberately (GA blocker S-1, fix planned) |
 | BYOH | Workload upgrade | Qualified | Qualified in the BYOH v1.2.4 HA Quickstart: protected in-place upgrade v1.36.6 to v1.36.7. Not zero-downtime: a single worker can mean application downtime; continuous API availability is not qualified. Older workloads without direct API verification still stop (GA blocker B-1) |
 | BYOH | Scale-in | Planned | Post-GA |
-| BYOH | Management cluster teardown and reinstall | Implemented | Teardown (make destroy in the management workspace) and reinstall implemented with tests; not qualified; formal IG-14 closure not confirmed |
+| BYOH | Management cluster teardown and reinstall | Implemented | Rebuild after teardown (make destroy in the management workspace, then make bootstrap) implemented with tests; not qualified; formal IG-14 closure not confirmed. Teardown with ok down --cluster management is in the qualified v1.2.4 Quickstart |
 | BYOH | Several workloads on one management cluster | Experimental | Several workloads on one management cluster; multi-cluster lifecycle as a whole remains experimental |
 | BYOH | Coordinated workload destroy | Implemented | One lifecycle claim; sibling workloads verified unchanged; implemented with tests, not qualified |
 | BYOH | HA topology 3+2 | Planned | Blocked in the first run |

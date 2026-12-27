@@ -1,7 +1,7 @@
 labels:
   ws: Operator workstation
-  wsMake: Make (today)
-  wsOk: ok CLI (in qualification)
+  wsMake: Make (OKLab interface)
+  wsOk: ok CLI v1.2.4
   wsWs: Workspaces
   mgmtHost: Management host
   mgmtCluster: Management cluster (kind)
@@ -20,7 +20,7 @@ labels:
   archAria: 'Architecture: the operator workstation drives the management cluster on the management host, which
     drives the control plane and worker of the workload cluster on BYOH hosts.'
   archCap: Minimal 1+1 topology. Workstation, management and host architecture are separate questions; AMD64 is
-    the supported BYOH host architecture, release qualification is still pending.
+    the supported BYOH host architecture; ARM64 hosts are not qualified.
   flowAria: BYOH flow
-  flowCap: 'Today''s Make targets in OKLab. Dashed: administrator steps with their own confirmation. Day-2 is partly
+  flowCap: 'Engine steps as OKLab Make targets; the ok CLI runs them within ok up. Dashed: administrator steps with their own confirmation. Day-2 is partly
     still blocked.'

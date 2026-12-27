@@ -39,13 +39,13 @@ adapters:
     note: Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle
       scope only; ok recover is outside it).
     display:
-      mgmt-init: ok init (one wizard for management and workload)
+      mgmt-init: ok init (one wizard; saves the installation context and prepares the management workspace)
       mgmt-bootstrap: ok up (one reviewed plan for management and workload)
       mgmt-status: ok status
       mgmt-destroy: ok down --cluster management (only after every workload is gone)
       commission: part of ok up (inside the reviewed plan)
       authorize: part of ok up (inside the reviewed plan)
-      wl-init: ok init (one wizard for management and workload)
+      wl-init: ok up (prepares the workload workspace after the management bootstrap, inside the reviewed plan)
       wl-bootstrap: ok up (one reviewed plan for management and workload)
       reserve: part of ok up (inside the reviewed plan)
       enroll: part of ok up (inside the reviewed plan)
@@ -149,7 +149,8 @@ actions:
   wl-init:
     title: Create workload workspace
     prerequisites:
-    - 'Completed management receipt with ready: true'
+    - 'Management bootstrap completed with a ready receipt; with the ok CLI this happens earlier in the same ok up
+      run, and ok init does not require it'
     outcome:
     - Workload workspace with pins from the management receipt
     invariants:
