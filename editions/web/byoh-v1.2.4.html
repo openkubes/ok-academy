@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenKubes • BYOH v1.2.4</title>
+<style>body{margin:auto;max-width:1120px;padding:4vw;color:#182b3d;background:#fcfcf9;font:17px/1.6 system-ui}a{color:#006857}nav a{display:block;padding:.36em 0}main{min-width:0}h1,h2{line-height:1.2;letter-spacing:-.03em}h2{border-top:1px solid #aebcc1;padding-top:1em;margin-top:2em}pre{overflow:auto;background:#112c3c;color:#e3fff4;padding:1em;border-radius:8px}code{overflow-wrap:anywhere;font-size:.88em}table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.93em}td,th{border-bottom:1px solid #aebcc1;text-align:left;padding:.45em;vertical-align:top}header{font-weight:bold;color:#006857;letter-spacing:.14em}footer{margin:2em 0}@media(min-width:950px){section{display:grid;grid-template-columns:235px auto;gap:4em}nav{position:sticky;top:2em;align-self:start;font-size:.9em}}@media print{nav{display:none}pre{white-space:pre-wrap;color:black;background:white}}</style>
+<header>OPENKUBES / OPERATOR TRAINER</header><section><nav><a href="#1-download-and-install">1 · Download and install</a><a href="#2-configure">2 · Configure</a><a href="#3-prepare">3 · Prepare</a><a href="#4-initialize">4 · Initialize</a><a href="#5-provision">5 · Provision</a><a href="#6-connect">6 · Connect</a><a href="#7-upgrade">7 · Upgrade</a><a href="#8-teardown-only-when-intended">8 · Teardown only when intended</a></nav><main><h1 id="openkubes-byoh-v124-ha-quickstart">OpenKubes BYOH v1.2.4 · HA Quickstart</h1>
+<p>From <code>https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4</code>, copy the URL for <code>openkubes-byoh-v1.2.4-PLATFORM.tar.gz</code> and obtain its SHA-256 independently. Choose <code>linux-amd64</code>, <code>linux-arm64</code> or <code>darwin-arm64</code>. Apple notarization is pending. Keep Gatekeeper enabled. The CLI, signed runtime and Quickstart are included.</p>
+<p>Use Bash on a routed operator with Git, Make, Python 3.9+, Ruby/Psych, OpenSSH, jq, curl, tar, shasum and kubectl. Prepare five Ubuntu 24.04 hosts, direct SSH, approved sudo and private TCP 6443 access to management and the HA frontend. Allow package and image downloads. Use a clean user account. Run each block in the same shell. On failure stop and retain the private log.</p>
+<h2 id="1-download-and-install">1 · Download and install</h2>
+<pre><code class="language-bash">set -eo pipefail
+umask 077
+read -rp 'Archive URL: ' url
+read -rp 'Trusted SHA-256: ' sha
+[[ &quot;$sha&quot; =~ ^[0-9a-f]{64}$ ]]
+curl -fLSs --proto '=https' --proto-redir '=https' &quot;$url&quot; -o byoh.tar.gz
+printf '%s  byoh.tar.gz\n' &quot;$sha&quot; | shasum -a 256 -c -
+mkdir byoh
+tar -xzf byoh.tar.gz -C byoh --strip-components=1
+cd byoh
+./install.sh
+export PATH=&quot;$HOME/.local/bin:$PATH&quot;
+ok version
+ok installer verify &quot;$(cat release.digest)&quot;
+</code></pre>
+<p>Require v1.2.4 and a verified runtime.</p>
+<h2 id="2-configure">2 · Configure</h2>
+<p>Set the management, three control-plane and worker addresses plus the API frontend. Keep the template’s cluster name. Verify SSH fingerprints independently before accepting them.</p>
+<pre><code class="language-bash">cluster=first-byoh
+cp -n hosts.yaml.tpl hosts.yaml
+chmod 600 hosts.yaml
+vi hosts.yaml
+make discover
+</code></pre>
+<h2 id="3-prepare">3 · Prepare</h2>
+<p>Confirm all five identities. Approve root access only as reviewed. The <code>without-backup</code> policy permits later irreversible deletion.</p>
+<pre><code class="language-bash">make ready
+</code></pre>
+<h2 id="4-initialize">4 · Initialize</h2>
+<pre><code class="language-bash">out=&quot;./out/$cluster&quot;
+ok init --context &quot;$cluster&quot; --inventory &quot;$out/hosts.yaml&quot; --file &quot;$out/installation.json&quot;
+ok context
+</code></pre>
+<h2 id="5-provision">5 · Provision</h2>
+<p>Confirm the active target and review the plan before approving.</p>
+<pre><code class="language-bash">ok up
+ok status --cluster &quot;$cluster&quot;
+</code></pre>
+<h2 id="6-connect">6 · Connect</h2>
+<pre><code class="language-bash">ok kubeconfig --cluster &quot;$cluster&quot; --output &quot;$out/workload.kubeconfig&quot;
+export KUBECONFIG=&quot;$PWD/$out/workload.kubeconfig&quot;
+kubectl get --raw=/readyz
+kubectl get nodes -o wide
+</code></pre>
+<p>Require Guard protection and four Ready nodes at v1.36.6 with the intended internal IPs.</p>
+<h2 id="7-upgrade">7 · Upgrade</h2>
+<p>Optional persistence check for a new test namespace</p>
+<pre><code class="language-bash">ns=ok-upgrade-check
+kubectl create namespace &quot;$ns&quot;
+kubectl apply -f upgrade-check.yaml
+kubectl -n &quot;$ns&quot; rollout status deployment/upgrade-check --timeout=120s
+kubectl -n &quot;$ns&quot; exec deployment/upgrade-check -- sh -ec 'set -C; cat /proc/sys/kernel/random/uuid &gt; /data/marker; sync'
+kubectl -n &quot;$ns&quot; exec deployment/upgrade-check -- sha256sum /data/marker &gt; pre-upgrade.sha256
+</code></pre>
+<p>Confirm backups, healthy quorum, disruption budgets and a maintenance window. Review the protected plan.</p>
+<pre><code class="language-bash">ok upgrade run --cluster &quot;$cluster&quot; --kubernetes-version v1.36.7
+ok status --cluster &quot;$cluster&quot;
+kubectl get --raw=/readyz
+kubectl get nodes -o wide
+</code></pre>
+<p>Require four Ready nodes at v1.36.7, verified protection, closed grants and intact application data.</p>
+<p>If you created the test workload, require <code>/data/marker: OK</code>.</p>
+<pre><code class="language-bash">kubectl -n &quot;$ns&quot; exec -i deployment/upgrade-check -- sha256sum -c - &lt; pre-upgrade.sha256
+</code></pre>
+<h2 id="8-teardown-only-when-intended">8 · Teardown only when intended</h2>
+<p><strong>Deletes workload data, including local volumes.</strong> Verify backups and scope first.</p>
+<pre><code class="language-bash">ok context
+ok down --cluster &quot;$cluster&quot;
+</code></pre>
+<p>Only after verified cleanup and separate approval to remove an exclusively owned, empty management cluster:</p>
+<pre><code class="language-bash">ok status --cluster management
+ok down --cluster management
+</code></pre></main></section><footer><a href="https://openkubes.org/legal/imprint/">Imprint</a> · <a href="https://openkubes.org/legal/privacy/">Privacy</a></footer></html>
