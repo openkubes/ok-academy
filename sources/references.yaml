@@ -136,4 +136,6 @@ sources:
   location: openkubes/ok-academy follow-up to PR #22 (2026-12-27); release https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4
   asOf: '2026-12-27'
   note: The CLI is production-ready only within the documented scope of the qualified BYOH v1.2.4 HA Quickstart
-    (po-2026-12-27-byoh-v1.2.4). Talos/KubeVirt Same-Plane is tracked separately from its own release evidence.
+    (po-2026-12-27-byoh-v1.2.4). Talos/KubeVirt Same-Plane is tracked separately from its own release evidence and
+    stays qualified within its v1.0.1 acceptance boundaries. Direct macOS VPN and multi-network lifecycle support target
+    v1.3.1; the v1.2.5 target in the v1.2.4 release notes is superseded. Historical v1.2.0 records are preserved.

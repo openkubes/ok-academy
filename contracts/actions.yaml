@@ -119,7 +119,7 @@ actions:
 - id: upgrade
   phase: day2
   role: operator
-  maturity: implemented
+  maturity: qualified
   sources:
   - ga-blocker-b1
   - ok-lab-a651bf3

@@ -1211,7 +1211,7 @@ Validation:
 
 ### Workload upgrade (upgrade)
 
-Phase: day2 · Role: Operator · Maturity: Implemented
+Phase: day2 · Role: Operator · Maturity: Qualified
 
 Commands: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (after ok upgrade check)`
 

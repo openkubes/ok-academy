@@ -1211,7 +1211,7 @@ Prüfvertrag:
 
 ### Workload Upgrade (upgrade)
 
-Phase: day2 · Rolle: Operator · Reife: Implementiert
+Phase: day2 · Rolle: Operator · Reife: Qualifiziert
 
 Befehle: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (nach ok upgrade check)`
 
