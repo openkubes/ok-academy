@@ -144,7 +144,7 @@ Bootstrapping the management cluster includes, among other things:
 - Required artifacts are acquired and verified.
 - A kind cluster with Cluster API and the BYOH provider is created.
 - Guard is installed with an empty registry.
-- API audit and an off-host collector are set up.
+- Kubernetes API audit is set up; logs stay on the audited hosts by default, and an external collector is optional.
 
 > **Maturity: Implemented:** Teardown and reinstall of the standalone management cluster are implemented: `make destroy` in the management workspace (only once every workload is torn down), then `make bootstrap` builds a fresh management cluster with a new identity. Not yet qualified.
 
@@ -541,7 +541,7 @@ ok down --cluster management
 - **c11** (ch. 0) How is the management cluster selected with ok up? → Always explicitly, never from the currently active kube context.
 - **c12** (ch. 1) What is the management cluster responsible for in the BYOH model? → The lifecycle of the workload clusters.
 - **c13** (ch. 1) What does the management cluster run on? → As a kind cluster on a dedicated management host.
-- **c14** (ch. 1) Which components does the management bootstrap set up? → Cluster API with the BYOH provider, Guard with an empty registry, API audit with an off-host collector.
+- **c14** (ch. 1) Which components does the management bootstrap set up? → Cluster API with the BYOH provider, Guard with an empty registry, Kubernetes API audit (host-local by default; external collector optional).
 - **c15** (ch. 1) Which two kinds of workspace are there? → Management workspace and workload workspace.
 - **c16** (ch. 1) Where does a workload workspace get its management pins from? → From the completed receipt of the management bootstrap.
 - **c17** (ch. 1) Where do inputs come from in a workspace? → Only from the workspace's own files – not from environment variables or Make settings.
@@ -870,19 +870,18 @@ Phase: management · Role: Operator · Maturity: Qualified
 Commands: make-oklab: `make init WORKSPACE=~/openkubes/mgmt`; ok-cli: `ok init (one wizard for management and workload)`
 
 Prerequisites:
-- Reviewed, tagged OKLab checkout
-- Python to build the workspace environment
+- Verified ok CLI and its signed runtime
+- Prepared inventory and installation file
 
 Outcome:
-- Private workspace with a hash-verified Python environment
-- kubectl and kustomize in pinned versions inside the workspace
+- Saved installation context with the reviewed inputs and its runtime binding
 
 Invariants:
 - Nothing is written if the workspace is not trusted
 - Foreign files in the workspace are not overwritten
 
 Validation:
-- Re-running init in the same workspace only validates and repairs the scaffolding
+- Re-running ok init reviews the saved answers or continues with the confirmed configuration
 
 *Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
@@ -893,18 +892,18 @@ Phase: management · Role: Operator · Maturity: Qualified
 Commands: make-oklab: `make bootstrap`; ok-cli: `ok up (one reviewed plan for management and workload)`
 
 Prerequisites:
-- Management workspace created
-- Management host reachable, host key in the configuration
+- Installation context selected (ok context)
+- Management host reachable, host key pinned from the reviewed inputs
 
 Outcome:
 - kind cluster with Cluster API and BYOH provider
 - Guard with an empty registry
-- API audit with an off-host collector
+- Kubernetes API audit, retained on the audited hosts by default; an external collector is optional
 - Completed management receipt
 
 Invariants:
 - No write to the host before a matching host key pin
-- Approval applies only to the checked inputs
+- One reviewed plan and one approval cover management and workload; a material change stops the operation
 - Guard objects are only resumed with the UID they were created with, never adopted
 
 Validation:
@@ -942,17 +941,17 @@ Prerequisites:
 - Run in the standalone management workspace, with SSH access to the management host
 - Every workload torn down first: no clusters, machines, enrollments, pending BYOH certificate requests or bootstrap credentials, Guard registrations, reservations or unrelated workloads on management (checked live)
 - Lifecycle slot idle; live management identity matches the completed bootstrap
-- Typed confirmation of the exact host, API endpoint, management UID and container
+- Separate approval of the reviewed teardown plan for the exclusively owned, empty management cluster
 
 Outcome:
 - Owned Kind runtime, its anonymous volumes and the management API listener removed
 - Evidence archived on the host and in the workspace (teardown/<UID>)
-- make bootstrap in the same workspace can build a fresh management cluster (new UID, new commissioning, new workload workspaces)
+- A fresh management cluster can be built later (new UID, new commissioning, new workload workspaces)
 
 Invariants:
 - A fence blocks new lifecycle operations during teardown
 - Host, networking, named volumes, images, system packages and SSH stay
-- While a teardown is unresolved only destroy and lifecycle-status run; re-running make destroy reconciles the same checkpoint and never removes twice
+- While a teardown is unresolved only teardown and status run; re-running the teardown reconciles the same checkpoint and never removes twice
 - Changed inputs or sources lead to STOP
 - Run by whoever has access to the management workspace and host: separating this from daily operation is an organizational rule, not a technical check
 
@@ -970,8 +969,7 @@ Commands: make-oklab: `make commission`; ok-cli: `part of ok up (inside the revi
 
 Prerequisites:
 - Management cluster ready
-- authority.json in the management workspace
-- Independently verified digest of the authority
+- Reservation authority built from the reviewed inventory within the ok up plan
 
 Outcome:
 - Immutable catalogue of hosts and endpoints
@@ -979,7 +977,7 @@ Outcome:
 Invariants:
 - Once only; never recreated
 - Path must be inside the management workspace
-- Separate administrator confirmation
+- Administrator approval is part of the reviewed ok up plan, in which the operator acts in both roles
 
 Validation:
 - Digest matches the approved value
@@ -998,14 +996,14 @@ Prerequisites:
 
 Outcome:
 - Sealed administrator binding for exactly this workload
-- Digest to enter in the workload's day0.yaml
+- Administrator digest recorded for the workload
 
 Invariants:
 - Binds inventory and intent hashes
-- Separate administrator confirmation
+- Administrator approval is part of the reviewed ok up plan, in which the operator acts in both roles
 
 Validation:
-- Digest in the workload's day0.yaml matches the binding
+- The workload's recorded administrator digest matches the binding
 
 *Sources: ok-lab-a651bf3, ok241-plan, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
@@ -1038,7 +1036,7 @@ Commands: make-oklab: `make bootstrap`; ok-cli: `ok up (one reviewed plan for ma
 
 Prerequisites:
 - Workload workspace bound to the completed management receipt
-- Workload authorized from management; its administrator digest recorded in day0.yaml
+- Workload authorized from management; its administrator digest recorded
 - Management already hardened (global BYOH RBAC) and Guard ready
 - Workload namespace new or empty (no Clusters, no host enrollments); lifecycle slot idle when the namespace is created
 
@@ -1047,14 +1045,14 @@ Outcome:
 - Bootstrap receipt recording the verified workload scope
 
 Invariants:
-- Typed confirmation of the namespace and its scoped grants
+- Namespace and scoped grants are approved within the reviewed ok up plan
 - A changed scope or management identity leads to STOP
 - The namespace is created once, through the administrator request path under the lifecycle slot
 - Inputs only from workspace files
 
 Validation:
 - Re-running on a ready scope prints BOOTSTRAP PASS and changes nothing
-- Required before make reserve
+- Required before reservation
 
 *Sources: ok-lab-a651bf3, ok-byoh-v1.2.4, po-2026-12-27-byoh-v1.2.4*
 
@@ -1066,8 +1064,8 @@ Commands: make-oklab: `make reserve`; ok-cli: `part of ok up (inside the reviewe
 
 Prerequisites:
 - Workload workspace
-- Workload scope prepared (make bootstrap)
-- Reservation and administrator digests in day0.yaml
+- Workload scope prepared
+- Reservation and administrator digests recorded for the workload
 
 Outcome:
 - Reserved hosts and endpoints
@@ -1115,7 +1113,7 @@ Prerequisites:
 
 Outcome:
 - Workload cluster via ClusterClass
-- Workload audit streams joined to the collector
+- Workload API audit retained on the audited hosts by default; joined to an external collector only if one is configured
 
 Invariants:
 - Inputs exclusively from workspace files
@@ -1213,14 +1211,14 @@ Validation:
 
 Phase: day2 · Role: Operator · Maturity: Qualified
 
-Commands: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (after ok upgrade check)`
+Commands: make-oklab: `make upgrade`; ok-cli: `ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (one approved workflow with its own readiness checks)`
 
 Prerequisites:
-- ok CLI: ok upgrade check passes; backups, healthy quorum, disruption budgets and a maintenance window are confirmed
-- OKLab (Make): target version in day0.yaml
+- Backups, healthy quorum, disruption budgets and a maintenance window are confirmed
+- The protected upgrade plan is reviewed before its single approval
 
 Outcome:
-- ok CLI v1.2.4 (qualified HA Quickstart): protected in-place upgrade from v1.36.6 to v1.36.7
+- ok CLI v1.2.4 (qualified HA Quickstart): ok upgrade run checks readiness, prepares, upgrades host by host from v1.36.6 to v1.36.7, verifies and closes temporary grants in one approved workflow; a separate ok upgrade check is not required
 - Not zero-downtime; a single worker can mean application downtime, and continuous API availability is not qualified
 - Older workloads without direct API verification, including the OKLab interface reference a651bf3: STOP without change (GA blocker B-1)
 
@@ -1261,8 +1259,8 @@ Phase: day2 · Role: Operator · Maturity: Qualified
 Commands: make-oklab: `make destroy`; ok-cli: `ok down --cluster <name>`
 
 Prerequisites:
-- Run in the target workload workspace
-- Typed confirmation; each step asks again
+- Target workload selected (ok context)
+- One approval of the reviewed teardown plan, including its data-loss warning and the recorded backup policy
 - Backup receipt or a deliberate decision to proceed without backup
 - For a commissioned workload: original provision complete, lifecycle slot idle, every sibling workload registered, protected and stable
 
@@ -1275,7 +1273,7 @@ Invariants:
 - Management cluster, sibling workloads, namespace and its receipts and infrastructure remain untouched
 - Reservations are released only after the Cluster and its enrollments are gone
 - One management-wide lifecycle claim covers the whole run; sibling workloads must stay unchanged
-- Interrupted: claim and checkpoints are kept; before the Cluster delete make recover restores the target, make destroy continues the same claim. There is no universal rollback
+- Interrupted: claim and checkpoints are kept; recovery is outside the qualified scope. There is no universal rollback
 
 Validation:
 - DESTROYED: <lab>

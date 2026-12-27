@@ -54,7 +54,7 @@ adapters:
       protect: Teil von ok up (im geprüften Plan)
       lifecycle-status: ok status --cluster <name>
       scale-out: nicht Teil des CLI-Einstiegspfads
-      upgrade: ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (nach ok upgrade check)
+      upgrade: ok upgrade run --cluster <name> --kubernetes-version vX.Y.Z (ein freigegebener Ablauf mit eigenen Bereitschaftsprüfungen)
       reset: nicht Teil des CLI-Einstiegspfads
       destroy: ok down --cluster <name>
       scale-in: noch nicht definiert
@@ -62,29 +62,28 @@ actions:
   mgmt-init:
     title: Management-Workspace anlegen
     prerequisites:
-    - Geprüfter, getaggter Stand von OKLab
-    - Python für den Aufbau der Workspace-Umgebung
+    - Geprüfte ok-CLI und ihre signierte Runtime
+    - Vorbereitetes Inventar und Installationsdatei
     outcome:
-    - Privater Workspace mit hash-geprüfter Python-Umgebung
-    - kubectl und kustomize in gepinnten Versionen im Workspace
+    - Gespeicherter Installationskontext mit den geprüften Eingaben und seiner Runtime-Bindung
     invariants:
     - Nichts wird geschrieben, wenn der Workspace nicht vertrauenswürdig ist
     - Fremde Dateien im Workspace werden nicht überschrieben
     validation:
-    - Erneutes init im selben Workspace validiert und repariert nur das Gerüst
+    - Erneutes ok init zeigt die gespeicherten Antworten zur Prüfung oder setzt mit der bestätigten Konfiguration fort
   mgmt-bootstrap:
     title: Management-Cluster aufbauen
     prerequisites:
-    - Management-Workspace angelegt
-    - Management-Host erreichbar, Host-Schlüssel in der Konfiguration
+    - Installationskontext ausgewählt (ok context)
+    - Management-Host erreichbar, Host-Schlüssel aus den geprüften Eingaben gepinnt
     outcome:
     - kind-Cluster mit Cluster API und BYOH-Provider
     - Guard mit leerem Register
-    - API-Audit mit Collector außerhalb des Hosts
+    - Kubernetes-API-Audit, standardmäßig auf den auditierten Hosts aufbewahrt; ein externer Collector ist optional
     - Abgeschlossener Management-Nachweis (Receipt)
     invariants:
     - Kein Schreibzugriff auf den Host vor passendem Host-Key-Pin
-    - Freigabe gilt nur für die geprüften Eingaben
+    - Ein geprüfter Plan und eine Freigabe decken Management und Workload ab; eine wesentliche Änderung stoppt die Operation
     - Guard-Objekte werden nur mit selbst angelegter UID fortgesetzt, nie übernommen
     validation:
     - Status zeigt Management-Identität, Provider, Guard, Register und Audit-Abdeckung
@@ -105,17 +104,16 @@ actions:
     - 'Alle Workloads vorher abgebaut: keine Cluster, Maschinen, Enrollments, offenen BYOH-Zertifikatsanfragen oder
       Bootstrap-Credentials, Guard-Registrierungen, Reservierungen oder fremden Workloads im Management (live geprüft)'
     - Lifecycle-Sperre frei; Live-Identität des Managements entspricht dem abgeschlossenen Bootstrap
-    - Getippte Bestätigung des genauen Hosts, API-Endpunkts, der Management-UID und des Containers
+    - Eigene Freigabe des geprüften Abbauplans für den exklusiv genutzten, leeren Management-Cluster
     outcome:
     - Eigene Kind-Laufzeit, ihre anonymen Volumes und der Management-API-Listener entfernt
     - Nachweise auf dem Host und im Workspace archiviert (teardown/<UID>)
-    - make bootstrap im selben Workspace kann einen neuen Management-Cluster aufbauen (neue UID, neue Inbetriebnahme,
-      neue Workload-Workspaces)
+    - Später kann ein neuer Management-Cluster aufgebaut werden (neue UID, neue Inbetriebnahme, neue Workload-Workspaces)
     invariants:
     - Eine Sperre blockiert während des Abbaus neue Lifecycle-Operationen
     - Host, Netzwerk, benannte Volumes, Images, Systempakete und SSH bleiben
-    - Solange ein Abbau offen ist, laufen nur destroy und lifecycle-status; erneutes make destroy gleicht denselben
-      Checkpoint ab und entfernt nie doppelt
+    - Solange ein Abbau offen ist, laufen nur Abbau und Status; ein erneuter Abbau gleicht denselben Checkpoint ab und
+      entfernt nie doppelt
     - Geänderte Eingaben oder Quellen führen zu STOP
     - 'Ausführen kann, wer Zugang zu Management-Workspace und -Host hat: Die Trennung vom täglichen Betrieb ist
       eine organisatorische Regel, keine technische Prüfung'
@@ -126,14 +124,13 @@ actions:
     title: Reservierungsautorität anlegen
     prerequisites:
     - Management-Cluster bereit
-    - authority.json im Management-Workspace
-    - Unabhängig verifizierter Digest der Autorität
+    - Reservierungsautorität aus dem geprüften Inventar im Plan von ok up
     outcome:
     - Unveränderlicher Katalog der Hosts und Endpunkte
     invariants:
     - Einmalig; wird nicht neu angelegt
     - Pfad muss innerhalb des Management-Workspace liegen
-    - Eigene Administrator-Bestätigung
+    - Die Administrator-Freigabe ist Teil des geprüften Plans von ok up, in dem der Operator beide Rollen ausübt
     validation:
     - Digest stimmt mit dem freigegebenen Wert überein
   authorize:
@@ -143,12 +140,12 @@ actions:
     - Workload-Workspace mit Inventar und Absicht
     outcome:
     - Versiegelte Administrator-Bindung für genau diesen Workload
-    - Digest zur Eintragung in die day0.yaml des Workloads
+    - Administrator-Digest für den Workload erfasst
     invariants:
     - Bindet Inventar- und Absichts-Hashes
-    - Eigene Administrator-Bestätigung
+    - Die Administrator-Freigabe ist Teil des geprüften Plans von ok up, in dem der Operator beide Rollen ausübt
     validation:
-    - Digest in der Workload-day0.yaml passt zur Bindung
+    - Der erfasste Administrator-Digest des Workloads passt zur Bindung
   wl-init:
     title: Workload-Workspace anlegen
     prerequisites:
@@ -164,7 +161,7 @@ actions:
     title: Workload-Bereich vorbereiten
     prerequisites:
     - Workload-Workspace, gebunden an den abgeschlossenen Management-Nachweis
-    - Workload vom Management aus autorisiert; Administrator-Digest in day0.yaml eingetragen
+    - Workload vom Management aus autorisiert; Administrator-Digest erfasst
     - Management bereits gehärtet (globale BYOH-RBAC) und Guard bereit
     - Workload-Namespace neu oder leer (keine Cluster, keine Host-Enrollments); Lifecycle-Sperre frei, wenn der
       Namespace angelegt wird
@@ -172,19 +169,19 @@ actions:
     - Namespace für den Workload und seine eingeschränkten BYOH-Rechte für die Inventar-Hosts
     - Bootstrap-Nachweis mit dem verifizierten Workload-Bereich
     invariants:
-    - Getippte Bestätigung von Namespace und eingeschränkten Rechten
+    - Namespace und eingeschränkte Rechte werden im geprüften Plan von ok up freigegeben
     - Geänderter Bereich oder geänderte Management-Identität führen zu STOP
     - Der Namespace wird einmalig angelegt, über den Administrator-Anfrageweg unter der Lifecycle-Sperre
     - Eingaben ausschließlich aus Workspace-Dateien
     validation:
     - Erneutes Ausführen auf einem fertigen Bereich meldet BOOTSTRAP PASS und ändert nichts
-    - Vor make reserve erforderlich
+    - Vor der Reservierung erforderlich
   reserve:
     title: Reservieren
     prerequisites:
     - Workload-Workspace
-    - Workload-Bereich vorbereitet (make bootstrap)
-    - Reservierungs- und Administrator-Digest in day0.yaml
+    - Workload-Bereich vorbereitet
+    - Reservierungs- und Administrator-Digest für den Workload erfasst
     outcome:
     - Reservierte Hosts und Endpunkte
     invariants:
@@ -211,7 +208,7 @@ actions:
     - Hosts aufgenommen
     outcome:
     - Workload-Cluster über ClusterClass
-    - Audit-Streams des Workloads am Collector
+    - API-Audit des Workloads standardmäßig auf den auditierten Hosts; nur bei konfiguriertem externem Collector dort angebunden
     invariants:
     - Eingaben ausschließlich aus Workspace-Dateien
     validation:
@@ -263,11 +260,12 @@ actions:
   upgrade:
     title: Workload Upgrade
     prerequisites:
-    - 'ok-CLI: ok upgrade check ist erfolgreich; Backups, gesundes Quorum, Disruption Budgets und ein Wartungsfenster sind
-      bestätigt'
-    - 'OKLab (Make): Zielversion in day0.yaml'
+    - Backups, gesundes Quorum, Disruption Budgets und ein Wartungsfenster sind bestätigt
+    - Der geschützte Upgrade-Plan wird vor seiner einzigen Freigabe geprüft
     outcome:
-    - 'ok-CLI v1.2.4 (qualifizierter HA Quickstart): geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7'
+    - 'ok-CLI v1.2.4 (qualifizierter HA Quickstart): ok upgrade run prüft die Bereitschaft, bereitet vor, aktualisiert
+      Host für Host von v1.36.6 auf v1.36.7, verifiziert und schließt temporäre Grants in einem freigegebenen Ablauf;
+      ein separates ok upgrade check ist nicht erforderlich'
     - Nicht unterbrechungsfrei; mit nur einem Worker kann es zu Anwendungsausfällen kommen, und durchgehende
       API-Verfügbarkeit ist nicht qualifiziert
     - 'Ältere Workloads ohne direkte API-Prüfung, einschließlich der OKLab-Schnittstellen-Referenz a651bf3: STOP ohne
@@ -291,8 +289,8 @@ actions:
   destroy:
     title: Workload abbauen
     prerequisites:
-    - Ausführung im Workspace des Ziel-Workloads
-    - Getippte Bestätigung; jeder Schritt fragt erneut
+    - Ziel-Workload ausgewählt (ok context)
+    - Eine Freigabe des geprüften Abbauplans, einschließlich Datenverlust-Warnung und erfasster Backup-Richtlinie
     - Backup-Nachweis oder bewusste Entscheidung ohne Backup
     - 'Bei einem in Betrieb genommenen Workload: ursprüngliche Provisionierung abgeschlossen, Lifecycle-Sperre frei,
       jeder Nachbar-Workload registriert, geschützt und stabil'
@@ -304,8 +302,8 @@ actions:
     - Management-Cluster, Nachbar-Workloads, Namespace und seine Nachweise sowie die Infrastruktur bleiben unberührt
     - Reservierungen werden erst freigegeben, wenn Cluster und Enrollments weg sind
     - Eine gemeinsame Lifecycle-Sperre deckt den ganzen Ablauf; Nachbar-Workloads dürfen sich nicht verändern
-    - Bei Unterbrechung bleiben Sperre und Checkpoints erhalten; vor dem Löschen des Clusters stellt make recover
-      das Ziel wieder her, make destroy setzt dieselbe Sperre fort. Ein universelles Rollback gibt es nicht
+    - Bei Unterbrechung bleiben Sperre und Checkpoints erhalten; Recovery liegt außerhalb des qualifizierten Umfangs.
+      Ein universelles Rollback gibt es nicht
     validation:
     - 'DESTROYED: <lab>'
     - Workload nicht mehr bei Guard registriert; erfasste Reservierungen freigegeben

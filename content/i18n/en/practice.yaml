@@ -43,7 +43,7 @@ cards:
     back: As a kind cluster on a dedicated management host.
   c14:
     front: Which components does the management bootstrap set up?
-    back: Cluster API with the BYOH provider, Guard with an empty registry, API audit with an off-host collector.
+    back: Cluster API with the BYOH provider, Guard with an empty registry, Kubernetes API audit (host-local by default; external collector optional).
   c15:
     front: Which two kinds of workspace are there?
     back: Management workspace and workload workspace.
