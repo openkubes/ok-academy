@@ -23,7 +23,7 @@
  "qsHero": "Deploy your first cluster",
  "qsEyebrow": "Quickstart · OpenKubes BYOH v1.2.4 · HA",
  "qsTitle": "Deploy Your First Kubernetes Cluster",
- "qsLead": "The qualified HA Quickstart, step by step: download and verify the release, configure and prepare five hosts, run ok init and ok up, connect, upgrade and tear down. Recovery is the last card.",
+ "qsLead": "The qualified HA Quickstart in eight steps, in order: install the ok CLI, prepare the workspace, configure and check your hosts, run ok init and ok up, verify the cluster, upgrade and tear down. Recovery follows as a separate chapter.",
  "qsStart": "Start the quickstart",
  "qsContinue": "Continue the quickstart",
  "today": "Today",
@@ -185,5 +185,7 @@
     "text": "Using get_maturity, tell me the maturity level of the OpenKubes BYOH CLI commands and of workload upgrade, with the note and the source ids from the curriculum. Then explain what this means for what I can practise today."
    }
   ]
- }
+ },
+ "prev": "Previous: {x}",
+ "pagerAria": "Previous and next lesson"
 }

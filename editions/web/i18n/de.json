@@ -23,7 +23,7 @@
  "qsHero": "Ersten Cluster bereitstellen",
  "qsEyebrow": "Quickstart · OpenKubes BYOH v1.2.4 · HA",
  "qsTitle": "Ihren ersten Kubernetes-Cluster bereitstellen",
- "qsLead": "Der qualifizierte HA Quickstart Schritt für Schritt: Release herunterladen und prüfen, fünf Hosts konfigurieren und vorbereiten, ok init und ok up ausführen, verbinden, upgraden und abbauen. Recovery ist die letzte Karte.",
+ "qsLead": "Der qualifizierte HA Quickstart in acht Schritten, der Reihe nach: ok-CLI installieren, Workspace vorbereiten, Hosts konfigurieren und prüfen, ok init und ok up ausführen, Cluster prüfen, upgraden und abbauen. Recovery folgt als eigenes Kapitel.",
  "qsStart": "Quickstart starten",
  "qsContinue": "Quickstart fortsetzen",
  "today": "Heute",
@@ -185,5 +185,7 @@
     "text": "Nenne mir mit get_maturity den Reifegrad der BYOH-Befehle der OpenKubes-CLI und des Workload-Upgrades, mit Hinweis und Quellen-IDs aus dem Curriculum. Erkläre dann, was das dafür bedeutet, was ich heute üben kann."
    }
   ]
- }
+ },
+ "prev": "Zurück: {x}",
+ "pagerAria": "Vorherige und nächste Lektion"
 }

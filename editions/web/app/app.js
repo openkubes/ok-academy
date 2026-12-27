@@ -48,7 +48,7 @@ function streak() {
 }
 const lessons = () => D.chapters.flatMap(c => (c.lessons || []).map(l => ({ ...l, ch: c.n })));
 /* BYOH v1.2.4 HA Quickstart: lessons in the order you do them (hosts before ok init); recovery last. */
-const QUICKSTART = ['2.1', '4.1', '3.1', '5.1', '6.1', '7.1', '9.1', '8.1'];
+const QUICKSTART = ['2.1', '3.1', '4.1', '5.1', '5.2', '6.1', '7.1', '8.1'];
 const quickstart = () => QUICKSTART.map(id => lessons().find(l => l.id === id)).filter(Boolean);
 function dueCards() {
   const d = today();
@@ -172,7 +172,7 @@ function start() {
       <div><p class="eyebrow">${te('qsEyebrow')}</p><h2 id="h-qs">${te('qsTitle')}</h2><p class="muted">${te('qsLead')}</p></div>
       <button class="pri" id="qsgo" type="button">${te(qsStarted ? 'qsContinue' : 'qsStart')}</button>
     </div>
-    <ol class="qssteps">${qs.map((l, i) => `<li class="${S.read[l.id] ? 'done' : ''}"><button type="button" data-qs="${esc(l.id)}"><span class="n" aria-hidden="true">${i + 1}</span>${esc(l.title.replace(/^Quickstart \d+: /, ''))}</button></li>`).join('')}</ol>
+    <ol class="qssteps">${qs.map((l, i) => `<li class="${S.read[l.id] ? 'done' : ''}"><button type="button" data-qs="${esc(l.id)}"><span class="n" aria-hidden="true">${i + 1}</span>${esc(l.title.replace(/^(Step|Schritt) \d+: /, ''))}</button></li>`).join('')}</ol>
   </section>` : ''}
   <div class="today">
     <section class="panel" aria-labelledby="h-today">
@@ -261,7 +261,7 @@ function lernen() {
   } else {
     const l = ch.lessons.find(x => x.id === cur.l) || ch.lessons[0];
     cur.l = l.id;
-    const i = ch.lessons.indexOf(l), nx = ch.lessons[i + 1];
+    const all = lessons(), gi = all.findIndex(x => x.id === l.id), pv = all[gi - 1], nx = all[gi + 1];
     main.innerHTML = `${sel}<div class="lesson">
       <nav aria-label="${te('lessonsAria')}"><p class="muted" style="font-size:13px;margin:0 0 6px">${te('tocInfo', { o: ch.objectives.length, l: ch.lessons.length })}</p>
         <ul class="toc">${ch.lessons.map(x => `<li><button data-l="${x.id}" class="${x.id === l.id ? 'on' : ''} ${S.read[x.id] ? 'rd' : ''}">${x.id} ${esc(x.title)}</button></li>`).join('')}</ul></nav>
@@ -269,13 +269,17 @@ function lernen() {
         <h1 style="font-size:clamp(28px,4vw,40px)">${l.id} ${esc(l.title)}</h1>
         ${l.blocks.map(block).join('')}
         <div class="row" style="margin-top:28px">${S.read[l.id] ? `<span class="muted">${te('read')}</span>` : `<button class="pri" id="rd">${te('markRead', { n: D.meta.points.lesson })}</button>`}
-        ${nx ? `<button id="nx">${te('next', { x: `${nx.id} ${nx.title}` })}</button>` : ''}</div>
+        </div>
+        <nav class="row pager" aria-label="${te('pagerAria')}" style="margin-top:16px;justify-content:space-between">${pv ? `<button id="pv">← ${te('prev', { x: `${pv.id} ${pv.title}` })}</button>` : '<span></span>'}${nx ? `<button class="pri" id="nx">${te('next', { x: `${nx.id} ${nx.title}` })} →</button>` : ''}</nav>
       </article></div>`;
     main.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { cur.l = b.dataset.l; lernen(); window.scrollTo(0, 0); });
     const rd = document.getElementById('rd');
     if (rd) rd.onclick = () => { S.read[l.id] = today(); addPts('l'); lernen(); };
     const nb = document.getElementById('nx');
-    if (nb) nb.onclick = () => { cur.l = nx.id; lernen(); window.scrollTo(0, 0); };
+    const goTo = x => { cur.ch = x.ch; cur.l = x.id; lernen(); window.scrollTo(0, 0); };
+    if (nb) nb.onclick = () => goTo(nx);
+    const pb = document.getElementById('pv');
+    if (pb) pb.onclick = () => goTo(pv);
   }
   document.getElementById('chsel').onchange = e => { cur.ch = +e.target.value; cur.l = null; lernen(); };
 }

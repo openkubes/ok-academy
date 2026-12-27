@@ -32,84 +32,84 @@ ch1:
     ch1.t9: Infrastructure decoupling
     ch1.t10: Lifecycle
 ch2:
-  title: Installation & chain of trust
+  title: Step 1 · Install the ok CLI
   objectives:
-    ch2.o1: Install the CLI and check its version
-    ch2.o2: Explain how the installer is obtained and verified
-    ch2.o3: Check workstation prerequisites
+    ch2.o1: Prepare the Admin Node tools
+    ch2.o2: Download the package and verify its checksum
+    ch2.o3: Install the CLI and the signed runtime
   topics:
-    ch2.t1: Artifact supply chain
-    ch2.t2: Git provenance
-    ch2.t3: Workstation architecture
+    ch2.t1: Checksum verification
+    ch2.t2: Signed runtime
+    ch2.t3: Admin Node
 ch3:
-  title: Workspace & configuration
+  title: Step 2 · Workspace
   objectives:
-    ch3.o1: Create management and workload workspaces
-    ch3.o2: Write cluster.yaml, inventory.yaml and day0.yaml correctly
-    ch3.o3: Recognise typical configuration errors from STOP messages
+    ch3.o1: Start every session in the workspace
+    ch3.o2: Know where every configuration file comes from
+    ch3.o3: Tell an installation context from a cluster
   topics:
-    ch3.t1: Workspace isolation
-    ch3.t2: Configuration model
+    ch3.t1: Workspace
+    ch3.t2: Installation context
 ch4:
-  title: Preparing hosts (BYOH)
+  title: Step 3 · Hosts, SSH access and prerequisites
   objectives:
-    ch4.o1: Know the host requirements
-    ch4.o2: Pin host keys
-    ch4.o3: Prepare hosts in a provider-neutral way
+    ch4.o1: Enter host and API addresses in hosts.yaml
+    ch4.o2: Set up SSH access and verify host identities
+    ch4.o3: Prepare the hosts and generate the installation files
   topics:
-    ch4.t1: Infrastructure decoupling
-    ch4.t2: Host architecture
-    ch4.t3: Host key pinning
+    ch4.t1: Host requirements
+    ch4.t2: API frontend
+    ch4.t3: Host key verification
 ch5:
-  title: Creating clusters
+  title: Steps 4–5 · ok init and ok up
   objectives:
-    ch5.o1: Build the management cluster
-    ch5.o2: Reserve, enrol, provision
-    ch5.o3: Register with Guard and protect
-    ch5.o4: Recognise approval points and confirm them correctly
+    ch5.o1: Create the installation context with ok init
+    ch5.o2: 'Know what exists after ok init: a context, no cluster'
+    ch5.o3: Review and approve the ok up plan
+    ch5.o4: Check the result with ok status
   topics:
-    ch5.t1: No-Replacement Guard
-    ch5.t2: Administrator binding
-    ch5.t3: Reservation authority
+    ch5.t1: Installation context
+    ch5.t2: Reviewed plan
+    ch5.t3: No-Replacement Guard
 ch6:
-  title: Operations & evidence
+  title: Step 6 · Verify and access the cluster
   objectives:
-    ch6.o1: Read status and recognise a healthy state
-    ch6.o2: Evaluate audit and evidence
-    ch6.o3: Keep track of several workloads on one management cluster
+    ch6.o1: Export a kubeconfig
+    ch6.o2: Check API health and nodes
+    ch6.o3: Keep the access credentials private
   topics:
-    ch6.t1: Audit
-    ch6.t2: Evidence
-    ch6.t3: Multi-cluster management
+    ch6.t1: kubeconfig
+    ch6.t2: Health checks
+    ch6.t3: Guard protection
 ch7:
-  title: Day-2 operations
+  title: Step 7 · Upgrade
   objectives:
-    ch7.o1: Perform a scale-out safely
-    ch7.o2: Perform a workload upgrade safely
-    ch7.o3: Know the limits of the current version
+    ch7.o1: Prepare a protected upgrade
+    ch7.o2: Run ok upgrade run and verify the result
+    ch7.o3: Know the limits of the qualified upgrade
   topics:
-    ch7.t1: Scale-out
-    ch7.t2: Workload upgrade
-    ch7.t3: Sealed baselines
-    ch7.t4: Multi-cluster management
+    ch7.t1: Workload upgrade
+    ch7.t2: Persistence check
+    ch7.t3: Maintenance window
+    ch7.t4: Downtime limits
 ch8:
-  title: Failures & recovery
+  title: Step 8 · Teardown
   objectives:
-    ch8.o1: Read STOP conditions and respond correctly
-    ch8.o2: Resume interrupted flows safely
-    ch8.o3: Detect differences between desired and actual state
+    ch8.o1: Tear down the workload cluster
+    ch8.o2: Remove an empty management cluster only on purpose
+    ch8.o3: Know what a teardown deletes
   topics:
-    ch8.t1: Fail closed
-    ch8.t2: Recovery
-    ch8.t3: Infrastructure state reconciliation
-    ch8.t4: Ownership boundaries
+    ch8.t1: Data loss
+    ch8.t2: Backup policy
+    ch8.t3: Clean state
+    ch8.t4: Host reuse
 ch9:
-  title: Teardown & clean state
+  title: Recovery (outside the qualified scope)
   objectives:
-    ch9.o1: Tear down and deregister a workload
-    ch9.o2: 'Hand over the hosts: reuse them, or have their owner remove the infrastructure'
-    ch9.o3: Prove the clean state
+    ch9.o1: Read STOP messages and respond correctly
+    ch9.o2: Continue an interrupted operation
+    ch9.o3: Know that recovery is not qualified
   topics:
-    ch9.t1: Clean state
-    ch9.t2: Infrastructure decoupling
-    ch9.t3: Cost control
+    ch9.t1: Fail closed
+    ch9.t2: Recovery
+    ch9.t3: Ownership boundaries
