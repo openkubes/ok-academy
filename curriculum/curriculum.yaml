@@ -136,7 +136,7 @@ chapters:
   - ch2.t3
   lessons:
   - id: '2.1'
-    minutes: 4
+    minutes: 10
     file: 2.1-install-the-ok-cli.md
     sources:
     - ok-byoh-v1.2.4
@@ -153,7 +153,7 @@ chapters:
   lessons:
   - id: '3.1'
     minutes: 4
-    file: 3.1-configure-with-ok-init.md
+    file: 3.1-prepare-your-workspace.md
     sources:
     - ok-byoh-v1.2.4
 - n: 4
@@ -169,8 +169,8 @@ chapters:
   - ch4.t3
   lessons:
   - id: '4.1'
-    minutes: 5
-    file: 4.1-prepare-your-hosts.md
+    minutes: 15
+    file: 4.1-hosts-ssh-and-prerequisites.md
     sources:
     - ok-byoh-v1.2.4
 - n: 5
@@ -187,8 +187,13 @@ chapters:
   - ch5.t3
   lessons:
   - id: '5.1'
-    minutes: 4
-    file: 5.1-deploy-with-ok-up.md
+    minutes: 3
+    file: 5.1-create-the-context-with-ok-init.md
+    sources:
+    - ok-byoh-v1.2.4
+  - id: '5.2'
+    minutes: 5
+    file: 5.2-provision-with-ok-up.md
     sources:
     - ok-byoh-v1.2.4
 - n: 6
@@ -205,7 +210,7 @@ chapters:
   lessons:
   - id: '6.1'
     minutes: 3
-    file: 6.1-status-and-kubeconfig.md
+    file: 6.1-verify-and-access-the-cluster.md
     sources:
     - ok-byoh-v1.2.4
 - n: 7
@@ -240,8 +245,8 @@ chapters:
   - ch8.t4
   lessons:
   - id: '8.1'
-    minutes: 3
-    file: 8.1-recover-an-interrupted-operation.md
+    minutes: 4
+    file: 8.1-tear-down-cleanly.md
     sources:
     - ok-byoh-v1.2.4
 - n: 9
@@ -257,7 +262,7 @@ chapters:
   - ch9.t3
   lessons:
   - id: '9.1'
-    minutes: 4
-    file: 9.1-tear-down-cleanly.md
+    minutes: 3
+    file: 9.1-recover-an-interrupted-operation.md
     sources:
     - ok-byoh-v1.2.4

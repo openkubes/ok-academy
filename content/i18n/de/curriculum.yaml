@@ -32,84 +32,84 @@ ch1:
     ch1.t9: Infrastructure Decoupling
     ch1.t10: Lebenszyklus
 ch2:
-  title: Installation & Vertrauenskette
+  title: Schritt 1 · ok-CLI installieren
   objectives:
-    ch2.o1: CLI installieren und Version prüfen
-    ch2.o2: Erklären, wie der Installer bezogen und verifiziert wird
-    ch2.o3: Voraussetzungen am Arbeitsplatz prüfen
+    ch2.o1: Werkzeuge auf dem Admin Node vorbereiten
+    ch2.o2: Paket herunterladen und Prüfsumme kontrollieren
+    ch2.o3: CLI und signierte Runtime installieren
   topics:
-    ch2.t1: Artifact Supply Chain
-    ch2.t2: Git Provenance
-    ch2.t3: Arbeitsplatz-Architektur
+    ch2.t1: Prüfsummen
+    ch2.t2: Signierte Runtime
+    ch2.t3: Admin Node
 ch3:
-  title: Workspace & Konfiguration
+  title: Schritt 2 · Workspace
   objectives:
-    ch3.o1: Management- und Workload-Workspace anlegen
-    ch3.o2: cluster.yaml, inventory.yaml und day0.yaml korrekt schreiben
-    ch3.o3: Typische Konfigurationsfehler an STOP-Meldungen erkennen
+    ch3.o1: Jede Sitzung im Workspace beginnen
+    ch3.o2: Wissen, woher jede Konfigurationsdatei stammt
+    ch3.o3: Installationskontext und Cluster unterscheiden
   topics:
-    ch3.t1: Workspace Isolation
-    ch3.t2: Konfigurationsmodell
+    ch3.t1: Workspace
+    ch3.t2: Installationskontext
 ch4:
-  title: Hosts vorbereiten (BYOH)
+  title: Schritt 3 · Hosts, SSH-Zugang und Voraussetzungen
   objectives:
-    ch4.o1: Host-Anforderungen kennen
-    ch4.o2: Host-Schlüssel pinnen
-    ch4.o3: Hosts anbieterneutral vorbereiten
+    ch4.o1: Host- und API-Adressen in hosts.yaml eintragen
+    ch4.o2: SSH-Zugang einrichten und Host-Identitäten prüfen
+    ch4.o3: Hosts vorbereiten und Installationsdateien erzeugen
   topics:
-    ch4.t1: Infrastructure Decoupling
-    ch4.t2: Host-Architektur
-    ch4.t3: Host-Key-Pinning
+    ch4.t1: Host-Anforderungen
+    ch4.t2: API-Frontend
+    ch4.t3: Host-Key-Prüfung
 ch5:
-  title: Cluster erstellen
+  title: Schritte 4–5 · ok init und ok up
   objectives:
-    ch5.o1: Management-Cluster aufbauen
-    ch5.o2: Reservieren, aufnehmen, provisionieren
-    ch5.o3: Bei Guard registrieren und schützen
-    ch5.o4: Freigabepunkte erkennen und richtig bestätigen
+    ch5.o1: Installationskontext mit ok init anlegen
+    ch5.o2: 'Wissen, was nach ok init existiert: ein Kontext, kein Cluster'
+    ch5.o3: Den Plan von ok up prüfen und freigeben
+    ch5.o4: Das Ergebnis mit ok status prüfen
   topics:
-    ch5.t1: No-Replacement Guard
-    ch5.t2: Administrator-Bindung
-    ch5.t3: Reservierungsautorität
+    ch5.t1: Installationskontext
+    ch5.t2: Geprüfter Plan
+    ch5.t3: No-Replacement Guard
 ch6:
-  title: Betrieb & Nachweise
+  title: Schritt 6 · Cluster prüfen und darauf zugreifen
   objectives:
-    ch6.o1: Status lesen und einen gesunden Zustand erkennen
-    ch6.o2: Audit und Nachweise auswerten
-    ch6.o3: Mehrere Workloads an einem Management-Cluster überblicken
+    ch6.o1: Eine Kubeconfig exportieren
+    ch6.o2: API-Zustand und Nodes prüfen
+    ch6.o3: Die Zugangsdaten privat halten
   topics:
-    ch6.t1: Audit
-    ch6.t2: Evidence
-    ch6.t3: Multi-Cluster Management
+    ch6.t1: Kubeconfig
+    ch6.t2: Zustandsprüfungen
+    ch6.t3: Guard-Schutz
 ch7:
-  title: Day-2-Betrieb
+  title: Schritt 7 · Upgrade
   objectives:
-    ch7.o1: Scale-out sicher durchführen
-    ch7.o2: Workload Upgrade sicher durchführen
-    ch7.o3: Grenzen der aktuellen Version kennen
+    ch7.o1: Ein geschütztes Upgrade vorbereiten
+    ch7.o2: ok upgrade run ausführen und das Ergebnis prüfen
+    ch7.o3: Die Grenzen des qualifizierten Upgrades kennen
   topics:
-    ch7.t1: Scale-out
-    ch7.t2: Workload Upgrade
-    ch7.t3: Versiegelte Baselines
-    ch7.t4: Multi-Cluster Management
+    ch7.t1: Workload Upgrade
+    ch7.t2: Persistenzprüfung
+    ch7.t3: Wartungsfenster
+    ch7.t4: Ausfallgrenzen
 ch8:
-  title: Störungen & Wiederherstellung
+  title: Schritt 8 · Abbau
   objectives:
-    ch8.o1: STOP-Bedingungen lesen und richtig reagieren
-    ch8.o2: Unterbrochene Abläufe sicher fortsetzen
-    ch8.o3: Abweichungen zwischen Soll und Ist erkennen
+    ch8.o1: Den Workload-Cluster abbauen
+    ch8.o2: Einen leeren Management-Cluster nur gezielt entfernen
+    ch8.o3: Wissen, was ein Abbau löscht
   topics:
-    ch8.t1: Fail closed
-    ch8.t2: Recovery
-    ch8.t3: Infrastructure State Reconciliation
-    ch8.t4: Eigentumsgrenzen
+    ch8.t1: Datenverlust
+    ch8.t2: Backup-Richtlinie
+    ch8.t3: Clean State
+    ch8.t4: Wiederverwendung der Hosts
 ch9:
-  title: Rückbau & Clean State
+  title: Recovery (außerhalb des qualifizierten Umfangs)
   objectives:
-    ch9.o1: Workload zurückbauen und abmelden
-    ch9.o2: 'Hosts übergeben: wiederverwenden oder die Infrastruktur von ihrem Betreiber entfernen lassen'
-    ch9.o3: Den sauberen Zustand nachweisen
+    ch9.o1: STOP-Meldungen lesen und richtig reagieren
+    ch9.o2: Eine unterbrochene Operation fortsetzen
+    ch9.o3: Wissen, dass Recovery nicht qualifiziert ist
   topics:
-    ch9.t1: Clean State
-    ch9.t2: Infrastructure Decoupling
-    ch9.t3: Kostenkontrolle
+    ch9.t1: Fail closed
+    ch9.t2: Recovery
+    ch9.t3: Eigentumsgrenzen

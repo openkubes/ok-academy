@@ -2,7 +2,7 @@
  "format": "openkubes.academy/bundle/v1",
  "lang": "de",
  "versions": {
-  "curriculum": "0.3.2",
+  "curriculum": "0.3.3",
   "bundleFormat": 1,
   "progressSchema": 1,
   "evidenceSchema": 0
@@ -440,7 +440,7 @@
       "ok241-wp4",
       "ok241-wp5"
      ],
-     "markdown": "Alle Arbeit findet in **Workspaces** statt: privaten Verzeichnissen, die ausdrücklich angelegt werden. Es gibt zwei Arten:\n\n- **Management-Workspace:** gehört zum Management-Cluster. Hier laufen auch die Administrator-Schritte.\n- **Workload-Workspace:** gehört zu genau einem Workload-Cluster und ist an einen Management-Workspace gebunden.\n\nEin Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung, sondern leitet sie aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps ab. Stimmen diese Pins später nicht mehr mit dem echten Management-Cluster überein, hält OpenKubes an.\n\n### Was Isolation konkret heißt\n\n- Eingaben kommen **nur aus den eigenen Dateien** des Workspace, nicht aus Umgebungsvariablen oder Kommandozeilen-Einstellungen.\n- Workspace-Dateien sind nur für den Eigentümer lesbar.\n- Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.\n- Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen.\n\n> [!implemented]\n> Mit OK CLI v1.2.4 legt `ok init` die Workspaces für Sie an und führt sie je Installationskontext (Lektion 3.1). Die darunterliegende OKLab-Schnittstelle ist `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload.",
+     "markdown": "Alle Arbeit findet in **Workspaces** statt: privaten Verzeichnissen, die ausdrücklich angelegt werden. Es gibt zwei Arten:\n\n- **Management-Workspace:** gehört zum Management-Cluster. Hier laufen auch die Administrator-Schritte.\n- **Workload-Workspace:** gehört zu genau einem Workload-Cluster und ist an einen Management-Workspace gebunden.\n\nEin Workload-Workspace übernimmt seine Verbindungsdaten nicht aus der Umgebung, sondern leitet sie aus dem abgeschlossenen Nachweis (Receipt) des Management-Bootstraps ab. Stimmen diese Pins später nicht mehr mit dem echten Management-Cluster überein, hält OpenKubes an.\n\n### Was Isolation konkret heißt\n\n- Eingaben kommen **nur aus den eigenen Dateien** des Workspace, nicht aus Umgebungsvariablen oder Kommandozeilen-Einstellungen.\n- Workspace-Dateien sind nur für den Eigentümer lesbar.\n- Werkzeuge wie kubectl und kustomize liegen versioniert und geprüft im Workspace; ein beliebiges kubectl aus dem PATH wird nicht verwendet.\n- Ein Workspace kann nicht unbemerkt die Dateien eines anderen benutzen.\n\n> [!implemented]\n> Mit OK CLI v1.2.4 werden die Workspaces für Sie angelegt und je Installationskontext geführt: `ok init` bereitet den Management-Workspace vor (Schritt 4), `ok up` den Workload-Workspace (Schritt 5). Die darunterliegende OKLab-Schnittstelle ist `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload.",
      "blocks": [
       {
        "t": "p",
@@ -473,7 +473,7 @@
       {
        "t": "note",
        "kind": "implemented",
-       "x": "Mit OK CLI v1.2.4 legt `ok init` die Workspaces für Sie an und führt sie je Installationskontext (Lektion 3.1). Die darunterliegende OKLab-Schnittstelle ist `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload."
+       "x": "Mit OK CLI v1.2.4 werden die Workspaces für Sie angelegt und je Installationskontext geführt: `ok init` bereitet den Management-Workspace vor (Schritt 4), `ok up` den Workload-Workspace (Schritt 5). Die darunterliegende OKLab-Schnittstelle ist `make init WORKSPACE=…` bzw. mit `MANAGEMENT=…` für einen Workload."
       }
      ]
     },
@@ -687,48 +687,48 @@
    "n": 2,
    "id": "ch2",
    "status": "placeholder",
-   "title": "Installation & Vertrauenskette",
+   "title": "Schritt 1 · ok-CLI installieren",
    "objectives": [
     {
      "id": "ch2.o1",
-     "text": "CLI installieren und Version prüfen"
+     "text": "Werkzeuge auf dem Admin Node vorbereiten"
     },
     {
      "id": "ch2.o2",
-     "text": "Erklären, wie der Installer bezogen und verifiziert wird"
+     "text": "Paket herunterladen und Prüfsumme kontrollieren"
     },
     {
      "id": "ch2.o3",
-     "text": "Voraussetzungen am Arbeitsplatz prüfen"
+     "text": "CLI und signierte Runtime installieren"
     }
    ],
    "topics": [
     {
      "id": "ch2.t1",
-     "text": "Artifact Supply Chain"
+     "text": "Prüfsummen"
     },
     {
      "id": "ch2.t2",
-     "text": "Git Provenance"
+     "text": "Signierte Runtime"
     },
     {
      "id": "ch2.t3",
-     "text": "Arbeitsplatz-Architektur"
+     "text": "Admin Node"
     }
    ],
    "lessons": [
     {
      "id": "2.1",
-     "title": "Quickstart 1: Herunterladen und installieren",
-     "minutes": 4,
+     "title": "Schritt 1: ok-CLI installieren",
+     "minutes": 10,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "Dieser Quickstart führt Sie vom Release-Download zu einem hochverfügbaren Kubernetes-Cluster auf Ihren eigenen Hosts und weiter durch ein geschütztes Upgrade und den Abbau. Er folgt exakt dem qualifizierten OpenKubes BYOH v1.2.4 HA Quickstart. Gehen Sie in dieser Reihenfolge vor: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, danach 7.1 und 9.1, wenn Sie sie brauchen.\n\n### Was Sie brauchen\n\n- Einen Operator-Rechner mit Bash und Route zu den Hosts: Git, Make, Python 3.9+, Ruby/Psych, OpenSSH, jq, curl, tar, shasum und kubectl. Verwenden Sie ein sauberes Benutzerkonto.\n- Fünf Hosts mit Ubuntu 24.04: ein Management-Host, drei Control Planes und ein Worker. Direktes SSH, freigegebenes sudo und privaten TCP-Zugriff auf Port 6443 zum Management und zu einem HA-API-Frontend, das Sie bereitstellen.\n- Paket- und Image-Downloads auf den Hosts erlaubt.\n\nFühren Sie jeden Block dieses Quickstarts in derselben Shell aus. Bei einem Fehler halten Sie an und bewahren das private Log auf.\n\n### Selbst machen\n\nKopieren Sie aus dem Release v1.2.4 unter `https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4` die URL von `openkubes-byoh-v1.2.4-PLATFORM.tar.gz` für `linux-amd64`, `linux-arm64` oder `darwin-arm64`. Beschaffen Sie den SHA-256 unabhängig, nicht von derselben Download-Seite.\n\n```sh\nset -eo pipefail\numask 077\nread -rp 'Archive URL: ' url\nread -rp 'Trusted SHA-256: ' sha\n[[ \"$sha\" =~ ^[0-9a-f]{64}$ ]]\ncurl -fLSs --proto '=https' --proto-redir '=https' \"$url\" -o byoh.tar.gz\nprintf '%s  byoh.tar.gz\\n' \"$sha\" | shasum -a 256 -c -\nmkdir byoh\ntar -xzf byoh.tar.gz -C byoh --strip-components=1\ncd byoh\n./install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nok version\nok installer verify \"$(cat release.digest)\"\n```\n\nVerlangen Sie v1.2.4 und eine verifizierte Runtime. Das Paket enthält die CLI, die signierte Runtime und die Quickstart-Dateien.\n\n> [!tip]\n> macOS: Die Apple-Notarisierung steht noch aus. Lassen Sie Gatekeeper eingeschaltet.\n\n> [!qualified]\n> OpenKubes BYOH v1.2.4 HA Quickstart, für seinen dokumentierten Lebenszyklus: Download und Prüfung, Konfiguration, make ready, ok init, ok up, kubeconfig, geschütztes Upgrade und Abbau. Umfang: Operator-Rechner mit Linux amd64/arm64 oder Apple Silicon, fünf Hosts mit Ubuntu 24.04 und ein externes TCP-6443-Frontend. Recovery, durchgehende API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb des qualifizierten Umfangs.",
+     "markdown": "Dieser Quickstart baut mit dem veröffentlichten OpenKubes BYOH v1.2.4 einen hochverfügbaren Kubernetes-Cluster auf Ihren eigenen Hosts. Gehen Sie die Schritte der Reihe nach durch und nutzen Sie am Ende jedes Schritts „Weiter“. Alle Befehle geben Sie auf Ihrem **Admin Node** ein, dem Rechner, von dem aus Sie arbeiten. Auf den Hosts melden Sie sich nie von Hand an, außer um in Schritt 3 ihre SSH-Fingerprints abzulesen.\n\n### Was Sie brauchen\n\n- Einen Admin Node: Linux amd64, Linux arm64 oder einen Mac mit Apple Silicon, mit normalem Benutzerkonto (nicht root) und einer Netzwerkroute zu Ihren Hosts.\n- Fünf Hosts mit Ubuntu 24.04 amd64: ein Management-Host, drei Control Planes und ein Worker. Schritt 3 listet alles, was sie brauchen.\n- Eine private IPv4-Adresse für das Kubernetes-API-Frontend vor den drei Control Planes. Schritt 3 erklärt es.\n\n### Werkzeuge auf dem Admin Node installieren\n\nAdmin Node mit Ubuntu oder Debian:\n\n```sh\nsudo apt-get update\nsudo apt-get install -y git make python3 ruby openssh-client jq curl tar\n```\n\nkubectl, der Kubernetes-Client, nur für Ihren Benutzer installiert:\n\n```sh\narch=$(dpkg --print-architecture)\nmkdir -p ~/.local/bin\ncurl -fLo /tmp/kubectl \"https://dl.k8s.io/release/v1.36.6/bin/linux/$arch/kubectl\"\ncurl -fLo /tmp/kubectl.sha256 \"https://dl.k8s.io/release/v1.36.6/bin/linux/$arch/kubectl.sha256\"\necho \"$(cat /tmp/kubectl.sha256)  /tmp/kubectl\" | sha256sum -c - && install -m 0755 /tmp/kubectl ~/.local/bin/kubectl\n```\n\nAuf einem Mac führen Sie `xcode-select --install` für Git, Make und Python 3 aus, danach `brew install jq kubectl`. Ruby, OpenSSH, curl und tar sind in macOS bereits enthalten.\n\n### Paket herunterladen und prüfen\n\nDas Paket enthält die ok-CLI, die signierte OpenKubes-Runtime und die Werkzeuge zur Host-Vorbereitung. Die folgenden Befehle wählen das Paket für Ihren Admin Node und prüfen es gegen die SHA-256-Werte auf dieser Seite, eine vom Download unabhängige Quelle. `umask 077` hält die Dateien, die Sie in diesem Terminal anlegen, privat.\n\n```sh\numask 077\nmkdir -p ~/openkubes && cd ~/openkubes\nversion=v1.2.4\ncase \"$(uname -s)-$(uname -m)\" in\n  Linux-x86_64) platform=linux-amd64 sha=ea6ded459c1354363138ca2cf5725dcabe79edcd37cdaf6c7e4be3f7aa9cfb66 ;;\n  Linux-aarch64) platform=linux-arm64 sha=e7aeeea80bfc95e48eaca7980a9781a31a9a1d178a6b57b6393542050db4398c ;;\n  Darwin-arm64) platform=darwin-arm64 sha=cac1a23d13f7dd46c91d0341683c7a6820578dff2d9c608c6d5f120db5a0d702 ;;\n  *) platform=unsupported sha=none; echo \"STOP: this Admin Node is not supported: $(uname -s)-$(uname -m)\" ;;\nesac\nfile=\"openkubes-byoh-$version-$platform.tar.gz\"\ncurl -fLO --proto '=https' --proto-redir '=https' \"https://github.com/openkubes/ok-cluster/releases/download/$version/$file\"\nif command -v sha256sum >/dev/null; then echo \"$sha  $file\" | sha256sum -c -; else echo \"$sha  $file\" | shasum -a 256 -c -; fi\n```\n\nDie letzte Zeile muss `openkubes-byoh-v1.2.4-…tar.gz: OK` ausgeben. Gibt sie etwas anderes aus, halten Sie hier an: Löschen Sie die Datei und laden Sie sie erneut herunter.\n\n### Installieren\n\n```sh\nmkdir -p byoh-v1.2.4\ntar -xzf \"$file\" -C byoh-v1.2.4 --strip-components=1\ncd byoh-v1.2.4\n./install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nok version\nok installer verify \"$(cat release.digest)\"\n```\n\n`./install.sh` prüft jede Datei des Pakets, installiert die CLI ohne root nach `~/.local` und lädt die signierte Runtime. `ok version` muss `v1.2.4 1f38b2da92275930a4aea453ae4cfb96a0e95d36` ausgeben, und `ok installer verify` muss erfolgreich sein.\n\n> [!tip]\n> Homebrew-Nutzer: `brew install openkubes/tap/ok` installiert dieselbe CLI v1.2.4. Paket und `./install.sh` von oben brauchen Sie trotzdem, denn sie enthalten die Host-Werkzeuge und die signierte Runtime. Auf einem Mac steht die Apple-Notarisierung noch aus: Lassen Sie Gatekeeper eingeschaltet.\n\n> [!qualified]\n> OpenKubes BYOH v1.2.4 HA Quickstart, für seinen dokumentierten Lebenszyklus: Download und Prüfung, Konfiguration, make ready, ok init, ok up, kubeconfig, geschütztes Upgrade und Abbau. Umfang: Operator-Rechner mit Linux amd64/arm64 oder Apple Silicon, fünf Hosts mit Ubuntu 24.04 und ein externes TCP-6443-Frontend. Recovery, durchgehende API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb des qualifizierten Umfangs.",
      "blocks": [
       {
        "t": "p",
-       "x": "Dieser Quickstart führt Sie vom Release-Download zu einem hochverfügbaren Kubernetes-Cluster auf Ihren eigenen Hosts und weiter durch ein geschütztes Upgrade und den Abbau. Er folgt exakt dem qualifizierten OpenKubes BYOH v1.2.4 HA Quickstart. Gehen Sie in dieser Reihenfolge vor: 2.1 → 4.1 → 3.1 → 5.1 → 6.1, danach 7.1 und 9.1, wenn Sie sie brauchen."
+       "x": "Dieser Quickstart baut mit dem veröffentlichten OpenKubes BYOH v1.2.4 einen hochverfügbaren Kubernetes-Cluster auf Ihren eigenen Hosts. Gehen Sie die Schritte der Reihe nach durch und nutzen Sie am Ende jedes Schritts „Weiter“. Alle Befehle geben Sie auf Ihrem **Admin Node** ein, dem Rechner, von dem aus Sie arbeiten. Auf den Hosts melden Sie sich nie von Hand an, außer um in Schritt 3 ihre SSH-Fingerprints abzulesen."
       },
       {
        "t": "h",
@@ -737,35 +737,67 @@
       {
        "t": "ul",
        "x": [
-        "Einen Operator-Rechner mit Bash und Route zu den Hosts: Git, Make, Python 3.9+, Ruby/Psych, OpenSSH, jq, curl, tar, shasum und kubectl. Verwenden Sie ein sauberes Benutzerkonto.",
-        "Fünf Hosts mit Ubuntu 24.04: ein Management-Host, drei Control Planes und ein Worker. Direktes SSH, freigegebenes sudo und privaten TCP-Zugriff auf Port 6443 zum Management und zu einem HA-API-Frontend, das Sie bereitstellen.",
-        "Paket- und Image-Downloads auf den Hosts erlaubt."
+        "Einen Admin Node: Linux amd64, Linux arm64 oder einen Mac mit Apple Silicon, mit normalem Benutzerkonto (nicht root) und einer Netzwerkroute zu Ihren Hosts.",
+        "Fünf Hosts mit Ubuntu 24.04 amd64: ein Management-Host, drei Control Planes und ein Worker. Schritt 3 listet alles, was sie brauchen.",
+        "Eine private IPv4-Adresse für das Kubernetes-API-Frontend vor den drei Control Planes. Schritt 3 erklärt es."
        ]
       },
       {
-       "t": "p",
-       "x": "Führen Sie jeden Block dieses Quickstarts in derselben Shell aus. Bei einem Fehler halten Sie an und bewahren das private Log auf."
-      },
-      {
        "t": "h",
-       "x": "Selbst machen"
+       "x": "Werkzeuge auf dem Admin Node installieren"
       },
       {
        "t": "p",
-       "x": "Kopieren Sie aus dem Release v1.2.4 unter `https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4` die URL von `openkubes-byoh-v1.2.4-PLATFORM.tar.gz` für `linux-amd64`, `linux-arm64` oder `darwin-arm64`. Beschaffen Sie den SHA-256 unabhängig, nicht von derselben Download-Seite."
+       "x": "Admin Node mit Ubuntu oder Debian:"
       },
       {
        "t": "code",
-       "x": "set -eo pipefail\numask 077\nread -rp 'Archive URL: ' url\nread -rp 'Trusted SHA-256: ' sha\n[[ \"$sha\" =~ ^[0-9a-f]{64}$ ]]\ncurl -fLSs --proto '=https' --proto-redir '=https' \"$url\" -o byoh.tar.gz\nprintf '%s  byoh.tar.gz\\n' \"$sha\" | shasum -a 256 -c -\nmkdir byoh\ntar -xzf byoh.tar.gz -C byoh --strip-components=1\ncd byoh\n./install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nok version\nok installer verify \"$(cat release.digest)\""
+       "x": "sudo apt-get update\nsudo apt-get install -y git make python3 ruby openssh-client jq curl tar"
       },
       {
        "t": "p",
-       "x": "Verlangen Sie v1.2.4 und eine verifizierte Runtime. Das Paket enthält die CLI, die signierte Runtime und die Quickstart-Dateien."
+       "x": "kubectl, der Kubernetes-Client, nur für Ihren Benutzer installiert:"
+      },
+      {
+       "t": "code",
+       "x": "arch=$(dpkg --print-architecture)\nmkdir -p ~/.local/bin\ncurl -fLo /tmp/kubectl \"https://dl.k8s.io/release/v1.36.6/bin/linux/$arch/kubectl\"\ncurl -fLo /tmp/kubectl.sha256 \"https://dl.k8s.io/release/v1.36.6/bin/linux/$arch/kubectl.sha256\"\necho \"$(cat /tmp/kubectl.sha256)  /tmp/kubectl\" | sha256sum -c - && install -m 0755 /tmp/kubectl ~/.local/bin/kubectl"
+      },
+      {
+       "t": "p",
+       "x": "Auf einem Mac führen Sie `xcode-select --install` für Git, Make und Python 3 aus, danach `brew install jq kubectl`. Ruby, OpenSSH, curl und tar sind in macOS bereits enthalten."
+      },
+      {
+       "t": "h",
+       "x": "Paket herunterladen und prüfen"
+      },
+      {
+       "t": "p",
+       "x": "Das Paket enthält die ok-CLI, die signierte OpenKubes-Runtime und die Werkzeuge zur Host-Vorbereitung. Die folgenden Befehle wählen das Paket für Ihren Admin Node und prüfen es gegen die SHA-256-Werte auf dieser Seite, eine vom Download unabhängige Quelle. `umask 077` hält die Dateien, die Sie in diesem Terminal anlegen, privat."
+      },
+      {
+       "t": "code",
+       "x": "umask 077\nmkdir -p ~/openkubes && cd ~/openkubes\nversion=v1.2.4\ncase \"$(uname -s)-$(uname -m)\" in\n  Linux-x86_64) platform=linux-amd64 sha=ea6ded459c1354363138ca2cf5725dcabe79edcd37cdaf6c7e4be3f7aa9cfb66 ;;\n  Linux-aarch64) platform=linux-arm64 sha=e7aeeea80bfc95e48eaca7980a9781a31a9a1d178a6b57b6393542050db4398c ;;\n  Darwin-arm64) platform=darwin-arm64 sha=cac1a23d13f7dd46c91d0341683c7a6820578dff2d9c608c6d5f120db5a0d702 ;;\n  *) platform=unsupported sha=none; echo \"STOP: this Admin Node is not supported: $(uname -s)-$(uname -m)\" ;;\nesac\nfile=\"openkubes-byoh-$version-$platform.tar.gz\"\ncurl -fLO --proto '=https' --proto-redir '=https' \"https://github.com/openkubes/ok-cluster/releases/download/$version/$file\"\nif command -v sha256sum >/dev/null; then echo \"$sha  $file\" | sha256sum -c -; else echo \"$sha  $file\" | shasum -a 256 -c -; fi"
+      },
+      {
+       "t": "p",
+       "x": "Die letzte Zeile muss `openkubes-byoh-v1.2.4-…tar.gz: OK` ausgeben. Gibt sie etwas anderes aus, halten Sie hier an: Löschen Sie die Datei und laden Sie sie erneut herunter."
+      },
+      {
+       "t": "h",
+       "x": "Installieren"
+      },
+      {
+       "t": "code",
+       "x": "mkdir -p byoh-v1.2.4\ntar -xzf \"$file\" -C byoh-v1.2.4 --strip-components=1\ncd byoh-v1.2.4\n./install.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\nok version\nok installer verify \"$(cat release.digest)\""
+      },
+      {
+       "t": "p",
+       "x": "`./install.sh` prüft jede Datei des Pakets, installiert die CLI ohne root nach `~/.local` und lädt die signierte Runtime. `ok version` muss `v1.2.4 1f38b2da92275930a4aea453ae4cfb96a0e95d36` ausgeben, und `ok installer verify` muss erfolgreich sein."
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "macOS: Die Apple-Notarisierung steht noch aus. Lassen Sie Gatekeeper eingeschaltet."
+       "x": "Homebrew-Nutzer: `brew install openkubes/tap/ok` installiert dieselbe CLI v1.2.4. Paket und `./install.sh` von oben brauchen Sie trotzdem, denn sie enthalten die Host-Werkzeuge und die signierte Runtime. Auf einem Mac steht die Apple-Notarisierung noch aus: Lassen Sie Gatekeeper eingeschaltet."
       },
       {
        "t": "note",
@@ -780,61 +812,91 @@
    "n": 3,
    "id": "ch3",
    "status": "placeholder",
-   "title": "Workspace & Konfiguration",
+   "title": "Schritt 2 · Workspace",
    "objectives": [
     {
      "id": "ch3.o1",
-     "text": "Management- und Workload-Workspace anlegen"
+     "text": "Jede Sitzung im Workspace beginnen"
     },
     {
      "id": "ch3.o2",
-     "text": "cluster.yaml, inventory.yaml und day0.yaml korrekt schreiben"
+     "text": "Wissen, woher jede Konfigurationsdatei stammt"
     },
     {
      "id": "ch3.o3",
-     "text": "Typische Konfigurationsfehler an STOP-Meldungen erkennen"
+     "text": "Installationskontext und Cluster unterscheiden"
     }
    ],
    "topics": [
     {
      "id": "ch3.t1",
-     "text": "Workspace Isolation"
+     "text": "Workspace"
     },
     {
      "id": "ch3.t2",
-     "text": "Konfigurationsmodell"
+     "text": "Installationskontext"
     }
    ],
    "lessons": [
     {
      "id": "3.1",
-     "title": "Quickstart 3: Mit ok init initialisieren",
+     "title": "Schritt 2: Workspace vorbereiten",
      "minutes": 4,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "`ok init` liest das vorbereitete Inventar und die Installationsdatei und speichert sie als Installationskontext.\n\n### Selbst machen\n\n```sh\nout=\"./out/$cluster\"\nok init --context \"$cluster\" --inventory \"$out/hosts.yaml\" --file \"$out/installation.json\"\nok context\n```\n\n`ok context` zeigt den aktiven Kontext. Er muss Ihr Cluster sein.\n\n> [!tip]\n> Eine gespeicherte Installation behält immer ihre Runtime-Bindung. Ein CLI-Upgrade ändert sie nicht.",
+     "markdown": "Ihr Workspace ist der Paketordner aus Schritt 1: `~/openkubes/byoh-v1.2.4`. Alle weiteren Befehle laufen darin, und alles, was Sie konfigurieren oder erzeugen, bleibt darin.\n\n### Hier beginnen, in jedem neuen Terminal\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\nok version\n```\n\n`cluster` ist der Name Ihres Clusters. Er muss zur Zeile `cluster:` in `hosts.yaml` passen; behalten Sie `first-byoh`. `out` ist der Ordner, in den Schritt 3 die erzeugten Dateien schreibt. Jeder weitere Schritt beginnt mit diesem Block, sodass Sie unterbrechen und an einem anderen Tag weitermachen können.\n\n### Was im Workspace liegt\n\n- `hosts.yaml.tpl`: die Vorlage für Ihre Host-Liste. Sie kopieren sie nach `hosts.yaml` und bearbeiten nur diese Kopie.\n- `Makefile`, `quickstart.py`, `prepare_host.py`: die Host-Prüfungen, die Sie in Schritt 3 mit `make discover` und `make ready` ausführen.\n- `out/first-byoh/`: entsteht in Schritt 3. Er enthält `hosts.yaml` und `installation.json`, erzeugt aus Ihren geprüften Hosts. Bearbeiten Sie diese beiden Dateien nie.\n- `upgrade-check.yaml`: ein optionaler Test-Workload für Schritt 7.\n- `install.sh`, `cli/`, `runtime/`, `release.digest`, `SHA256SUMS`: was Schritt 1 installiert und geprüft hat.\n- `TRAINER.md` und `README.md`: derselbe Quickstart, mit dem Paket ausgeliefert.\n\n### Host-Datei anlegen\n\n```sh\ncp -n hosts.yaml.tpl hosts.yaml\nchmod 600 hosts.yaml\nls -l hosts.yaml\n```\n\n`hosts.yaml` darf nur für Sie lesbar sein. Sie füllen sie in Schritt 3 aus.\n\n### Kontext und Cluster sind zwei verschiedene Dinge\n\nIn Schritt 4 speichert `ok init` in Ihrer Benutzerkonfiguration auf dem Admin Node einen **Installationskontext** namens `first-byoh`: die geprüften Eingaben, die gepinnte Runtime und einen Management-Workspace. Zu diesem Zeitpunkt existiert noch kein Kubernetes-Cluster, und auf Ihren Hosts hat sich nichts geändert. Erst `ok up` in Schritt 5 baut die Cluster. `ok context` listet Ihre Kontexte; `ok context paths` zeigt, wo ein Kontext seine Eingaben, Logs und Nachweise ablegt.",
      "blocks": [
       {
        "t": "p",
-       "x": "`ok init` liest das vorbereitete Inventar und die Installationsdatei und speichert sie als Installationskontext."
+       "x": "Ihr Workspace ist der Paketordner aus Schritt 1: `~/openkubes/byoh-v1.2.4`. Alle weiteren Befehle laufen darin, und alles, was Sie konfigurieren oder erzeugen, bleibt darin."
       },
       {
        "t": "h",
-       "x": "Selbst machen"
+       "x": "Hier beginnen, in jedem neuen Terminal"
       },
       {
        "t": "code",
-       "x": "out=\"./out/$cluster\"\nok init --context \"$cluster\" --inventory \"$out/hosts.yaml\" --file \"$out/installation.json\"\nok context"
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\nok version"
       },
       {
        "t": "p",
-       "x": "`ok context` zeigt den aktiven Kontext. Er muss Ihr Cluster sein."
+       "x": "`cluster` ist der Name Ihres Clusters. Er muss zur Zeile `cluster:` in `hosts.yaml` passen; behalten Sie `first-byoh`. `out` ist der Ordner, in den Schritt 3 die erzeugten Dateien schreibt. Jeder weitere Schritt beginnt mit diesem Block, sodass Sie unterbrechen und an einem anderen Tag weitermachen können."
       },
       {
-       "t": "note",
-       "kind": "tip",
-       "x": "Eine gespeicherte Installation behält immer ihre Runtime-Bindung. Ein CLI-Upgrade ändert sie nicht."
+       "t": "h",
+       "x": "Was im Workspace liegt"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`hosts.yaml.tpl`: die Vorlage für Ihre Host-Liste. Sie kopieren sie nach `hosts.yaml` und bearbeiten nur diese Kopie.",
+        "`Makefile`, `quickstart.py`, `prepare_host.py`: die Host-Prüfungen, die Sie in Schritt 3 mit `make discover` und `make ready` ausführen.",
+        "`out/first-byoh/`: entsteht in Schritt 3. Er enthält `hosts.yaml` und `installation.json`, erzeugt aus Ihren geprüften Hosts. Bearbeiten Sie diese beiden Dateien nie.",
+        "`upgrade-check.yaml`: ein optionaler Test-Workload für Schritt 7.",
+        "`install.sh`, `cli/`, `runtime/`, `release.digest`, `SHA256SUMS`: was Schritt 1 installiert und geprüft hat.",
+        "`TRAINER.md` und `README.md`: derselbe Quickstart, mit dem Paket ausgeliefert."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Host-Datei anlegen"
+      },
+      {
+       "t": "code",
+       "x": "cp -n hosts.yaml.tpl hosts.yaml\nchmod 600 hosts.yaml\nls -l hosts.yaml"
+      },
+      {
+       "t": "p",
+       "x": "`hosts.yaml` darf nur für Sie lesbar sein. Sie füllen sie in Schritt 3 aus."
+      },
+      {
+       "t": "h",
+       "x": "Kontext und Cluster sind zwei verschiedene Dinge"
+      },
+      {
+       "t": "p",
+       "x": "In Schritt 4 speichert `ok init` in Ihrer Benutzerkonfiguration auf dem Admin Node einen **Installationskontext** namens `first-byoh`: die geprüften Eingaben, die gepinnte Runtime und einen Management-Workspace. Zu diesem Zeitpunkt existiert noch kein Kubernetes-Cluster, und auf Ihren Hosts hat sich nichts geändert. Erst `ok up` in Schritt 5 baut die Cluster. `ok context` listet Ihre Kontexte; `ok context paths` zeigt, wo ein Kontext seine Eingaben, Logs und Nachweise ablegt."
       }
      ]
     }
@@ -844,77 +906,153 @@
    "n": 4,
    "id": "ch4",
    "status": "placeholder",
-   "title": "Hosts vorbereiten (BYOH)",
+   "title": "Schritt 3 · Hosts, SSH-Zugang und Voraussetzungen",
    "objectives": [
     {
      "id": "ch4.o1",
-     "text": "Host-Anforderungen kennen"
+     "text": "Host- und API-Adressen in hosts.yaml eintragen"
     },
     {
      "id": "ch4.o2",
-     "text": "Host-Schlüssel pinnen"
+     "text": "SSH-Zugang einrichten und Host-Identitäten prüfen"
     },
     {
      "id": "ch4.o3",
-     "text": "Hosts anbieterneutral vorbereiten"
+     "text": "Hosts vorbereiten und Installationsdateien erzeugen"
     }
    ],
    "topics": [
     {
      "id": "ch4.t1",
-     "text": "Infrastructure Decoupling"
+     "text": "Host-Anforderungen"
     },
     {
      "id": "ch4.t2",
-     "text": "Host-Architektur"
+     "text": "API-Frontend"
     },
     {
      "id": "ch4.t3",
-     "text": "Host-Key-Pinning"
+     "text": "Host-Key-Prüfung"
     }
    ],
    "lessons": [
     {
      "id": "4.1",
-     "title": "Quickstart 2: Hosts konfigurieren und vorbereiten",
-     "minutes": 5,
+     "title": "Schritt 3: Hosts, SSH-Zugang und Voraussetzungen",
+     "minutes": 15,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "OpenKubes erzeugt keine Maschinen. Sie beschreiben Ihre fünf Hosts, prüfen ihre Identität und bereiten sie vor.\n\n### Selbst machen: konfigurieren\n\nTragen Sie die Adressen des Management-Hosts, der drei Control Planes und des Workers sowie des API-Frontends ein. Behalten Sie den Cluster-Namen der Vorlage. Prüfen Sie jeden SSH-Fingerprint unabhängig, bevor Sie ihn akzeptieren.\n\n```sh\ncluster=first-byoh\ncp -n hosts.yaml.tpl hosts.yaml\nchmod 600 hosts.yaml\nvi hosts.yaml\nmake discover\n```\n\n### Selbst machen: vorbereiten\n\nBestätigen Sie alle fünf Identitäten. Geben Sie Root-Zugriff nur wie geprüft frei.\n\n```sh\nmake ready\n```\n\n> [!tip]\n> Die Richtlinie `without-backup` im Beispiel erlaubt später ein unwiderrufliches Löschen. Wissen Sie das, bevor Sie weitermachen.",
+     "markdown": "OpenKubes legt keine Maschinen an. In diesem Schritt beschreiben Sie Ihre fünf Hosts, geben dem Admin Node SSH-Zugang und lassen das Paket alles prüfen und vorbereiten. Am Ende existieren zwei erzeugte Dateien; installiert ist noch nichts.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\n```\n\n### Was Ihre Hosts brauchen\n\n- Fünf Hosts mit Ubuntu 24.04 amd64: ein Management-Host, drei Control Planes, ein Worker.\n- Pro Host eine private IPv4-Adresse, die genau einer Netzwerkschnittstelle zugewiesen ist. Nicht innerhalb von `10.244.0.0/16` oder `10.96.0.0/12`; diese Bereiche nutzt Kubernetes selbst.\n- Auf jedem Host dasselbe Linux-Konto (standardmäßig `ubuntu`), das den SSH-Schlüssel Ihres Admin Node akzeptiert und `sudo` ohne Passwort ausführen darf.\n- Aktive Zeitsynchronisation, kein ausstehender Neustart, und jeder Host erreicht die privaten Adressen der anderen.\n- Internetzugang für Pakete und Container-Images.\n- TCP-Port 6443 vom Admin Node und von allen Hosts erreichbar, auf der Adresse des Management-Hosts und auf der Adresse des API-Frontends.\n\n### Das API-Frontend\n\nDie drei Control Planes teilen sich eine Kubernetes-API-Adresse, `api_ip`. Sie stellen sie bereit: einen TCP-Load-Balancer auf einer eigenen privaten IPv4-Adresse, der Port 6443 an Port 6443 der drei Control-Plane-Adressen weiterleitet. Ein Cloud-Load-Balancer oder eine kleine HAProxy-Maschine genügt. Er muss vor Schritt 5 bereitstehen; solange die Control Planes noch nicht laufen, erscheinen seine Backends als nicht verfügbar, das ist erwartet.\n\n### hosts.yaml ausfüllen\n\nÖffnen Sie die Datei mit einem beliebigen Editor, zum Beispiel `nano hosts.yaml`, und ersetzen Sie die Beispieladressen:\n\n- `cluster: first-byoh`: behalten. Die Befehle in jedem Schritt verwenden diesen Namen.\n- `ssh_user: ubuntu`: das Konto auf Ihren Hosts, mit dem Sie sich anmelden.\n- `management: guest_ip`: die private Adresse des Management-Hosts. Lassen Sie die Zeile `ssh_endpoint` auskommentiert; getrennte SSH-Adressen liegen außerhalb des qualifizierten Umfangs.\n- `api_ip`: die private Adresse des API-Frontends. Sie darf nicht die Adresse eines Hosts sein.\n- `control_plane`: die drei Control-Plane-Adressen.\n- `worker: guest_ip`: die Worker-Adresse.\n\n### Dem Admin Node SSH-Zugang geben\n\nWenn SSH den Fingerprint eines Hosts zum ersten Mal zeigt, vergleichen Sie ihn, bevor Sie `yes` eingeben: Führen Sie auf der Konsole des Hosts (bei Ihrem Anbieter, nicht über das Netzwerk) `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` aus. Beide müssen denselben Wert `SHA256:…` zeigen. Weichen sie ab, geben Sie `no` ein und gehen Sie der Ursache nach.\n\nLegen Sie einen SSH-Schlüssel an, falls Sie noch keinen haben, und autorisieren Sie ihn für `ssh_user` auf allen fünf Hosts. Bei den meisten Cloud-Anbietern hinterlegen Sie den öffentlichen Schlüssel beim Anlegen der Maschine. Sonst kopieren Sie ihn einmal pro Host, mit der Adresse Ihres Hosts statt des Beispiels:\n\n```sh\ntest -f ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519\ncat ~/.ssh/id_ed25519.pub\nssh-copy-id -i ~/.ssh/id_ed25519.pub ubuntu@10.40.0.10\n```\n\n### Host-Identitäten prüfen\n\n```sh\nmake discover\n```\n\nBei einem Host, den Sie noch nicht kontaktiert haben, fragt SSH nach seinem Fingerprint; prüfen Sie ihn wie oben beschrieben. Führen Sie `make discover` erneut aus, bis es alle fünf Hosts als `ubuntu 24.04 amd64` mit ihren Fingerprints und ohne `FAIL` auflistet.\n\n### Hosts vorbereiten und Dateien erzeugen\n\n```sh\nmake ready\n```\n\n`make ready` kann zwei Fragen stellen:\n\n- `Type prepare first-byoh to approve these entries`: erscheint, solange root-SSH noch nicht eingerichtet ist. Sie listet genau, welche Hosts Ihren Schlüssel für direkten root-Zugriff erhalten, den die Installation braucht. Geben Sie es nur ein, wenn die Liste Ihren Erwartungen entspricht.\n- `Type without-backup to accept this policy`: Ein späterer Abbau, den Sie freigeben, darf Kubernetes-Daten löschen, ohne vorher ein Backup anzulegen. Geben Sie es nur ein, wenn Sie das akzeptieren.\n\nDanach prüft es root-SSH, Zeitsynchronisation, ausstehende Neustarts und die Routen zwischen den Hosts. Schlägt eine Prüfung fehl, gibt es `FAIL` mit dem Grund aus und ändert nichts weiter; beheben Sie die Ursache und führen Sie `make ready` erneut aus. Bei Erfolg endet es mit `Wrote out/first-byoh/installation.json and hosts.yaml` und dem `ok init`-Befehl für Schritt 4.\n\n```sh\nls -l \"$out\"\n```",
      "blocks": [
       {
        "t": "p",
-       "x": "OpenKubes erzeugt keine Maschinen. Sie beschreiben Ihre fünf Hosts, prüfen ihre Identität und bereiten sie vor."
+       "x": "OpenKubes legt keine Maschinen an. In diesem Schritt beschreiben Sie Ihre fünf Hosts, geben dem Admin Node SSH-Zugang und lassen das Paket alles prüfen und vorbereiten. Am Ende existieren zwei erzeugte Dateien; installiert ist noch nichts."
       },
       {
        "t": "h",
-       "x": "Selbst machen: konfigurieren"
-      },
-      {
-       "t": "p",
-       "x": "Tragen Sie die Adressen des Management-Hosts, der drei Control Planes und des Workers sowie des API-Frontends ein. Behalten Sie den Cluster-Namen der Vorlage. Prüfen Sie jeden SSH-Fingerprint unabhängig, bevor Sie ihn akzeptieren."
+       "x": "Hier beginnen"
       },
       {
        "t": "code",
-       "x": "cluster=first-byoh\ncp -n hosts.yaml.tpl hosts.yaml\nchmod 600 hosts.yaml\nvi hosts.yaml\nmake discover"
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\""
       },
       {
        "t": "h",
-       "x": "Selbst machen: vorbereiten"
+       "x": "Was Ihre Hosts brauchen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Fünf Hosts mit Ubuntu 24.04 amd64: ein Management-Host, drei Control Planes, ein Worker.",
+        "Pro Host eine private IPv4-Adresse, die genau einer Netzwerkschnittstelle zugewiesen ist. Nicht innerhalb von `10.244.0.0/16` oder `10.96.0.0/12`; diese Bereiche nutzt Kubernetes selbst.",
+        "Auf jedem Host dasselbe Linux-Konto (standardmäßig `ubuntu`), das den SSH-Schlüssel Ihres Admin Node akzeptiert und `sudo` ohne Passwort ausführen darf.",
+        "Aktive Zeitsynchronisation, kein ausstehender Neustart, und jeder Host erreicht die privaten Adressen der anderen.",
+        "Internetzugang für Pakete und Container-Images.",
+        "TCP-Port 6443 vom Admin Node und von allen Hosts erreichbar, auf der Adresse des Management-Hosts und auf der Adresse des API-Frontends."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Das API-Frontend"
       },
       {
        "t": "p",
-       "x": "Bestätigen Sie alle fünf Identitäten. Geben Sie Root-Zugriff nur wie geprüft frei."
+       "x": "Die drei Control Planes teilen sich eine Kubernetes-API-Adresse, `api_ip`. Sie stellen sie bereit: einen TCP-Load-Balancer auf einer eigenen privaten IPv4-Adresse, der Port 6443 an Port 6443 der drei Control-Plane-Adressen weiterleitet. Ein Cloud-Load-Balancer oder eine kleine HAProxy-Maschine genügt. Er muss vor Schritt 5 bereitstehen; solange die Control Planes noch nicht laufen, erscheinen seine Backends als nicht verfügbar, das ist erwartet."
+      },
+      {
+       "t": "h",
+       "x": "hosts.yaml ausfüllen"
+      },
+      {
+       "t": "p",
+       "x": "Öffnen Sie die Datei mit einem beliebigen Editor, zum Beispiel `nano hosts.yaml`, und ersetzen Sie die Beispieladressen:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`cluster: first-byoh`: behalten. Die Befehle in jedem Schritt verwenden diesen Namen.",
+        "`ssh_user: ubuntu`: das Konto auf Ihren Hosts, mit dem Sie sich anmelden.",
+        "`management: guest_ip`: die private Adresse des Management-Hosts. Lassen Sie die Zeile `ssh_endpoint` auskommentiert; getrennte SSH-Adressen liegen außerhalb des qualifizierten Umfangs.",
+        "`api_ip`: die private Adresse des API-Frontends. Sie darf nicht die Adresse eines Hosts sein.",
+        "`control_plane`: die drei Control-Plane-Adressen.",
+        "`worker: guest_ip`: die Worker-Adresse."
+       ]
+      },
+      {
+       "t": "h",
+       "x": "Dem Admin Node SSH-Zugang geben"
+      },
+      {
+       "t": "p",
+       "x": "Wenn SSH den Fingerprint eines Hosts zum ersten Mal zeigt, vergleichen Sie ihn, bevor Sie `yes` eingeben: Führen Sie auf der Konsole des Hosts (bei Ihrem Anbieter, nicht über das Netzwerk) `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` aus. Beide müssen denselben Wert `SHA256:…` zeigen. Weichen sie ab, geben Sie `no` ein und gehen Sie der Ursache nach."
+      },
+      {
+       "t": "p",
+       "x": "Legen Sie einen SSH-Schlüssel an, falls Sie noch keinen haben, und autorisieren Sie ihn für `ssh_user` auf allen fünf Hosts. Bei den meisten Cloud-Anbietern hinterlegen Sie den öffentlichen Schlüssel beim Anlegen der Maschine. Sonst kopieren Sie ihn einmal pro Host, mit der Adresse Ihres Hosts statt des Beispiels:"
+      },
+      {
+       "t": "code",
+       "x": "test -f ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519\ncat ~/.ssh/id_ed25519.pub\nssh-copy-id -i ~/.ssh/id_ed25519.pub ubuntu@10.40.0.10"
+      },
+      {
+       "t": "h",
+       "x": "Host-Identitäten prüfen"
+      },
+      {
+       "t": "code",
+       "x": "make discover"
+      },
+      {
+       "t": "p",
+       "x": "Bei einem Host, den Sie noch nicht kontaktiert haben, fragt SSH nach seinem Fingerprint; prüfen Sie ihn wie oben beschrieben. Führen Sie `make discover` erneut aus, bis es alle fünf Hosts als `ubuntu 24.04 amd64` mit ihren Fingerprints und ohne `FAIL` auflistet."
+      },
+      {
+       "t": "h",
+       "x": "Hosts vorbereiten und Dateien erzeugen"
       },
       {
        "t": "code",
        "x": "make ready"
       },
       {
-       "t": "note",
-       "kind": "tip",
-       "x": "Die Richtlinie `without-backup` im Beispiel erlaubt später ein unwiderrufliches Löschen. Wissen Sie das, bevor Sie weitermachen."
+       "t": "p",
+       "x": "`make ready` kann zwei Fragen stellen:"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "`Type prepare first-byoh to approve these entries`: erscheint, solange root-SSH noch nicht eingerichtet ist. Sie listet genau, welche Hosts Ihren Schlüssel für direkten root-Zugriff erhalten, den die Installation braucht. Geben Sie es nur ein, wenn die Liste Ihren Erwartungen entspricht.",
+        "`Type without-backup to accept this policy`: Ein späterer Abbau, den Sie freigeben, darf Kubernetes-Daten löschen, ohne vorher ein Backup anzulegen. Geben Sie es nur ein, wenn Sie das akzeptieren."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "Danach prüft es root-SSH, Zeitsynchronisation, ausstehende Neustarts und die Routen zwischen den Hosts. Schlägt eine Prüfung fehl, gibt es `FAIL` mit dem Grund aus und ändert nichts weiter; beheben Sie die Ursache und führen Sie `make ready` erneut aus. Bei Erfolg endet es mit `Wrote out/first-byoh/installation.json and hosts.yaml` und dem `ok init`-Befehl für Schritt 4."
+      },
+      {
+       "t": "code",
+       "x": "ls -l \"$out\""
       }
      ]
     }
@@ -924,69 +1062,148 @@
    "n": 5,
    "id": "ch5",
    "status": "placeholder",
-   "title": "Cluster erstellen",
+   "title": "Schritte 4–5 · ok init und ok up",
    "objectives": [
     {
      "id": "ch5.o1",
-     "text": "Management-Cluster aufbauen"
+     "text": "Installationskontext mit ok init anlegen"
     },
     {
      "id": "ch5.o2",
-     "text": "Reservieren, aufnehmen, provisionieren"
+     "text": "Wissen, was nach ok init existiert: ein Kontext, kein Cluster"
     },
     {
      "id": "ch5.o3",
-     "text": "Bei Guard registrieren und schützen"
+     "text": "Den Plan von ok up prüfen und freigeben"
     },
     {
      "id": "ch5.o4",
-     "text": "Freigabepunkte erkennen und richtig bestätigen"
+     "text": "Das Ergebnis mit ok status prüfen"
     }
    ],
    "topics": [
     {
      "id": "ch5.t1",
-     "text": "No-Replacement Guard"
+     "text": "Installationskontext"
     },
     {
      "id": "ch5.t2",
-     "text": "Administrator-Bindung"
+     "text": "Geprüfter Plan"
     },
     {
      "id": "ch5.t3",
-     "text": "Reservierungsautorität"
+     "text": "No-Replacement Guard"
     }
    ],
    "lessons": [
     {
      "id": "5.1",
-     "title": "Quickstart 4: Mit ok up provisionieren",
-     "minutes": 4,
+     "title": "Schritt 4: Installationskontext mit ok init anlegen",
+     "minutes": 3,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "`ok up` provisioniert den Management-Cluster und den hochverfügbaren Workload als einen geprüften Plan.\n\n### Selbst machen\n\nBestätigen Sie das aktive Ziel und prüfen Sie den Plan, bevor Sie ihn freigeben.\n\n```sh\nok up\nok status --cluster \"$cluster\"\n```\n\n> [!tip]\n> Mit `--verbose` sehen Sie mehr Details, mit `--json` maschinenlesbare Ereignisse.",
+     "markdown": "`ok init` liest die beiden in Schritt 3 erzeugten Dateien, prüft die signierte Runtime und speichert alles als Installationskontext `first-byoh` auf Ihrem Admin Node. Ihre Hosts berührt es nicht.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\n```\n\n### Selbst machen\n\n```sh\nok init --context \"$cluster\" --inventory \"$out/hosts.yaml\" --file \"$out/installation.json\"\nok context\n```\n\nErwartet wird `Installation configured for first-byoh. Run ok up to install Kubernetes.` `ok context` muss `first-byoh` als aktiven Kontext zeigen.\n\n### Was jetzt existiert\n\n- Ein Installationskontext: Ihre geprüften Eingaben, die gebundene Runtime und der Management-Workspace auf dem Admin Node.\n- Kein Kubernetes-Cluster. Der Management-Host und die vier Cluster-Hosts sind unverändert. `kubectl` hat noch nichts, womit es sich verbinden könnte.\n\n`ok init` mit denselben Dateien erneut auszuführen ist sicher: Es bestätigt den gespeicherten Kontext. Ändern Sie `hosts.yaml` später, verwenden Sie stattdessen einen neuen Kontextnamen.\n\n> [!tip]\n> Ein gespeicherter Kontext behält seine Runtime-Bindung. Ein späteres CLI-Upgrade verschiebt einen bestehenden Kontext nicht auf eine andere Runtime.",
      "blocks": [
       {
        "t": "p",
-       "x": "`ok up` provisioniert den Management-Cluster und den hochverfügbaren Workload als einen geprüften Plan."
+       "x": "`ok init` liest die beiden in Schritt 3 erzeugten Dateien, prüft die signierte Runtime und speichert alles als Installationskontext `first-byoh` auf Ihrem Admin Node. Ihre Hosts berührt es nicht."
+      },
+      {
+       "t": "h",
+       "x": "Hier beginnen"
+      },
+      {
+       "t": "code",
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\""
       },
       {
        "t": "h",
        "x": "Selbst machen"
       },
       {
-       "t": "p",
-       "x": "Bestätigen Sie das aktive Ziel und prüfen Sie den Plan, bevor Sie ihn freigeben."
+       "t": "code",
+       "x": "ok init --context \"$cluster\" --inventory \"$out/hosts.yaml\" --file \"$out/installation.json\"\nok context"
       },
       {
-       "t": "code",
-       "x": "ok up\nok status --cluster \"$cluster\""
+       "t": "p",
+       "x": "Erwartet wird `Installation configured for first-byoh. Run ok up to install Kubernetes.` `ok context` muss `first-byoh` als aktiven Kontext zeigen."
+      },
+      {
+       "t": "h",
+       "x": "Was jetzt existiert"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Ein Installationskontext: Ihre geprüften Eingaben, die gebundene Runtime und der Management-Workspace auf dem Admin Node.",
+        "Kein Kubernetes-Cluster. Der Management-Host und die vier Cluster-Hosts sind unverändert. `kubectl` hat noch nichts, womit es sich verbinden könnte."
+       ]
+      },
+      {
+       "t": "p",
+       "x": "`ok init` mit denselben Dateien erneut auszuführen ist sicher: Es bestätigt den gespeicherten Kontext. Ändern Sie `hosts.yaml` später, verwenden Sie stattdessen einen neuen Kontextnamen."
       },
       {
        "t": "note",
        "kind": "tip",
-       "x": "Mit `--verbose` sehen Sie mehr Details, mit `--json` maschinenlesbare Ereignisse."
+       "x": "Ein gespeicherter Kontext behält seine Runtime-Bindung. Ein späteres CLI-Upgrade verschiebt einen bestehenden Kontext nicht auf eine andere Runtime."
+      }
+     ]
+    },
+    {
+     "id": "5.2",
+     "title": "Schritt 5: Cluster mit ok up aufbauen",
+     "minutes": 5,
+     "sources": [
+      "ok-byoh-v1.2.4"
+     ],
+     "markdown": "`ok up` macht aus dem Kontext laufende Cluster: zuerst den Management-Cluster auf dem Management-Host, dann Ihren hochverfügbaren Workload-Cluster auf den drei Control Planes und dem Worker. Es zeigt den vollständigen Plan einmal und braucht eine Freigabe.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\n```\n\n### Selbst machen\n\n```sh\nok context\nok up\n```\n\n`ok context` muss `first-byoh` zeigen. `ok up` gibt dann den Installationsplan aus: Runtime, Management-Host, API-Adresse und die Hosts, die es verändern wird. Prüfen Sie, dass es Ihre Hosts sind, und geben Sie dann `ok` zur Freigabe ein. Der Plan umfasst alles bis zum geschützten Workload; ändert sich der Plan während des Laufs, hält `ok up` an, statt weiterzumachen.\n\nDas dauert eine Weile. Lassen Sie das Terminal offen, bis es endet. Hält es mit einer `STOP`-Meldung an, ist nichts Unsicheres passiert; lesen Sie die Meldung und sehen Sie im Recovery-Kapitel am Ende des Kurses nach.\n\n### Ergebnis prüfen\n\n```sh\nok status --cluster \"$cluster\"\nok status --cluster management\n```\n\nBeide müssen eine gesunde Installation melden, mit Ihrem Workload-Cluster unter Guard-Schutz. Ein späteres erneutes `ok up` prüft nur die fertige Installation.\n\n> [!tip]\n> Mit `--verbose` erhalten Sie mehr Details, mit `--json` maschinenlesbare Ereignisse.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "`ok up` macht aus dem Kontext laufende Cluster: zuerst den Management-Cluster auf dem Management-Host, dann Ihren hochverfügbaren Workload-Cluster auf den drei Control Planes und dem Worker. Es zeigt den vollständigen Plan einmal und braucht eine Freigabe."
+      },
+      {
+       "t": "h",
+       "x": "Hier beginnen"
+      },
+      {
+       "t": "code",
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\""
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "code",
+       "x": "ok context\nok up"
+      },
+      {
+       "t": "p",
+       "x": "`ok context` muss `first-byoh` zeigen. `ok up` gibt dann den Installationsplan aus: Runtime, Management-Host, API-Adresse und die Hosts, die es verändern wird. Prüfen Sie, dass es Ihre Hosts sind, und geben Sie dann `ok` zur Freigabe ein. Der Plan umfasst alles bis zum geschützten Workload; ändert sich der Plan während des Laufs, hält `ok up` an, statt weiterzumachen."
+      },
+      {
+       "t": "p",
+       "x": "Das dauert eine Weile. Lassen Sie das Terminal offen, bis es endet. Hält es mit einer `STOP`-Meldung an, ist nichts Unsicheres passiert; lesen Sie die Meldung und sehen Sie im Recovery-Kapitel am Ende des Kurses nach."
+      },
+      {
+       "t": "h",
+       "x": "Ergebnis prüfen"
+      },
+      {
+       "t": "code",
+       "x": "ok status --cluster \"$cluster\"\nok status --cluster management"
+      },
+      {
+       "t": "p",
+       "x": "Beide müssen eine gesunde Installation melden, mit Ihrem Workload-Cluster unter Guard-Schutz. Ein späteres erneutes `ok up` prüft nur die fertige Installation."
+      },
+      {
+       "t": "note",
+       "kind": "tip",
+       "x": "Mit `--verbose` erhalten Sie mehr Details, mit `--json` maschinenlesbare Ereignisse."
       }
      ]
     }
@@ -996,48 +1213,56 @@
    "n": 6,
    "id": "ch6",
    "status": "placeholder",
-   "title": "Betrieb & Nachweise",
+   "title": "Schritt 6 · Cluster prüfen und darauf zugreifen",
    "objectives": [
     {
      "id": "ch6.o1",
-     "text": "Status lesen und einen gesunden Zustand erkennen"
+     "text": "Eine Kubeconfig exportieren"
     },
     {
      "id": "ch6.o2",
-     "text": "Audit und Nachweise auswerten"
+     "text": "API-Zustand und Nodes prüfen"
     },
     {
      "id": "ch6.o3",
-     "text": "Mehrere Workloads an einem Management-Cluster überblicken"
+     "text": "Die Zugangsdaten privat halten"
     }
    ],
    "topics": [
     {
      "id": "ch6.t1",
-     "text": "Audit"
+     "text": "Kubeconfig"
     },
     {
      "id": "ch6.t2",
-     "text": "Evidence"
+     "text": "Zustandsprüfungen"
     },
     {
      "id": "ch6.t3",
-     "text": "Multi-Cluster Management"
+     "text": "Guard-Schutz"
     }
    ],
    "lessons": [
     {
      "id": "6.1",
-     "title": "Quickstart 5: Verbinden und prüfen",
+     "title": "Schritt 6: Cluster prüfen und darauf zugreifen",
      "minutes": 3,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "Exportieren Sie den Zugang zu Ihrem Workload und weisen Sie nach, dass er funktioniert.\n\n### Selbst machen\n\n```sh\nok kubeconfig --cluster \"$cluster\" --output \"$out/workload.kubeconfig\"\nexport KUBECONFIG=\"$PWD/$out/workload.kubeconfig\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide\n```\n\nVerlangen Sie Guard-Schutz und vier Nodes im Zustand `Ready` mit v1.36.6 und den vorgesehenen internen IPs.",
+     "markdown": "Exportieren Sie eine Kubeconfig für Ihren Workload-Cluster und weisen Sie nach, dass er funktioniert.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\n```\n\n### Selbst machen\n\n```sh\nok kubeconfig --cluster \"$cluster\" --output \"$out/workload.kubeconfig\"\nexport KUBECONFIG=\"$PWD/$out/workload.kubeconfig\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide\n```\n\nErwartet werden `ok` von `/readyz` und vier Nodes im Zustand `Ready` mit v1.36.6: drei Control Planes und ein Worker, mit den internen IPs aus Ihrer `hosts.yaml`. `ok status --cluster \"$cluster\"` muss Guard-Schutz zeigen.\n\nDie Kubeconfig gewährt Administratorzugriff: Halten Sie sie privat. `ok kubeconfig` überschreibt nie eine Datei; für einen erneuten Export wählen Sie einen neuen Dateinamen. In einem neuen Terminal führen Sie den Startblock und die Zeile `export KUBECONFIG=…` erneut aus.",
      "blocks": [
       {
        "t": "p",
-       "x": "Exportieren Sie den Zugang zu Ihrem Workload und weisen Sie nach, dass er funktioniert."
+       "x": "Exportieren Sie eine Kubeconfig für Ihren Workload-Cluster und weisen Sie nach, dass er funktioniert."
+      },
+      {
+       "t": "h",
+       "x": "Hier beginnen"
+      },
+      {
+       "t": "code",
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\""
       },
       {
        "t": "h",
@@ -1049,7 +1274,11 @@
       },
       {
        "t": "p",
-       "x": "Verlangen Sie Guard-Schutz und vier Nodes im Zustand `Ready` mit v1.36.6 und den vorgesehenen internen IPs."
+       "x": "Erwartet werden `ok` von `/readyz` und vier Nodes im Zustand `Ready` mit v1.36.6: drei Control Planes und ein Worker, mit den internen IPs aus Ihrer `hosts.yaml`. `ok status --cluster \"$cluster\"` muss Guard-Schutz zeigen."
+      },
+      {
+       "t": "p",
+       "x": "Die Kubeconfig gewährt Administratorzugriff: Halten Sie sie privat. `ok kubeconfig` überschreibt nie eine Datei; für einen erneuten Export wählen Sie einen neuen Dateinamen. In einem neuen Terminal führen Sie den Startblock und die Zeile `export KUBECONFIG=…` erneut aus."
       }
      ]
     }
@@ -1059,52 +1288,60 @@
    "n": 7,
    "id": "ch7",
    "status": "placeholder",
-   "title": "Day-2-Betrieb",
+   "title": "Schritt 7 · Upgrade",
    "objectives": [
     {
      "id": "ch7.o1",
-     "text": "Scale-out sicher durchführen"
+     "text": "Ein geschütztes Upgrade vorbereiten"
     },
     {
      "id": "ch7.o2",
-     "text": "Workload Upgrade sicher durchführen"
+     "text": "ok upgrade run ausführen und das Ergebnis prüfen"
     },
     {
      "id": "ch7.o3",
-     "text": "Grenzen der aktuellen Version kennen"
+     "text": "Die Grenzen des qualifizierten Upgrades kennen"
     }
    ],
    "topics": [
     {
      "id": "ch7.t1",
-     "text": "Scale-out"
-    },
-    {
-     "id": "ch7.t2",
      "text": "Workload Upgrade"
     },
     {
+     "id": "ch7.t2",
+     "text": "Persistenzprüfung"
+    },
+    {
      "id": "ch7.t3",
-     "text": "Versiegelte Baselines"
+     "text": "Wartungsfenster"
     },
     {
      "id": "ch7.t4",
-     "text": "Multi-Cluster Management"
+     "text": "Ausfallgrenzen"
     }
    ],
    "lessons": [
     {
      "id": "7.1",
-     "title": "Quickstart 6: Geschütztes Kubernetes-Upgrade",
+     "title": "Schritt 7: Geschütztes Kubernetes-Upgrade",
      "minutes": 4,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "`ok upgrade` führt ein geschütztes In-place-Kubernetes-Upgrade von v1.36.6 auf v1.36.7 aus.\n\n### Optional: Persistenzprüfung\n\nLegen Sie einen Test-Namespace mit einem kleinen Workload an und zeichnen Sie vor dem Upgrade einen Marker auf.\n\n```sh\nns=ok-upgrade-check\nkubectl create namespace \"$ns\"\nkubectl apply -f upgrade-check.yaml\nkubectl -n \"$ns\" rollout status deployment/upgrade-check --timeout=120s\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sh -ec 'set -C; cat /proc/sys/kernel/random/uuid > /data/marker; sync'\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sha256sum /data/marker > pre-upgrade.sha256\n```\n\n### Selbst machen\n\nBestätigen Sie Backups, ein gesundes Quorum, Disruption Budgets und ein Wartungsfenster. Prüfen Sie den geschützten Plan.\n\n```sh\nok upgrade run --cluster \"$cluster\" --kubernetes-version v1.36.7\nok status --cluster \"$cluster\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide\n```\n\nVerlangen Sie vier Nodes im Zustand `Ready` mit v1.36.7, verifizierten Schutz, geschlossene Freigaben und intakte Anwendungsdaten. Haben Sie den Test-Workload angelegt, verlangen Sie `/data/marker: OK`:\n\n```sh\nkubectl -n \"$ns\" exec -i deployment/upgrade-check -- sha256sum -c - < pre-upgrade.sha256\n```\n\n> [!tip]\n> Mit nur einem Worker kann es während des Upgrades zu Anwendungsausfällen kommen. Durchgehende API-Verfügbarkeit ist nicht qualifiziert.",
+     "markdown": "`ok upgrade run` führt ein geschütztes In-place-Kubernetes-Upgrade von v1.36.6 auf v1.36.7 aus. Es prüft die Bereitschaft, aktualisiert Host für Host, verifiziert das Ergebnis und schließt seine temporären Berechtigungen in einem freigegebenen Lauf.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\nexport KUBECONFIG=\"$PWD/$out/workload.kubeconfig\"\n```\n\n### Optional: Persistenzprüfung\n\nLegen Sie einen Test-Namespace mit einem kleinen Workload aus `upgrade-check.yaml` an und zeichnen Sie vor dem Upgrade einen Marker auf.\n\n```sh\nns=ok-upgrade-check\nkubectl create namespace \"$ns\"\nkubectl apply -f upgrade-check.yaml\nkubectl -n \"$ns\" rollout status deployment/upgrade-check --timeout=120s\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sh -ec 'set -C; cat /proc/sys/kernel/random/uuid > /data/marker; sync'\nkubectl -n \"$ns\" exec deployment/upgrade-check -- sha256sum /data/marker > pre-upgrade.sha256\n```\n\n### Selbst machen\n\nBestätigen Sie Backups, ein gesundes Quorum, Disruption Budgets und ein Wartungsfenster. Prüfen Sie den geschützten Plan.\n\n```sh\nok upgrade run --cluster \"$cluster\" --kubernetes-version v1.36.7\nok status --cluster \"$cluster\"\nkubectl get --raw=/readyz\nkubectl get nodes -o wide\n```\n\nVerlangen Sie vier Nodes im Zustand `Ready` mit v1.36.7, verifizierten Schutz, geschlossene Freigaben und intakte Anwendungsdaten. Haben Sie den Test-Workload angelegt, verlangen Sie `/data/marker: OK`:\n\n```sh\nkubectl -n \"$ns\" exec -i deployment/upgrade-check -- sha256sum -c - < pre-upgrade.sha256\n```\n\n> [!tip]\n> Mit nur einem Worker kann es während des Upgrades zu Anwendungsausfällen kommen. Durchgehende API-Verfügbarkeit ist nicht qualifiziert.",
      "blocks": [
       {
        "t": "p",
-       "x": "`ok upgrade` führt ein geschütztes In-place-Kubernetes-Upgrade von v1.36.6 auf v1.36.7 aus."
+       "x": "`ok upgrade run` führt ein geschütztes In-place-Kubernetes-Upgrade von v1.36.6 auf v1.36.7 aus. Es prüft die Bereitschaft, aktualisiert Host für Host, verifiziert das Ergebnis und schließt seine temporären Berechtigungen in einem freigegebenen Lauf."
+      },
+      {
+       "t": "h",
+       "x": "Hier beginnen"
+      },
+      {
+       "t": "code",
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\nexport KUBECONFIG=\"$PWD/$out/workload.kubeconfig\""
       },
       {
        "t": "h",
@@ -1112,7 +1349,7 @@
       },
       {
        "t": "p",
-       "x": "Legen Sie einen Test-Namespace mit einem kleinen Workload an und zeichnen Sie vor dem Upgrade einen Marker auf."
+       "x": "Legen Sie einen Test-Namespace mit einem kleinen Workload aus `upgrade-check.yaml` an und zeichnen Sie vor dem Upgrade einen Marker auf."
       },
       {
        "t": "code",
@@ -1151,121 +1388,60 @@
    "n": 8,
    "id": "ch8",
    "status": "placeholder",
-   "title": "Störungen & Wiederherstellung",
+   "title": "Schritt 8 · Abbau",
    "objectives": [
     {
      "id": "ch8.o1",
-     "text": "STOP-Bedingungen lesen und richtig reagieren"
+     "text": "Den Workload-Cluster abbauen"
     },
     {
      "id": "ch8.o2",
-     "text": "Unterbrochene Abläufe sicher fortsetzen"
+     "text": "Einen leeren Management-Cluster nur gezielt entfernen"
     },
     {
      "id": "ch8.o3",
-     "text": "Abweichungen zwischen Soll und Ist erkennen"
+     "text": "Wissen, was ein Abbau löscht"
     }
    ],
    "topics": [
     {
      "id": "ch8.t1",
-     "text": "Fail closed"
+     "text": "Datenverlust"
     },
     {
      "id": "ch8.t2",
-     "text": "Recovery"
+     "text": "Backup-Richtlinie"
     },
     {
      "id": "ch8.t3",
-     "text": "Infrastructure State Reconciliation"
+     "text": "Clean State"
     },
     {
      "id": "ch8.t4",
-     "text": "Eigentumsgrenzen"
+     "text": "Wiederverwendung der Hosts"
     }
    ],
    "lessons": [
     {
      "id": "8.1",
-     "title": "Recovery: wenn etwas anhält",
-     "minutes": 3,
-     "sources": [
-      "ok-byoh-v1.2.4"
-     ],
-     "markdown": "OpenKubes hält an, wenn es einen Schritt nicht als sicher nachweisen kann. Ein STOP ist kein Absturz.\n\n### Selbst machen\n\n- Anhalten und das private Log aufbewahren. Keine Workspace-Dateien löschen.\n- Die Meldung lesen und die Ursache beheben.\n- `ok status --cluster \"$cluster\"`\n- Für eine unterbrochene Lebenszyklus-Operation: `ok recover --cluster \"$cluster\"`\n\n> [!implemented]\n> Diese Lektion liegt außerhalb des qualifizierten HA-Quickstart-Umfangs. `ok recover` gehört zur v1.2.4-CLI, wurde aber nicht qualifiziert. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht.",
-     "blocks": [
-      {
-       "t": "p",
-       "x": "OpenKubes hält an, wenn es einen Schritt nicht als sicher nachweisen kann. Ein STOP ist kein Absturz."
-      },
-      {
-       "t": "h",
-       "x": "Selbst machen"
-      },
-      {
-       "t": "ul",
-       "x": [
-        "Anhalten und das private Log aufbewahren. Keine Workspace-Dateien löschen.",
-        "Die Meldung lesen und die Ursache beheben.",
-        "`ok status --cluster \"$cluster\"`",
-        "Für eine unterbrochene Lebenszyklus-Operation: `ok recover --cluster \"$cluster\"`"
-       ]
-      },
-      {
-       "t": "note",
-       "kind": "implemented",
-       "x": "Diese Lektion liegt außerhalb des qualifizierten HA-Quickstart-Umfangs. `ok recover` gehört zur v1.2.4-CLI, wurde aber nicht qualifiziert. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "n": 9,
-   "id": "ch9",
-   "status": "placeholder",
-   "title": "Rückbau & Clean State",
-   "objectives": [
-    {
-     "id": "ch9.o1",
-     "text": "Workload zurückbauen und abmelden"
-    },
-    {
-     "id": "ch9.o2",
-     "text": "Hosts übergeben: wiederverwenden oder die Infrastruktur von ihrem Betreiber entfernen lassen"
-    },
-    {
-     "id": "ch9.o3",
-     "text": "Den sauberen Zustand nachweisen"
-    }
-   ],
-   "topics": [
-    {
-     "id": "ch9.t1",
-     "text": "Clean State"
-    },
-    {
-     "id": "ch9.t2",
-     "text": "Infrastructure Decoupling"
-    },
-    {
-     "id": "ch9.t3",
-     "text": "Kostenkontrolle"
-    }
-   ],
-   "lessons": [
-    {
-     "id": "9.1",
-     "title": "Quickstart 7: Abbau nur, wenn beabsichtigt",
+     "title": "Schritt 8: Abbau nur, wenn beabsichtigt",
      "minutes": 4,
      "sources": [
       "ok-byoh-v1.2.4"
      ],
-     "markdown": "**Warnung:** Der Abbau löscht Workload-Daten, einschließlich lokaler Volumes. Prüfen Sie zuerst Backups und Umfang.\n\n### Selbst machen\n\n```sh\nok context\nok down --cluster \"$cluster\"\n```\n\n### Management-Cluster\n\nNur nach verifiziertem Aufräumen und einer separaten Freigabe, einen ausschließlich eigenen, leeren Management-Cluster zu entfernen:\n\n```sh\nok status --cluster management\nok down --cluster management\n```",
+     "markdown": "**Warnung:** Der Abbau löscht Workload-Daten, einschließlich lokaler Volumes. Prüfen Sie zuerst Backups und Umfang.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\n```\n\n### Selbst machen\n\n```sh\nok context\nok down --cluster \"$cluster\"\n```\n\n### Management-Cluster\n\nNur nach verifiziertem Aufräumen und einer separaten Freigabe, einen ausschließlich eigenen, leeren Management-Cluster zu entfernen:\n\n```sh\nok status --cluster management\nok down --cluster management\n```",
      "blocks": [
       {
        "t": "p",
        "x": "**Warnung:** Der Abbau löscht Workload-Daten, einschließlich lokaler Volumes. Prüfen Sie zuerst Backups und Umfang."
+      },
+      {
+       "t": "h",
+       "x": "Hier beginnen"
+      },
+      {
+       "t": "code",
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\""
       },
       {
        "t": "h",
@@ -1286,6 +1462,83 @@
       {
        "t": "code",
        "x": "ok status --cluster management\nok down --cluster management"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "ch9",
+   "status": "placeholder",
+   "title": "Recovery (außerhalb des qualifizierten Umfangs)",
+   "objectives": [
+    {
+     "id": "ch9.o1",
+     "text": "STOP-Meldungen lesen und richtig reagieren"
+    },
+    {
+     "id": "ch9.o2",
+     "text": "Eine unterbrochene Operation fortsetzen"
+    },
+    {
+     "id": "ch9.o3",
+     "text": "Wissen, dass Recovery nicht qualifiziert ist"
+    }
+   ],
+   "topics": [
+    {
+     "id": "ch9.t1",
+     "text": "Fail closed"
+    },
+    {
+     "id": "ch9.t2",
+     "text": "Recovery"
+    },
+    {
+     "id": "ch9.t3",
+     "text": "Eigentumsgrenzen"
+    }
+   ],
+   "lessons": [
+    {
+     "id": "9.1",
+     "title": "Recovery: wenn etwas anhält",
+     "minutes": 3,
+     "sources": [
+      "ok-byoh-v1.2.4"
+     ],
+     "markdown": "OpenKubes hält an, wenn es einen Schritt nicht als sicher nachweisen kann. Ein STOP ist kein Absturz.\n\n### Hier beginnen\n\n```sh\ncd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\"\n```\n\n### Selbst machen\n\n- Anhalten und das private Log aufbewahren. Keine Workspace-Dateien löschen.\n- Die Meldung lesen und die Ursache beheben.\n- `ok status --cluster \"$cluster\"`\n- Für eine unterbrochene Lebenszyklus-Operation: `ok recover --cluster \"$cluster\"`\n\n> [!implemented]\n> Diese Lektion liegt außerhalb des qualifizierten HA-Quickstart-Umfangs. `ok recover` gehört zur v1.2.4-CLI, wurde aber nicht qualifiziert. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht.",
+     "blocks": [
+      {
+       "t": "p",
+       "x": "OpenKubes hält an, wenn es einen Schritt nicht als sicher nachweisen kann. Ein STOP ist kein Absturz."
+      },
+      {
+       "t": "h",
+       "x": "Hier beginnen"
+      },
+      {
+       "t": "code",
+       "x": "cd ~/openkubes/byoh-v1.2.4\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncluster=first-byoh\nout=\"./out/$cluster\""
+      },
+      {
+       "t": "h",
+       "x": "Selbst machen"
+      },
+      {
+       "t": "ul",
+       "x": [
+        "Anhalten und das private Log aufbewahren. Keine Workspace-Dateien löschen.",
+        "Die Meldung lesen und die Ursache beheben.",
+        "`ok status --cluster \"$cluster\"`",
+        "Für eine unterbrochene Lebenszyklus-Operation: `ok recover --cluster \"$cluster\"`"
+       ]
+      },
+      {
+       "t": "note",
+       "kind": "implemented",
+       "x": "Diese Lektion liegt außerhalb des qualifizierten HA-Quickstart-Umfangs. `ok recover` gehört zur v1.2.4-CLI, wurde aber nicht qualifiziert. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht."
       }
      ]
     }
