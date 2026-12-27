@@ -10,16 +10,15 @@ byoh-lifecycle-make:
 byoh-standalone-management:
   area: BYOH
   name: Standalone management bootstrap
-  note: Dedicated management host
+  note: 'Qualified in the BYOH v1.2.4 HA Quickstart: dedicated management host'
 byoh-day0-workload:
   area: BYOH
   name: Reserve, enrol, provision, Guard, protect
-  note: Runs inside ok up (OK CLI v1.2.4); live-qualified per the release notes for three control planes and one
-    worker
+  note: 'Qualified in the BYOH v1.2.4 HA Quickstart (ok up): three control planes and one worker'
 byoh-host-preparation:
   area: BYOH
   name: Provider-neutral host preparation
-  note: IG-13; live qualification pending
+  note: 'Qualified in the BYOH v1.2.4 HA Quickstart (make discover, make ready) on five Ubuntu 24.04 hosts'
 byoh-scale-out:
   area: BYOH
   name: Scale-out
@@ -27,8 +26,7 @@ byoh-scale-out:
 byoh-workload-upgrade:
   area: BYOH
   name: Workload upgrade
-  note: Protected direct in-place upgrade with ok upgrade (v1.2.4), live-qualified per the release notes for three
-    control planes and one worker; workloads without direct API verification still stop (GA blocker B-1)
+  note: 'Qualified in the BYOH v1.2.4 HA Quickstart: protected in-place upgrade v1.36.6 to v1.36.7. Not zero-downtime: a single worker can mean application downtime; continuous API availability is not qualified. Older workloads without direct API verification still stop (GA blocker B-1)'
 byoh-scale-in:
   area: BYOH
   name: Scale-in
@@ -58,11 +56,11 @@ byoh-arm64-hosts:
 cli-byoh-commands:
   area: CLI
   name: ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down for BYOH
-  note: Published in OK CLI v1.2.4 and mapped in the ok-cli adapter; not yet recorded as qualified in this trainer
+  note: 'Qualified in the BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover is outside the qualified scope'
 cli-universal-installer:
   area: CLI
   name: Universal Installer (signed OCI release)
-  note: Shipped with OK CLI v1.2.4; trust root with a release key; ok init verifies the signed runtime by digest
+  note: 'Qualified in the BYOH v1.2.4 HA Quickstart: ok installer verify checks the signed runtime by digest. Apple notarization pending'
 ops-audit-collector:
   area: Operations
   name: Audit with off-host collector

@@ -95,7 +95,7 @@ cards:
     back: Working from a reviewed, tagged state; signed Git history; merges only after approval.
   c31:
     front: What is the status of the Universal Installer?
-    back: 'Implemented: published with OK CLI v1.2.4. ok init verifies the signed runtime by digest against the CLI''s trust root. Not yet recorded as qualified in this trainer.'
+    back: 'Qualified within the OpenKubes BYOH v1.2.4 HA Quickstart scope: ok installer verify checks the signed runtime by digest against the CLI''s trust root. Apple notarization pending.'
   c32:
     front: What does infrastructure decoupling mean?
     back: Infrastructure and the Kubernetes lifecycle are separate; BYOH assumes existing hosts.
@@ -325,6 +325,32 @@ quiz:
       d: Planned
     explanation: The commands are published in v1.2.4 and mapped. The release notes report a live qualification for
       one topology, but the trainer does not yet record the release as qualified.
+  q28:
+    question: OpenKubes BYOH v1.2.4 is qualified. Why does the trainer still offer no hosted live labs?
+    options:
+      a: Because the qualification is not valid
+      b: Because you run the qualified Quickstart on your own hosts; hosted lab environments are deferred
+      c: Because Multipass does not run on Macs
+      d: Because the Quickstart needs no hosts
+    explanation: The trainer follows product maturity. The qualified Quickstart runs on your own five hosts; hosted
+      sandboxes (lab level D) are deferred.
+  q29:
+    question: Which statement about the Universal Installer is true today?
+    options:
+      a: It is only planned
+      b: It ships with OpenKubes BYOH v1.2.4, and ok installer verify checks the signed runtime by digest
+      c: It fully replaces OKLab
+      d: It needs no verification
+    explanation: Qualified within the v1.2.4 HA Quickstart scope. Apple notarization is still pending.
+  q30:
+    question: What does the qualification of OpenKubes BYOH v1.2.4 cover?
+    options:
+      a: Every platform and topology, with zero-downtime upgrades
+      b: The documented HA Quickstart lifecycle, from download to teardown, on the stated hosts and platforms
+      c: Only the recovery lesson
+      d: Nothing yet; it is planned
+    explanation: The qualification is limited to the documented lifecycle. Recovery, continuous API availability during
+      upgrades and other platforms or topologies are outside it.
 scenarios:
   s01:
     title: STOP during upgrade

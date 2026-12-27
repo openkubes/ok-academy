@@ -23,10 +23,11 @@ runtime:
   sources:
   - ok-cli-v1.2.0
 - id: ok-byoh-v1.2.4
-  product: OpenKubes BYOH v1.2.4 (HA Quickstart)
+  product: OpenKubes BYOH v1.2.4 (HA Quickstart; qualified for the documented lifecycle scope only)
   ref: tag v1.2.4 = commit 1f38b2da92275930a4aea453ae4cfb96a0e95d36
-  qualified: false
+  qualified: true
   adapters:
   - ok-cli
   sources:
   - ok-byoh-v1.2.4
+  - po-2026-12-27-byoh-v1.2.4

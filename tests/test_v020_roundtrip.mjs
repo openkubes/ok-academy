@@ -111,7 +111,7 @@ for (const lang of ['en', 'de']) {
   const okMapped = V.actions.actions.filter(a => a.verified['ok-cli'] !== null).map(a => a.id).sort();
   if (same(okMapped, OK_CLI_MAPPED)) ok++; else { fail++; console.error('OK CLI MAPPINGS DIFFER', lang, okMapped.join(',')); }
   const okcli = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'ok-cli');
-  if (okcli.interface.ref === '1f38b2da92275930a4aea453ae4cfb96a0e95d36' && okcli.interface.qualifiedRelease === null) ok++;
+  if (okcli.interface.ref === '1f38b2da92275930a4aea453ae4cfb96a0e95d36' && okcli.interface.qualifiedRelease === 'ok-byoh-v1.2.4') ok++;
   else { fail++; console.error('OK CLI INTERFACE REFERENCE DIFFERS', lang); }
   const make = rd(`dist/academy.${lang}.json`).contracts.adapters.find(a => a.id === 'make-oklab');
   if (make.interface.ref === 'a651bf345744df148cfb7f6dc88de6dc4e3e4f59' && make.interface.qualifiedRelease === null) ok++;

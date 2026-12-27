@@ -96,7 +96,7 @@ cards:
     back: Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
   c31:
     front: Wie steht es um den Universal Installer?
-    back: 'Implementiert: veröffentlicht mit OK CLI v1.2.4. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.'
+    back: 'Qualifiziert im Umfang des OpenKubes BYOH v1.2.4 HA Quickstart: ok installer verify prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. Apple-Notarisierung ausstehend.'
   c32:
     front: Was bedeutet Infrastructure Decoupling?
     back: Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
@@ -329,6 +329,34 @@ quiz:
       d: Geplant
     explanation: Die Befehle sind in v1.2.4 veröffentlicht und zugeordnet. Die Release Notes melden eine
       Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
+  q28:
+    question: OpenKubes BYOH v1.2.4 ist qualifiziert. Warum bietet der Trainer trotzdem keine gehosteten Live-Labs an?
+    options:
+      a: Weil die Qualifizierung nicht gültig ist
+      b: Weil Sie den qualifizierten Quickstart auf Ihren eigenen Hosts ausführen; gehostete Lab-Umgebungen sind
+        zurückgestellt
+      c: Weil Multipass nicht auf Macs läuft
+      d: Weil der Quickstart keine Hosts braucht
+    explanation: Der Trainer folgt der Produktreife. Der qualifizierte Quickstart läuft auf Ihren eigenen fünf Hosts;
+      gehostete Sandboxen (Lab-Stufe D) sind zurückgestellt.
+  q29:
+    question: Welche Aussage über den Universal Installer trifft heute zu?
+    options:
+      a: Er ist nur geplant
+      b: Er wird mit OpenKubes BYOH v1.2.4 ausgeliefert, und ok installer verify prüft die signierte Runtime per Digest
+      c: Er ersetzt OKLab vollständig
+      d: Er braucht keine Prüfung
+    explanation: Qualifiziert im Umfang des v1.2.4 HA Quickstart. Die Apple-Notarisierung steht noch aus.
+  q30:
+    question: Was umfasst die Qualifizierung von OpenKubes BYOH v1.2.4?
+    options:
+      a: Jede Plattform und Topologie, mit unterbrechungsfreien Upgrades
+      b: Den dokumentierten HA-Quickstart-Lebenszyklus, vom Download bis zum Abbau, auf den genannten Hosts und
+        Plattformen
+      c: Nur die Recovery-Lektion
+      d: Nichts; sie ist geplant
+    explanation: Die Qualifizierung beschränkt sich auf den dokumentierten Lebenszyklus. Recovery, durchgehende
+      API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb.
 scenarios:
   s01:
     title: STOP beim Upgrade

@@ -108,6 +108,7 @@ quiz:
   - c
   - d
   answer: b
+  retired: true
 - id: q05
   chapter: 0
   options:
@@ -228,6 +229,7 @@ quiz:
   - c
   - d
   answer: b
+  retired: true
 - id: q20
   chapter: 1
   options:
@@ -269,6 +271,31 @@ quiz:
   - d
   answer: b
 - id: q25
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+  retired: true
+- id: q28
+  chapter: 0
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q29
+  chapter: 1
+  options:
+  - a
+  - b
+  - c
+  - d
+  answer: b
+- id: q30
   chapter: 0
   options:
   - a

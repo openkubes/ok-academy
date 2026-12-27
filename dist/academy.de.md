@@ -11,7 +11,7 @@ Curriculum 0.3.1 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
 - **Experimentell** – Proof of Concept oder technische Vorschau. Verhalten und Bedienung können sich noch ändern.
 - **Geplant** – Richtung entschieden oder vorgesehen, aber noch nicht gebaut. Der Trainer beschreibt hier nur das Ziel, keine Bedienung.
 
-Praktische Labs werden nur an OpenKubes-Releases gebunden, die dieser Trainer als qualifiziert führt. OK CLI v1.2.4 ist veröffentlicht, und der CLI-Quickstart (Kapitel 2–9) folgt ihm auf Ihren eigenen Hosts. Noch führt der Trainer kein Release als qualifiziert; deshalb gibt es keine gehosteten Live-Labs.
+Praktische Labs werden nur an OpenKubes-Releases gebunden, die dieser Trainer als qualifiziert führt. OpenKubes BYOH v1.2.4 ist für seinen dokumentierten HA-Quickstart-Lebenszyklus qualifiziert, dem die Kapitel 2–9 auf Ihren eigenen Hosts folgen. Recovery, unterbrechungsfreie Upgrades und andere Plattformen oder Topologien liegen außerhalb dieses Umfangs. Der Trainer bietet keine gehosteten Live-Labs.
 
 ## Kapitel 0: Orientierung
 
@@ -51,7 +51,7 @@ Cluster entstehen als virtuelle Maschinen (KubeVirt) mit dem Betriebssystem Talo
 
 Das Team bringt vorhandene Ubuntu-Hosts mit. Ein Management-Cluster nimmt diese Hosts auf und baut daraus Workload-Cluster. OpenKubes legt die Hosts selbst nicht an – das ist ein eigener Schritt außerhalb von OpenKubes.
 
-> **Reife: Implementiert:** BYOH ist in OKLab implementiert, das als Engine dient. Mit OK CLI v1.2.4 bedienen Sie es mit `ok init` → `ok up`. Die Release Notes melden eine Live-Qualifizierung für einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release noch nicht als qualifiziert. Die Kapitel 2–9 zeigen den CLI-Weg Schritt für Schritt.
+> **Reife: Qualifiziert:** BYOH ist in OKLab implementiert, das als Engine dient. Mit OpenKubes BYOH v1.2.4 bedienen Sie es mit `ok init` → `ok up`. Der v1.2.4 HA Quickstart ist für seinen dokumentierten Lebenszyklus-Umfang qualifiziert: fünf Hosts mit Ubuntu 24.04 (Management, drei Control Planes, ein Worker). Die Kapitel 2–9 zeigen ihn Schritt für Schritt.
 
 Dieser Trainer konzentriert sich auf **BYOH**. Talos/KubeVirt folgt später als eigenes Infrastrukturprofil.
 
@@ -219,7 +219,7 @@ Ein sicherer Cluster nützt wenig, wenn die eingesetzten Werkzeuge und Komponent
 - Die Python-Umgebung des Workspace wird nur aus einer Lock-Datei mit Hashes gebaut.
 - Komponenten kommen aus einem Release-Lock und werden mit Bundle-Verifizierern geprüft. Ein Entwicklungs-Quell-Cache ist nur für die Entwicklung gedacht und wird im Status sichtbar markiert.
 
-> **Reife: Implementiert:** Universal Installer: OK CLI v1.2.4 enthält einen Vertrauensanker mit einem Release-Signaturschlüssel. `ok init` wählt genau die signierte Runtime, die mit der CLI ausgeliefert wird, prüft sie per Digest und verwendet sie wieder oder lädt sie. Dieser Trainer führt das Release noch nicht als qualifiziert.
+> **Reife: Qualifiziert:** Universal Installer: OpenKubes BYOH v1.2.4 liefert die CLI mit ihrer signierten Runtime aus. `ok installer verify` prüft die Runtime per Digest gegen den Vertrauensanker der CLI, und `ok init` verwendet genau diese Runtime. Qualifiziert im Umfang des v1.2.4 HA Quickstart. Die Apple-Notarisierung steht noch aus.
 
 #### Git Provenance
 
@@ -309,6 +309,8 @@ ok installer verify "$(cat release.digest)"
 Verlangen Sie v1.2.4 und eine verifizierte Runtime. Das Paket enthält die CLI, die signierte Runtime und die Quickstart-Dateien.
 
 > **Merksatz:** macOS: Die Apple-Notarisierung steht noch aus. Lassen Sie Gatekeeper eingeschaltet.
+
+> **Reife: Qualifiziert:** OpenKubes BYOH v1.2.4 HA Quickstart, für seinen dokumentierten Lebenszyklus: Download und Prüfung, Konfiguration, make ready, ok init, ok up, kubeconfig, geschütztes Upgrade und Abbau. Umfang: Operator-Rechner mit Linux amd64/arm64 oder Apple Silicon, fünf Hosts mit Ubuntu 24.04 und ein externes TCP-6443-Frontend. Recovery, durchgehende API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb des qualifizierten Umfangs.
 
 *Quellen: ok-byoh-v1.2.4*
 
@@ -490,7 +492,7 @@ OpenKubes hält an, wenn es einen Schritt nicht als sicher nachweisen kann. Ein 
 - `ok status --cluster "$cluster"`
 - Für eine unterbrochene Lebenszyklus-Operation: `ok recover --cluster "$cluster"`
 
-> **Reife: Implementiert:** `ok recover` gehört zur v1.2.4-CLI, aber nicht zum qualifizierten HA Quickstart. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht.
+> **Reife: Implementiert:** Diese Lektion liegt außerhalb des qualifizierten HA-Quickstart-Umfangs. `ok recover` gehört zur v1.2.4-CLI, wurde aber nicht qualifiziert. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht.
 
 *Quellen: ok-byoh-v1.2.4*
 
@@ -556,7 +558,7 @@ ok down --cluster management
 - **c28** (Kap. 1) Ist ein neues Objekt mit gleichem Namen für OpenKubes dasselbe Objekt? → Nein. Entscheidend ist die UID; ein Objekt mit anderer UID wird nicht übernommen.
 - **c29** (Kap. 1) Was heißt Artifact Supply Chain im Trainer? → Werkzeuge und Komponenten werden gegen Prüfsummen bzw. Release-Locks verifiziert, bevor sie verwendet werden.
 - **c30** (Kap. 1) Was heißt Git Provenance? → Arbeit aus einem geprüften, getaggten Stand; signierte Git-Historie; Merges nur nach Freigabe.
-- **c31** (Kap. 1) Wie steht es um den Universal Installer? → Implementiert: veröffentlicht mit OK CLI v1.2.4. ok init prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. In diesem Trainer noch nicht als qualifiziert geführt.
+- **c31** (Kap. 1) Wie steht es um den Universal Installer? → Qualifiziert im Umfang des OpenKubes BYOH v1.2.4 HA Quickstart: ok installer verify prüft die signierte Runtime per Digest gegen den Vertrauensanker der CLI. Apple-Notarisierung ausstehend.
 - **c32** (Kap. 1) Was bedeutet Infrastructure Decoupling? → Infrastruktur und Kubernetes-Lebenszyklus sind getrennt; BYOH setzt existierende Hosts voraus.
 - **c33** (Kap. 1) Was gehört zu einer vollständigen Stilllegung? → Kubernetes mit Nachweis stillgelegt (Workload-Abbau, bei Bedarf danach Management-Abbau). Die Infrastruktur entfernt ihr Betreiber in einem eigenen Schritt – oder die bereinigten Hosts werden wiederverwendet.
 - **c34** (Kap. 1) Reihenfolge im Workload-Teil? → init → bootstrap → reserve → enroll → provision → register-guard → protect → lifecycle-status.
@@ -583,15 +585,6 @@ Antwort: (b). Bei BYOH bringt das Team vorhandene Ubuntu-Hosts mit. Das Anlegen 
 - (d) make lifecycle-status
 
 Antwort: (b). commission und authorize sind Administrator-Schritte mit eigener Bestätigung.
-
-**q04** (Kap. 0) Warum enthält diese Version keine Live-Labs?
-
-- (a) Weil der Trainer nur im Browser läuft
-- (b) Weil Labs nur an Releases gebunden werden, die der Trainer als qualifiziert führt, und noch keines so geführt wird
-- (c) Weil Multipass auf dem Mac nicht läuft
-- (d) Weil die Sandbox zu teuer ist
-
-Antwort: (b). Der Trainer folgt der Produktreife. Praktische Labs kommen erst mit einem qualifizierten Release.
 
 **q05** (Kap. 0) Ein Ablauf hält mit STOP an und meldet „nothing was changed“. Wie ist das einzuordnen?
 
@@ -719,15 +712,6 @@ Antwort: (b). Schutz zählt erst, wenn Guard eine unerlaubte Änderung nachweisl
 
 Antwort: (c). Fortgesetzt werden nur Objekte, deren UID aus der eigenen Anlage-Antwort stammt. Alles andere stoppt.
 
-**q19** (Kap. 1) Welche Aussage zum Universal Installer stimmt heute?
-
-- (a) Er ist qualifiziert und veröffentlicht
-- (b) Er ist mit OK CLI v1.2.4 veröffentlicht und prüft die signierte Runtime per Digest; der Trainer führt ihn noch nicht als qualifiziert
-- (c) Er ist nur geplant
-- (d) Er ersetzt OKLab vollständig
-
-Antwort: (b). Implementiert: mit v1.2.4 veröffentlicht; die Qualifizierung wird getrennt geführt.
-
 **q20** (Kap. 1) Was gehört zu Git Provenance?
 
 - (a) Arbeiten aus einem beliebigen Branch
@@ -773,14 +757,32 @@ Antwort: (b). Arbeitsplatz-, Management- und Host-Architektur sind getrennte Fra
 
 Antwort: (b). Workload- und Management-Abbau entfernen nie Hosts oder Infrastruktur. Bereinigte Hosts können wiederverwendet werden; über das Entfernen der Infrastruktur entscheidet ihr Betreiber.
 
-**q25** (Kap. 0) Welchen Reifegrad gibt dieser Trainer der BYOH-Bedienung über ok init → ok up in OK CLI v1.2.4?
+**q28** (Kap. 0) OpenKubes BYOH v1.2.4 ist qualifiziert. Warum bietet der Trainer trotzdem keine gehosteten Live-Labs an?
 
-- (a) Qualifiziert
-- (b) Implementiert
-- (c) Experimentell
-- (d) Geplant
+- (a) Weil die Qualifizierung nicht gültig ist
+- (b) Weil Sie den qualifizierten Quickstart auf Ihren eigenen Hosts ausführen; gehostete Lab-Umgebungen sind zurückgestellt
+- (c) Weil Multipass nicht auf Macs läuft
+- (d) Weil der Quickstart keine Hosts braucht
 
-Antwort: (b). Die Befehle sind in v1.2.4 veröffentlicht und zugeordnet. Die Release Notes melden eine Live-Qualifizierung für eine Topologie, aber der Trainer führt das Release noch nicht als qualifiziert.
+Antwort: (b). Der Trainer folgt der Produktreife. Der qualifizierte Quickstart läuft auf Ihren eigenen fünf Hosts; gehostete Sandboxen (Lab-Stufe D) sind zurückgestellt.
+
+**q29** (Kap. 1) Welche Aussage über den Universal Installer trifft heute zu?
+
+- (a) Er ist nur geplant
+- (b) Er wird mit OpenKubes BYOH v1.2.4 ausgeliefert, und ok installer verify prüft die signierte Runtime per Digest
+- (c) Er ersetzt OKLab vollständig
+- (d) Er braucht keine Prüfung
+
+Antwort: (b). Qualifiziert im Umfang des v1.2.4 HA Quickstart. Die Apple-Notarisierung steht noch aus.
+
+**q30** (Kap. 0) Was umfasst die Qualifizierung von OpenKubes BYOH v1.2.4?
+
+- (a) Jede Plattform und Topologie, mit unterbrechungsfreien Upgrades
+- (b) Den dokumentierten HA-Quickstart-Lebenszyklus, vom Download bis zum Abbau, auf den genannten Hosts und Plattformen
+- (c) Nur die Recovery-Lektion
+- (d) Nichts; sie ist geplant
+
+Antwort: (b). Die Qualifizierung beschränkt sich auf den dokumentierten Lebenszyklus. Recovery, durchgehende API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb.
 
 ## Szenarien
 
@@ -859,7 +861,7 @@ Sichere Reaktion: (b). Fail closed: Bis die Lösung für S-1 umgesetzt ist, stop
 ## Aktionen
 
 - **OKLab (Make)** – Implementiert, Schnittstellen-Referenz: ok-lab-Commit a651bf3 (kein qualifiziertes Release). Heutige Bedienung des BYOH-Lebenszyklus. Befehle geprüft gegen ok-lab-Commit a651bf3.
-- **ok-CLI (BYOH)** – Implementiert, v1.2.4. Zugeordnet zum veröffentlichten Quellstand v1.2.4 (Installationskontext). Die Live-Qualifizierung laut Release Notes umfasst einen Workload mit drei Control Planes und einem Worker; dieser Trainer führt das Release noch nicht als qualifiziert.
+- **ok-CLI (BYOH)** – Implementiert, v1.2.4. Zugeordnet zum Quellstand von OpenKubes BYOH v1.2.4. Geprüft im qualifizierten HA Quickstart (nur im dokumentierten Lebenszyklus-Umfang; ok recover liegt außerhalb).
 
 ### Management-Workspace anlegen (mgmt-init)
 
@@ -1297,19 +1299,19 @@ Invarianten:
 | --- | --- | --- | --- |
 | CLI | ok up für Talos/KubeVirt Same-Plane | Experimentell | v1.0.1 interne technische Vorschau (macOS ARM64, Linux AMD64); offizielles Release nach bestandenen Abnahme-Gates |
 | BYOH | Lebenszyklus über OKLab (Make) | Implementiert | Operator UX Contract; Schnittstellen-Referenz ok-lab a651bf3; GA-Qualifizierung läuft |
-| BYOH | Eigenständiger Management-Bootstrap | Implementiert | Dedizierter Management-Host |
-| BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Implementiert | Läuft in ok up (OK CLI v1.2.4); laut Release Notes live qualifiziert für drei Control Planes und einen Worker |
-| BYOH | Anbieterneutrale Host-Vorbereitung | Implementiert | IG-13; Live-Qualifizierung ausstehend |
+| BYOH | Eigenständiger Management-Bootstrap | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: eigener Management-Host |
+| BYOH | Reservieren, Aufnehmen, Provisionieren, Guard, Schutz | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart (ok up): drei Control Planes und ein Worker |
+| BYOH | Anbieterneutrale Host-Vorbereitung | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart (make discover, make ready) auf fünf Hosts mit Ubuntu 24.04 |
 | BYOH | Scale-out | Experimentell | Nach Scale-out stoppen weitere Operationen bewusst (GA-Blocker S-1, Lösung geplant) |
-| BYOH | Workload Upgrade | Implementiert | Geschütztes direktes In-place-Upgrade mit ok upgrade (v1.2.4), laut Release Notes live qualifiziert für drei Control Planes und einen Worker; Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1) |
+| BYOH | Workload Upgrade | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: geschütztes In-place-Upgrade von v1.36.6 auf v1.36.7. Nicht unterbrechungsfrei: Mit nur einem Worker kann es zu Anwendungsausfällen kommen; durchgehende API-Verfügbarkeit ist nicht qualifiziert. Ältere Workloads ohne direkte API-Prüfung stoppen weiterhin (GA-Blocker B-1) |
 | BYOH | Scale-in | Geplant | Nach GA |
 | BYOH | Rückbau und Neuaufbau des Management-Clusters | Implementiert | Abbau (make destroy im Management-Workspace) und Neuaufbau mit Tests implementiert; nicht qualifiziert; formaler Abschluss von IG-14 nicht bestätigt |
 | BYOH | Mehrere Workloads an einem Management-Cluster | Experimentell | Mehrere Workloads an einem Management-Cluster; der Multi-Cluster-Lifecycle insgesamt bleibt experimentell |
 | BYOH | Koordinierter Workload-Abbau | Implementiert | Eine Lifecycle-Sperre; Nachbar-Workloads nachweislich unverändert; mit Tests implementiert, nicht qualifiziert |
 | BYOH | HA-Topologie 3+2 | Geplant | Im ersten Lauf blockiert |
 | BYOH | ARM64-Hosts | Geplant | AMD64 ist die unterstützte Host-Architektur; ARM64 ist für den vollständigen Lifecycle nicht qualifiziert; die inkompatible Komponente ist noch zu bestimmen |
-| CLI | ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH | Implementiert | Veröffentlicht in OK CLI v1.2.4 und im ok-cli-Adapter zugeordnet; in diesem Trainer noch nicht als qualifiziert geführt |
-| CLI | Universal Installer (signiertes OCI-Release) | Implementiert | Ausgeliefert mit OK CLI v1.2.4; Vertrauensanker mit Release-Schlüssel; ok init prüft die signierte Runtime per Digest |
+| CLI | ok init / ok up / ok status / ok kubeconfig / ok recover / ok upgrade / ok down für BYOH | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: ok init, ok up, ok status, ok kubeconfig, ok upgrade, ok down. ok recover liegt außerhalb des qualifizierten Umfangs |
+| CLI | Universal Installer (signiertes OCI-Release) | Qualifiziert | Qualifiziert im BYOH v1.2.4 HA Quickstart: ok installer verify prüft die signierte Runtime per Digest. Apple-Notarisierung ausstehend |
 | Betrieb | Audit mit Collector außerhalb des Hosts | Implementiert | Für GA verpflichtend |
 | Betrieb | Clean-State-Abnahme inkl. Infrastruktur | Geplant | Verpflichtendes Abnahmekriterium; unterstützter Rückbau ohne Ad-hoc-Änderungen ist Ziel |
 
@@ -1339,5 +1341,6 @@ Invarianten:
 - **po-2026-12-10** – Operator roles, scale-out baseline and host preparation (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#commands, 2026-12-10)
 - **po-2026-12-11** – Infrastructure placements and the signed Installer interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/day0-deployment.md#run-a-signed-installer-release, 2026-12-11)
 - **po-2026-12-12-content-review** – Curriculum 0.2.1 content review findings F-01 to F-06 (https://github.com/openkubes/ok-academy/pull/4, 2026-12-12)
+- **po-2026-12-27-byoh-v1.2.4** – Product Owner decision: BYOH v1.2.4 HA Quickstart qualified for its documented lifecycle scope (openkubes/ok-academy PR, 2026-12-27)
 - **po-academy-2026-12-12** – OpenKubes Academy curriculum migration and public preview (https://github.com/openkubes/ok-academy/blob/3b089e94c97787d2bf4a9c3e1334ac4b1a5c6eae/docs/releases/2026-12-12-public-preview.md, 2026-12-12)
 - **scaleway-ops-gap** – Infrastructure inventory handoff and operator prerequisites (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md#prerequisites, 2026-12-12)

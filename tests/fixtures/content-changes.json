@@ -200,8 +200,8 @@
     "version"
    ],
    "sha256": {
-    "en": "3a431d1e808ce3bede9d15afe3890cada66a1a36e5c21cba679e9b2f0974c782",
-    "de": "30a284194028da97211c2d2303b442100a3bd4994b7d0af719b97ef5065f18a1"
+    "en": "da9ab0b3dceba1811171bd2ab2d76c9088883f70422af617528c7d6d651e0ee1",
+    "de": "fdc15f6d1bb39682e08a69496b5f056651275e1fc357369591d24a4eb674b56a"
    }
   },
   "capability.byoh-arm64-hosts": {
@@ -217,11 +217,23 @@
   "capability.byoh-day0-workload": {
    "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
+    "m",
     "note"
    ],
    "sha256": {
-    "en": "92d484d4c025b6e6b6cb63fae32b26837bf028ab402d13f19ed264776674f8da",
-    "de": "1fd2ab639e282687a80cc998e3a63a65516859d4ad2c0de53c1bcc9b2e5f2608"
+    "en": "952e5c92de4f46b7de0bc1b959d2d1673b7a5f0fe5719767e16ed600350bba9e",
+    "de": "b61b3ec833fc959ce4cc7158736f2268beae73e0052c90b8a628a08d0049a3db"
+   }
+  },
+  "capability.byoh-host-preparation": {
+   "finding": "BYOH-1.2.4",
+   "fields": [
+    "m",
+    "note"
+   ],
+   "sha256": {
+    "en": "ac7ab814e6f8eb3255e42f523216c0a0dc9855592945dcab585b4f011bdf0520",
+    "de": "ae259739584760632ce89e577537a76591566507f88b59f855dba06d6fc40883"
    }
   },
   "capability.byoh-lifecycle-make": {
@@ -255,6 +267,17 @@
     "de": "e36c6ca3faf713ab03221c4b333d26a2ae24d64b410f688dc83725a17b6ec64d"
    }
   },
+  "capability.byoh-standalone-management": {
+   "finding": "BYOH-1.2.4",
+   "fields": [
+    "m",
+    "note"
+   ],
+   "sha256": {
+    "en": "9aea49ad897a487e000b0f5137643c46cfeda6306b8038ee9857ce676e513573",
+    "de": "820aa3e9bcc9187cef973ee9dc51a580386dba2583ae0a3c6db7e026c09c0217"
+   }
+  },
   "capability.byoh-workload-upgrade": {
    "finding": "CLI-1.2.0, BYOH-1.2.4",
    "fields": [
@@ -262,8 +285,8 @@
     "note"
    ],
    "sha256": {
-    "en": "e2529fa75d589e1d6d75b4a5b706f96512520f02be786254c53543c532408073",
-    "de": "e5f9a9d3407c62f1a425f1ce815dfbab49fb89b63835b301af405c7a21d6f215"
+    "en": "c472b70f6bef41e3bd51509da0c52f2725ec374cdfaddc9a6b9014851757763c",
+    "de": "0adcf78c1b77fa7d5a2d2954ab3a31ee8e2d41fba811a1cded7632b4950eeb1c"
    }
   },
   "capability.cli-byoh-commands": {
@@ -274,8 +297,8 @@
     "note"
    ],
    "sha256": {
-    "en": "86245630d8521ca84979ec5a0cd82cc5542666fc690d2ec9887bbf977cc28354",
-    "de": "8c0107844eea90bbb6458037941930277520242236f00bb27b61812990dd1059"
+    "en": "72157a0dbc7f47b97b32d6d10e600db91b2e2d745808ddc11696ea6ceec14064",
+    "de": "c052c06d0ab218ff67e0ebbe9c71b0f421f73b594311fed7d35a04330313df48"
    }
   },
   "capability.cli-universal-installer": {
@@ -285,8 +308,8 @@
     "note"
    ],
    "sha256": {
-    "en": "46e7690e318b0d5bb1761bd7a894b5fcf2d81ed0d44dfd921ae2b13c4367bb4b",
-    "de": "5d1e5cafd14939317b0593200027b52ffc7cbe10ef0255e2155081493054c06d"
+    "en": "758bda612447428ea79001d8addcdef0fbab36e3e4ce0bccf27f6fc8c63c8051",
+    "de": "f594dbb67862af747a884724029eab89d7e6a09f6ece4e612149fa1db35d63ba"
    }
   },
   "card.c04": {
@@ -315,8 +338,8 @@
     "b"
    ],
    "sha256": {
-    "en": "6eda6dededcb03210ff7ff23ac72e509337011238065f7600579d120ef440638",
-    "de": "ddaaec35723aefae2f60e83a278412b4e8e319131218aaa549d32a08e069322a"
+    "en": "2a033b3c0b08932ad26f83ba802b0e96ea19fa34453c55fd28865896025fa53e",
+    "de": "5431fe2d8dfc4435357e68307841ceed0e05551a46861b48db97d7daed39d873"
    }
   },
   "card.c33": {
@@ -425,8 +448,8 @@
     "blocks"
    ],
    "sha256": {
-    "en": "cc2ff3fe1e3d4f3c3e9c048a4ffce3482d3d98365e2485f8ff4a37c62a0c31e1",
-    "de": "83e004367823c1802566f0594da470534db5622d242736e9daf527b67dd411cf"
+    "en": "b59b81eb5520f0d23a462abd6e5792772f5bbafc0bbe7ef101976f9961ef1d4e",
+    "de": "694abeb89496bb72bb2d942c48f92240a9d070520ba991108973e3b11c658928"
    }
   },
   "lesson.0.3": {
@@ -485,8 +508,8 @@
     "blocks"
    ],
    "sha256": {
-    "en": "28cc7bd82a52701907100c0803c761ea349dcccb45cec1f260d3dd18df9e4553",
-    "de": "6860610218e160b24c2ccc6ee5115bec352a809045a7fc2acaeb446b2b8ab1cf"
+    "en": "c2c40cd8344c55e384d02a1f5ef576515149f9a12bcc30f56b1976c96d576398",
+    "de": "a2a8606f15e06ad7e6c947b26fc59b05699b6c79601fb69be5c7568646bc2f4f"
    }
   },
   "lesson.1.8": {
@@ -515,19 +538,8 @@
     "value"
    ],
    "sha256": {
-    "en": "cdbfd4fb62ac573facc723e14b8a0244f6f29cd47bb1dfac0454cabe54b74818",
-    "de": "b77b6f17e90a1935700687aee5518f44c550403638be4b36abf7a6e7c514e178"
-   }
-  },
-  "quiz.q04": {
-   "finding": "CLI-1.2.0",
-   "fields": [
-    "o",
-    "q"
-   ],
-   "sha256": {
-    "en": "776521f4bd43fb14d57564a1e3bea558e2501e7e01c92dd6d4ff37ee5509795f",
-    "de": "d2e91d0d13a66d410857422637de14ca217ee9fb9f804e15987816a01e548c15"
+    "en": "3e947c6a719bd29771fd7366dc17e5b1d3bb7c48bfe27d210ab3a7caed89339c",
+    "de": "59370ea966b4d83cad78c3462579a7b9e4373f11e1d6838e7bcda7ff9f20d882"
    }
   },
   "quiz.q05": {
@@ -538,17 +550,6 @@
    "sha256": {
     "en": "0194a9b6b78e457cc22883dc72a45b6520909d09e89e2b5eba7f3ffb3df1d3e8",
     "de": "d98bb0f93ad182933b09312e36dfb5d9c93ce760daad2af7ccc6ec202d28b47b"
-   }
-  },
-  "quiz.q19": {
-   "finding": "F-04, CLI-1.2.0, BYOH-1.2.4",
-   "fields": [
-    "e",
-    "o"
-   ],
-   "sha256": {
-    "en": "dfef653067726c5468537ef364e2b176addbbc5cf67b8447cf2e0c142c28d716",
-    "de": "a46ed125679d7cb965dd083dbc28057e2516b684ce78360d82df178811f2c22d"
    }
   },
   "quiz.q21": {
@@ -716,15 +717,31 @@
     "de": "74acad60940477bd48456e2f83f32aa48ee251184990a0c03615f40226bd0809"
    }
   },
-  "quiz.q25": {
-   "finding": "CLI-1.2.0, BYOH-1.2.4",
+  "quiz.q28": {
+   "finding": "BYOH-1.2.4",
    "sha256": {
-    "en": "88f05f12ed56bc3eebb7dfb032d4d97856fa2d29caa1c78f26ea16f381bf38cc",
-    "de": "9f8687f80920ec9959a4596701e69c80fcaf4b2ae6545b2bf57cc20e338cc1c4"
+    "en": "cd42e2e8ff19cdcec8f731703d112921b9786db094353aa0ff54ef7c4c84f100",
+    "de": "108d9ac2e780627a5a627b84a9f642145168a6610dc907ddfe7356ca19320484"
+   }
+  },
+  "quiz.q29": {
+   "finding": "BYOH-1.2.4",
+   "sha256": {
+    "en": "3bc8d968b806db732bebd890ddc4e6f8d862781d6e8fd73c15b329aab59fceac",
+    "de": "251b3d04c8aa7c801fa0cf521aaed61d9d0e3288f4742750db4ff86cbbbc6cb2"
+   }
+  },
+  "quiz.q30": {
+   "finding": "BYOH-1.2.4",
+   "sha256": {
+    "en": "dd508bac8d82ef71a4fa87ecc08e0eca6b9f4556e2e8c6bdc7071a2932fb4bec",
+    "de": "4531a8af4dbe7505c2ee2c1751f162864e0bd27210d9dfe05c23c215fa4dbbb7"
    }
   }
  },
  "retired": {
-  "quiz.q02": "CLI-1.2.0: the correct answer changed from Experimental to Implemented; replaced by q25. The id stays reserved and learner progress keeps it."
+  "quiz.q02": "CLI-1.2.0: the correct answer changed from Experimental to Implemented; replaced by q25. The id stays reserved and learner progress keeps it.",
+  "quiz.q04": "BYOH-1.2.4: BYOH v1.2.4 is qualified, so the correct answer changed; replaced by q28. The id stays reserved and learner progress keeps it.",
+  "quiz.q19": "BYOH-1.2.4: BYOH v1.2.4 is qualified, so the correct answer changed; replaced by q29. The id stays reserved and learner progress keeps it."
  }
 }

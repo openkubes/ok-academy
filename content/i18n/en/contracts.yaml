@@ -36,8 +36,8 @@ adapters:
   ok-cli:
     name: ok CLI (BYOH)
     version: v1.2.4
-    note: Mapped to the published v1.2.4 source (installation context). Live qualification in the release notes covers
-      a workload with three control planes and one worker; this trainer does not yet record the release as qualified.
+    note: Mapped to the OpenKubes BYOH v1.2.4 source. Verified in the qualified HA Quickstart (documented lifecycle
+      scope only; ok recover is outside it).
     display:
       mgmt-init: ok init (one wizard for management and workload)
       mgmt-bootstrap: ok up (one reviewed plan for management and workload)
