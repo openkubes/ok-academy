@@ -197,7 +197,8 @@ function start() {
   document.getElementById('cont').onclick = () => main.querySelector('[data-task="0"]').click();
   const openLesson = id => { cur.l = id; cur.ch = +id.split('.')[0]; go('lernen'); };
   if (qs.length) {
-    document.getElementById('qshero').onclick = document.getElementById('qsgo').onclick = () => openLesson(qsNext.id);
+    document.getElementById('qshero').onclick = () => openLesson(qs[0].id);
+    document.getElementById('qsgo').onclick = () => openLesson(qsNext.id);
     main.querySelectorAll('[data-qs]').forEach(b => b.onclick = () => openLesson(b.dataset.qs));
   }
   document.getElementById('explore').onclick = () => { const h = document.getElementById('h-ch'); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); };
