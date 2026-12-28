@@ -20,6 +20,7 @@
  "footer": "OpenKubes Academy – Learn. Practice. Operate. Validate. · Prototyp v{v}, Stand {d}. Der Trainer folgt der tatsächlichen Produktreife; Befehle für geplante Funktionen werden nicht vorweggenommen.",
  "heroTitle": "OpenKubes Operator Training",
  "heroLead": "Lernen Sie die Konzepte in Kapitel 0 und 1. Stellen Sie dann mit OpenKubes BYOH v1.2.4 einen hochverfügbaren Kubernetes-Cluster auf Ihren eigenen Hosts bereit.",
+ "consoleVideo": "OpenKubes Console v1.2.5: ein 30-Sekunden-Rundgang, ohne Ton.",
  "consoleHero": "Console bereitstellen",
  "qsHero": "Ersten Cluster bereitstellen",
  "qsEyebrow": "Quickstart · OpenKubes BYOH v1.2.4 · HA",
