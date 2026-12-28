@@ -50,6 +50,8 @@ const lessons = () => D.chapters.flatMap(c => (c.lessons || []).map(l => ({ ...l
 /* BYOH v1.2.4 HA Quickstart: lessons in the order you do them (hosts before ok init); recovery last. */
 const QUICKSTART = ['2.1', '3.1', '4.1', '5.1', '5.2', '6.1', '7.1', '8.1'];
 const quickstart = () => QUICKSTART.map(id => lessons().find(l => l.id === id)).filter(Boolean);
+const CONSOLE_LESSON = '10.1';
+const consoleLesson = () => lessons().find(l => l.id === CONSOLE_LESSON);
 function dueCards() {
   const d = today();
   return D.cards.filter(c => { const s = S.cards[c.id]; return !s || s.due <= d; });
@@ -163,7 +165,7 @@ function start() {
       <p class="eyebrow">OpenKubes Academy</p>
       <h1 id="h-hero">${heroTitle}</h1>
       <p class="lead">${te('heroLead')}</p>
-      <div class="row">${qs.length ? `<button class="pri" id="qshero" type="button">${te('qsHero')}</button>` : ''}<button${qs.length ? '' : ' class="pri"'} id="cont" type="button">${te('continueLearning')}</button><button id="explore" type="button">${te('exploreChapters')}</button></div>
+      <div class="row">${qs.length ? `<button class="pri" id="qshero" type="button">${te('qsHero')}</button>` : ''}${consoleLesson() ? `<button class="pri" id="consolehero" type="button">${te('consoleHero')}</button>` : ''}<button${qs.length ? '' : ' class="pri"'} id="cont" type="button">${te('continueLearning')}</button><button id="explore" type="button">${te('exploreChapters')}</button></div>
     </div>
     <img class="ill" src="assets/hero-cube.svg" alt="" width="480" height="360">
   </section>
@@ -196,6 +198,7 @@ function start() {
   </div>`;
   document.getElementById('cont').onclick = () => main.querySelector('[data-task="0"]').click();
   const openLesson = id => { cur.l = id; cur.ch = +id.split('.')[0]; go('lernen'); };
+  if (consoleLesson()) document.getElementById('consolehero').onclick = () => openLesson(CONSOLE_LESSON);
   if (qs.length) {
     document.getElementById('qshero').onclick = () => openLesson(qs[0].id);
     document.getElementById('qsgo').onclick = () => openLesson(qsNext.id);
