@@ -266,3 +266,19 @@ chapters:
     file: 9.1-recover-an-interrupted-operation.md
     sources:
     - ok-byoh-v1.2.4
+- n: 10
+  id: ch10
+  status: placeholder
+  objectives:
+  - ch10.o1
+  - ch10.o2
+  - ch10.o3
+  topics:
+  - ch10.t1
+  - ch10.t2
+  lessons:
+  - id: '10.1'
+    minutes: 10
+    file: 10.1-install-the-openkubes-console.md
+    sources:
+    - ok-console-v1.2.5

@@ -14,7 +14,8 @@
   "CLI-1.2.0": "OK CLI v1.2.0 quickstart: lessons 2.1-9.1, ok-cli adapter mapped to ok-cluster 595c21d (release not recorded as qualified), outdated installer/CLI/upgrade statements corrected, Start page entry (Web Edition 0.6.0)",
   "BYOH-1.2.4": "OpenKubes BYOH v1.2.4: qualified HA Quickstart integrated natively (lessons 2.1-9.1, exact commands as code blocks), v1.2.0 references updated, ok-cli adapter bound to v1.2.4 (1f38b2d); Web Edition 0.6.1, curriculum 0.3.1",
   "ALIGN-1.2.4": "Actions of the qualified lifecycle and CLI maturity aligned with the qualified v1.2.4 lifecycle (B-1 kept for older workloads); ok-cli adapter qualified; CLI v1.2.4 production-ready within its qualified scope; Talos/KubeVirt Same-Plane qualified per v1.0.1 release acceptance; action texts aligned with the qualified CLI workflow (host-local audit default, one reviewed plan, ok upgrade run without a separate check); obsolete preview wording removed (Curriculum 0.3.2)",
-  "UX-1.2.4": "Linear BYOH v1.2.4 Quickstart from a first-time user perspective: steps 1-8 in chapter order (install, workspace, hosts/SSH/prerequisites, ok init, ok up, verify, upgrade, teardown), recovery as a separate chapter, copy-paste commands validated against the released v1.2.4 package, course-wide Previous/Next (Curriculum 0.3.3, Web Edition 0.6.3); path at a glance, Homebrew option, hosts.yaml template shown with only the IP addresses to change, start button opens step 1 (Curriculum 0.3.4, Web Edition 0.6.4); one-line installer get.openkubes.ai/ok-cli in step 1 and make quickstart in step 3 (Curriculum 0.3.5, Web Edition 0.6.5)"
+  "UX-1.2.4": "Linear BYOH v1.2.4 Quickstart from a first-time user perspective: steps 1-8 in chapter order (install, workspace, hosts/SSH/prerequisites, ok init, ok up, verify, upgrade, teardown), recovery as a separate chapter, copy-paste commands validated against the released v1.2.4 package, course-wide Previous/Next (Curriculum 0.3.3, Web Edition 0.6.3); path at a glance, Homebrew option, hosts.yaml template shown with only the IP addresses to change, start button opens step 1 (Curriculum 0.3.4, Web Edition 0.6.4); one-line installer get.openkubes.ai/ok-cli in step 1 and make quickstart in step 3 (Curriculum 0.3.5, Web Edition 0.6.5)",
+  "CONSOLE-1.2.5": "Optional chapter 10 'OpenKubes Console (optional, local)': lesson 10.1 installs the signed Console v1.2.5 on a local kind cluster with get.openkubes.ai/ok-console, first Super Admin via setup code, in-place upgrade from v0.1.5, removal; BYOH Quickstart unchanged (Curriculum 0.3.6, Web Edition 0.6.6, as-of 2026-12-28)"
  },
  "changed": {
   "action.authorize": {
@@ -678,8 +679,8 @@
     "value"
    ],
    "sha256": {
-    "en": "3e947c6a719bd29771fd7366dc17e5b1d3bb7c48bfe27d210ab3a7caed89339c",
-    "de": "59370ea966b4d83cad78c3462579a7b9e4373f11e1d6838e7bcda7ff9f20d882"
+    "en": "054bbb2798005937b6a0d9ab1c061f6354d6eb83012ab15c06aff4f0e190c7ea",
+    "de": "b93ffa13be438769e6040f22a0420cf40ea81381a213d70a30da18929b3ad01d"
    }
   },
   "quiz.q05": {
