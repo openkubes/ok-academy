@@ -118,7 +118,7 @@ ch10:
   objectives:
     ch10.o1: Install the OpenKubes Console v1.2.5 locally with one command
     ch10.o2: Open the Console and create the first Super Admin
-    ch10.o3: Upgrade an existing v0.1.5 installation and remove it again
+    ch10.o3: Install the Console with standard Helm and remove it again
   topics:
     ch10.t1: Local kind cluster and official Helm chart
-    ch10.t2: First sign-in and in-place upgrade
+    ch10.t2: First sign-in and standard Helm install

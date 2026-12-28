@@ -736,7 +736,7 @@ out="./out/$cluster"
 
 - Die OpenKubes Console v1.2.5 lokal mit einem Befehl installieren
 - Die Console öffnen und den ersten Super Admin anlegen
-- Eine bestehende v0.1.5-Installation aktualisieren und wieder entfernen
+- Die Console mit normalem Helm installieren und wieder entfernen
 
 ### 10.1 Optional: Die OpenKubes Console lokal ausprobieren
 
@@ -758,11 +758,7 @@ brew install kind helm kubectl
 curl -fsSL https://get.openkubes.ai/ok-console | sh
 ```
 
-Das Skript legt den kind-Cluster `ok-console` mit einer eigenen kubeconfig `~/.kube/ok-console` an (Ihre anderen Cluster und Ihr aktueller kubectl-Kontext bleiben unberührt) und installiert das offizielle, signierte Helm-Chart:
-
-```sh
-helm upgrade --install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 1.2.5 --namespace openkubes
-```
+Das Skript legt den kind-Cluster `ok-console` mit einer eigenen kubeconfig `~/.kube/ok-console` an (Ihre anderen Cluster und Ihr aktueller kubectl-Kontext bleiben unberührt) und installiert das offizielle, signierte Helm-Chart (dasselbe Chart wie unten in „Mit Helm installieren“).
 
 Fehlt etwas, stoppt das Skript mit einer Meldung, die sagt, was zu tun ist. Ihre Shell bleibt offen.
 
@@ -794,17 +790,7 @@ kubectl --kubeconfig ~/.kube/ok-console -n openkubes exec deploy/ok-console-cons
 
 Geben Sie den Code in der Console zusammen mit einem selbst gewählten Benutzernamen und Passwort ein (Passwort: mindestens 15 Zeichen). Melden Sie sich dann an und folgen Sie den Hinweisen der Console.
 
-#### Bereits v0.1.5 installiert?
-
-Führen Sie denselben Befehl erneut aus. Er aktualisiert die bestehende Installation direkt auf v1.2.5 und behält Datenbank, Konten und Einstellungen:
-
-```sh
-curl -fsSL https://get.openkubes.ai/ok-console | sh
-```
-
-Die Console startet während des Upgrades einmal neu. Danach melden Sie sich mit Ihrem bestehenden Konto an. Eine bestimmte Version wählen Sie mit `sh -s -- --version 1.2.5`.
-
-#### Alles wieder entfernen
+#### Die lokale Console entfernen
 
 ```sh
 kind delete cluster --name ok-console
@@ -812,7 +798,17 @@ kind delete cluster --name ok-console
 
 Das löscht die lokale Console einschließlich ihrer Daten.
 
-> **Reife: Implementiert:** OpenKubes Console v1.2.5 ist ein signiertes Release. Der One-Line-Installer wurde auf frischen kind-Clustern getestet: Neuinstallation und direktes Upgrade von v0.1.5, das Daten und Konfiguration behält. Das lokale kind-Setup dient zum Ausprobieren der Console. Es ist nicht Teil des qualifizierten BYOH-HA-Quickstarts.
+#### Mit Helm in einem bestehenden Cluster installieren
+
+Sie haben bereits einen Kubernetes-Cluster mit einer Standard-StorageClass? Dann installieren Sie die Console dort mit einer normalen Helm-Installation. Sie nutzt Ihren aktuellen kubectl-Kontext:
+
+```sh
+helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 1.2.5 --namespace openkubes --create-namespace --wait --timeout 10m
+```
+
+Öffnen Sie danach die Console und legen Sie den ersten Super Admin wie oben an, mit denselben Befehlen ohne `--kubeconfig ~/.kube/ok-console`. Entfernen Sie sie wieder mit `helm uninstall ok-console --namespace openkubes`. Das Datenbank-Volume und die erzeugten Secrets bleiben dabei bewusst erhalten, damit eine spätere Installation die Daten behält. Um auch die Daten zu löschen, führen Sie danach `kubectl delete namespace openkubes` aus, aber nur, wenn in diesem Namespace sonst nichts läuft.
+
+> **Reife: Implementiert:** OpenKubes Console v1.2.5 ist ein signiertes Release. Der One-Line-Installer, der die normale Helm-Installation des offiziellen Charts ausführt, wurde auf frischen kind-Clustern getestet. Das lokale kind-Setup dient zum Ausprobieren der Console. Es ist nicht Teil des qualifizierten BYOH-HA-Quickstarts.
 
 *Quellen: ok-console-v1.2.5*
 
