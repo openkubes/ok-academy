@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.3.5 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.3.6 · Stand 2026-12-28 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -729,6 +729,88 @@ out="./out/$cluster"
 > **Reife: Implementiert:** Diese Lektion liegt außerhalb des qualifizierten HA-Quickstart-Umfangs. `ok recover` gehört zur v1.2.4-CLI, wurde aber nicht qualifiziert. Geschütztes Aufräumen kann einen verifizierten, unterbrochenen Abbau nach Freigabe fortsetzen. Ein allgemeines Rollback gibt es nicht.
 
 *Quellen: ok-byoh-v1.2.4*
+
+## Kapitel 10: OpenKubes Console (optional, lokal) (Platzhalter)
+
+**Lernziele:**
+
+- Die OpenKubes Console v1.2.5 lokal mit einem Befehl installieren
+- Die Console öffnen und den ersten Super Admin anlegen
+- Die Console mit normalem Helm installieren und wieder entfernen
+
+### 10.1 Optional: Die OpenKubes Console lokal ausprobieren
+
+Die OpenKubes Console ist die Weboberfläche von OpenKubes. Diese optionale Seite installiert die veröffentlichte **OpenKubes Console v1.2.5** auf Ihrem eigenen Rechner in einem lokalen kind-Cluster, damit Sie sie ohne Server ansehen können. Sie ist unabhängig vom BYOH-Quickstart: Sie braucht Ihre Hosts nicht und verändert Ihren BYOH-Cluster nicht.
+
+#### Was Sie brauchen
+
+- Einen Mac- oder Linux-Rechner mit einem normalen Benutzerkonto und etwa 4 GB freiem Arbeitsspeicher.
+- Docker (Docker Desktop auf dem Mac, Docker Engine unter Linux), gestartet.
+- `kind`, `helm` und `kubectl`. Mit Homebrew auf dem Mac oder unter Linux:
+
+```sh
+brew install kind helm kubectl
+```
+
+#### Die Console mit einem Befehl installieren
+
+```sh
+curl -fsSL https://get.openkubes.ai/ok-console | sh
+```
+
+Das Skript legt den kind-Cluster `ok-console` mit einer eigenen kubeconfig `~/.kube/ok-console` an (Ihre anderen Cluster und Ihr aktueller kubectl-Kontext bleiben unberührt) und installiert das offizielle, signierte Helm-Chart (dasselbe Chart wie unten in „Mit Helm installieren“).
+
+Fehlt etwas, stoppt das Skript mit einer Meldung, die sagt, was zu tun ist. Ihre Shell bleibt offen.
+
+Lieber zuerst das Skript lesen? Herunterladen, lesen, dann ausführen:
+
+```sh
+curl -fsSLo ok-console.sh https://get.openkubes.ai/ok-console
+less ok-console.sh
+sh ok-console.sh
+```
+
+#### Die Console öffnen
+
+Lassen Sie dies in einem eigenen Terminal laufen:
+
+```sh
+kubectl --kubeconfig ~/.kube/ok-console -n openkubes port-forward svc/ok-console-console 8443:8787
+```
+
+Öffnen Sie https://localhost:8443 und bestätigen Sie die einmalige Browserwarnung für das vom Chart erzeugte Zertifikat.
+
+#### Den ersten Super Admin anlegen
+
+Holen Sie einen einmaligen Setup-Code (15 Minuten gültig):
+
+```sh
+kubectl --kubeconfig ~/.kube/ok-console -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs
+```
+
+Geben Sie den Code in der Console zusammen mit einem selbst gewählten Benutzernamen und Passwort ein (Passwort: mindestens 15 Zeichen). Melden Sie sich dann an und folgen Sie den Hinweisen der Console.
+
+#### Die lokale Console entfernen
+
+```sh
+kind delete cluster --name ok-console
+```
+
+Das löscht die lokale Console einschließlich ihrer Daten.
+
+#### Mit Helm in einem bestehenden Cluster installieren
+
+Sie haben bereits einen Kubernetes-Cluster mit einer Standard-StorageClass? Dann installieren Sie die Console dort mit einer normalen Helm-Installation. Sie nutzt Ihren aktuellen kubectl-Kontext:
+
+```sh
+helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 1.2.5 --namespace openkubes --create-namespace --wait --timeout 10m
+```
+
+Öffnen Sie danach die Console und legen Sie den ersten Super Admin wie oben an, mit denselben Befehlen ohne `--kubeconfig ~/.kube/ok-console`. Entfernen Sie sie wieder mit `helm uninstall ok-console --namespace openkubes`. Das Datenbank-Volume und die erzeugten Secrets bleiben dabei bewusst erhalten, damit eine spätere Installation die Daten behält. Um auch die Daten zu löschen, führen Sie danach `kubectl delete namespace openkubes` aus, aber nur, wenn in diesem Namespace sonst nichts läuft.
+
+> **Reife: Implementiert:** OpenKubes Console v1.2.5 ist ein signiertes Release. Der One-Line-Installer, der die normale Helm-Installation des offiziellen Charts ausführt, wurde auf frischen kind-Clustern getestet. Das lokale kind-Setup dient zum Ausprobieren der Console. Es ist nicht Teil des qualifizierten BYOH-HA-Quickstarts.
+
+*Quellen: ok-console-v1.2.5*
 
 ## Karteikarten
 
@@ -1535,6 +1617,7 @@ Invarianten:
 - **ok-byoh-v1.2.4** – OpenKubes BYOH v1.2.4 (release and qualified HA Quickstart) (https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4, 2026-12-27)
 - **ok-cli-v1.0.1** – OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI) (https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1, 2026-11-15)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
+- **ok-console-v1.2.5** – OpenKubes Console v1.2.5 (signed release) and the get.openkubes.ai/ok-console installer (https://github.com/openkubes/ok-console/releases/tag/console-v1.2.5, 2026-12-28)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OKLab operator contract for the reviewed Make interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md, 2026-12-12)

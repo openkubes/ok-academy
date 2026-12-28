@@ -139,3 +139,12 @@ sources:
     (po-2026-12-27-byoh-v1.2.4). Talos/KubeVirt Same-Plane is tracked separately from its own release evidence and
     stays qualified within its v1.0.1 acceptance boundaries. Direct macOS VPN and multi-network lifecycle support target
     v1.3.1; the v1.2.5 target in the v1.2.4 release notes is superseded. Historical v1.2.0 records are preserved.
+- id: ok-console-v1.2.5
+  kind: release
+  title: OpenKubes Console v1.2.5 (signed release) and the get.openkubes.ai/ok-console installer
+  location: https://github.com/openkubes/ok-console/releases/tag/console-v1.2.5
+  asOf: '2026-12-28'
+  note: Chart oci://ghcr.io/openkubes/charts/ok-console 1.2.5 (sha256:c202e6929d2e8e9a75fa29c19df3eb137b1574b74829cf831329bf5f7505a6c4),
+    image index sha256:e32db61200f9ee0d3fc68d8a0121bad4a2d624834f1b02216f15e4ffa34863e0, both cosign keyless signed.
+    Installer ok-console d28e785 (installer/ok-console.sh, sha256 23d19a40e2c80bb05875d4dd76fd7a58bf5ed6a922dbf3d31abe2ec5959379a4),
+    served by get.openkubes.ai since 2026-12-28; fresh install and 0.1.5 to 1.2.5 upgrade tested on kind (ok-console run 52278609902).

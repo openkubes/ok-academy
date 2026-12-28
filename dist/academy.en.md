@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (en)
 
-Curriculum 0.3.5 · As of 2026-12-27 · bundle format 1 · Content CC BY 4.0
+Curriculum 0.3.6 · As of 2026-12-28 · bundle format 1 · Content CC BY 4.0
 
 > Machine-readable source: academy.en.json. This file is a reading copy for AI tutors and people. Use commands only from the “Actions” section; the ok CLI has no command mappings yet.
 
@@ -729,6 +729,88 @@ out="./out/$cluster"
 > **Maturity: Implemented:** This lesson is outside the qualified HA Quickstart scope. `ok recover` is part of the v1.2.4 CLI but was not qualified. Guarded cleanup can resume a verified interrupted teardown after authorization. There is no general rollback.
 
 *Sources: ok-byoh-v1.2.4*
+
+## Chapter 10: OpenKubes Console (optional, local) (placeholder)
+
+**Learning objectives:**
+
+- Install the OpenKubes Console v1.2.5 locally with one command
+- Open the Console and create the first Super Admin
+- Install the Console with standard Helm and remove it again
+
+### 10.1 Optional: Try the OpenKubes Console locally
+
+The OpenKubes Console is the web interface for OpenKubes. This optional page installs the released **OpenKubes Console v1.2.5** on your own computer in a local kind cluster, so you can look at it without servers. It is separate from the BYOH Quickstart: it does not need your hosts and does not change your BYOH cluster.
+
+#### What you need
+
+- A Mac or Linux computer with a normal user account and about 4 GB of free memory.
+- Docker (Docker Desktop on a Mac, Docker Engine on Linux), running.
+- `kind`, `helm` and `kubectl`. With Homebrew on a Mac or Linux:
+
+```sh
+brew install kind helm kubectl
+```
+
+#### Install the Console with one command
+
+```sh
+curl -fsSL https://get.openkubes.ai/ok-console | sh
+```
+
+The script creates the kind cluster `ok-console` with its own kubeconfig `~/.kube/ok-console` (your other clusters and your current kubectl context stay untouched) and installs the official, signed Helm chart (the same chart as in "Install with Helm" below).
+
+If anything is missing, the script stops with a message that says what to do. Your shell stays open.
+
+Prefer to read the script first? Download it, read it, then run it:
+
+```sh
+curl -fsSLo ok-console.sh https://get.openkubes.ai/ok-console
+less ok-console.sh
+sh ok-console.sh
+```
+
+#### Open the Console
+
+Keep this running in its own terminal:
+
+```sh
+kubectl --kubeconfig ~/.kube/ok-console -n openkubes port-forward svc/ok-console-console 8443:8787
+```
+
+Open https://localhost:8443 and accept the one-time browser warning for the chart-generated certificate.
+
+#### Create the first Super Admin
+
+Get a single-use setup code (valid for 15 minutes):
+
+```sh
+kubectl --kubeconfig ~/.kube/ok-console -n openkubes exec deploy/ok-console-console -- /nodejs/bin/node bff/cli/setupCode.mjs
+```
+
+Enter the code in the Console with the username and password you choose (password: at least 15 characters). Then sign in and follow the Console's prompts.
+
+#### Remove the local Console
+
+```sh
+kind delete cluster --name ok-console
+```
+
+This deletes the local Console, including its data.
+
+#### Install with Helm on an existing cluster
+
+Already have a Kubernetes cluster with a default StorageClass? Install the Console there with a standard Helm install. It uses your current kubectl context:
+
+```sh
+helm install ok-console oci://ghcr.io/openkubes/charts/ok-console --version 1.2.5 --namespace openkubes --create-namespace --wait --timeout 10m
+```
+
+Then open the Console and create the first Super Admin as above, with the same commands without `--kubeconfig ~/.kube/ok-console`. Remove it again with `helm uninstall ok-console --namespace openkubes`. The database volume and the generated Secrets are kept on purpose, so a later install keeps the data. To delete the data too, then run `kubectl delete namespace openkubes`, but only if nothing else runs in that namespace.
+
+> **Maturity: Implemented:** OpenKubes Console v1.2.5 is a signed release. The one-line installer, which runs the standard Helm install of the official chart, was tested on fresh kind clusters. The local kind setup is for trying the Console. It is not part of the qualified BYOH HA Quickstart.
+
+*Sources: ok-console-v1.2.5*
 
 ## Flashcards
 
@@ -1535,6 +1617,7 @@ Invariants:
 - **ok-byoh-v1.2.4** – OpenKubes BYOH v1.2.4 (release and qualified HA Quickstart) (https://github.com/openkubes/ok-cluster/releases/tag/v1.2.4, 2026-12-27)
 - **ok-cli-v1.0.1** – OpenKubes v1.0.1, First Community Release (Talos/KubeVirt Same-Plane CLI) (https://github.com/openkubes/ok-cluster/releases/tag/v1.0.1, 2026-11-15)
 - **ok-cli-v1.2.0** – OpenKubes v1.2.0 (OK CLI release notes, BYOH quickstart and installation guide) (openkubes/ok-cluster tag v1.2.0 = commit 595c21d44c33ab36cc65107601cd12471ef3fae6: GitHub release notes, docs/byoh-quickstart.md, docs/byoh-installation.md, cmd/ok, 2026-12-20)
+- **ok-console-v1.2.5** – OpenKubes Console v1.2.5 (signed release) and the get.openkubes.ai/ok-console installer (https://github.com/openkubes/ok-console/releases/tag/console-v1.2.5, 2026-12-28)
 - **ok-homebrew-tap-ok-1.2.0** – OpenKubes Homebrew tap: formula ok 1.2.0 (openkubes/homebrew-tap@57d85b3198f9ff6f0be6a9be19c9e9b08db3883d (Formula/ok.rb, README.md), 2026-12-20)
 - **ok-lab-a651bf3** – OKLab at the reviewed interface commit (Makefile, lib/day0.py, lib/management_teardown.py, docs/day0-deployment.md, tests) (openkubes/ok-lab@a651bf345744df148cfb7f6dc88de6dc4e3e4f59 (tree 7941a257312b4ce4e4f0d39e4a653a4523012907), 2026-12-12)
 - **ok241-plan** – OKLab operator contract for the reviewed Make interface (https://github.com/openkubes/ok-lab/blob/a651bf345744df148cfb7f6dc88de6dc4e3e4f59/docs/operator-ux-contract.md, 2026-12-12)
