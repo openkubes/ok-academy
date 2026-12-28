@@ -1,29 +1,29 @@
 {
  "format": "openkubes.academy/manifest/v1",
  "versions": {
-  "curriculum": "0.3.4",
+  "curriculum": "0.3.5",
   "bundleFormat": "1",
   "progressSchema": "1",
   "evidenceSchema": "0",
-  "webEdition": "0.6.4",
+  "webEdition": "0.6.5",
   "asOf": "2026-12-27"
  },
  "files": {
   "academy.de.json": {
-   "sha256": "38c502f115b423751234bce0bcf68ae63497a25b6d24132ae71575f2e2c2bf53",
-   "bytes": 172343
+   "sha256": "a3245d48b9e2c4542f169479bca6542e32df321d522c81cdc1d8f82ebaccd2c9",
+   "bytes": 169653
   },
   "academy.de.md": {
-   "sha256": "dc86ea31c8028f95d4f18e1b9f91643a12c14e713688a37bb9f72c5e45aa4dfb",
-   "bytes": 86231
+   "sha256": "e3120499475e9981dd889a2c27d33997d9b55a04c91202aaad320eb2f8ff9e77",
+   "bytes": 85101
   },
   "academy.en.json": {
-   "sha256": "9f16aede98b9ef85873eddd8ddc59962f8069bf90c4df5b8585c85d4a3d53803",
-   "bytes": 163130
+   "sha256": "93e3e28d27bc7ec8315863379c694808a73a5f19bb9cb9c09fe567939b98758d",
+   "bytes": 160492
   },
   "academy.en.md": {
-   "sha256": "1d672cc167d04f0e88ea49f9f412a436e6827b361b7436e87c59dbcdd1eeb7dc",
-   "bytes": 79933
+   "sha256": "ba1e5ccce93379c1a2af4ec1f55e1990a012df8328add411c08c615d6c93e01a",
+   "bytes": 78829
   }
  }
 }

@@ -1,6 +1,6 @@
 # OpenKubes Academy – Operator Curriculum (de)
 
-Curriculum 0.3.4 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
+Curriculum 0.3.5 · Stand 2026-12-27 · bundle format 1 · Inhalte CC BY 4.0
 
 > Maschinenlesbare Quelle: academy.de.json. Diese Datei ist eine Lesefassung für KI-Tutoren und Menschen. Befehle nur aus dem Abschnitt „Aktionen“ verwenden; für die ok-CLI gibt es noch keine Befehlszuordnungen.
 
@@ -279,9 +279,9 @@ Dieser Quickstart baut mit dem veröffentlichten OpenKubes BYOH v1.2.4 einen hoc
 
 #### Der ganze Weg im Überblick
 
-- Schritt 1: Paket herunterladen und die ok-CLI installieren (diese Seite).
+- Schritt 1: Ein Befehl installiert alles (diese Seite).
 - Schritt 2: in den Workspace wechseln und `hosts.yaml.tpl` nach `hosts.yaml` kopieren.
-- Schritt 3: die IP-Adressen Ihrer Server eintragen, dann `make discover` und `make ready` ausführen.
+- Schritt 3: die IP-Adressen Ihrer Server eintragen, dann `make quickstart` ausführen.
 - Schritt 4: `ok init` speichert Ihre Installation.
 - Schritt 5: `ok up` baut den Cluster.
 - Schritt 6: `ok kubeconfig` und `kubectl get nodes`.
@@ -313,56 +313,27 @@ echo "$(cat /tmp/kubectl.sha256)  /tmp/kubectl" | sha256sum -c - && install -m 0
 
 Auf einem Mac führen Sie `xcode-select --install` für Git, Make und Python 3 aus, danach `brew install jq kubectl`. Ruby, OpenSSH, curl und tar sind in macOS bereits enthalten.
 
-#### Option: ok-CLI mit Homebrew installieren
+#### OpenKubes installieren
 
-Homebrew funktioniert auf macOS und auf Linux. `brew trust` brauchen Sie ab Homebrew 7.
-
-```sh
-brew tap openkubes/tap
-brew update
-brew trust openkubes/tap
-brew install openkubes/tap/ok
-ok version
-```
-
-Für den Quickstart brauchen Sie trotzdem das Paket unten: Es enthält die Host-Werkzeuge, die Vorlage für `hosts.yaml` und die signierte Runtime. `./install.sh` legt zusätzlich dieselbe CLI v1.2.4 in `~/.local/bin` ab; beide sind identisch.
-
-#### Paket herunterladen und prüfen
-
-Das Paket enthält die ok-CLI, die signierte OpenKubes-Runtime und die Werkzeuge zur Host-Vorbereitung. Die folgenden Befehle wählen das Paket für Ihren Admin Node und prüfen es gegen die SHA-256-Werte auf dieser Seite, eine vom Download unabhängige Quelle. `umask 077` hält die Dateien, die Sie in diesem Terminal anlegen, privat.
+Ein Befehl installiert die ok-CLI, die signierte BYOH-Runtime und Ihren Workspace `~/openkubes/byoh-v1.2.4` mit `Makefile`, Host-Werkzeugen und der Vorlage für `hosts.yaml`. Führen Sie ihn als normaler Benutzer aus, nicht mit sudo.
 
 ```sh
-umask 077
-mkdir -p ~/openkubes && cd ~/openkubes
-version=v1.2.4
-case "$(uname -s)-$(uname -m)" in
-  Linux-x86_64) platform=linux-amd64 sha=ea6ded459c1354363138ca2cf5725dcabe79edcd37cdaf6c7e4be3f7aa9cfb66 ;;
-  Linux-aarch64) platform=linux-arm64 sha=e7aeeea80bfc95e48eaca7980a9781a31a9a1d178a6b57b6393542050db4398c ;;
-  Darwin-arm64) platform=darwin-arm64 sha=cac1a23d13f7dd46c91d0341683c7a6820578dff2d9c608c6d5f120db5a0d702 ;;
-  *) platform=unsupported sha=none; echo "STOP: this Admin Node is not supported: $(uname -s)-$(uname -m)" ;;
-esac
-file="openkubes-byoh-$version-$platform.tar.gz"
-curl -fLO --proto '=https' --proto-redir '=https' "https://github.com/openkubes/ok-cluster/releases/download/$version/$file"
-if command -v sha256sum >/dev/null; then echo "$sha  $file" | sha256sum -c -; else echo "$sha  $file" | shasum -a 256 -c -; fi
-```
-
-Die letzte Zeile muss `openkubes-byoh-v1.2.4-…tar.gz: OK` ausgeben. Gibt sie etwas anderes aus, halten Sie hier an: Löschen Sie die Datei und laden Sie sie erneut herunter.
-
-#### Installieren
-
-```sh
-mkdir -p byoh-v1.2.4
-tar -xzf "$file" -C byoh-v1.2.4 --strip-components=1
-cd byoh-v1.2.4
-./install.sh
+curl -fsSL https://get.openkubes.ai/ok-cli | sh
 export PATH="$HOME/.local/bin:$PATH"
 ok version
-ok installer verify "$(cat release.digest)"
 ```
 
-`./install.sh` prüft jede Datei des Pakets, installiert die CLI ohne root nach `~/.local` und lädt die signierte Runtime. `ok version` muss `v1.2.4 1f38b2da92275930a4aea453ae4cfb96a0e95d36` ausgeben, und `ok installer verify` muss erfolgreich sein.
+`ok version` muss `v1.2.4 1f38b2da92275930a4aea453ae4cfb96a0e95d36` ausgeben. Der Installer endet mit `OpenKubes BYOH v1.2.4 is ready.` und zeigt die nächsten Befehle.
 
-> **Merksatz:** Auf einem Mac steht die Apple-Notarisierung noch aus: Lassen Sie Gatekeeper eingeschaltet.
+Der Installer lädt das offizielle v1.2.4-Paket, prüft dessen SHA-256 gegen einen im Installer festgelegten Wert und startet dann die Installer des Pakets selbst: Sie prüfen jede Datei, installieren die CLI nach `~/.local` und verifizieren die signierte Runtime. So lesen Sie den Installer vor dem Ausführen:
+
+```sh
+curl -fsSLo ok-cli.sh https://get.openkubes.ai/ok-cli
+less ok-cli.sh
+sh ok-cli.sh
+```
+
+> **Merksatz:** Lieber jeden Schritt von Hand? Die Seite `byoh-v1.2.4.html` dieses Trainers zeigt den manuellen Download und die Prüfung des Pakets aus dem qualifizierten Quickstart. Homebrew (`brew install openkubes/tap/ok`) installiert nur die CLI; der Quickstart braucht zusätzlich Runtime und Workspace aus dem Installer. Auf einem Mac steht die Apple-Notarisierung noch aus: Lassen Sie Gatekeeper eingeschaltet.
 
 > **Reife: Qualifiziert:** OpenKubes BYOH v1.2.4 HA Quickstart, für seinen dokumentierten Lebenszyklus: Download und Prüfung, Konfiguration, make ready, ok init, ok up, kubeconfig, geschütztes Upgrade und Abbau. Umfang: Operator-Rechner mit Linux amd64/arm64 oder Apple Silicon, fünf Hosts mit Ubuntu 24.04 und ein externes TCP-6443-Frontend. Recovery, durchgehende API-Verfügbarkeit während Upgrades und andere Plattformen oder Topologien liegen außerhalb des qualifizierten Umfangs.
 
@@ -378,7 +349,7 @@ ok installer verify "$(cat release.digest)"
 
 ### 3.1 Schritt 2: Workspace vorbereiten
 
-Ihr Workspace ist der Paketordner aus Schritt 1: `~/openkubes/byoh-v1.2.4`. Alle weiteren Befehle laufen darin, und alles, was Sie konfigurieren oder erzeugen, bleibt darin.
+Ihr Workspace ist der Ordner, den der Installer in Schritt 1 angelegt hat: `~/openkubes/byoh-v1.2.4`. Alle weiteren Befehle laufen darin, und alles, was Sie konfigurieren oder erzeugen, bleibt darin.
 
 #### Hier beginnen, in jedem neuen Terminal
 
@@ -399,7 +370,7 @@ ls
 ```
 
 - `hosts.yaml.tpl`: die Vorlage für Ihre Host-Liste. Sie kopieren sie nach `hosts.yaml` und bearbeiten nur diese Kopie.
-- `Makefile`, `quickstart.py`, `prepare_host.py`: die Host-Prüfungen, die Sie in Schritt 3 mit `make discover` und `make ready` ausführen.
+- `Makefile`, `quickstart.py`, `prepare_host.py`: die Host-Prüfungen, die Sie in Schritt 3 mit `make quickstart` ausführen.
 - `out/first-byoh/`: entsteht in Schritt 3. Er enthält `hosts.yaml` und `installation.json`, erzeugt aus Ihren geprüften Hosts. Bearbeiten Sie diese beiden Dateien nie.
 - `upgrade-check.yaml`: ein optionaler Test-Workload für Schritt 7.
 - `install.sh`, `cli/`, `runtime/`, `release.digest`, `SHA256SUMS`: was Schritt 1 installiert und geprüft hat.
@@ -431,7 +402,7 @@ In Schritt 4 speichert `ok init` in Ihrer Benutzerkonfiguration auf dem Admin No
 
 ### 4.1 Schritt 3: Hosts, SSH-Zugang und Voraussetzungen
 
-OpenKubes legt keine Maschinen an. In diesem Schritt tragen Sie die IP-Adressen Ihrer fünf Server ein, geben dem Admin Node SSH-Zugang und lassen `make discover` und `make ready` alles prüfen und vorbereiten. Am Ende existieren zwei erzeugte Dateien; installiert ist noch nichts.
+OpenKubes legt keine Maschinen an. In diesem Schritt tragen Sie die IP-Adressen Ihrer fünf Server ein, geben dem Admin Node SSH-Zugang und lassen `make quickstart` alles prüfen und vorbereiten. Am Ende existieren zwei erzeugte Dateien; installiert ist noch nichts.
 
 #### Hier beginnen
 
@@ -498,26 +469,18 @@ cat ~/.ssh/id_ed25519.pub
 ssh-copy-id -i ~/.ssh/id_ed25519.pub ubuntu@10.40.0.10
 ```
 
-#### Host-Identitäten prüfen
+#### Hosts prüfen und vorbereiten
 
 ```sh
-make discover
+make quickstart
 ```
 
-Bei einem Host, den Sie noch nicht kontaktiert haben, fragt SSH nach seinem Fingerprint; prüfen Sie ihn wie oben beschrieben. Führen Sie `make discover` erneut aus, bis es alle fünf Hosts als `ubuntu 24.04 amd64` mit ihren Fingerprints und ohne `FAIL` auflistet.
+`make quickstart` führt `make discover` und danach `make ready` aus:
 
-#### Hosts vorbereiten und Dateien erzeugen
+- `make discover` verbindet sich mit jedem Server und zeigt seinen Fingerprint. Bei einem Server, den Sie noch nicht kontaktiert haben, fragt SSH nach; prüfen Sie ihn wie oben beschrieben. Alle fünf Server müssen als `ubuntu 24.04 amd64` ohne `FAIL` erscheinen.
+- `make ready` kann zwei Fragen stellen. `Type prepare first-byoh to approve these entries` listet genau, welche Server Ihren Schlüssel für direkten root-Zugriff erhalten, den die Installation braucht; geben Sie es nur ein, wenn die Liste Ihren Erwartungen entspricht. `Type without-backup to accept this policy` bedeutet, dass ein späterer Abbau, den Sie freigeben, Kubernetes-Daten ohne vorheriges Backup löschen darf; geben Sie es nur ein, wenn Sie das akzeptieren.
 
-```sh
-make ready
-```
-
-`make ready` kann zwei Fragen stellen:
-
-- `Type prepare first-byoh to approve these entries`: erscheint, solange root-SSH noch nicht eingerichtet ist. Sie listet genau, welche Hosts Ihren Schlüssel für direkten root-Zugriff erhalten, den die Installation braucht. Geben Sie es nur ein, wenn die Liste Ihren Erwartungen entspricht.
-- `Type without-backup to accept this policy`: Ein späterer Abbau, den Sie freigeben, darf Kubernetes-Daten löschen, ohne vorher ein Backup anzulegen. Geben Sie es nur ein, wenn Sie das akzeptieren.
-
-Danach prüft es root-SSH, Zeitsynchronisation, ausstehende Neustarts und die Routen zwischen den Hosts. Schlägt eine Prüfung fehl, gibt es `FAIL` mit dem Grund aus und ändert nichts weiter; beheben Sie die Ursache und führen Sie `make ready` erneut aus. Bei Erfolg endet es mit `Wrote out/first-byoh/installation.json and hosts.yaml` und dem `ok init`-Befehl für Schritt 4.
+Danach prüft es root-SSH, Zeitsynchronisation, ausstehende Neustarts und die Routen zwischen den Servern. Schlägt eine Prüfung fehl, gibt es `FAIL` mit dem Grund aus und ändert nichts weiter; beheben Sie die Ursache und führen Sie `make quickstart` erneut aus. Sie können `make discover` und `make ready` auch einzeln ausführen. Bei Erfolg endet es mit `Wrote out/first-byoh/installation.json and hosts.yaml` und dem `ok init`-Befehl für Schritt 4.
 
 ```sh
 ls -l "$out"
