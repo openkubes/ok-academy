@@ -20,6 +20,7 @@
  "footer": "OpenKubes Academy – Learn. Practice. Operate. Validate. · Prototype v{v}, as of {d}. The trainer follows actual product maturity; commands for planned capabilities are not anticipated.",
  "heroTitle": "OpenKubes Operator Training",
  "heroLead": "Learn the concepts in chapters 0 and 1. Then deploy a highly available Kubernetes cluster on your own hosts with OpenKubes BYOH v1.2.4.",
+ "consoleHero": "Deploy the Console",
  "qsHero": "Deploy your first cluster",
  "qsEyebrow": "Quickstart · OpenKubes BYOH v1.2.4 · HA",
  "qsTitle": "Deploy Your First Kubernetes Cluster",
