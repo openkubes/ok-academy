@@ -127,3 +127,4 @@ figure{margin:18px 0}figure svg{width:100%;height:auto;display:block}figcaption{
 .tutorcard h2{margin-bottom:var(--s-3)}.tutorcard h3{font-size:15px;margin:var(--s-4) 0 var(--s-1);color:var(--mute)}.tutorcard p{margin:0 0 var(--s-2)}
 .steps{margin:0 0 var(--s-2);padding-left:1.3em}.steps li{margin:4px 0}
 .prompt p{margin:var(--s-2) 0}
+.demo{margin:var(--s-5) 0}.demo video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card)}.demo figcaption{font-size:13px;margin-top:var(--s-2)}

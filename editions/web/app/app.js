@@ -253,6 +253,10 @@ function block(b) {
   if (b.t === 'code') return `<pre class="cmd"><code>${esc(b.x)}</code></pre>`;
   return '';
 }
+function consoleVideo() {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return `<figure class="demo"><video src="assets/openkubes-console-v1.2.5.mp4" poster="assets/openkubes-console-v1.2.5.jpg" width="1248" height="934" controls muted loop playsinline preload="metadata"${still ? '' : ' autoplay'}></video><figcaption class="muted">${te('consoleVideo')}</figcaption></figure>`;
+}
 function lernen() {
   const ch = D.chapters.find(c => c.n === cur.ch) || D.chapters[0];
   const sel = `<label class="row" style="margin-bottom:20px"><span class="muted">${te('chapter')}</span>
@@ -271,7 +275,7 @@ function lernen() {
         <ul class="toc">${ch.lessons.map(x => `<li><button data-l="${x.id}" class="${x.id === l.id ? 'on' : ''} ${S.read[x.id] ? 'rd' : ''}">${x.id} ${esc(x.title)}</button></li>`).join('')}</ul></nav>
       <article class="body"><p class="muted" style="margin:0">${te('chapter')} ${ch.n} · ${esc(ch.title)} · ${l.min} min</p>
         <h1 style="font-size:clamp(28px,4vw,40px)">${l.id} ${esc(l.title)}</h1>
-        ${l.blocks.map(block).join('')}
+        ${l.blocks.map(block).map((h, i) => i === 1 && l.id === CONSOLE_LESSON ? consoleVideo() + h : h).join('')}
         <div class="row" style="margin-top:28px">${S.read[l.id] ? `<span class="muted">${te('read')}</span>` : `<button class="pri" id="rd">${te('markRead', { n: D.meta.points.lesson })}</button>`}
         </div>
         <nav class="row pager" aria-label="${te('pagerAria')}" style="margin-top:16px;justify-content:space-between">${pv ? `<button id="pv">← ${te('prev', { x: `${pv.id} ${pv.title}` })}</button>` : '<span></span>'}${nx ? `<button class="pri" id="nx">${te('next', { x: `${nx.id} ${nx.title}` })} →</button>` : ''}</nav>
